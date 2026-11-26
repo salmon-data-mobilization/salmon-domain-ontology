@@ -1,0 +1,618 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix iadopt: <https://w3id.org/iadopt/ont/> .
+@prefix p: <urn:salmon-pilot:coho-broods:> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix smn: <https://w3id.org/smn/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:salmon-pilot:coho-broods:code:Jurisdiction:AK> dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1ZP44BP> ;
+    skos:definition "The publisher assigns Alaska as the jurisdiction for this stock." ;
+    skos:inScheme <urn:salmon-pilot:coho-broods:scheme:Jurisdiction> ;
+    skos:notation "AK" .
+
+<urn:salmon-pilot:coho-broods:code:Ocean.Region:BS> dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1ZP44BP> ;
+    skos:definition "Publisher grouping for stocks assigned to the Bering Sea." ;
+    skos:inScheme <urn:salmon-pilot:coho-broods:scheme:Ocean.Region> ;
+    skos:notation "BS" .
+
+<urn:salmon-pilot:coho-broods:code:Ocean.Region:GOA> dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1ZP44BP> ;
+    skos:definition "Publisher grouping for stocks assigned to the Gulf of Alaska." ;
+    skos:inScheme <urn:salmon-pilot:coho-broods:scheme:Ocean.Region> ;
+    skos:notation "GOA" .
+
+<urn:salmon-pilot:coho-broods:code:Region:AYK> dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1ZP44BP> ;
+    skos:definition "Publisher regional grouping used for the Kuskokwim River stock in these data." ;
+    skos:inScheme <urn:salmon-pilot:coho-broods:scheme:Region> ;
+    skos:notation "AYK" .
+
+<urn:salmon-pilot:coho-broods:code:Region:Southeast> dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1ZP44BP> ;
+    skos:definition "Publisher Southeast regional grouping for the stocks assigned this label." ;
+    skos:inScheme <urn:salmon-pilot:coho-broods:scheme:Region> ;
+    skos:notation "Southeast" .
+
+<urn:salmon-pilot:coho-broods:code:Region:Westward> dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1ZP44BP> ;
+    skos:definition "Publisher regional grouping used for the Buskin River stock in these data." ;
+    skos:inScheme <urn:salmon-pilot:coho-broods:scheme:Region> ;
+    skos:notation "Westward" .
+
+<urn:salmon-pilot:coho-broods:code:Species:Coho> dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1ZP44BP> ;
+    skos:definition "The record is classified by the publisher as coho salmon." ;
+    skos:inScheme <urn:salmon-pilot:coho-broods:scheme:Species> ;
+    skos:notation "Coho" .
+
+<urn:salmon-pilot:coho-broods:code:Sub.Region:Kodiak> dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1ZP44BP> ;
+    skos:definition "The publisher assigns this stock to the Kodiak subregion." ;
+    skos:inScheme <urn:salmon-pilot:coho-broods:scheme:Sub.Region> ;
+    skos:notation "Kodiak" .
+
+<urn:salmon-pilot:coho-broods:code:Sub.Region:Kuskokwim> dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1ZP44BP> ;
+    skos:definition "The publisher assigns this stock to the Kuskokwim subregion." ;
+    skos:inScheme <urn:salmon-pilot:coho-broods:scheme:Sub.Region> ;
+    skos:notation "Kuskokwim" .
+
+<urn:salmon-pilot:coho-broods:code:Sub.Region:Southeast> dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1ZP44BP> ;
+    skos:definition "The publisher assigns this stock to the Southeast subregion." ;
+    skos:inScheme <urn:salmon-pilot:coho-broods:scheme:Sub.Region> ;
+    skos:notation "Southeast" .
+
+<urn:salmon-pilot:coho-broods:code:UseFlag:0> dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1ZP44BP> ;
+    skos:definition "The publisher excludes this record from analysis, including when a major age class lacks an estimate or an explicit source caveat applies." ;
+    skos:inScheme <urn:salmon-pilot:coho-broods:scheme:UseFlag> ;
+    skos:notation "0" .
+
+<urn:salmon-pilot:coho-broods:code:UseFlag:1> dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1ZP44BP> ;
+    skos:definition "The publisher designates the source record for analysis under its quality and age-completeness rules." ;
+    skos:inScheme <urn:salmon-pilot:coho-broods:scheme:UseFlag> ;
+    skos:notation "1" .
+
+<urn:salmon-pilot:coho-broods:freshwater_sea_age:BroodYear> dct:description "Calendar year of the parent brood, distinct from the calendar year its progeny return." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    p:column "BroodYear" ;
+    p:table "freshwater_sea_age" ;
+    p:timeBasis smn:BroodYearBasis .
+
+<urn:salmon-pilot:coho-broods:freshwater_sea_age:R1.0> dct:description "Estimated number of returning recruits, in fish, with 1 freshwater winters and 0 sea winters. Equivalent total age is 2." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    p:column "R1.0" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R1.0> ;
+    p:table "freshwater_sea_age" .
+
+<urn:salmon-pilot:coho-broods:freshwater_sea_age:R1.1> dct:description "Estimated number of returning recruits, in fish, with 1 freshwater winters and 1 sea winters. Equivalent total age is 3." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    p:column "R1.1" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R1.1> ;
+    p:table "freshwater_sea_age" .
+
+<urn:salmon-pilot:coho-broods:freshwater_sea_age:R1.2> dct:description "Estimated number of returning recruits, in fish, with 1 freshwater winters and 2 sea winters. Equivalent total age is 4." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    p:column "R1.2" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R1.2> ;
+    p:table "freshwater_sea_age" .
+
+<urn:salmon-pilot:coho-broods:freshwater_sea_age:R2.0> dct:description "Estimated number of returning recruits, in fish, with 2 freshwater winters and 0 sea winters. Equivalent total age is 3." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    p:column "R2.0" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R2.0> ;
+    p:table "freshwater_sea_age" .
+
+<urn:salmon-pilot:coho-broods:freshwater_sea_age:R2.1> dct:description "Estimated returning recruits with two freshwater winters and one sea winter, equivalent to total age four. The 2008 Kuskokwim source estimate is 447606.9 fish." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    p:column "R2.1" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R2.1> ;
+    p:table "freshwater_sea_age" .
+
+<urn:salmon-pilot:coho-broods:freshwater_sea_age:R2.2> dct:description "Estimated number of returning recruits, in fish, with 2 freshwater winters and 2 sea winters. Equivalent total age is 5." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    p:column "R2.2" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R2.2> ;
+    p:table "freshwater_sea_age" .
+
+<urn:salmon-pilot:coho-broods:freshwater_sea_age:R3.0> dct:description "Estimated number of returning recruits, in fish, with 3 freshwater winters and 0 sea winters. Equivalent total age is 4." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    p:column "R3.0" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R3.0> ;
+    p:table "freshwater_sea_age" .
+
+<urn:salmon-pilot:coho-broods:freshwater_sea_age:R3.1> dct:description "Estimated number of returning recruits, in fish, with 3 freshwater winters and 1 sea winters. Equivalent total age is 5." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    p:column "R3.1" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R3.1> ;
+    p:table "freshwater_sea_age" .
+
+<urn:salmon-pilot:coho-broods:freshwater_sea_age:R3.2> dct:description "Estimated number of returning recruits, in fish, with 3 freshwater winters and 2 sea winters. Equivalent total age is 6." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    p:column "R3.2" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R3.2> ;
+    p:table "freshwater_sea_age" .
+
+<urn:salmon-pilot:coho-broods:freshwater_sea_age:R4.1> dct:description "Estimated number of returning recruits, in fish, with 4 freshwater winters and 1 sea winters. Equivalent total age is 6." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    p:column "R4.1" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R4.1> ;
+    p:table "freshwater_sea_age" .
+
+<urn:salmon-pilot:coho-broods:freshwater_sea_age:Region> dct:description "SASAP Region" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    p:column "Region" ;
+    p:table "freshwater_sea_age" .
+
+<urn:salmon-pilot:coho-broods:freshwater_sea_age:Species> dct:description "Salmon species" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    p:column "Species" ;
+    p:table "freshwater_sea_age" .
+
+<urn:salmon-pilot:coho-broods:freshwater_sea_age:Stock> dct:description "Name of stock" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    p:column "Stock" ;
+    p:table "freshwater_sea_age" .
+
+<urn:salmon-pilot:coho-broods:freshwater_sea_age:Stock.ID> dct:description "Stock identifier within this compilation. Join the stocks table to obtain its published source." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    p:column "Stock.ID" ;
+    p:table "freshwater_sea_age" .
+
+<urn:salmon-pilot:coho-broods:freshwater_sea_age:TotalEscapement> dct:description "Escapement of the parent brood in numbers of fish. It can supply a spawner denominator when present and positive." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    p:column "TotalEscapement" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:TotalEscapement> ;
+    p:table "freshwater_sea_age" .
+
+<urn:salmon-pilot:coho-broods:freshwater_sea_age:TotalRecruits> dct:description "Published estimate of returning recruits across age classes, in fish. The published processing sums available components and returns missing if all are missing." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    p:column "TotalRecruits" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:TotalRecruits> ;
+    p:table "freshwater_sea_age" .
+
+<urn:salmon-pilot:coho-broods:freshwater_sea_age:UseFlag> dct:description "Publisher analysis-selection flag. One permits use under the source criteria; zero excludes the record. Further data requirements depend on the question." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    p:column "UseFlag" ;
+    p:table "freshwater_sea_age" .
+
+p:profile dct:creator "Salmon datagraph pilot, agent-authored interpretation" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1ZP44BP>,
+        <https://cn.dataone.org/cn/v2/resolve/knb.92358.1> .
+
+<urn:salmon-pilot:coho-broods:record:freshwater_sea_age> dct:description "One published stock and brood-year record with separate freshwater and sea winter ages." ;
+    p:nativeKey "Stock.ID,BroodYear" ;
+    p:stockBroodKeyUniqueInExtract true .
+
+<urn:salmon-pilot:coho-broods:record:sources> dct:description "One contributing source identified by the publisher’s source ID." ;
+    p:nativeKey "Source.ID" .
+
+<urn:salmon-pilot:coho-broods:record:stocks> dct:description "One record for a publisher stock ID and its source reference or references. The Berners River record contains two references in the single stored literal 3,4." ;
+    p:nativeKey "Stock.ID" .
+
+<urn:salmon-pilot:coho-broods:record:total_age> dct:description "One published total-age brood record. Stock and brood year can address four records; the source-row ordinal preserves each." ;
+    p:nativeKey "source_record_number" ;
+    p:stockBroodKeyUniqueInExtract false .
+
+<urn:salmon-pilot:coho-broods:sources:Source> dct:description "The publisher records the report identifier or names a contributor. Source 3 names Leon Shaul for an unpublished Berners River study." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92357.1> ;
+    p:column "Source" ;
+    p:table "sources" .
+
+<urn:salmon-pilot:coho-broods:sources:Source.ID> dct:description "Identifier for a contributing source within this compilation." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92357.1> ;
+    p:column "Source.ID" ;
+    p:table "sources" .
+
+<urn:salmon-pilot:coho-broods:sources:Title> dct:description "Title of the source document" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92357.1> ;
+    p:column "Title" ;
+    p:table "sources" .
+
+<urn:salmon-pilot:coho-broods:sources:URL> dct:description "The publisher supplies a link where available. Source 3 has the literal unpublished in this field; it is a publication-status marker without a URL." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92357.1> ;
+    p:column "URL" ;
+    p:table "sources" .
+
+<urn:salmon-pilot:coho-broods:sources:source_cell_padding> dct:description "Derived restoration information for surrounding whitespace in the native source citation row." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92357.1> ;
+    p:column "source_cell_padding" ;
+    p:table "sources" .
+
+<urn:salmon-pilot:coho-broods:stocks:Jurisdiction> dct:description "Jurisidiction" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92356.1> ;
+    p:column "Jurisdiction" ;
+    p:table "stocks" .
+
+<urn:salmon-pilot:coho-broods:stocks:Lat> dct:description "Latitude in degrees associated with the stock lookup record. The source supplies neither a row-specific fish location nor a coordinate reference system." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92356.1> ;
+    p:column "Lat" ;
+    p:table "stocks" .
+
+<urn:salmon-pilot:coho-broods:stocks:Lon> dct:description "Longitude in degrees associated with the stock lookup record. The coordinate describes the stock lookup entry; precision of an individual observation is unknown." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92356.1> ;
+    p:column "Lon" ;
+    p:table "stocks" .
+
+<urn:salmon-pilot:coho-broods:stocks:Ocean.Region> dct:description "Ocean Region (Gulf of Alaska or Bering Sea) where stock is from" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92356.1> ;
+    p:column "Ocean.Region" ;
+    p:table "stocks" .
+
+<urn:salmon-pilot:coho-broods:stocks:Region> dct:description "SASAP Region where stock is from" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92356.1> ;
+    p:column "Region" ;
+    p:table "stocks" .
+
+<urn:salmon-pilot:coho-broods:stocks:Source.ID> dct:description "Publisher references to one or more entries in sources. Berners River carries the comma-separated literal 3,4. Preserve that literal; source links can be separately expanded." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92356.1> ;
+    p:column "Source.ID" ;
+    p:table "stocks" .
+
+<urn:salmon-pilot:coho-broods:stocks:Species> dct:description "Every stock lookup row identifies Coho. The EML abstract mentions Chinook once when describing this table, in conflict with its 13 published species values." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92356.1> ;
+    p:column "Species" ;
+    p:table "stocks" .
+
+<urn:salmon-pilot:coho-broods:stocks:Stock> dct:description "Name of stock" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92356.1> ;
+    p:column "Stock" ;
+    p:table "stocks" .
+
+<urn:salmon-pilot:coho-broods:stocks:Stock.ID> dct:description "Stock identifier within this compilation. Join the stocks table to obtain its published source." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92356.1> ;
+    p:column "Stock.ID" ;
+    p:table "stocks" .
+
+<urn:salmon-pilot:coho-broods:stocks:Sub.Region> dct:description "Sub-region where stock is from" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92356.1> ;
+    p:column "Sub.Region" ;
+    p:table "stocks" .
+
+<urn:salmon-pilot:coho-broods:total_age:BroodYear> dct:description "Calendar year of the parent brood, distinct from the calendar year its progeny return." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    p:column "BroodYear" ;
+    p:table "total_age" ;
+    p:timeBasis smn:BroodYearBasis .
+
+<urn:salmon-pilot:coho-broods:total_age:R2> dct:description "Estimated number of recruits returning at total age 2, in fish. This age is a coordinate, not the measurement unit." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    p:column "R2" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:total_age:R2> ;
+    p:table "total_age" .
+
+<urn:salmon-pilot:coho-broods:total_age:R3> dct:description "Estimated number of recruits returning at total age 3, in fish. This age is a coordinate, not the measurement unit." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    p:column "R3" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:total_age:R3> ;
+    p:table "total_age" .
+
+<urn:salmon-pilot:coho-broods:total_age:R4> dct:description "Estimated returning recruits at total age four, in fish. The published total-age column includes 447606.9 for Kuskokwim brood 2008 despite the EML whole-number declaration. Preserve the estimate and source use flag." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    p:column "R4" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:total_age:R4> ;
+    p:table "total_age" .
+
+<urn:salmon-pilot:coho-broods:total_age:R5> dct:description "Estimated number of recruits returning at total age 5, in fish. This age is a coordinate, not the measurement unit." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    p:column "R5" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:total_age:R5> ;
+    p:table "total_age" .
+
+<urn:salmon-pilot:coho-broods:total_age:R6> dct:description "Estimated number of recruits returning at total age 6, in fish. This age is a coordinate, not the measurement unit." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    p:column "R6" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:total_age:R6> ;
+    p:table "total_age" .
+
+<urn:salmon-pilot:coho-broods:total_age:R7> dct:description "Estimated recruits in fish for column R7. The field name and processing range imply seven, while the EML field definition says eight. The numeric age component is unresolved." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    p:column "R7" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:total_age:R7> ;
+    p:table "total_age" .
+
+<urn:salmon-pilot:coho-broods:total_age:Region> dct:description "SASAP Region" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    p:column "Region" ;
+    p:table "total_age" .
+
+<urn:salmon-pilot:coho-broods:total_age:Species> dct:description "Salmon species" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    p:column "Species" ;
+    p:table "total_age" .
+
+<urn:salmon-pilot:coho-broods:total_age:Stock> dct:description "Name of stock" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    p:column "Stock" ;
+    p:table "total_age" .
+
+<urn:salmon-pilot:coho-broods:total_age:Stock.ID> dct:description "Stock identifier within this compilation. Join the stocks table to obtain its published source." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    p:column "Stock.ID" ;
+    p:table "total_age" .
+
+<urn:salmon-pilot:coho-broods:total_age:TotalEscapement> dct:description "Escapement of the parent brood in numbers of fish. It can supply a spawner denominator when present and positive." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    p:column "TotalEscapement" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:total_age:TotalEscapement> ;
+    p:table "total_age" .
+
+<urn:salmon-pilot:coho-broods:total_age:TotalRecruits> dct:description "Published estimate of returning recruits across age classes, in fish. The published processing sums available components and returns missing if all are missing." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    p:column "TotalRecruits" ;
+    p:representsVariable <urn:salmon-pilot:coho-broods:variable:total_age:TotalRecruits> ;
+    p:table "total_age" .
+
+<urn:salmon-pilot:coho-broods:total_age:UseFlag> dct:description "Publisher analysis-selection flag. One permits use under the source criteria; zero excludes the record. Further data requirements depend on the question." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    p:column "UseFlag" ;
+    p:table "total_age" .
+
+<urn:salmon-pilot:coho-broods:total_age:source_record_number> dct:description "Derived one-based ordinal of this record in the original total-age CSV. It preserves duplicate records." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    p:column "source_record_number" ;
+    p:table "total_age" .
+
+<urn:salmon-pilot:coho-broods:scheme:Jurisdiction> a skos:ConceptScheme .
+
+<urn:salmon-pilot:coho-broods:scheme:Species> a skos:ConceptScheme .
+
+<urn:salmon-pilot:coho-broods:scope:R1.0> a iadopt:Constraint ;
+    iadopt:constrains p:returning-progeny ;
+    p:freshwaterWinters 1 ;
+    p:seaWinters 0 ;
+    p:totalAgeYears 2 ;
+    p:usesAgeDimension smn:FreshwaterAgeDimension,
+        smn:OceanAgeDimension .
+
+<urn:salmon-pilot:coho-broods:scope:R1.1> a iadopt:Constraint ;
+    iadopt:constrains p:returning-progeny ;
+    p:freshwaterWinters 1 ;
+    p:seaWinters 1 ;
+    p:totalAgeYears 3 ;
+    p:usesAgeDimension smn:FreshwaterAgeDimension,
+        smn:OceanAgeDimension .
+
+<urn:salmon-pilot:coho-broods:scope:R1.2> a iadopt:Constraint ;
+    iadopt:constrains p:returning-progeny ;
+    p:freshwaterWinters 1 ;
+    p:seaWinters 2 ;
+    p:totalAgeYears 4 ;
+    p:usesAgeDimension smn:FreshwaterAgeDimension,
+        smn:OceanAgeDimension .
+
+<urn:salmon-pilot:coho-broods:scope:R2> a iadopt:Constraint ;
+    iadopt:constrains p:returning-progeny ;
+    p:totalAgeYears 2 .
+
+<urn:salmon-pilot:coho-broods:scope:R2.0> a iadopt:Constraint ;
+    iadopt:constrains p:returning-progeny ;
+    p:freshwaterWinters 2 ;
+    p:seaWinters 0 ;
+    p:totalAgeYears 3 ;
+    p:usesAgeDimension smn:FreshwaterAgeDimension,
+        smn:OceanAgeDimension .
+
+<urn:salmon-pilot:coho-broods:scope:R2.1> a iadopt:Constraint ;
+    iadopt:constrains p:returning-progeny ;
+    p:freshwaterWinters 2 ;
+    p:seaWinters 1 ;
+    p:totalAgeYears 4 ;
+    p:usesAgeDimension smn:FreshwaterAgeDimension,
+        smn:OceanAgeDimension .
+
+<urn:salmon-pilot:coho-broods:scope:R2.2> a iadopt:Constraint ;
+    iadopt:constrains p:returning-progeny ;
+    p:freshwaterWinters 2 ;
+    p:seaWinters 2 ;
+    p:totalAgeYears 5 ;
+    p:usesAgeDimension smn:FreshwaterAgeDimension,
+        smn:OceanAgeDimension .
+
+<urn:salmon-pilot:coho-broods:scope:R3> a iadopt:Constraint ;
+    iadopt:constrains p:returning-progeny ;
+    p:totalAgeYears 3 .
+
+<urn:salmon-pilot:coho-broods:scope:R3.0> a iadopt:Constraint ;
+    iadopt:constrains p:returning-progeny ;
+    p:freshwaterWinters 3 ;
+    p:seaWinters 0 ;
+    p:totalAgeYears 4 ;
+    p:usesAgeDimension smn:FreshwaterAgeDimension,
+        smn:OceanAgeDimension .
+
+<urn:salmon-pilot:coho-broods:scope:R3.1> a iadopt:Constraint ;
+    iadopt:constrains p:returning-progeny ;
+    p:freshwaterWinters 3 ;
+    p:seaWinters 1 ;
+    p:totalAgeYears 5 ;
+    p:usesAgeDimension smn:FreshwaterAgeDimension,
+        smn:OceanAgeDimension .
+
+<urn:salmon-pilot:coho-broods:scope:R3.2> a iadopt:Constraint ;
+    iadopt:constrains p:returning-progeny ;
+    p:freshwaterWinters 3 ;
+    p:seaWinters 2 ;
+    p:totalAgeYears 6 ;
+    p:usesAgeDimension smn:FreshwaterAgeDimension,
+        smn:OceanAgeDimension .
+
+<urn:salmon-pilot:coho-broods:scope:R4> a iadopt:Constraint ;
+    iadopt:constrains p:returning-progeny ;
+    p:totalAgeYears 4 .
+
+<urn:salmon-pilot:coho-broods:scope:R4.1> a iadopt:Constraint ;
+    iadopt:constrains p:returning-progeny ;
+    p:freshwaterWinters 4 ;
+    p:seaWinters 1 ;
+    p:totalAgeYears 6 ;
+    p:usesAgeDimension smn:FreshwaterAgeDimension,
+        smn:OceanAgeDimension .
+
+<urn:salmon-pilot:coho-broods:scope:R5> a iadopt:Constraint ;
+    iadopt:constrains p:returning-progeny ;
+    p:totalAgeYears 5 .
+
+<urn:salmon-pilot:coho-broods:scope:R6> a iadopt:Constraint ;
+    iadopt:constrains p:returning-progeny ;
+    p:totalAgeYears 6 .
+
+<urn:salmon-pilot:coho-broods:scope:unresolved-age-R7> a p:OpenMappingQuestion ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1ZP44BP>,
+        <https://cn.dataone.org/cn/v2/resolve/knb.92358.1> ;
+    p:unresolved "R7 header and processing range conflict with EML age 8; no confirmed numeric age." .
+
+<urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R1.0> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:R1.0> ;
+    iadopt:hasObjectOfInterest p:returning-progeny ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R1.1> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:R1.1> ;
+    iadopt:hasObjectOfInterest p:returning-progeny ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R1.2> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:R1.2> ;
+    iadopt:hasObjectOfInterest p:returning-progeny ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R2.0> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:R2.0> ;
+    iadopt:hasObjectOfInterest p:returning-progeny ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R2.1> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:R2.1> ;
+    iadopt:hasObjectOfInterest p:returning-progeny ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R2.2> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:R2.2> ;
+    iadopt:hasObjectOfInterest p:returning-progeny ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R3.0> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:R3.0> ;
+    iadopt:hasObjectOfInterest p:returning-progeny ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R3.1> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:R3.1> ;
+    iadopt:hasObjectOfInterest p:returning-progeny ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R3.2> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:R3.2> ;
+    iadopt:hasObjectOfInterest p:returning-progeny ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:R4.1> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:R4.1> ;
+    iadopt:hasObjectOfInterest p:returning-progeny ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:TotalEscapement> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:parent-escapement> ;
+    iadopt:hasObjectOfInterest p:brood-parents ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:variable:freshwater_sea_age:TotalRecruits> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92354.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:all-recruit-ages> ;
+    iadopt:hasObjectOfInterest p:returning-progeny ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:variable:total_age:R2> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:R2> ;
+    iadopt:hasObjectOfInterest p:returning-progeny ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:variable:total_age:R3> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:R3> ;
+    iadopt:hasObjectOfInterest p:returning-progeny ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:variable:total_age:R4> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:R4> ;
+    iadopt:hasObjectOfInterest p:returning-progeny ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:variable:total_age:R5> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:R5> ;
+    iadopt:hasObjectOfInterest p:returning-progeny ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:variable:total_age:R6> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:R6> ;
+    iadopt:hasObjectOfInterest p:returning-progeny ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:variable:total_age:R7> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    iadopt:hasObjectOfInterest p:returning-progeny ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> ;
+    p:unresolvedAgeBinding <urn:salmon-pilot:coho-broods:scope:unresolved-age-R7> .
+
+<urn:salmon-pilot:coho-broods:variable:total_age:TotalEscapement> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:parent-escapement> ;
+    iadopt:hasObjectOfInterest p:brood-parents ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:variable:total_age:TotalRecruits> a iadopt:Variable ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/knb.92355.1> ;
+    iadopt:hasConstraint <urn:salmon-pilot:coho-broods:scope:all-recruit-ages> ;
+    iadopt:hasObjectOfInterest p:returning-progeny ;
+    iadopt:hasProperty p:number-of-fish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:coho-broods:scheme:Ocean.Region> a skos:ConceptScheme .
+
+<urn:salmon-pilot:coho-broods:scheme:UseFlag> a skos:ConceptScheme .
+
+<urn:salmon-pilot:coho-broods:scope:all-recruit-ages> a iadopt:Constraint ;
+    iadopt:constrains p:returning-progeny .
+
+<urn:salmon-pilot:coho-broods:scope:parent-escapement> a iadopt:Constraint ;
+    iadopt:constrains p:brood-parents .
+
+p:brood-parents a iadopt:Entity .
+
+<urn:salmon-pilot:coho-broods:scheme:Region> a skos:ConceptScheme .
+
+<urn:salmon-pilot:coho-broods:scheme:Sub.Region> a skos:ConceptScheme .
+
+p:number-of-fish a iadopt:Property,
+        smn:Abundance .
+
+p:returning-progeny a iadopt:Entity .
+

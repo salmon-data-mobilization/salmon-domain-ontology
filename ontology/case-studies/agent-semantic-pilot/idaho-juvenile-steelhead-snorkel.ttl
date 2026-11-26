@@ -1,0 +1,489 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ia: <https://w3id.org/iadopt/ont/> .
+@prefix p: <urn:salmon-pilot:idaho-snorkel:v1:> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+p:LinearEncounterRate a ia:Variable ;
+    rdfs:label "Observed juvenile fish per metre of transect, a linear survey index" ;
+    p:denominator p:TransLength ;
+    p:numerator p:STHDFishCount .
+
+p:SurveyEvent dct:description "A dated juvenile O. mykiss snorkel survey at an Idaho study location; a site can be observed in multiple years." ;
+    p:nativePrimaryKey p:source_record_number ;
+    p:naturalKeyScope "Distinct site/year and site/year/date combinations were verified only within this release; the native table uses its source row number as the surrogate primary key." ;
+    p:sourceKeyField p:LSSurveyID,
+        p:SampDate,
+        p:Year .
+
+p:source dct:references <https://doi.org/10.1139/cjfas-2025-0057> ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:hasColumn p:AnnualMeanFlow,
+        p:DayofYear,
+        p:Drainage,
+        p:Exceed_M7D2Y_PrevYr,
+        p:Exceed_PK66_7AEP,
+        p:FlowType,
+        p:Huc4Name,
+        p:Huc5Name,
+        p:Huc6Name,
+        p:LSSurveyID,
+        p:MethodType,
+        p:NumSnorklers,
+        p:STHDFishCount,
+        p:SampDate,
+        p:SiteElevation,
+        p:StartLat,
+        p:StartLon,
+        p:StreamSlope,
+        p:StreamTempC_prevyr,
+        p:Totalwild,
+        p:Totalwild_lag1,
+        p:Totalwild_lag2,
+        p:TransLength,
+        p:UnImputedVisibility,
+        p:Visibility,
+        p:WaterName,
+        p:Year,
+        p:source_column_1,
+        p:source_record_number ;
+    p:missingDenominator p:ActualSurveyedArea ;
+    p:reviewStatus "Local source-bound proposal; no domain reviewer confirmation." .
+
+p:ActualSurveyedArea dct:description "Area actually surveyed. Missing from the selected resource. Width or measured area is required; a transect length, visibility or observer count cannot substitute." ;
+    dct:source <https://idfg.idaho.gov/sites/default/files/stream_snorkel_survey_protocols_apperson_et_al_2015.pdf> .
+
+p:AnnualMeanFlow rdfs:label "AnnualMeanFlow" ;
+    dct:description "Estimated annual mean streamflow at the point from USGS StreamStats; supplied as a site covariate." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "measurement" ;
+    p:measures <urn:salmon-pilot:idaho-snorkel:v1:variable/AnnualMeanFlow> ;
+    p:primarySourceLocator "README 111" .
+
+p:DayofYear rdfs:label "DayofYear" ;
+    dct:description "Ordinal day of survey in its calendar year, not a duration." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "temporal" ;
+    p:logicalValueType "integer" ;
+    p:primarySourceLocator "README 127" .
+
+p:Drainage rdfs:label "Drainage" ;
+    dct:description "General watershed label associated with the count." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "attribute" ;
+    p:primarySourceLocator "README 83" .
+
+p:Exceed_M7D2Y_PrevYr rdfs:label "Exceed_M7D2Y_PrevYr" ;
+    dct:description "Previous-year May 1–November 30 days below the site's estimated 7-day, 2-year low-flow threshold." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "measurement" ;
+    p:measures <urn:salmon-pilot:idaho-snorkel:v1:variable/Exceed_M7D2Y_PrevYr> ;
+    p:primarySourceLocator "README 108–109" .
+
+p:Exceed_PK66_7AEP rdfs:label "Exceed_PK66_7AEP" ;
+    dct:description "Number of days in the water year above the site's estimated 66.67 percent annual exceedance probability discharge (1.5-year flood)." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "measurement" ;
+    p:measures <urn:salmon-pilot:idaho-snorkel:v1:variable/Exceed_PK66_7AEP> ;
+    p:primarySourceLocator "README 105–106" .
+
+p:FlowType rdfs:label "FlowType" ;
+    dct:description "Class derived from AnnualMeanFlow in cfs. Small below 80, medium from 80 to below 275, large from 275; the two thresholds are not present as exact source observations." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "categorical" ;
+    p:hasCode <urn:salmon-pilot:idaho-snorkel:v1:code/FlowType/large>,
+        <urn:salmon-pilot:idaho-snorkel:v1:code/FlowType/medium>,
+        <urn:salmon-pilot:idaho-snorkel:v1:code/FlowType/small> ;
+    p:primarySourceLocator "README 125" .
+
+p:Huc4Name rdfs:label "Huc4Name" ;
+    dct:description "Publisher's HUC 4 label. Keep exact name without constructing a numeric hydrologic-unit code." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "attribute" ;
+    p:primarySourceLocator "README 77" .
+
+p:Huc5Name rdfs:label "Huc5Name" ;
+    dct:description "Publisher's HUC 5 name." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "attribute" ;
+    p:primarySourceLocator "README 79" .
+
+p:Huc6Name rdfs:label "Huc6Name" ;
+    dct:description "Publisher's HUC 6 name." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "attribute" ;
+    p:primarySourceLocator "README 81" .
+
+p:NumSnorklers rdfs:label "NumSnorklers" ;
+    dct:description "Number of observers if recorded. NA is unrecorded, not zero. Does not specify lane widths or effective area." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "measurement" ;
+    p:logicalValueType "integer" ;
+    p:measures <urn:salmon-pilot:idaho-snorkel:v1:variable/NumSnorklers> ;
+    p:missingToken "NA" ;
+    p:nativeRawValueType "string" ;
+    p:primarySourceLocator "README 97" ;
+    p:typedViewColumn <urn:salmon-pilot:idaho-snorkel:v1:survey_details/NumSnorklers> .
+
+p:SiteElevation rdfs:label "SiteElevation" ;
+    dct:description "Site start elevation from the DEM. Published code divides stored values by 100 for its display in metres. Distinguish the source storage from metre labels on plots." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "measurement" ;
+    p:measures <urn:salmon-pilot:idaho-snorkel:v1:variable/SiteElevation> ;
+    p:primarySourceLocator "README 99; author R 477–502, 578–598" .
+
+p:StartLat rdfs:label "StartLat" ;
+    dct:description "Latitude of survey starting point. Source does not specify a coordinate reference system." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "attribute" ;
+    p:primarySourceLocator "README 71" .
+
+p:StartLon rdfs:label "StartLon" ;
+    dct:description "Longitude of survey starting point. Source does not specify a coordinate reference system." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "attribute" ;
+    p:primarySourceLocator "README 69" .
+
+p:StreamSlope rdfs:label "StreamSlope" ;
+    dct:description "Source stream slope from NHD Plus V2. The data guide does not state the stored scale explicitly; retained as a source number without asserting degrees or percent." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "attribute" ;
+    p:primarySourceLocator "README 101; author R 26" .
+
+p:StreamTempC_prevyr rdfs:label "StreamTempC_prevyr" ;
+    dct:description "Modeled previous-year mean August stream temperature from NorWeST. Different temporal support from survey-day water temperature." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "measurement" ;
+    p:measures <urn:salmon-pilot:idaho-snorkel:v1:variable/StreamTempC_prevyr> ;
+    p:primarySourceLocator "README 103; column name and published article" .
+
+p:StudyLengthWindow a ia:Constraint ;
+    rdfs:label "Study length classes [3,4), [4,6), [6,8), [8,10) inches; the broad count is described as 3–10 inches." ;
+    ia:constrains <urn:salmon-pilot:idaho-snorkel:v1:entity/STHDFishCount> .
+
+p:Totalwild rdfs:label "Totalwild" ;
+    dct:description "Wild adult steelhead returning to Lower Granite Dam, already lagged one year relative to survey year. Potential parents of age-1 fish." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "measurement" ;
+    p:measures <urn:salmon-pilot:idaho-snorkel:v1:variable/Totalwild> ;
+    p:primarySourceLocator "README 113–115" .
+
+p:Totalwild_lag1 rdfs:label "Totalwild_lag1" ;
+    dct:description "Annual adult wild steelhead returns at Lower Granite Dam lagged two years relative to survey year; potential parents of age-2 juveniles." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "measurement" ;
+    p:measures <urn:salmon-pilot:idaho-snorkel:v1:variable/Totalwild_lag1> ;
+    p:primarySourceLocator "README 117–119" .
+
+p:Totalwild_lag2 rdfs:label "Totalwild_lag2" ;
+    dct:description "Annual adult wild steelhead returns at Lower Granite Dam lagged three years relative to survey year; potential parents of age-3 juveniles." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "measurement" ;
+    p:measures <urn:salmon-pilot:idaho-snorkel:v1:variable/Totalwild_lag2> ;
+    p:primarySourceLocator "README 121–123" .
+
+p:Visibility rdfs:label "Visibility" ;
+    dct:description "Identifiable viewing distance after source imputation where the original record was missing. This remains a visibility covariate." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "measurement" ;
+    p:measures <urn:salmon-pilot:idaho-snorkel:v1:variable/Visibility> ;
+    p:primarySourceLocator "README 93, 95; author R 28–34" ;
+    p:replacedMissingFrom p:UnImputedVisibility .
+
+p:WaterName rdfs:label "WaterName" ;
+    dct:description "Named waterbody containing the survey point. Multiple locations may share a label." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "attribute" ;
+    p:primarySourceLocator "README 85" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:code/FlowType/large> a skos:Concept ;
+    skos:definition "AnnualMeanFlow at least 275 cubic feet per second." ;
+    skos:inScheme <urn:salmon-pilot:idaho-snorkel:v1:codes/FlowType> ;
+    skos:notation "large" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:code/FlowType/medium> a skos:Concept ;
+    skos:definition "AnnualMeanFlow from 80 to below 275 cubic feet per second." ;
+    skos:inScheme <urn:salmon-pilot:idaho-snorkel:v1:codes/FlowType> ;
+    skos:notation "medium" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:code/FlowType/small> a skos:Concept ;
+    skos:definition "AnnualMeanFlow below 80 cubic feet per second." ;
+    skos:inScheme <urn:salmon-pilot:idaho-snorkel:v1:codes/FlowType> ;
+    skos:notation "small" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:code/MethodType/Corridor> a skos:Concept ;
+    skos:definition "Source records a downstream corridor survey. The surveyed corridor width is not supplied." ;
+    skos:inScheme <urn:salmon-pilot:idaho-snorkel:v1:codes/MethodType> ;
+    skos:notation "Corridor" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:code/MethodType/Entire%20Width> a skos:Concept ;
+    skos:definition "Source records an upstream survey of the entire width." ;
+    skos:inScheme <urn:salmon-pilot:idaho-snorkel:v1:codes/MethodType> ;
+    skos:notation "Entire Width" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:entity/AnnualMeanFlow> a ia:Entity ;
+    rdfs:label "Stream at the survey start point" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:entity/Exceed_M7D2Y_PrevYr> a ia:Entity ;
+    rdfs:label "Prior May–November days at the survey site" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:entity/Exceed_PK66_7AEP> a ia:Entity ;
+    rdfs:label "Water-year days at the survey site" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:entity/NumSnorklers> a ia:Entity ;
+    rdfs:label "Survey crew" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:entity/SiteElevation> a ia:Entity ;
+    rdfs:label "Survey start point" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:entity/StreamTempC_prevyr> a ia:Entity ;
+    rdfs:label "Stream in the previous August" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:entity/Totalwild> a ia:Entity ;
+    rdfs:label "Wild adults returning to Lower Granite Dam, repeated as context for survey records" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:entity/Totalwild_lag1> a ia:Entity ;
+    rdfs:label "Wild adults returning to Lower Granite Dam, repeated as context for survey records" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:entity/Totalwild_lag2> a ia:Entity ;
+    rdfs:label "Wild adults returning to Lower Granite Dam, repeated as context for survey records" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:entity/TransLength> a ia:Entity ;
+    rdfs:label "Survey transect" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:entity/UnImputedVisibility> a ia:Entity ;
+    rdfs:label "Underwater visibility on the survey" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:entity/Visibility> a ia:Entity ;
+    rdfs:label "Underwater visibility on the survey" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:property/AnnualMeanFlow> a ia:Property ;
+    rdfs:label "Estimated annual mean discharge" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:property/Exceed_M7D2Y_PrevYr> a ia:Property ;
+    rdfs:label "Number of days below discharge threshold" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:property/Exceed_PK66_7AEP> a ia:Property ;
+    rdfs:label "Number of days above discharge threshold" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:property/NumSnorklers> a ia:Property ;
+    rdfs:label "Number of observers" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:property/STHDFishCount> a ia:Property,
+        <https://w3id.org/smn/Abundance> ;
+    rdfs:label "Observed number of juvenile O. mykiss in a snorkel survey" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:property/SiteElevation> a ia:Property ;
+    rdfs:label "Elevation at start" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:property/StreamTempC_prevyr> a ia:Property ;
+    rdfs:label "Modeled mean August temperature" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:property/Totalwild> a ia:Property,
+        <https://w3id.org/smn/Abundance> ;
+    rdfs:label "Estimated annual number of wild adult steelhead returning to Lower Granite Dam" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:property/Totalwild_lag1> a ia:Property,
+        <https://w3id.org/smn/Abundance> ;
+    rdfs:label "Estimated annual number of wild adult steelhead returning to Lower Granite Dam" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:property/Totalwild_lag2> a ia:Property,
+        <https://w3id.org/smn/Abundance> ;
+    rdfs:label "Estimated annual number of wild adult steelhead returning to Lower Granite Dam" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:property/TransLength> a ia:Property ;
+    rdfs:label "Length" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:property/UnImputedVisibility> a ia:Property ;
+    rdfs:label "Measured viewing distance" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:property/Visibility> a ia:Property ;
+    rdfs:label "Usable viewing distance" .
+
+p:source_column_1 rdfs:label "source_column_1" ;
+    dct:description "Published sequential export index. The authors discard the unnamed column before analysis." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "attribute" ;
+    p:primarySourceLocator "raw CSV unnamed header and author R line 16" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:survey_details/NumSnorklers> p:logicalValueType "integer" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:survey_details/UnImputedVisibility> p:logicalValueType "number" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:variable/AnnualMeanFlow> a ia:Variable ;
+    rdfs:label "Estimated annual mean streamflow at the point from USGS StreamStats; supplied as a site covariate." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    ia:hasObjectOfInterest <urn:salmon-pilot:idaho-snorkel:v1:entity/AnnualMeanFlow> ;
+    ia:hasProperty <urn:salmon-pilot:idaho-snorkel:v1:property/AnnualMeanFlow> ;
+    p:reviewStatus "source-bound project interpretation" ;
+    p:unit unit:FT3-PER-SEC .
+
+<urn:salmon-pilot:idaho-snorkel:v1:variable/Exceed_M7D2Y_PrevYr> a ia:Variable ;
+    rdfs:label "Previous-year May 1–November 30 days below the site's estimated 7-day, 2-year low-flow threshold." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    ia:hasObjectOfInterest <urn:salmon-pilot:idaho-snorkel:v1:entity/Exceed_M7D2Y_PrevYr> ;
+    ia:hasProperty <urn:salmon-pilot:idaho-snorkel:v1:property/Exceed_M7D2Y_PrevYr> ;
+    p:reviewStatus "source-bound project interpretation" ;
+    p:unit unit:DAY .
+
+<urn:salmon-pilot:idaho-snorkel:v1:variable/Exceed_PK66_7AEP> a ia:Variable ;
+    rdfs:label "Number of days in the water year above the site's estimated 66.67 percent annual exceedance probability discharge (1.5-year flood)." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    ia:hasObjectOfInterest <urn:salmon-pilot:idaho-snorkel:v1:entity/Exceed_PK66_7AEP> ;
+    ia:hasProperty <urn:salmon-pilot:idaho-snorkel:v1:property/Exceed_PK66_7AEP> ;
+    p:reviewStatus "source-bound project interpretation" ;
+    p:unit unit:DAY .
+
+<urn:salmon-pilot:idaho-snorkel:v1:variable/NumSnorklers> a ia:Variable ;
+    rdfs:label "Number of observers if recorded. NA is unrecorded, not zero. Does not specify lane widths or effective area." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    ia:hasObjectOfInterest <urn:salmon-pilot:idaho-snorkel:v1:entity/NumSnorklers> ;
+    ia:hasProperty <urn:salmon-pilot:idaho-snorkel:v1:property/NumSnorklers> ;
+    p:reviewStatus "source-bound project interpretation" ;
+    p:unit unit:COUNT .
+
+<urn:salmon-pilot:idaho-snorkel:v1:variable/STHDFishCount> a ia:Variable ;
+    rdfs:label "Number of juvenile O. mykiss observed in the study size window. The count README says 3–10 inches; related size file uses 3-inclusive to 10-exclusive classes. An observed zero is a recorded survey outcome. Detection, individual age and eventual anadromy are unresolved." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    ia:hasConstraint p:StudyLengthWindow ;
+    ia:hasObjectOfInterest <urn:salmon-pilot:idaho-snorkel:v1:entity/STHDFishCount> ;
+    ia:hasProperty <urn:salmon-pilot:idaho-snorkel:v1:property/STHDFishCount> ;
+    p:observationMethodField p:MethodType ;
+    p:reviewStatus "source-bound project interpretation" ;
+    p:unit unit:COUNT .
+
+<urn:salmon-pilot:idaho-snorkel:v1:variable/SiteElevation> a ia:Variable ;
+    rdfs:label "Site start elevation from the DEM. Published code divides stored values by 100 for its display in metres. Distinguish the source storage from metre labels on plots." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    ia:hasObjectOfInterest <urn:salmon-pilot:idaho-snorkel:v1:entity/SiteElevation> ;
+    ia:hasProperty <urn:salmon-pilot:idaho-snorkel:v1:property/SiteElevation> ;
+    p:reviewStatus "source-bound project interpretation" ;
+    p:unit unit:CentiM .
+
+<urn:salmon-pilot:idaho-snorkel:v1:variable/StreamTempC_prevyr> a ia:Variable ;
+    rdfs:label "Modeled previous-year mean August stream temperature from NorWeST. Different temporal support from survey-day water temperature." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    ia:hasObjectOfInterest <urn:salmon-pilot:idaho-snorkel:v1:entity/StreamTempC_prevyr> ;
+    ia:hasProperty <urn:salmon-pilot:idaho-snorkel:v1:property/StreamTempC_prevyr> ;
+    p:reviewStatus "source-bound project interpretation" ;
+    p:unit unit:DEG_C .
+
+<urn:salmon-pilot:idaho-snorkel:v1:variable/Totalwild> a ia:Variable ;
+    rdfs:label "Wild adult steelhead returning to Lower Granite Dam, already lagged one year relative to survey year. Potential parents of age-1 fish." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    ia:hasObjectOfInterest <urn:salmon-pilot:idaho-snorkel:v1:entity/Totalwild> ;
+    ia:hasProperty <urn:salmon-pilot:idaho-snorkel:v1:property/Totalwild> ;
+    p:lagYearsRelativeToSurvey 1 ;
+    p:populationContext p:LowerGraniteDamAdultReturns ;
+    p:reviewStatus "source-bound project interpretation" ;
+    p:unit unit:COUNT .
+
+<urn:salmon-pilot:idaho-snorkel:v1:variable/Totalwild_lag1> a ia:Variable ;
+    rdfs:label "Annual adult wild steelhead returns at Lower Granite Dam lagged two years relative to survey year; potential parents of age-2 juveniles." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    ia:hasObjectOfInterest <urn:salmon-pilot:idaho-snorkel:v1:entity/Totalwild_lag1> ;
+    ia:hasProperty <urn:salmon-pilot:idaho-snorkel:v1:property/Totalwild_lag1> ;
+    p:lagYearsRelativeToSurvey 2 ;
+    p:populationContext p:LowerGraniteDamAdultReturns ;
+    p:reviewStatus "source-bound project interpretation" ;
+    p:unit unit:COUNT .
+
+<urn:salmon-pilot:idaho-snorkel:v1:variable/Totalwild_lag2> a ia:Variable ;
+    rdfs:label "Annual adult wild steelhead returns at Lower Granite Dam lagged three years relative to survey year; potential parents of age-3 juveniles." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    ia:hasObjectOfInterest <urn:salmon-pilot:idaho-snorkel:v1:entity/Totalwild_lag2> ;
+    ia:hasProperty <urn:salmon-pilot:idaho-snorkel:v1:property/Totalwild_lag2> ;
+    p:lagYearsRelativeToSurvey 3 ;
+    p:populationContext p:LowerGraniteDamAdultReturns ;
+    p:reviewStatus "source-bound project interpretation" ;
+    p:unit unit:COUNT .
+
+<urn:salmon-pilot:idaho-snorkel:v1:variable/TransLength> a ia:Variable ;
+    rdfs:label "Length of surveyed transect. The article's count model uses log length as an exposure offset. A length alone supplies no surface area." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    ia:hasObjectOfInterest <urn:salmon-pilot:idaho-snorkel:v1:entity/TransLength> ;
+    ia:hasProperty <urn:salmon-pilot:idaho-snorkel:v1:property/TransLength> ;
+    p:reviewStatus "source-bound project interpretation" ;
+    p:unit unit:M .
+
+<urn:salmon-pilot:idaho-snorkel:v1:variable/UnImputedVisibility> a ia:Variable ;
+    rdfs:label "Originally recorded identifiable viewing distance; literal NA denotes no recorded measurement. Use with Visibility to identify source-imputed values." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    ia:hasObjectOfInterest <urn:salmon-pilot:idaho-snorkel:v1:entity/UnImputedVisibility> ;
+    ia:hasProperty <urn:salmon-pilot:idaho-snorkel:v1:property/UnImputedVisibility> ;
+    p:reviewStatus "source-bound project interpretation" ;
+    p:unit unit:M .
+
+<urn:salmon-pilot:idaho-snorkel:v1:variable/Visibility> a ia:Variable ;
+    rdfs:label "Identifiable viewing distance after source imputation where the original record was missing. This remains a visibility covariate." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    ia:hasObjectOfInterest <urn:salmon-pilot:idaho-snorkel:v1:entity/Visibility> ;
+    ia:hasProperty <urn:salmon-pilot:idaho-snorkel:v1:property/Visibility> ;
+    p:reviewStatus "source-bound project interpretation" ;
+    p:unit unit:M .
+
+p:LSSurveyID rdfs:label "LSSurveyID" ;
+    dct:description "Source survey-location identifier. Repeats across survey years. No cross-archive identity asserted." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "identifier" ;
+    p:primarySourceLocator "README 67" .
+
+p:MethodType rdfs:label "MethodType" ;
+    dct:description "Survey method code: Entire Width is upstream, Corridor downstream. None quantifies the wetted width actually sampled." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "categorical" ;
+    p:hasCode <urn:salmon-pilot:idaho-snorkel:v1:code/MethodType/Corridor>,
+        <urn:salmon-pilot:idaho-snorkel:v1:code/MethodType/Entire%20Width> ;
+    p:primarySourceLocator "README 91; IDFG Protocol pp. 12–13" .
+
+p:STHDFishCount rdfs:label "STHDFishCount" ;
+    dct:description "Number of juvenile O. mykiss observed in the study size window. The count README says 3–10 inches; related size file uses 3-inclusive to 10-exclusive classes. An observed zero is a recorded survey outcome. Detection, individual age and eventual anadromy are unresolved." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "measurement" ;
+    p:measures <urn:salmon-pilot:idaho-snorkel:v1:variable/STHDFishCount> ;
+    p:primarySourceLocator "README 28, 87, 134–146; author R 44–51" .
+
+p:SampDate rdfs:label "SampDate" ;
+    dct:description "Date surveyed, present as an ISO calendar date in this deposit." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "temporal" ;
+    p:logicalValueType "date" ;
+    p:primarySourceLocator "README 75" .
+
+p:TransLength rdfs:label "TransLength" ;
+    dct:description "Length of surveyed transect. The article's count model uses log length as an exposure offset. A length alone supplies no surface area." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "measurement" ;
+    p:measures <urn:salmon-pilot:idaho-snorkel:v1:variable/TransLength> ;
+    p:primarySourceLocator "README 89; author R 44–51" .
+
+p:UnImputedVisibility rdfs:label "UnImputedVisibility" ;
+    dct:description "Originally recorded identifiable viewing distance; literal NA denotes no recorded measurement. Use with Visibility to identify source-imputed values." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "measurement" ;
+    p:logicalValueType "number" ;
+    p:measures <urn:salmon-pilot:idaho-snorkel:v1:variable/UnImputedVisibility> ;
+    p:missingToken "NA" ;
+    p:nativeRawValueType "string" ;
+    p:primarySourceLocator "README 95" ;
+    p:typedViewColumn <urn:salmon-pilot:idaho-snorkel:v1:survey_details/UnImputedVisibility> .
+
+p:Year rdfs:label "Year" ;
+    dct:description "Calendar year of a survey, independently checked against SampDate. No cohort year assignment." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "temporal" ;
+    p:logicalValueType "integer" ;
+    p:primarySourceLocator "README 73" .
+
+<urn:salmon-pilot:idaho-snorkel:v1:entity/STHDFishCount> a ia:Entity ;
+    rdfs:label "Juvenile O. mykiss seen in the surveyed transect" .
+
+p:source_record_number rdfs:label "source_record_number" ;
+    dct:description "One-based data record in this specific release, header excluded." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.28216205.v1> ;
+    p:columnRole "identifier" ;
+    p:primarySourceLocator "intake and raw CSV positions" .
+

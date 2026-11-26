@@ -1,0 +1,1300 @@
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix iop: <https://w3id.org/iadopt/ont/> .
+@prefix lake: <urn:salmon-pilot:bc-lake-acoustic:v1:> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+lake:ArithmeticTargetAreaRatio rdfs:label "Computed target count per hectare of lake cross-section" ;
+    skos:scopeNote "Dividing targets by area_ha yields fish-like acoustic targets per bathymetric hectare. The supplied denominator describes lake geometry. Sampled-area detection density and per-species biological density remain unsupported.",
+        "No documented sampled area or volume, calibrated acoustic expansion or biological allocation for a per-row fish density." ;
+    prov:wasDerivedFrom lake:great_central_lake_targets ;
+    lake:denominator lake:field-area_ha ;
+    lake:formula "targets / area_ha" ;
+    lake:numerator lake:field-targets ;
+    lake:unitExpression "fish-like acoustic targets ha^-1" .
+
+lake:Dataset dct:hasPart lake:great_central_lake_targets,
+        lake:survey_inventory ;
+    dct:license <https://open.canada.ca/en/open-government-licence-canada> ;
+    dct:references <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/64489.pdf> ;
+    dct:source <https://open.canada.ca/data/en/dataset/5b5d3312-12e6-4265-b07b-c69dcc17a566> ;
+    dct:title "BC lake acoustic targets, source-scoped mapping" ;
+    lake:abstainsFrom lake:ConfirmedAbsence,
+        lake:FishDensityPerHectare,
+        lake:IndividualLifeStage,
+        lake:IndividualSpeciesIdentity,
+        lake:SharedPopulationIdentity,
+        lake:SockeyePopulationAbundance,
+        lake:SpeciesCompositionValidation ;
+    lake:conditionalJoin "The lake/date/intended-type key uniquely links each of the 5,538 selected rows to one of 71 inventory entries. Across the full archive, 678 detail rows have several candidates. Their nonmissing, exact survey notes resolve them within the pinned release. Notes can change between releases." ;
+    lake:reviewStatus "project-authored candidate, scientific approval unconfirmed" ;
+    lake:rightsScope "Canada OGL attribution applies to Fisheries and Oceans Canada source data." ;
+    lake:sourceReleaseJoinEvidence "Full-archive complete triple unique for 123140 detail rows; nonmissing original survey notes resolve 678 ambiguities." .
+
+lake:CompiledSurveyInventoryEntry rdfs:label "One inventory entry for a cleaned Lake Enrichment Program acoustic survey. An entry carries the survey date, lake, intended survey type, equipment and original-file metadata. The abbreviated study key repeats elsewhere in the inventory." .
+
+lake:ConfirmedAbsence skos:scopeNote "A zero target count can coexist with an unsampled depth or transect." .
+
+lake:Count a iop:Property ;
+    rdfs:label "Recorded count of targets" .
+
+lake:FishDensityPerHectare skos:scopeNote "No documented sampled area or volume, calibrated acoustic expansion or biological allocation for a per-row fish density." .
+
+lake:HorizontalArea a iop:Property ;
+    rdfs:label "Bathymetric horizontal lake area" .
+
+lake:HydroacousticEchoCounting dct:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/64489.pdf> .
+
+lake:IndividualLifeStage skos:scopeNote "A survey's inferred intent and ATS year cannot determine the life stage of every target." .
+
+lake:IndividualSpeciesIdentity skos:scopeNote "A fish-like target has no individual taxonomic identification in this package." .
+
+lake:Length a iop:Property ;
+    rdfs:label "Transect length" .
+
+lake:LowerDepthBoundary a iop:Property ;
+    rdfs:label "Maximum stratum depth" .
+
+lake:ReportedFractionSockeye a iop:Property ;
+    rdfs:label "Source fraction allocated to sockeye" .
+
+lake:ReportedFractionStickleback a iop:Property ;
+    rdfs:label "Source fraction allocated to stickleback" .
+
+lake:ReportedPairInSameRecord a iop:Constraint ;
+    rdfs:label "Two source fractions recorded for the same transect and depth stratum" ;
+    iop:constrains lake:ReportedSpeciesFractions .
+
+lake:SharedPopulationIdentity skos:scopeNote "A program lake code identifies a lake. Genetic stock, rearing origin and management population are unresolved." .
+
+lake:SockeyePopulationAbundance skos:scopeNote "Species abundance requires a calibrated expansion and linked biological evidence such as trawl composition." .
+
+lake:SpeciesCompositionValidation skos:scopeNote "Recorded fractions can describe historical reporting. Their generation and accuracy cannot be established from these fields." .
+
+lake:SumOfReportedFractions a iop:Property ;
+    rdfs:label "Arithmetic sum of the two source fractions" .
+
+lake:SurveyTransectDepthRecord rdfs:label "One cleaned Great Central Lake survey × transect × depth-stratum record. A record carries the source count of fish-like sonar targets and associated metadata." .
+
+lake:UpperDepthBoundary a iop:Property ;
+    rdfs:label "Minimum stratum depth" .
+
+lake:depth_code-code-1 a skos:Concept ;
+    skos:inScheme lake:depth_code-codes ;
+    skos:notation "1" ;
+    skos:prefLabel "2–5 m" ;
+    skos:scopeNote "Source depth interval. Boundary inclusivity is unspecified." .
+
+lake:depth_code-code-10 a skos:Concept ;
+    skos:inScheme lake:depth_code-codes ;
+    skos:notation "10" ;
+    skos:prefLabel "60–70 m" ;
+    skos:scopeNote "Source depth interval. Boundary inclusivity is unspecified." .
+
+lake:depth_code-code-11 a skos:Concept ;
+    skos:inScheme lake:depth_code-codes ;
+    skos:notation "11" ;
+    skos:prefLabel "70–80 m" ;
+    skos:scopeNote "Source depth interval. Boundary inclusivity is unspecified." .
+
+lake:depth_code-code-12 a skos:Concept ;
+    skos:inScheme lake:depth_code-codes ;
+    skos:notation "12" ;
+    skos:prefLabel "80–90 m" ;
+    skos:scopeNote "Source depth interval. Boundary inclusivity is unspecified." .
+
+lake:depth_code-code-13 a skos:Concept ;
+    skos:inScheme lake:depth_code-codes ;
+    skos:notation "13" ;
+    skos:prefLabel "90–100 m" ;
+    skos:scopeNote "Source depth interval. Boundary inclusivity is unspecified." .
+
+lake:depth_code-code-2 a skos:Concept ;
+    skos:inScheme lake:depth_code-codes ;
+    skos:notation "2" ;
+    skos:prefLabel "3–5 m" ;
+    skos:scopeNote "Source depth interval. Boundary inclusivity is unspecified." .
+
+lake:depth_code-code-3 a skos:Concept ;
+    skos:inScheme lake:depth_code-codes ;
+    skos:notation "3" ;
+    skos:prefLabel "5–10 m" ;
+    skos:scopeNote "Source depth interval. Boundary inclusivity is unspecified." .
+
+lake:depth_code-code-4 a skos:Concept ;
+    skos:inScheme lake:depth_code-codes ;
+    skos:notation "4" ;
+    skos:prefLabel "10–15 m" ;
+    skos:scopeNote "Source depth interval. Boundary inclusivity is unspecified." .
+
+lake:depth_code-code-5 a skos:Concept ;
+    skos:inScheme lake:depth_code-codes ;
+    skos:notation "5" ;
+    skos:prefLabel "15–20 m" ;
+    skos:scopeNote "Source depth interval. Boundary inclusivity is unspecified." .
+
+lake:depth_code-code-6 a skos:Concept ;
+    skos:inScheme lake:depth_code-codes ;
+    skos:notation "6" ;
+    skos:prefLabel "20–30 m" ;
+    skos:scopeNote "Source depth interval. Boundary inclusivity is unspecified." .
+
+lake:depth_code-code-7 a skos:Concept ;
+    skos:inScheme lake:depth_code-codes ;
+    skos:notation "7" ;
+    skos:prefLabel "30–40 m" ;
+    skos:scopeNote "Source depth interval. Boundary inclusivity is unspecified." .
+
+lake:depth_code-code-8 a skos:Concept ;
+    skos:inScheme lake:depth_code-codes ;
+    skos:notation "8" ;
+    skos:prefLabel "40–50 m" ;
+    skos:scopeNote "Source depth interval. Boundary inclusivity is unspecified." .
+
+lake:depth_code-code-9 a skos:Concept ;
+    skos:inScheme lake:depth_code-codes ;
+    skos:notation "9" ;
+    skos:prefLabel "50–60 m" ;
+    skos:scopeNote "Source depth interval. Boundary inclusivity is unspecified." .
+
+lake:field-acoustic_source_file skos:definition "Annual TARGETyy.DAT source filename for the target record." .
+
+lake:field-data_issues skos:definition "Publisher's record-level description of compilation issues or changes, including species allocation, duplicates and equipment discrepancies." .
+
+lake:field-depth_code skos:definition "Publisher's depth-bin identifier. Interpret using the recorded minimum and maximum in metres." .
+
+lake:field-depth_max_m a iop:Variable ;
+    qudt:unit unit:M ;
+    skos:definition "Deeper bound of the acoustic counting stratum in metres." ;
+    iop:hasConstraint lake:SurveyTransectStratum ;
+    iop:hasObjectOfInterest lake:AcousticDepthStratum ;
+    iop:hasProperty lake:LowerDepthBoundary .
+
+lake:field-depth_min_m a iop:Variable ;
+    qudt:unit unit:M ;
+    skos:definition "Shallower bound of the acoustic counting stratum in metres." ;
+    iop:hasConstraint lake:SurveyTransectStratum ;
+    iop:hasObjectOfInterest lake:AcousticDepthStratum ;
+    iop:hasProperty lake:UpperDepthBoundary .
+
+lake:field-line_number skos:definition "Line number in the named original annual file. This differs from the cleaned CSV record number." .
+
+lake:field-prop_total a iop:Variable ;
+    qudt:unit unit:UNITLESS ;
+    skos:definition "Arithmetic sum of the two source-reported sockeye and stickleback fractions. Its calculation is known; the origin and validation of both inputs are unresolved. The observed total can exceed one. NA means missing." ;
+    prov:wasDerivedFrom lake:field-prop_sockeye,
+        lake:field-prop_stickleback ;
+    iop:hasConstraint lake:ReportedPairInSameRecord ;
+    iop:hasObjectOfInterest lake:ReportedSpeciesFractions ;
+    iop:hasProperty lake:SumOfReportedFractions ;
+    lake:inferenceStatus "Documented arithmetic sum; the two historical source assignments have unverified derivation." ;
+    lake:missingLexeme "NA" .
+
+lake:field-source_file skos:definition "Annual TARGETyy.DAT source filename for the inventory survey." .
+
+lake:field-survey_month skos:definition "Calendar month in which the survey occurred." .
+
+lake:field-survey_year skos:definition "Calendar year in which the survey occurred." .
+
+lake:field-transect skos:definition "Identifier of a survey transect within this lake. Equality across lakes does not establish a common path." .
+
+lake:field-transect_length_m a iop:Variable ;
+    qudt:unit unit:M ;
+    skos:definition "Length of the transect at the associated depth in metres." ;
+    iop:hasConstraint lake:BathymetricLevel ;
+    iop:hasObjectOfInterest lake:TransectAtDepth ;
+    iop:hasProperty lake:Length .
+
+lake:great_central_lake_targets--acoustic_source_file dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "acoustic_source_file/nom du fichier source" ;
+    lake:dictionaryEntry "acoustic_source_file" ;
+    lake:represents lake:field-acoustic_source_file ;
+    lake:sourceField "acoustic_source_file" .
+
+lake:great_central_lake_targets--acoustic_survey_comments dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "acoustic_survey_comments/commentaires du relevé acoustique" ;
+    lake:dictionaryEntry "acoustic_survey_comments" ;
+    lake:represents lake:field-acoustic_survey_comments ;
+    lake:sourceField "acoustic_survey_comments" .
+
+lake:great_central_lake_targets--acoustic_survey_notes dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "acoustic_survey_notes/sujets du relevé acoustique" ;
+    lake:dictionaryEntry "acoustic_survey_notes" ;
+    lake:represents lake:field-acoustic_survey_notes ;
+    lake:sourceField "acoustic_survey_notes" .
+
+lake:great_central_lake_targets--area_ha dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "area_ha/superficie" ;
+    lake:dictionaryEntry "area_ha" ;
+    lake:represents lake:field-area_ha ;
+    lake:sourceField "area_ha" .
+
+lake:great_central_lake_targets--ats_year dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "ats_year/ats_année" ;
+    lake:dictionaryEntry "ats_year" ;
+    lake:represents lake:field-ats_year ;
+    lake:sourceField "ats_year" .
+
+lake:great_central_lake_targets--data_issues dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "data_issues/problèmes aux données" ;
+    lake:dictionaryEntry "data_issues" ;
+    lake:represents lake:field-data_issues ;
+    lake:sourceField "data_issues" .
+
+lake:great_central_lake_targets--depth_code dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "depth_code/code de profondeur" ;
+    lake:allowedCode lake:depth_code-code-1,
+        lake:depth_code-code-10,
+        lake:depth_code-code-11,
+        lake:depth_code-code-12,
+        lake:depth_code-code-13,
+        lake:depth_code-code-2,
+        lake:depth_code-code-3,
+        lake:depth_code-code-4,
+        lake:depth_code-code-5,
+        lake:depth_code-code-6,
+        lake:depth_code-code-7,
+        lake:depth_code-code-8,
+        lake:depth_code-code-9 ;
+    lake:dictionaryEntry "depth_code" ;
+    lake:represents lake:field-depth_code ;
+    lake:sourceField "depth_code" .
+
+lake:great_central_lake_targets--depth_max_m dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "depth_max_m/profondeur maximale" ;
+    lake:dictionaryEntry "depth_max_m" ;
+    lake:represents lake:field-depth_max_m ;
+    lake:sourceField "depth_max_m" .
+
+lake:great_central_lake_targets--depth_min_m dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "depth_min_m/profondeur minimale" ;
+    lake:dictionaryEntry "depth_min_m" ;
+    lake:represents lake:field-depth_min_m ;
+    lake:sourceField "depth_min_m" .
+
+lake:great_central_lake_targets--key_field_replicate dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "key_field_replicate/relevés répétés" ;
+    lake:dictionaryEntry "key_field_replicate" ;
+    lake:represents lake:field-key_field_replicate ;
+    lake:sourceField "key_field_replicate" .
+
+lake:great_central_lake_targets--lake dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "lake/lac" ;
+    lake:dictionaryEntry "lake" ;
+    lake:represents lake:field-lake ;
+    lake:sourceField "lake" .
+
+lake:great_central_lake_targets--lake_code dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "lake_code/code du lac" ;
+    lake:allowedCode lake:lake_code-code-1 ;
+    lake:dictionaryEntry "lake_code" ;
+    lake:represents lake:field-lake_code ;
+    lake:sourceField "lake_code" .
+
+lake:great_central_lake_targets--line_number dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "line_number/numéro de ligne" ;
+    lake:dictionaryEntry "line_number" ;
+    lake:represents lake:field-line_number ;
+    lake:sourceField "line_number" .
+
+lake:great_central_lake_targets--prop_sockeye dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "prop_sockeye/proportions de saumons rouges" ;
+    lake:dictionaryEntry "prop_sockeye" ;
+    lake:represents lake:field-prop_sockeye ;
+    lake:sourceField "prop_sockeye" .
+
+lake:great_central_lake_targets--prop_stickleback dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "prop_stickleback/proportion d’épinoches" ;
+    lake:dictionaryEntry "prop_stickleback" ;
+    lake:represents lake:field-prop_stickleback ;
+    lake:sourceField "prop_stickleback" .
+
+lake:great_central_lake_targets--prop_total dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "prop_total/somme des proportions" ;
+    lake:dictionaryEntry "prop_total" ;
+    lake:represents lake:field-prop_total ;
+    lake:sourceField "prop_total" .
+
+lake:great_central_lake_targets--sequential_date_replicate dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "sequential_date_replicate/relevés répétés" ;
+    lake:dictionaryEntry "sequential_date_replicate" ;
+    lake:represents lake:field-sequential_date_replicate ;
+    lake:sourceField "sequential_date_replicate" .
+
+lake:great_central_lake_targets--sounder_code dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "sounder_code/code de l’échosondeur" ;
+    lake:allowedCode lake:sounder_code-code-1,
+        lake:sounder_code-code-2 ;
+    lake:dictionaryEntry "sounder_code" ;
+    lake:represents lake:field-sounder_code ;
+    lake:sourceField "sounder_code" .
+
+lake:great_central_lake_targets--sounder_gain dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "sounder_gain/sensibilité du sondeur" ;
+    lake:dictionaryEntry "sounder_gain" ;
+    lake:represents lake:field-sounder_gain ;
+    lake:sourceField "sounder_gain" .
+
+lake:great_central_lake_targets--sounder_issues dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "sounder_issues/problèmes de sondeur" ;
+    lake:dictionaryEntry "sounder_issues" ;
+    lake:represents lake:field-sounder_issues ;
+    lake:sourceField "sounder_issues" .
+
+lake:great_central_lake_targets--sounder_type dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "sounder_type/type de l’échosondeur" ;
+    lake:dictionaryEntry "sounder_type" ;
+    lake:represents lake:field-sounder_type ;
+    lake:sourceField "sounder_type" .
+
+lake:great_central_lake_targets--source_cell_padding csvw:name "source_cell_padding" ;
+    lake:packageGenerated true ;
+    lake:represents lake:field-source_cell_padding ;
+    lake:sourceField "source_cell_padding" .
+
+lake:great_central_lake_targets--source_record_number csvw:name "source_record_number" ;
+    lake:packageGenerated true ;
+    lake:represents lake:field-source_record_number ;
+    lake:sourceField "source_record_number" .
+
+lake:great_central_lake_targets--survey_date dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "survey_date/date de relevé" ;
+    lake:dictionaryEntry "survey_date" ;
+    lake:represents lake:field-survey_date ;
+    lake:sourceField "survey_date" .
+
+lake:great_central_lake_targets--survey_month dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "survey_month/mois de relevé" ;
+    lake:dictionaryEntry "survey_month" ;
+    lake:represents lake:field-survey_month ;
+    lake:sourceField "survey_month" .
+
+lake:great_central_lake_targets--survey_year dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "survey_year/type de relevé" ;
+    lake:dictionaryEntry "survey_year" ;
+    lake:represents lake:field-survey_year ;
+    lake:sourceField "survey_year" .
+
+lake:great_central_lake_targets--target_survey_code dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "target_survey_code/code de relevé" ;
+    lake:allowedCode lake:target_survey_code-code-1 ;
+    lake:dictionaryEntry "target_survey_code" ;
+    lake:represents lake:field-target_survey_code ;
+    lake:sourceField "target_survey_code" .
+
+lake:great_central_lake_targets--target_survey_type dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "target_survey_type/type de relevé" ;
+    lake:allowedCode lake:target_survey_type-code-JUVENILE ;
+    lake:dictionaryEntry "target_survey_type" ;
+    lake:represents lake:field-target_survey_type ;
+    lake:sourceField "target_survey_type" .
+
+lake:great_central_lake_targets--targets dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "targets/cibles" ;
+    lake:dictionaryEntry "targets" ;
+    lake:represents lake:field-targets ;
+    lake:sourceField "targets" .
+
+lake:great_central_lake_targets--transect dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "transect/transect" ;
+    lake:dictionaryEntry "transect" ;
+    lake:represents lake:field-transect ;
+    lake:sourceField "transect" .
+
+lake:great_central_lake_targets--transect_length_m dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "transect_length_m/longueur du transect" ;
+    lake:dictionaryEntry "transect_length_m" ;
+    lake:represents lake:field-transect_length_m ;
+    lake:sourceField "transect_length_m" .
+
+lake:lake_code-code-107 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "107" ;
+    skos:prefLabel "Cheewhat Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-108 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "108" ;
+    skos:prefLabel "Jansen Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-11 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "11" ;
+    skos:prefLabel "Fred Wright Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-110 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "110" ;
+    skos:prefLabel "Port John Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-111 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "111" ;
+    skos:prefLabel "Maggie Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-118 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "118" ;
+    skos:prefLabel "Megin Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-119 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "119" ;
+    skos:prefLabel "Hesquiat Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-12 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "12" ;
+    skos:prefLabel "Alastair Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-120 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "120" ;
+    skos:prefLabel "Glendale Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-121 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "121" ;
+    skos:prefLabel "Nahwitti Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-122 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "122" ;
+    skos:prefLabel "Quatse Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-13 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "13" ;
+    skos:prefLabel "Swan Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-153 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "153" ;
+    skos:prefLabel "Nahmint Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-155 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "155" ;
+    skos:prefLabel "Skidegate Lk sw" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-156 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "156" ;
+    skos:prefLabel "Skidegate Lk ne" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-157 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "157" ;
+    skos:prefLabel "Power LK" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-16 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "16" ;
+    skos:prefLabel "Bear Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-161 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "161" ;
+    skos:prefLabel "Brannen Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-17 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "17" ;
+    skos:prefLabel "Kitlope Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-175 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "175" ;
+    skos:prefLabel "Tuya Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-176 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "176" ;
+    skos:prefLabel "L Trapper Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-180 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "180" ;
+    skos:prefLabel "Link Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-181 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "181" ;
+    skos:prefLabel "Ellerslie Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-182 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "182" ;
+    skos:prefLabel "Ingram Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-2 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "2" ;
+    skos:prefLabel "Sproat Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-20 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "20" ;
+    skos:prefLabel "Lowe Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-21 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "21" ;
+    skos:prefLabel "Nimpkish Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-213 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "213" ;
+    skos:prefLabel "Kwinageese Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-22 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "22" ;
+    skos:prefLabel "Woss Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-224 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "224" ;
+    skos:prefLabel "Nakina Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-225 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "225" ;
+    skos:prefLabel "Sustut Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-226 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "226" ;
+    skos:prefLabel "Johanson Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-227 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "227" ;
+    skos:prefLabel "Kitwanga Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-228 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "228" ;
+    skos:prefLabel "Owikeno Lk (A)" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-229 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "229" ;
+    skos:prefLabel "Owikeno Lk (B)" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-23 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "23" ;
+    skos:prefLabel "Vernon Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-230 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "230" ;
+    skos:prefLabel "Owikeno Lk (C)" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-231 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "231" ;
+    skos:prefLabel "Owikeno Lk (D)" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-236 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "236" ;
+    skos:prefLabel "Khtada Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-238 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "238" ;
+    skos:prefLabel "Osoyoos Lk (N)" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-239 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "239" ;
+    skos:prefLabel "Osoyoos Lk (C)" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-24 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "24" ;
+    skos:prefLabel "Schoen Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-240 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "240" ;
+    skos:prefLabel "Osoyoos Lk (S)" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-241 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "241" ;
+    skos:prefLabel "Skaha Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-246 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "246" ;
+    skos:prefLabel "Ruby Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-247 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "247" ;
+    skos:prefLabel "Nahwitti_2005" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-248 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "248" ;
+    skos:prefLabel "Fulmore_2005" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-249 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "249" ;
+    skos:prefLabel "Phillips_2005" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-25 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "25" ;
+    skos:prefLabel "Eden Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-250 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "250" ;
+    skos:prefLabel "Heydon_2005" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-251 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "251" ;
+    skos:prefLabel "Osoyoos_2005" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-252 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "252" ;
+    skos:prefLabel "Quatse_2005" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-253 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "253" ;
+    skos:prefLabel "Village Bay_2005" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-255 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "255" ;
+    skos:prefLabel "Skaha_2007" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-26 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "26" ;
+    skos:prefLabel "Ian Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-27 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "27" ;
+    skos:prefLabel "Awun Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-28 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "28" ;
+    skos:prefLabel "Curtis Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-29 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "29" ;
+    skos:prefLabel "Devon Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-3 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "3" ;
+    skos:prefLabel "Henderson Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-31 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "31" ;
+    skos:prefLabel "Bonilla Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-32 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "32" ;
+    skos:prefLabel "Mercer Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-38 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "38" ;
+    skos:prefLabel "Damdochax Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-40 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "40" ;
+    skos:prefLabel "Kennedy Lk (Clayoquot Arm)" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-41 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "41" ;
+    skos:prefLabel "Kennedy Lk (Main Arm)" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-43 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "43" ;
+    skos:prefLabel "Meziadin Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-44 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "44" ;
+    skos:prefLabel "Muriel Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-45 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "45" ;
+    skos:prefLabel "Muchalat Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-50 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "50" ;
+    skos:prefLabel "Heydon Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-52 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "52" ;
+    skos:prefLabel "Kingsalmon Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-55 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "55" ;
+    skos:prefLabel "Mathers Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-56 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "56" ;
+    skos:prefLabel "Morrison Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-59 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "59" ;
+    skos:prefLabel "Phillips Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-6 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "6" ;
+    skos:prefLabel "Hobiton Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-61 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "61" ;
+    skos:prefLabel "Sakinaw Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-64 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "64" ;
+    skos:prefLabel "Tahltan Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-65 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "65" ;
+    skos:prefLabel "Takla Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-66 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "66" ;
+    skos:prefLabel "Tatsamenie Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-67 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "67" ;
+    skos:prefLabel "Trapper Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-69 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "69" ;
+    skos:prefLabel "Yakoun Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-801 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "801" ;
+    skos:prefLabel "Long Lk (A)" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:lake_code-code-802 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "802" ;
+    skos:prefLabel "Long Lk (B)" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:survey_inventory a csvw:Table ;
+    dct:description "The inventory contains all 1,325 cleaned survey entries across 82 lake codes. Its calendar dates are 1977-09-20 to 2008-03-11." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/DFO-LEP%20Acoustic%20Target%20Data%20Issues_PDF2DOCX%20(1977-2007)_EN.docx> ;
+    csvw:column lake:survey_inventory--acoustic_survey_comments,
+        lake:survey_inventory--acoustic_survey_notes,
+        lake:survey_inventory--ats_year,
+        lake:survey_inventory--key_field_replicate,
+        lake:survey_inventory--lake,
+        lake:survey_inventory--lake_code,
+        lake:survey_inventory--sequential_date_replicate,
+        lake:survey_inventory--sounder_code,
+        lake:survey_inventory--sounder_gain,
+        lake:survey_inventory--sounder_issues,
+        lake:survey_inventory--sounder_type,
+        lake:survey_inventory--source_cell_padding,
+        lake:survey_inventory--source_file,
+        lake:survey_inventory--source_record_number,
+        lake:survey_inventory--survey_date,
+        lake:survey_inventory--target_survey_code,
+        lake:survey_inventory--target_survey_type ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/output.zip> ;
+    lake:archiveMember "output/Target_OUTPUT_data_INVENTORY_(1977_2007).csv" ;
+    lake:cleanedSourceRows 1325 ;
+    lake:endDate "2008-03-11"^^xsd:date ;
+    lake:observationUnit lake:CompiledSurveyInventoryEntry ;
+    lake:retainedRows 1325 ;
+    lake:selection "All inventory rows" ;
+    lake:startDate "1977-09-20"^^xsd:date ;
+    lake:tableId "survey_inventory" .
+
+lake:survey_inventory--acoustic_survey_comments dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "acoustic_survey_comments/commentaires du relevé acoustique" ;
+    lake:dictionaryEntry "acoustic_survey_comments" ;
+    lake:represents lake:field-acoustic_survey_comments ;
+    lake:sourceField "acoustic_survey_comments" .
+
+lake:survey_inventory--acoustic_survey_notes dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "acoustic_survey_notes/sujets du relevé acoustique" ;
+    lake:dictionaryEntry "acoustic_survey_notes" ;
+    lake:represents lake:field-acoustic_survey_notes ;
+    lake:sourceField "acoustic_survey_notes" .
+
+lake:survey_inventory--ats_year dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "ats_year/ats_année" ;
+    lake:dictionaryEntry "ats_year" ;
+    lake:represents lake:field-ats_year ;
+    lake:sourceField "ats_year" .
+
+lake:survey_inventory--key_field_replicate dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "key_field_replicate/relevés répétés" ;
+    lake:dictionaryEntry "key_field_replicate" ;
+    lake:represents lake:field-key_field_replicate ;
+    lake:sourceField "key_field_replicate" .
+
+lake:survey_inventory--lake dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "lake/lac" ;
+    lake:dictionaryEntry "lake" ;
+    lake:represents lake:field-lake ;
+    lake:sourceField "lake" .
+
+lake:survey_inventory--lake_code dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "lake_code/code du lac" ;
+    lake:allowedCode lake:lake_code-code-1,
+        lake:lake_code-code-107,
+        lake:lake_code-code-108,
+        lake:lake_code-code-11,
+        lake:lake_code-code-110,
+        lake:lake_code-code-111,
+        lake:lake_code-code-118,
+        lake:lake_code-code-119,
+        lake:lake_code-code-12,
+        lake:lake_code-code-120,
+        lake:lake_code-code-121,
+        lake:lake_code-code-122,
+        lake:lake_code-code-13,
+        lake:lake_code-code-153,
+        lake:lake_code-code-155,
+        lake:lake_code-code-156,
+        lake:lake_code-code-157,
+        lake:lake_code-code-16,
+        lake:lake_code-code-161,
+        lake:lake_code-code-17,
+        lake:lake_code-code-175,
+        lake:lake_code-code-176,
+        lake:lake_code-code-180,
+        lake:lake_code-code-181,
+        lake:lake_code-code-182,
+        lake:lake_code-code-2,
+        lake:lake_code-code-20,
+        lake:lake_code-code-21,
+        lake:lake_code-code-213,
+        lake:lake_code-code-22,
+        lake:lake_code-code-224,
+        lake:lake_code-code-225,
+        lake:lake_code-code-226,
+        lake:lake_code-code-227,
+        lake:lake_code-code-228,
+        lake:lake_code-code-229,
+        lake:lake_code-code-23,
+        lake:lake_code-code-230,
+        lake:lake_code-code-231,
+        lake:lake_code-code-236,
+        lake:lake_code-code-238,
+        lake:lake_code-code-239,
+        lake:lake_code-code-24,
+        lake:lake_code-code-240,
+        lake:lake_code-code-241,
+        lake:lake_code-code-246,
+        lake:lake_code-code-247,
+        lake:lake_code-code-248,
+        lake:lake_code-code-249,
+        lake:lake_code-code-25,
+        lake:lake_code-code-250,
+        lake:lake_code-code-251,
+        lake:lake_code-code-252,
+        lake:lake_code-code-253,
+        lake:lake_code-code-255,
+        lake:lake_code-code-26,
+        lake:lake_code-code-27,
+        lake:lake_code-code-28,
+        lake:lake_code-code-29,
+        lake:lake_code-code-3,
+        lake:lake_code-code-31,
+        lake:lake_code-code-32,
+        lake:lake_code-code-38,
+        lake:lake_code-code-40,
+        lake:lake_code-code-41,
+        lake:lake_code-code-43,
+        lake:lake_code-code-44,
+        lake:lake_code-code-45,
+        lake:lake_code-code-50,
+        lake:lake_code-code-52,
+        lake:lake_code-code-55,
+        lake:lake_code-code-56,
+        lake:lake_code-code-59,
+        lake:lake_code-code-6,
+        lake:lake_code-code-61,
+        lake:lake_code-code-64,
+        lake:lake_code-code-65,
+        lake:lake_code-code-66,
+        lake:lake_code-code-67,
+        lake:lake_code-code-69,
+        lake:lake_code-code-801,
+        lake:lake_code-code-802 ;
+    lake:dictionaryEntry "lake_code" ;
+    lake:represents lake:field-lake_code ;
+    lake:sourceField "lake_code" .
+
+lake:survey_inventory--sequential_date_replicate dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "sequential_date_replicate/relevés répétés" ;
+    lake:dictionaryEntry "sequential_date_replicate" ;
+    lake:represents lake:field-sequential_date_replicate ;
+    lake:sourceField "sequential_date_replicate" .
+
+lake:survey_inventory--sounder_code dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "sounder_code/code de l’échosondeur" ;
+    lake:allowedCode lake:sounder_code-code-1,
+        lake:sounder_code-code-2 ;
+    lake:dictionaryEntry "sounder_code" ;
+    lake:represents lake:field-sounder_code ;
+    lake:sourceField "sounder_code" .
+
+lake:survey_inventory--sounder_gain dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "sounder_gain/sensibilité du sondeur" ;
+    lake:dictionaryEntry "sounder_gain" ;
+    lake:represents lake:field-sounder_gain ;
+    lake:sourceField "sounder_gain" .
+
+lake:survey_inventory--sounder_issues dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "sounder_issues/problèmes de sondeur" ;
+    lake:dictionaryEntry "sounder_issues" ;
+    lake:represents lake:field-sounder_issues ;
+    lake:sourceField "sounder_issues" .
+
+lake:survey_inventory--sounder_type dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "sounder_type/type de l’échosondeur" ;
+    lake:dictionaryEntry "sounder_type" ;
+    lake:represents lake:field-sounder_type ;
+    lake:sourceField "sounder_type" .
+
+lake:survey_inventory--source_cell_padding csvw:name "source_cell_padding" ;
+    lake:packageGenerated true ;
+    lake:represents lake:field-source_cell_padding ;
+    lake:sourceField "source_cell_padding" .
+
+lake:survey_inventory--source_file dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "source_file/nom du fichier source" ;
+    lake:dictionaryEntry "acoustic_source_file" ;
+    lake:represents lake:field-source_file ;
+    lake:sourceField "source_file" .
+
+lake:survey_inventory--source_record_number csvw:name "source_record_number" ;
+    lake:packageGenerated true ;
+    lake:represents lake:field-source_record_number ;
+    lake:sourceField "source_record_number" .
+
+lake:survey_inventory--survey_date dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "survey_date/date de relevé" ;
+    lake:dictionaryEntry "survey_date" ;
+    lake:represents lake:field-survey_date ;
+    lake:sourceField "survey_date" .
+
+lake:survey_inventory--target_survey_code dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "target_survey_code/code de relevé" ;
+    lake:allowedCode lake:target_survey_code-code-1,
+        lake:target_survey_code-code-2 ;
+    lake:dictionaryEntry "target_survey_code" ;
+    lake:represents lake:field-target_survey_code ;
+    lake:sourceField "target_survey_code" .
+
+lake:survey_inventory--target_survey_type dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "target_survey_type/type de relevé" ;
+    lake:allowedCode lake:target_survey_type-code-ADULT,
+        lake:target_survey_type-code-JUVENILE ;
+    lake:dictionaryEntry "target_survey_type" ;
+    lake:represents lake:field-target_survey_type ;
+    lake:sourceField "target_survey_type" .
+
+lake:target_survey_code-code-2 a skos:Concept ;
+    skos:inScheme lake:target_survey_code-codes ;
+    skos:notation "2" ;
+    skos:prefLabel "Adult survey intent" ;
+    skos:scopeNote "Classified from adult wording in source notes/comments." .
+
+lake:target_survey_type-code-ADULT a skos:Concept ;
+    skos:inScheme lake:target_survey_type-codes ;
+    skos:notation "ADULT" ;
+    skos:prefLabel "Adult survey intent" ;
+    skos:scopeNote "Classified from adult wording in source notes/comments." .
+
+lake:BathymetricLevel a iop:Constraint ;
+    rdfs:label "At the depth level recorded in the source row" ;
+    iop:constrains lake:LakeAtDepth,
+        lake:TransectAtDepth .
+
+lake:HistoricalAssignment a iop:Constraint ;
+    rdfs:label "Historical source allocation with unknown derivation" ;
+    iop:constrains lake:FishLikeAcousticTargets .
+
+lake:LakeAtDepth a iop:Entity ;
+    rdfs:label "Lake horizontal extent at a specified depth" .
+
+lake:ReportedSpeciesFractions a iop:Entity ;
+    rdfs:label "Two source-reported species fractions" .
+
+lake:TransectAtDepth a iop:Entity ;
+    rdfs:label "Lake transect at a specified depth" .
+
+lake:field-acoustic_survey_comments skos:definition "Comments transcribed from the input. Some were already truncated. Text also contributed to intended-survey classification." .
+
+lake:field-acoustic_survey_notes skos:definition "Survey note from the original inputs. Includes limitations such as an unsounded transect or an uncounted layer." .
+
+lake:field-area_ha a iop:Variable ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/DFO-LEP%20Acoustic%20Target%20Data%20Issues_PDF2DOCX%20(1977-2007)_EN.docx> ;
+    qudt:unit unit:HA ;
+    skos:definition "Bathymetric horizontal lake area at the recorded depth level in hectares. The dictionary and the compilation report paragraph 74 support hectares; its output overview in paragraph 135 says square metres. The lake area repeats across transects. It supplies no measured insonified footprint." ;
+    iop:hasConstraint lake:BathymetricLevel ;
+    iop:hasObjectOfInterest lake:LakeAtDepth ;
+    iop:hasProperty lake:HorizontalArea ;
+    lake:sourceConflict "Compilation report paragraph 135 uses square metres, in conflict with the hectare field definition in paragraph 74 and the English dictionary." .
+
+lake:field-ats_year skos:definition "Egg-emergence year of the dominant age-0 sockeye cohort under the program's April 1–March 31 convention. Lake-specific emergence and outmigration can differ." .
+
+lake:field-key_field_replicate skos:definition "Publisher flag for review of surveys that repeat identifying fields. Consult the duplicate and replicate review." .
+
+lake:field-lake skos:definition "Source lake label associated with the Lake Enrichment Program lake code." .
+
+lake:field-lake_code skos:definition "Lake Enrichment Program identifier scoped to this catalogue. The inventory supplies the corresponding observed lake label." .
+
+lake:field-prop_sockeye a iop:Variable ;
+    qudt:unit unit:UNITLESS ;
+    skos:definition "Source-reported share assigned to sockeye among targets. The derivation is undocumented. NA records a missing proportion, including cases DFO recoded after examining target counts or paired zeros." ;
+    iop:hasConstraint lake:HistoricalAssignment ;
+    iop:hasObjectOfInterest lake:FishLikeAcousticTargets ;
+    iop:hasProperty lake:ReportedFractionSockeye ;
+    lake:inferenceStatus "Historical source allocation only. Unverified derivation." ;
+    lake:missingLexeme "NA" .
+
+lake:field-prop_stickleback a iop:Variable ;
+    qudt:unit unit:UNITLESS ;
+    skos:definition "Source-reported share assigned to stickleback among targets. The derivation is undocumented. NA records a missing proportion, including cases DFO recoded after examining target counts or paired zeros." ;
+    iop:hasConstraint lake:HistoricalAssignment ;
+    iop:hasObjectOfInterest lake:FishLikeAcousticTargets ;
+    iop:hasProperty lake:ReportedFractionStickleback ;
+    lake:inferenceStatus "Historical source allocation only. Unverified derivation." ;
+    lake:missingLexeme "NA" .
+
+lake:field-sequential_date_replicate skos:definition "Publisher flag for surveys reviewed for temporal proximity. A repeated date sequence can represent a genuine repeat or a revised analysis." .
+
+lake:field-sounder_code skos:definition "Recorded instrument code. The dictionary gives 1 for FURUNO, 2 for SIMRAD and no BIOSONICS code. Check the recorded instrument label and issue flags." .
+
+lake:field-sounder_gain skos:definition "Source instrument sensitivity setting. A uniform physical unit, calibration and comparability across instrument models are unresolved." .
+
+lake:field-sounder_issues skos:definition "Publisher's comment about a code/model discrepancy or a missing or erroneous gain." .
+
+lake:field-sounder_type skos:definition "Source instrument or model label. A disagreement with the numeric code remains unresolved where flagged." .
+
+lake:field-source_cell_padding skos:definition "Package provenance. JSON indexed by one-based original field position records an omitted prefix and suffix for exact whitespace recovery." .
+
+lake:field-source_record_number skos:definition "One-based position after the header of the particular original cleaned CSV member. It identifies a file row and cannot join across members." .
+
+lake:field-survey_date skos:definition "Calendar survey date. The cleaned CSV uses month/day/year even though the source dictionary describes ISO output." .
+
+lake:field-target_survey_code skos:definition "Program classification for intended survey type. The publisher inferred adult intent from survey text and otherwise assigned juvenile." .
+
+lake:field-target_survey_type skos:definition "Publisher's intended survey category, inferred from adult count, survey, estimate or similar text. JUVENILE is the default." .
+
+lake:field-targets a iop:Variable ;
+    qudt:unit unit:NUM ;
+    skos:definition "Recorded count of fish-like acoustic echoes in one survey, lake transect and depth interval. An uncounted layer can carry zero. The source field supplies neither individual species or age identification nor a calibrated biological density." ;
+    iop:hasConstraint lake:SurveyTransectStratum ;
+    iop:hasObjectOfInterest lake:FishLikeAcousticTargets ;
+    iop:hasProperty lake:Count ;
+    lake:countingMethod lake:HydroacousticEchoCounting .
+
+lake:great_central_lake_targets a csvw:Table ;
+    dct:description "The detail selection contains all 5,538 Great Central Lake rows from 123,818 cleaned target records. Coverage is 71 survey entries, six transects and 13 depth strata. The selected calendar dates are 1977-09-20 to 2007-02-05." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/DFO-LEP%20Acoustic%20Target%20Data%20Issues_PDF2DOCX%20(1977-2007)_EN.docx> ;
+    csvw:column lake:great_central_lake_targets--acoustic_source_file,
+        lake:great_central_lake_targets--acoustic_survey_comments,
+        lake:great_central_lake_targets--acoustic_survey_notes,
+        lake:great_central_lake_targets--area_ha,
+        lake:great_central_lake_targets--ats_year,
+        lake:great_central_lake_targets--data_issues,
+        lake:great_central_lake_targets--depth_code,
+        lake:great_central_lake_targets--depth_max_m,
+        lake:great_central_lake_targets--depth_min_m,
+        lake:great_central_lake_targets--key_field_replicate,
+        lake:great_central_lake_targets--lake,
+        lake:great_central_lake_targets--lake_code,
+        lake:great_central_lake_targets--line_number,
+        lake:great_central_lake_targets--prop_sockeye,
+        lake:great_central_lake_targets--prop_stickleback,
+        lake:great_central_lake_targets--prop_total,
+        lake:great_central_lake_targets--sequential_date_replicate,
+        lake:great_central_lake_targets--sounder_code,
+        lake:great_central_lake_targets--sounder_gain,
+        lake:great_central_lake_targets--sounder_issues,
+        lake:great_central_lake_targets--sounder_type,
+        lake:great_central_lake_targets--source_cell_padding,
+        lake:great_central_lake_targets--source_record_number,
+        lake:great_central_lake_targets--survey_date,
+        lake:great_central_lake_targets--survey_month,
+        lake:great_central_lake_targets--survey_year,
+        lake:great_central_lake_targets--target_survey_code,
+        lake:great_central_lake_targets--target_survey_type,
+        lake:great_central_lake_targets--targets,
+        lake:great_central_lake_targets--transect,
+        lake:great_central_lake_targets--transect_length_m ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/output.zip> ;
+    lake:archiveMember "output/Target_OUTPUT_data_FINAL_(1977_2007).csv" ;
+    lake:cleanedSourceRows 123818 ;
+    lake:endDate "2007-02-05"^^xsd:date ;
+    lake:observationUnit lake:SurveyTransectDepthRecord ;
+    lake:retainedRows 5538 ;
+    lake:selection "Every FINAL row with lake_code equal to 1" ;
+    lake:startDate "1977-09-20"^^xsd:date ;
+    lake:tableId "great_central_lake_targets" .
+
+lake:lake_code-code-1 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "1" ;
+    skos:prefLabel "Great Central Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:sounder_code-code-1 a skos:Concept ;
+    skos:inScheme lake:sounder_code-codes ;
+    skos:notation "1" ;
+    skos:prefLabel "FURUNO (nominal code)" ;
+    skos:scopeNote "Check the independently recorded sounder name and discrepancy flag. BIOSONICS has no designated code." .
+
+lake:sounder_code-code-2 a skos:Concept ;
+    skos:inScheme lake:sounder_code-codes ;
+    skos:notation "2" ;
+    skos:prefLabel "SIMRAD (nominal code)" ;
+    skos:scopeNote "Check the independently recorded sounder name and discrepancy flag. BIOSONICS has no designated code." .
+
+lake:target_survey_code-code-1 a skos:Concept ;
+    skos:inScheme lake:target_survey_code-codes ;
+    skos:notation "1" ;
+    skos:prefLabel "Juvenile survey intent" ;
+    skos:scopeNote "Default where adult-survey wording was absent." .
+
+lake:target_survey_type-code-JUVENILE a skos:Concept ;
+    skos:inScheme lake:target_survey_type-codes ;
+    skos:notation "JUVENILE" ;
+    skos:prefLabel "Juvenile survey intent" ;
+    skos:scopeNote "Default where adult-survey wording was absent." .
+
+lake:AcousticDepthStratum a iop:Entity ;
+    rdfs:label "Depth interval in which echoes were counted" .
+
+lake:SurveyTransectStratum a iop:Constraint ;
+    rdfs:label "One source survey, lake transect and depth stratum" ;
+    iop:constrains lake:AcousticDepthStratum,
+        lake:FishLikeAcousticTargets .
+
+lake:FishLikeAcousticTargets a iop:Entity ;
+    rdfs:label "Fish-like echo targets on an echogram" .
+
