@@ -1,6 +1,6 @@
 # Dataset profiles from the salmon metadata pilot
 
-These seven experimental Turtle profiles document agent-assessed meanings in seven versioned source datasets. Each file uses project-owned identifiers and cites evidence for its local vocabulary. Labels, units, denominators, time bases, qualifiers and aggregation can differ between records with related meanings. Source publishers retain responsibility for their original data. Independent scientific review of the profiles is pending.
+These ten experimental Turtle profiles document agent-assessed meanings in ten versioned source datasets. Each file uses project-owned identifiers and cites evidence for its local vocabulary. Labels, units, denominators, time bases, qualifiers and aggregation can differ between records with related meanings. Source publishers retain responsibility for their original data. Independent scientific review of the profiles is pending.
 
 | Profile | Source and interpretation |
 | --- | --- |
@@ -11,5 +11,8 @@ These seven experimental Turtle profiles document agent-assessed meanings in sev
 | [BC lake hydroacoustic targets](dfo-bc-lake-acoustic-targets.ttl) | Echo counts by transect and depth, the lake area at depth and historical species allocations. [DFO dataset and field dictionary](https://open.canada.ca/data/en/dataset/5b5d3312-12e6-4265-b07b-c69dcc17a566) |
 | [Idaho juvenile steelhead snorkel surveys](idaho-juvenile-steelhead-snorkel.ttl) | Dated survey counts, transect length and source visibility. [Dataset](https://doi.org/10.6084/m9.figshare.28216205.v1) · [Study](https://doi.org/10.1139/cjfas-2025-0057) |
 | [Northeast Pacific coho brood tables](sasap-ne-pacific-coho-broods.ttl) | Estimated recruits in alternative age breakdowns, including a disputed numeric age assignment. [KNB dataset](https://doi.org/10.5063/F1ZP44BP) |
+| [Columbia River chum spawner series](nwfsc-columbia-chum-2020.ttl) | Origin basis, count year and population-specific distinctions between spawner estimates and passage. [Source CSV](https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv) · [NOAA status review](https://repository.library.noaa.gov/view/noaa/34363) |
+| [Copper River Chinook escapement](adfg-copper-chinook-escapement.ttl) | Annual escapement, the harvest-rate denominator and the quantity to which uncertainty applies. [KNB dataset](https://doi.org/10.5063/F14F1P0T) · [ADF&G management report](https://www.adfg.alaska.gov/FedAidPDFs/FMS18-07.pdf) |
+| [Elwha juvenile Chinook passage](elwha-chinook-outmigration.ttl) | Daily trap estimates, trapping dates and the scope of station-level passage. [Data supplement](https://doi.org/10.3389/fevo.2023.1240987.s001) · [Study methods](https://doi.org/10.3389/fevo.2023.1240987) |
 
 Load the files as separate named graphs. An I-ADOPT variable can link to a local property instance of the shared class smn:Abundance. Such a relationship supports a discovery query that retains the dataset and variable identity. It does not authorize pooling values. See the [worked abundance pattern](../../examples/fraser-stock-recruit-year-age.ttl) and the [namespace and mapping conventions](../../../CONVENTIONS.md).

@@ -1,0 +1,432 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix iadopt: <https://w3id.org/iadopt/ont/> .
+@prefix p: <urn:salmon-profile:nwfsc-crchum2020:> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix smn: <https://w3id.org/smn/> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:COMMON_POPULATION_NAME:Grays%20%26%20Chinook%20Rs.> a skos:Concept ;
+    skos:definition "Short name displayed in viability-report figures and tables for the same population. This value occurs with NWFSC ID 115 and the source population Grays/Chinook Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:COMMON_POPULATION_NAME> ;
+    skos:notation "Grays & Chinook Rs." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:COMMON_POPULATION_NAME:Low.%20Gorge%20Tribs.> a skos:Concept ;
+    skos:definition "Short name displayed in viability-report figures and tables for the same population. This value occurs with NWFSC ID 118 and the source population Lower Gorge (Columbia) Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:COMMON_POPULATION_NAME> ;
+    skos:notation "Low. Gorge Tribs." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:COMMON_POPULATION_NAME:Up.%20Gorge%20Tribs.> a skos:Concept ;
+    skos:definition "Short name displayed in viability-report figures and tables for the same population. This value occurs with NWFSC ID 123 and the source population Upper Gorge (Columbia) Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:COMMON_POPULATION_NAME> ;
+    skos:notation "Up. Gorge Tribs." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:COMMON_POPULATION_NAME:Washougal%20R.> a skos:Concept ;
+    skos:definition "Short name displayed in viability-report figures and tables for the same population. This value occurs with NWFSC ID 124 and the source population Washougal Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:COMMON_POPULATION_NAME> ;
+    skos:notation "Washougal R." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:COMPILER:Mari%20Williams> a skos:Concept ;
+    skos:definition "Mari Williams compiled the data file for the NWFSC." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:COMPILER> ;
+    skos:notation "Mari Williams" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:CONTRIBUTOR:Washington%20Department%20of%20Fish%20and%20Wildlife> a skos:Concept ;
+    skos:definition "Agency contributing the data, Washington Department of Fish and Wildlife." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:CONTRIBUTOR> ;
+    skos:notation "Washington Department of Fish and Wildlife" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:DISPLAY_ORDER:1.1.1> a skos:Concept ;
+    skos:definition "Publisher display-order token. Its dotted components carry no documented scientific quantity or independently verified hierarchy. This value occurs with NWFSC ID 115 and the source population Grays/Chinook Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:DISPLAY_ORDER> ;
+    skos:notation "1.1.1" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:DISPLAY_ORDER:2.1.8> a skos:Concept ;
+    skos:definition "Publisher display-order token. Its dotted components carry no documented scientific quantity or independently verified hierarchy. This value occurs with NWFSC ID 124 and the source population Washougal Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:DISPLAY_ORDER> ;
+    skos:notation "2.1.8" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:DISPLAY_ORDER:3.1.1> a skos:Concept ;
+    skos:definition "Publisher display-order token. Its dotted components carry no documented scientific quantity or independently verified hierarchy. This value occurs with NWFSC ID 118 and the source population Lower Gorge (Columbia) Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:DISPLAY_ORDER> ;
+    skos:notation "3.1.1" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:DISPLAY_ORDER:3.1.2> a skos:Concept ;
+    skos:definition "Publisher display-order token. Its dotted components carry no documented scientific quantity or independently verified hierarchy. This value occurs with NWFSC ID 123 and the source population Upper Gorge (Columbia) Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:DISPLAY_ORDER> ;
+    skos:notation "3.1.2" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:ESU:Salmon%2C%20chum%20%28Columbia%20River%20ESU%29> a skos:Concept ;
+    skos:definition "Publisher designation for the Columbia River chum salmon evolutionarily significant unit. The populations in this extract form a subset of the populations in the NOAA assessment." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:ESU> ;
+    skos:notation "Salmon, chum (Columbia River ESU)" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:MAJOR_POPULATION_GROUP:Cascade> a skos:Concept ;
+    skos:definition "Cascade is a major population group within the Columbia River chum ESU. This extract includes NWFSC population identifiers 124 for it." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:MAJOR_POPULATION_GROUP> ;
+    skos:notation "Cascade" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:MAJOR_POPULATION_GROUP:Coast> a skos:Concept ;
+    skos:definition "Coast is a major population group within the Columbia River chum ESU. This extract includes NWFSC population identifiers 115 for it." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:MAJOR_POPULATION_GROUP> ;
+    skos:notation "Coast" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:MAJOR_POPULATION_GROUP:Gorge> a skos:Concept ;
+    skos:definition "Gorge is a major population group within the Columbia River chum ESU. This extract includes NWFSC population identifiers 118, 123 for it." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:MAJOR_POPULATION_GROUP> ;
+    skos:notation "Gorge" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:METHOD:Survey> a skos:Concept ;
+    dct:source <https://repository.library.noaa.gov/view/noaa/34363/noaa_34363_DS1.pdf#page=185> ;
+    skos:definition "Survey is the package method category. The manual associates it with expanded spawning-ground surveys. NOAA identifies Upper Gorge observations as Bonneville Dam passage counts despite the Survey code on every row." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:METHOD> ;
+    skos:notation "Survey" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:reviewNote "Upper Gorge uses Bonneville Dam counts despite the same package-wide Survey label." .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:NMFS_POPID:115> a skos:Concept ;
+    dct:source <https://repository.library.noaa.gov/view/noaa/34363/noaa_34363_DS1.pdf#page=186> ;
+    skos:definition "NWFSC population identifier in VRData. Join to YEAR within this series. The code supplies no independent identity crosswalk to another population system. This value occurs with NWFSC ID 115 and the source population Grays/Chinook Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:NMFS_POPID> ;
+    skos:notation "115" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:abundanceVariable p:totalSpawners .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:NMFS_POPID:118> a skos:Concept ;
+    dct:source <https://repository.library.noaa.gov/view/noaa/34363/noaa_34363_DS1.pdf#page=186> ;
+    skos:definition "NWFSC population identifier in VRData. Join to YEAR within this series. The code supplies no independent identity crosswalk to another population system. This value occurs with NWFSC ID 118 and the source population Lower Gorge (Columbia) Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:NMFS_POPID> ;
+    skos:notation "118" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:abundanceVariable p:totalSpawners .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:NMFS_POPID:123> a skos:Concept ;
+    dct:source <https://repository.library.noaa.gov/view/noaa/34363/noaa_34363_DS1.pdf#page=186> ;
+    skos:definition "NWFSC population identifier in VRData. Join to YEAR within this series. The code supplies no independent identity crosswalk to another population system. This value occurs with NWFSC ID 123 and the source population Upper Gorge (Columbia) Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:NMFS_POPID> ;
+    skos:notation "123" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:abundanceVariable p:bonnevillePassage .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:NMFS_POPID:124> a skos:Concept ;
+    dct:source <https://repository.library.noaa.gov/view/noaa/34363/noaa_34363_DS1.pdf#page=186> ;
+    skos:definition "NWFSC population identifier in VRData. Join to YEAR within this series. The code supplies no independent identity crosswalk to another population system. This value occurs with NWFSC ID 124 and the source population Washougal Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:NMFS_POPID> ;
+    skos:notation "124" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:abundanceVariable p:totalSpawners .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:POPULATION_NAME:Grays%2FChinook%20Fall%20Chum> a skos:Concept ;
+    skos:definition "Long name for the population used in this extract. A tributary population can encompass several spawning areas. This value occurs with NWFSC ID 115 and the source population Grays/Chinook Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:POPULATION_NAME> ;
+    skos:notation "Grays/Chinook Fall Chum" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:POPULATION_NAME:Lower%20Gorge%20%28Columbia%29%20Fall%20Chum> a skos:Concept ;
+    skos:definition "Long name for the population used in this extract. A tributary population can encompass several spawning areas. This value occurs with NWFSC ID 118 and the source population Lower Gorge (Columbia) Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:POPULATION_NAME> ;
+    skos:notation "Lower Gorge (Columbia) Fall Chum" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:POPULATION_NAME:Upper%20Gorge%20%28Columbia%29%20Fall%20Chum> a skos:Concept ;
+    skos:definition "Long name for the population used in this extract. A tributary population can encompass several spawning areas. This value occurs with NWFSC ID 123 and the source population Upper Gorge (Columbia) Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:POPULATION_NAME> ;
+    skos:notation "Upper Gorge (Columbia) Fall Chum" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:POPULATION_NAME:Washougal%20Fall%20Chum> a skos:Concept ;
+    skos:definition "Long name for the population used in this extract. A tributary population can encompass several spawning areas. This value occurs with NWFSC ID 124 and the source population Washougal Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:POPULATION_NAME> ;
+    skos:notation "Washougal Fall Chum" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:RUN_TIMING:Fall> a skos:Concept ;
+    skos:definition "Seasonal run-timing category. Every source row is Fall." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:RUN_TIMING> ;
+    skos:notation "Fall" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:SERIES:CRchum2020> a skos:Concept ;
+    skos:definition "Compiler label identifying the data series, CRchum2020. The year suffix identifies a series and does not give the last observation year." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:SERIES> ;
+    skos:notation "CRchum2020" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:SPECIES:Chum%20salmon> a skos:Concept ;
+    skos:definition "The publisher identifies chum salmon, Oncorhynchus keta." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:SPECIES> ;
+    skos:notation "Chum salmon" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:STREAM_NAME:Grays%20River> a skos:Concept ;
+    skos:definition "Geographic label in the source row. It can denote tributaries collectively and does not identify the counting station or a standardized river reach. This value occurs with NWFSC ID 115 and the source population Grays/Chinook Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:STREAM_NAME> ;
+    skos:notation "Grays River" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:STREAM_NAME:Lower%20Gorge%20Tributaries> a skos:Concept ;
+    skos:definition "Geographic label in the source row. It can denote tributaries collectively and does not identify the counting station or a standardized river reach. This value occurs with NWFSC ID 118 and the source population Lower Gorge (Columbia) Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:STREAM_NAME> ;
+    skos:notation "Lower Gorge Tributaries" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:STREAM_NAME:Upper%20Gorge%20Tributaries> a skos:Concept ;
+    skos:definition "Geographic label in the source row. It can denote tributaries collectively and does not identify the counting station or a standardized river reach. This value occurs with NWFSC ID 123 and the source population Upper Gorge (Columbia) Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:STREAM_NAME> ;
+    skos:notation "Upper Gorge Tributaries" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:code:STREAM_NAME:Washougal%20River> a skos:Concept ;
+    skos:definition "Geographic label in the source row. It can denote tributaries collectively and does not identify the counting station or a standardized river reach. This value occurs with NWFSC ID 124 and the source population Washougal Fall Chum." ;
+    skos:inScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:STREAM_NAME> ;
+    skos:notation "Washougal River" ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:CATCH> dct:description "Source catch field with undocumented unit and codebook. The observed token -99 has no established quantitative or missing-value interpretation for this field." ;
+    dct:source <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/man/Salmon-chum-Columbia-River-ESU-CRchum2020.Rd#L10-L24> ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:evidenceLocator "CSV CATCH and Rd complete item list, lines 10–24" ;
+    p:inResource p:sourceTable ;
+    p:nativeField "CATCH" ;
+    p:reviewNote "The source manual defines -99 for the abundance and origin-fraction fields. It gives no rule for CATCH." .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:CITATION> dct:description "WDFW source-series citation including its series title, stated period and access information. The Grays/Chinook and Washougal listed start years differ from their actual row coverage." ;
+    dct:source <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/man/Salmon-chum-Columbia-River-ESU-CRchum2020.Rd#L56-L61> ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:evidenceLocator "Rd references lines 56–61 and published CSV" ;
+    p:inResource p:sourceTable ;
+    p:nativeField "CITATION" .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:COMMON_POPULATION_NAME> dct:description "Short name displayed in viability-report figures and tables for the same population." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:codeScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:COMMON_POPULATION_NAME> ;
+    p:evidenceLocator "Rd item COMMON_POPULATION_NAME" ;
+    p:inResource p:sourceTable ;
+    p:nativeField "COMMON_POPULATION_NAME" .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:COMPILER> dct:description "Mari Williams compiled the data file for the NWFSC." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:codeScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:COMPILER> ;
+    p:evidenceLocator "Rd item COMPILER" ;
+    p:inResource p:sourceTable ;
+    p:nativeField "COMPILER" .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:CONTRIBUTOR> dct:description "Agency contributing the data, Washington Department of Fish and Wildlife." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:codeScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:CONTRIBUTOR> ;
+    p:evidenceLocator "Rd source and CONTRIBUTOR" ;
+    p:inResource p:sourceTable ;
+    p:nativeField "CONTRIBUTOR" .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:DISPLAY_ORDER> dct:description "Publisher display-order token. Its dotted components carry no documented scientific quantity or independently verified hierarchy." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:codeScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:DISPLAY_ORDER> ;
+    p:evidenceLocator "CSV field DISPLAY_ORDER, absent from Rd field list" ;
+    p:inResource p:sourceTable ;
+    p:nativeField "DISPLAY_ORDER" .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:ESU> dct:description "Publisher designation for the Columbia River chum salmon evolutionarily significant unit. The populations in this extract form a subset of the populations in the NOAA assessment." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:codeScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:ESU> ;
+    p:evidenceLocator "Rd item ESU and report Figure 73, p. 157" ;
+    p:inResource p:sourceTable ;
+    p:nativeField "ESU" .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:LINE_NOTES> dct:description "Optional source note attached to an individual record. An empty note supplies no assurance about origin, method or uncertainty." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:evidenceLocator "CSV LINE_NOTES, all 132 rows" ;
+    p:inResource p:sourceTable ;
+    p:nativeField "LINE_NOTES" .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:MAJOR_POPULATION_GROUP> dct:description "Publisher major population grouping within this ESU. The three values in this file are Coast, Cascade, and Gorge." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:codeScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:MAJOR_POPULATION_GROUP> ;
+    p:evidenceLocator "Rd item MAJOR_POPULATION_GROUP and report Table 43, p. 165" ;
+    p:inResource p:sourceTable ;
+    p:nativeField "MAJOR_POPULATION_GROUP" .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:METHOD> dct:description "Survey is the package method category. The manual associates it with expanded spawning-ground surveys. NOAA identifies Upper Gorge observations as Bonneville Dam passage counts despite the Survey code on every row." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:codeScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:METHOD> ;
+    p:evidenceLocator "Rd item METHOD and report Figure 74, pp. 159–160" ;
+    p:inResource p:sourceTable ;
+    p:nativeField "METHOD" .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:NMFS_POPID> dct:description "NWFSC population identifier in VRData. Join to YEAR within this series. The code supplies no independent identity crosswalk to another population system." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:codeScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:NMFS_POPID> ;
+    p:evidenceLocator "Rd item NMFS_POPID" ;
+    p:inResource p:sourceTable ;
+    p:nativeField "NMFS_POPID" .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:NUMBER_OF_SPAWNERS> dct:description "Annual abundance in fish. Grays/Chinook, Washougal and Lower Gorge report total spawner estimates. Upper Gorge reports adult passage at Bonneville Dam. The publisher defines -99 for missing abundance." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:evidenceLocator "Rd item NUMBER_OF_SPAWNERS and report Figure 74 and Table 40" ;
+    p:hasMissingCode p:minus99 ;
+    p:inResource p:sourceTable ;
+    p:nativeField "NUMBER_OF_SPAWNERS" ;
+    p:representsVariable p:reportedAnnualAbundance .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:POPULATION_NAME> dct:description "Long name for the population used in this extract. A tributary population can encompass several spawning areas." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:codeScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:POPULATION_NAME> ;
+    p:evidenceLocator "Rd item POPULATION_NAME and report Figure 74" ;
+    p:inResource p:sourceTable ;
+    p:nativeField "POPULATION_NAME" .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:RUN_TIMING> dct:description "Seasonal run-timing category. Every source row is Fall." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:codeScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:RUN_TIMING> ;
+    p:evidenceLocator "Rd item RUN_TIMING" ;
+    p:inResource p:sourceTable ;
+    p:nativeField "RUN_TIMING" .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:SERIES> dct:description "Compiler label identifying the data series, CRchum2020. The year suffix identifies a series and does not give the last observation year." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:codeScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:SERIES> ;
+    p:evidenceLocator "Rd item SERIES and CSV range" ;
+    p:inResource p:sourceTable ;
+    p:nativeField "SERIES" .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:SPECIES> dct:description "The publisher identifies chum salmon, Oncorhynchus keta." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:codeScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:SPECIES> ;
+    p:evidenceLocator "Rd item SPECIES and report p. 157" ;
+    p:inResource p:sourceTable ;
+    p:nativeField "SPECIES" .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:STREAM_NAME> dct:description "Geographic label in the source row. It can denote tributaries collectively and does not identify the counting station or a standardized river reach." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:codeScheme <urn:salmon-profile:nwfsc-crchum2020:scheme:STREAM_NAME> ;
+    p:evidenceLocator "CSV STREAM_NAME and report Figure 74" ;
+    p:inResource p:sourceTable ;
+    p:nativeField "STREAM_NAME" .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:YEAR> dct:description "Calendar year the count was made. The source does not give birth year or parental spawning year." ;
+    dct:source <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/man/Salmon-chum-Columbia-River-ESU-CRchum2020.Rd#L19> ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:evidenceLocator "Rd item YEAR" ;
+    p:inResource p:sourceTable ;
+    p:nativeField "YEAR" ;
+    p:reviewNote "The compiler identifies YEAR as the calendar year the count was made." ;
+    p:yearBasis p:countYear .
+
+p:numericFractionField prov:wasDerivedFrom <urn:salmon-profile:nwfsc-crchum2020:field:FRACWILD> ;
+    p:inResource p:numericFractionView ;
+    p:nativeField "FRACWILD" ;
+    p:representsVariable p:fractionNaturalOrigin .
+
+p:schemaProfile a dct:Standard ;
+    dct:description "Dataset-scoped interpretation of the VRData chum series, its fields, source codes and measurement qualifications." ;
+    dct:hasPart p:numericFractionView,
+        p:sourceTable ;
+    dct:source <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv>,
+        <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/man/Salmon-chum-Columbia-River-ESU-CRchum2020.Rd>,
+        <https://repository.library.noaa.gov/view/noaa/34363/noaa_34363_DS1.pdf#page=186> ;
+    dct:title "NWFSC Columbia River chum population-year schema profile" .
+
+p:bonnevillePassage a iadopt:Variable ;
+    rdfs:label "Bonneville Dam adult chum passage count"@en ;
+    dct:description "Annual adult chum salmon passage count at Bonneville Dam, subject to fallback." ;
+    dct:source <https://repository.library.noaa.gov/view/noaa/34363/noaa_34363_DS1.pdf#page=185>,
+        <https://repository.library.noaa.gov/view/noaa/34363/noaa_34363_DS1.pdf#page=188> ;
+    prov:wasDerivedFrom <https://repository.library.noaa.gov/view/noaa/34363> ;
+    iadopt:hasObjectOfInterest p:chumPassingBonneville ;
+    iadopt:hasProperty p:numberOfFish ;
+    p:reviewNote "A zero in this series records dam passage. Some fish subsequently fall back below the dam. A passage count therefore cannot establish the number spawning on the Upper Gorge grounds." ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+p:chumPassingBonneville a iadopt:Entity ;
+    rdfs:label "Adult chum salmon passing Bonneville Dam"@en .
+
+p:chumPopulationComponent a iadopt:Entity ;
+    rdfs:label "Chum salmon represented in the source population series"@en .
+
+p:countYear rdfs:label "Calendar year of the count"@en .
+
+<urn:salmon-profile:nwfsc-crchum2020:field:FRACWILD> dct:description "Published natural-origin fraction of spawners on the unit interval. The number of fish checked for origin is unreported. The source defines -99 as unavailable in this field, and the numeric view represents that code as null." ;
+    prov:wasDerivedFrom <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv> ;
+    p:evidenceLocator "Rd item FRACWILD and examples, report Tables 40 and 42" ;
+    p:hasMissingCode p:minus99 ;
+    p:inResource p:sourceTable ;
+    p:nativeField "FRACWILD" ;
+    p:representsVariable p:fractionNaturalOrigin .
+
+p:naturalOriginNumerator a iadopt:Constraint ;
+    rdfs:label "Natural origin of fish counted in the numerator"@en ;
+    skos:relatedMatch smn:NaturalOrigin ;
+    iadopt:constrains p:spawningChum .
+
+p:proportion a iadopt:Property ;
+    rdfs:label "Proportion of a group"@en .
+
+p:reportedAnnualAbundance a iadopt:Variable ;
+    rdfs:label "Source-reported annual abundance"@en ;
+    dct:source <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/man/Salmon-chum-Columbia-River-ESU-CRchum2020.Rd#L19-L24> ;
+    iadopt:hasObjectOfInterest p:chumPopulationComponent ;
+    iadopt:hasProperty p:numberOfFish ;
+    p:reviewNote "The citation names a natural-origin dataset, but Table 40 distinguishes total from estimated natural-origin spawners and passage. The source count is not uniformly origin-specific." ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+p:fractionNaturalOrigin a iadopt:Variable ;
+    rdfs:label "Fraction of natural-origin chum spawners"@en ;
+    dct:source <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/man/Salmon-chum-Columbia-River-ESU-CRchum2020.Rd#L19-L24>,
+        <https://repository.library.noaa.gov/view/noaa/34363/noaa_34363_DS1.pdf#page=186> ;
+    iadopt:hasConstraint p:naturalOriginNumerator ;
+    iadopt:hasObjectOfInterest p:spawningChum ;
+    iadopt:hasProperty p:proportion ;
+    p:reviewNote "The assessment estimates natural-origin abundance by multiplying a compatible total spawning estimate by an available fraction. This use does not establish an origin sample size. Withhold that derivation for the Upper Gorge dam-passage series.",
+        "The fraction and population count are provided without origin-sample counts. A population abundance used in multiplication does not establish the sampling denominator." ;
+    p:unit <http://qudt.org/vocab/unit/UNITLESS> .
+
+p:minus99 a skos:Concept ;
+    skos:definition "VRData documents this marker for missing counts and missing origin fractions in their respective fields. Its meaning in CATCH is undocumented." ;
+    skos:notation "-99" .
+
+p:numericFractionView dct:description "Alternative fraction representation on the same keys." ;
+    prov:wasDerivedFrom p:sourceTable ;
+    p:nativeKey "NMFS_POPID,YEAR" ;
+    p:observationUnit p:populationCountYear ;
+    p:sourceTableID "chum_fraction_numeric" .
+
+p:populationCountYear rdfs:label "Annual source-population count record"@en .
+
+p:numberOfFish a iadopt:Property ;
+    rdfs:label "Number of chum salmon"@en ;
+    skos:broadMatch smn:Abundance .
+
+p:spawningChum a iadopt:Entity ;
+    rdfs:label "Chum salmon spawners"@en .
+
+p:totalSpawners a iadopt:Variable ;
+    rdfs:label "Total spawning abundance estimate"@en ;
+    dct:description "Annual total spawning abundance estimate in the three documented population series." ;
+    dct:source <https://repository.library.noaa.gov/view/noaa/34363/noaa_34363_DS1.pdf#page=186> ;
+    skos:broadMatch smn:EscapementEstimate ;
+    prov:wasDerivedFrom <https://repository.library.noaa.gov/view/noaa/34363> ;
+    iadopt:hasObjectOfInterest p:spawningChum ;
+    iadopt:hasProperty p:numberOfFish ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+p:sourceTable dct:description "One annual record contributed by WDFW in the NWFSC VRData chum series. The source population identifier and calendar year of the count form the key. Population-specific abundance meanings are attached to the published population codes." ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:source <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv>,
+        <https://repository.library.noaa.gov/view/noaa/34363/noaa_34363_DS1.pdf#page=183> ;
+    p:nativeKey "NMFS_POPID,YEAR" ;
+    p:observationUnit p:populationCountYear ;
+    p:reviewNote "The NOAA assessment includes populations without a series in this resource. Its population codes do not establish complete ESU coverage." ;
+    p:sourceTableID "chum_spawners" .

@@ -1,0 +1,184 @@
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix elwha: <urn:salmon-pilot:elwha-outmigration:v1:> .
+@prefix iop: <https://w3id.org/iadopt/ont/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix smn: <https://w3id.org/smn/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+elwha:Dataset dct:creator "Martin C. Liermann, Aimee H. Fullerton, George R. Pess, Joseph H. Anderson, Sarah A. Morley, Michael L. McHenry, mcKenzi N. Taylor, Justin Stapleton, Mel Elofson, Randall E. McCoy, Todd R. Bennett" ;
+    dct:hasPart elwha:OutmigrationTable ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:references <https://doi.org/10.3389/fevo.2023.1240987> ;
+    dct:source <https://doi.org/10.3389/fevo.2023.1240987.s001> ;
+    elwha:attributionNote "The Lower Elwha Klallam Tribe is credited as a data-collection partner and funder." ;
+    elwha:mappingStatus "Project-authored, source-scoped interpretation. No agency or Tribal review asserted." .
+
+elwha:CaptureEfficiencyAdjustedEstimate rdfs:label "Capture-efficiency-adjusted abundance estimate" .
+
+elwha:ElwhaTrapDay skos:definition "One date at one rotary screw trap during a trap year, summarizing estimated downstream passage of juvenile Chinook in the Elwha study. This is an aggregate trap-day record." .
+
+elwha:EstimatedDailyPassage a iop:Variable ;
+    rdfs:label "Estimated number of juvenile Chinook passing one trap during the reported day"@en ;
+    dct:references <https://qudt.org/vocab/unit/NUM> ;
+    qudt:unit unit:NUM ;
+    skos:definition "Estimated number of juvenile Chinook moving downstream past the named trap for the reported day. The study expands trap catch with period- and trap-specific capture efficiency. No daily raw catch, release count, efficiency, effort, confidence interval or individual origin is provided. A reported zero remains an estimate." ;
+    skos:scopeNote "Count the fish estimated to have passed the named trap over the reporting day. The daily bin defines the temporal scope. Active fishing time is unavailable for an effort-normalized rate."@en ;
+    iop:hasConstraint elwha:TrapDayExtent ;
+    iop:hasObjectOfInterest elwha:JuvenileChinookOutmigrants ;
+    iop:hasProperty elwha:PassageAbundance ;
+    elwha:estimationProcedure elwha:RotaryScrewTrapEfficiencyExpansion ;
+    elwha:reviewGap elwha:review-annual_census,
+        elwha:review-hatchery_origin,
+        elwha:review-movement_probability,
+        elwha:review-raw_catch ;
+    elwha:statisticalModifier elwha:CaptureEfficiencyAdjustedEstimate ;
+    elwha:temporalSupport elwha:OneReportedDay .
+
+elwha:IndianCreekTrap a skos:Concept ;
+    dct:source <https://doi.org/10.3389/fevo.2023.1240987> ;
+    skos:inScheme elwha:TrapSiteScheme ;
+    skos:notation "Indian" ;
+    skos:prefLabel "Indian Creek" ;
+    elwha:locationType elwha:TributaryTrap .
+
+elwha:LittleRiverTrap a skos:Concept ;
+    dct:source <https://doi.org/10.3389/fevo.2023.1240987> ;
+    skos:inScheme elwha:TrapSiteScheme ;
+    skos:notation "Little" ;
+    skos:prefLabel "Little River" ;
+    elwha:locationType elwha:TributaryTrap .
+
+elwha:MainstemTrap a skos:Concept ;
+    dct:source <https://doi.org/10.3389/fevo.2023.1240987> ;
+    skos:inScheme elwha:TrapSiteScheme ;
+    skos:notation "Mainstem" ;
+    skos:prefLabel "Elwha River mainstem" ;
+    elwha:locationType elwha:DownstreamMainstemTrap ;
+    elwha:reviewGap elwha:review-hatch_area .
+
+elwha:OneReportedDay rdfs:label "One reporting day at the named trap"@en .
+
+elwha:OutmigrationTable a csvw:Table ;
+    csvw:column elwha:column-date,
+        elwha:column-dateS,
+        elwha:column-fishPast,
+        elwha:column-source_record_number,
+        elwha:column-trap,
+        elwha:column-year ;
+    prov:wasDerivedFrom <https://ndownloader.figshare.com/files/43258947> ;
+    elwha:archiveMember "Data/outMigrantDat.csv" ;
+    elwha:observationUnit elwha:ElwhaTrapDay ;
+    elwha:observedGrainKey "trap + date" ;
+    elwha:rowKey "source_record_number" ;
+    elwha:tableId "outmigration" .
+
+elwha:PassageAbundance a iop:Property,
+        smn:Abundance ;
+    rdfs:label "Number of juvenile migrants passing downstream" ;
+    dct:references <https://github.com/salmon-data-mobilization/salmon-domain-ontology/blob/aadd5e47d6de230b949b255914d1bc2706a7ff2c/ontology/examples/fraser-stock-recruit-year-age.ttl#L143> .
+
+elwha:ReferenceDate2020 skos:definition "Source date expressed on the 2020 calendar. Every value has the same month and day as date and year 2020. Intended downstream use is undocumented. Use actual date for year-specific events." ;
+    elwha:reviewGap elwha:review-normalized_event_date ;
+    elwha:timeRole elwha:CommonMonthDayCalendar .
+
+elwha:RotaryScrewTrapEfficiencyExpansion a sosa:Procedure ;
+    dct:source <https://doi.org/10.3389/fevo.2023.1240987> .
+
+elwha:SourceRecordOrdinal skos:definition "Package-added, one-based record position after the CSV header within Data/outMigrantDat.csv. It identifies a source record only within this pinned file." .
+
+elwha:TrapDayDate skos:definition "Actual calendar date of the published trap-day estimate (ISO 8601). Join estimates at a site by trap and this date. Complete dates within published trap-year windows do not prove uninterrupted operation." ;
+    elwha:timeRole elwha:ActualTrapDate .
+
+elwha:TrapDayExtent a iop:Constraint ;
+    rdfs:label "At the named study trap during the reported day" ;
+    iop:constrains elwha:JuvenileChinookOutmigrants .
+
+elwha:TrapSiteCode skos:definition "Study trap location code. Indian and Little are tributary sites. Mainstem is the downstream trap on the Elwha River. A site code cannot identify a fish's natal stream or a biological population." ;
+    elwha:allowedCode elwha:IndianCreekTrap,
+        elwha:LittleRiverTrap,
+        elwha:MainstemTrap .
+
+elwha:TrapYear skos:definition "Calendar year of the outmigration trap season. It equals the year of the actual date on every row. It is distinct from a spawning year or measured age." ;
+    elwha:reviewGap elwha:review-brood_year ;
+    elwha:timeRole elwha:OutmigrationSeasonYear .
+
+elwha:column-date csvw:name "date" ;
+    elwha:columnRole "temporal" ;
+    elwha:nativeValueType "date" ;
+    elwha:represents elwha:TrapDayDate .
+
+elwha:column-dateS csvw:name "dateS" ;
+    elwha:columnRole "temporal" ;
+    elwha:nativeValueType "date" ;
+    elwha:represents elwha:ReferenceDate2020 .
+
+elwha:column-fishPast csvw:name "fishPast" ;
+    elwha:columnRole "measurement" ;
+    elwha:nativeValueType "number" ;
+    elwha:represents elwha:EstimatedDailyPassage .
+
+elwha:column-source_record_number csvw:name "source_record_number" ;
+    elwha:columnRole "identifier" ;
+    elwha:nativeValueType "integer" ;
+    elwha:represents elwha:SourceRecordOrdinal .
+
+elwha:column-trap csvw:name "trap" ;
+    elwha:columnRole "categorical" ;
+    elwha:nativeValueType "string" ;
+    elwha:represents elwha:TrapSiteCode .
+
+elwha:column-year csvw:name "year" ;
+    elwha:columnRole "temporal" ;
+    elwha:nativeValueType "integer" ;
+    elwha:represents elwha:TrapYear .
+
+elwha:review-annual_census dct:source <https://doi.org/10.3389/fevo.2023.1240987> ;
+    skos:scopeNote "Traps began after migration may have started, and the index is defined for one trap and date." ;
+    elwha:sourceLocator "2.2.1, installation timing and start of catch" ;
+    elwha:withheldObject elwha:CompleteBasinYear ;
+    elwha:withheldPredicate iop:hasConstraint .
+
+elwha:review-brood_year dct:source <https://doi.org/10.3389/fevo.2023.1240987> ;
+    skos:scopeNote "It is the trap year. The study separately relates analytical spawning cohorts to following outmigration seasons." ;
+    elwha:sourceLocator "3.2 Emergence timing" ;
+    elwha:withheldObject elwha:IndividualBroodYear ;
+    elwha:withheldPredicate elwha:timeRole .
+
+elwha:review-hatch_area dct:source <https://doi.org/10.3389/fevo.2023.1240987> ;
+    skos:scopeNote "The downstream trap receives migrants from upstream areas including tributaries; a capture location does not distinguish natal source." ;
+    elwha:sourceLocator "Fig. 1 and 2.2.1 first paragraph" ;
+    elwha:withheldObject elwha:MainstemBornChinook ;
+    elwha:withheldPredicate elwha:identifiesNatalPopulation .
+
+elwha:review-hatchery_origin dct:source <https://doi.org/10.3389/fevo.2023.1240987> ;
+    skos:scopeNote "Study and trial design cannot assign an individual origin to a trap-day estimate. The study discusses hatchery trial fish and anomalies in lengths." ;
+    elwha:sourceLocator "2.2.1 Smolt trap data, paragraphs 1–6" ;
+    elwha:withheldObject elwha:ConfirmedNaturalOrigin ;
+    elwha:withheldPredicate iop:hasConstraint .
+
+elwha:review-movement_probability dct:source <https://doi.org/10.3389/fevo.2023.1240987> ;
+    skos:scopeNote "The modeled movement probability is different from the field-derived daily estimated abundance. The count of fish available above the trap is absent." ;
+    elwha:sourceLocator "2.2.1; 2.3.4 Combined model with movement, and Figure 4D" ;
+    elwha:withheldObject elwha:MigrationProbability ;
+    elwha:withheldPredicate iop:hasProperty .
+
+elwha:review-normalized_event_date dct:source <https://ndownloader.figshare.com/files/43258947> ;
+    skos:scopeNote "The dateS year is 2020 even for 2019, 2021 and 2022 records." ;
+    elwha:sourceLocator "Data/outMigrantDat.csv, date and dateS" ;
+    elwha:withheldObject elwha:ActualTrapDate ;
+    elwha:withheldPredicate elwha:timeRole .
+
+elwha:review-raw_catch dct:source <https://doi.org/10.3389/fevo.2023.1240987> ;
+    skos:scopeNote "The method explicitly expands catch. The five-column table supplies no raw catch." ;
+    elwha:sourceLocator "2.2.1 Smolt trap data, paragraphs 1–6" ;
+    elwha:withheldObject smn:CountStatisticalModifier ;
+    elwha:withheldPredicate elwha:statisticalModifier .
+
+elwha:JuvenileChinookOutmigrants a iop:Entity ;
+    rdfs:label "Juvenile Chinook moving downstream" ;
+    elwha:taxon <http://purl.obolibrary.org/obo/NCBITaxon_74940> .
