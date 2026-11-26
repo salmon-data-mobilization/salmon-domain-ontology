@@ -1,0 +1,308 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix iadopt: <https://w3id.org/iadopt/ont/> .
+@prefix p: <urn:salmon-pilot:sasap-harvest:> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+p:FishNumberUnit a rdfs:Class ;
+    rdfs:label "Number of fish" ;
+    dct:description "Number of fish; some source estimates are fractional." ;
+    skos:broadMatch <http://qudt.org/vocab/unit/COUNT> ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3> .
+
+p:ProportionUnit a rdfs:Class ;
+    rdfs:label "Proportion from zero to one" ;
+    dct:description "Dimensionless fraction of source records." ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3> .
+
+p:AnnualHarvestRecord rdfs:label "Source-reported salmon harvest record" ;
+    dct:description "Published annual regional harvest record for one salmon species and permitting sector." ;
+    p:grainDimension p:harvestRegion,
+        p:harvestYear,
+        p:sector,
+        p:species .
+
+<urn:salmon-pilot:sasap-harvest:code/SASAP.Region/Alaska%20Peninsula%20and%20Aleutian%20Islands> a skos:Concept ;
+    skos:definition "Source regional category Alaska Peninsula and Aleutian Islands." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/SASAP.Region> ;
+    skos:notation "Alaska Peninsula and Aleutian Islands" ;
+    p:codeOf p:harvestRegion .
+
+<urn:salmon-pilot:sasap-harvest:code/SASAP.Region/Arctic> a skos:Concept ;
+    skos:definition "Source regional category Arctic." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/SASAP.Region> ;
+    skos:notation "Arctic" ;
+    p:codeOf p:harvestRegion .
+
+<urn:salmon-pilot:sasap-harvest:code/SASAP.Region/Bristol%20Bay> a skos:Concept ;
+    skos:definition "Source regional category Bristol Bay." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/SASAP.Region> ;
+    skos:notation "Bristol Bay" ;
+    p:codeOf p:harvestRegion .
+
+<urn:salmon-pilot:sasap-harvest:code/SASAP.Region/Chignik> a skos:Concept ;
+    skos:definition "Source regional category Chignik." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/SASAP.Region> ;
+    skos:notation "Chignik" ;
+    p:codeOf p:harvestRegion .
+
+<urn:salmon-pilot:sasap-harvest:code/SASAP.Region/Cook%20Inlet> a skos:Concept ;
+    skos:definition "Source regional category Cook Inlet." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/SASAP.Region> ;
+    skos:notation "Cook Inlet" ;
+    p:codeOf p:harvestRegion .
+
+<urn:salmon-pilot:sasap-harvest:code/SASAP.Region/Copper%20River> a skos:Concept ;
+    skos:definition "Source regional category Copper River." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/SASAP.Region> ;
+    skos:notation "Copper River" ;
+    p:codeOf p:harvestRegion .
+
+<urn:salmon-pilot:sasap-harvest:code/SASAP.Region/Kodiak> a skos:Concept ;
+    skos:definition "Source regional category Kodiak." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/SASAP.Region> ;
+    skos:notation "Kodiak" ;
+    p:codeOf p:harvestRegion .
+
+<urn:salmon-pilot:sasap-harvest:code/SASAP.Region/Kotzebue> a skos:Concept ;
+    skos:definition "Source regional category Kotzebue." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/SASAP.Region> ;
+    skos:notation "Kotzebue" ;
+    p:codeOf p:harvestRegion .
+
+<urn:salmon-pilot:sasap-harvest:code/SASAP.Region/Kuskokwim> a skos:Concept ;
+    skos:definition "Source regional category Kuskokwim." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/SASAP.Region> ;
+    skos:notation "Kuskokwim" ;
+    p:codeOf p:harvestRegion .
+
+<urn:salmon-pilot:sasap-harvest:code/SASAP.Region/Norton%20Sound> a skos:Concept ;
+    skos:definition "Source regional category Norton Sound." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/SASAP.Region> ;
+    skos:notation "Norton Sound" ;
+    p:codeOf p:harvestRegion .
+
+<urn:salmon-pilot:sasap-harvest:code/SASAP.Region/Prince%20William%20Sound> a skos:Concept ;
+    skos:definition "Source regional category Prince William Sound." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/SASAP.Region> ;
+    skos:notation "Prince William Sound" ;
+    p:codeOf p:harvestRegion .
+
+<urn:salmon-pilot:sasap-harvest:code/SASAP.Region/Southeast> a skos:Concept ;
+    skos:definition "Source regional category Southeast." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/SASAP.Region> ;
+    skos:notation "Southeast" ;
+    p:codeOf p:harvestRegion .
+
+<urn:salmon-pilot:sasap-harvest:code/SASAP.Region/Yukon> a skos:Concept ;
+    skos:definition "Source regional category Yukon." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/SASAP.Region> ;
+    skos:notation "Yukon" ;
+    p:codeOf p:harvestRegion .
+
+<urn:salmon-pilot:sasap-harvest:code/sector/Personal%20Use> a skos:Concept ;
+    skos:definition "Harvest assigned to personal-use ('Personal Use' or 'Required (PU)') permits in the published processing code." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/sector> ;
+    skos:notation "Personal Use" ;
+    p:codeOf p:sector .
+
+<urn:salmon-pilot:sasap-harvest:code/sector/Sport%20Fish> a skos:Concept ;
+    skos:definition "Sport fish harvest point estimates derived from the ADF&G mail survey and aggregated in the published code." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/sector> ;
+    skos:notation "Sport Fish" ;
+    p:codeOf p:sector .
+
+<urn:salmon-pilot:sasap-harvest:code/sector/Subsistence> a skos:Concept ;
+    skos:definition "Harvest assigned to the subsistence sector in the SASAP permit classification, including customary and traditional use." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/sector> ;
+    skos:notation "Subsistence" ;
+    p:codeOf p:sector .
+
+<urn:salmon-pilot:sasap-harvest:code/source_report/NA> a skos:Concept ;
+    skos:definition "Literal source marker. Its interpretation requires the sector and p_conf fields." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/source_report> ;
+    skos:notation "NA" ;
+    p:codeOf p:reportFlag .
+
+<urn:salmon-pilot:sasap-harvest:code/source_report/Report> a skos:Concept ;
+    skos:definition "Commercial management report supplied the harvest." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/source_report> ;
+    skos:notation "Report" ;
+    p:codeOf p:reportFlag .
+
+<urn:salmon-pilot:sasap-harvest:code/species/chinook> a skos:Concept ;
+    skos:definition "Source common-name species category chinook." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/species> ;
+    skos:notation "chinook" ;
+    p:codeOf p:species .
+
+<urn:salmon-pilot:sasap-harvest:code/species/chum> a skos:Concept ;
+    skos:definition "Source common-name species category chum." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/species> ;
+    skos:notation "chum" ;
+    p:codeOf p:species .
+
+<urn:salmon-pilot:sasap-harvest:code/species/coho> a skos:Concept ;
+    skos:definition "Source common-name species category coho." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/species> ;
+    skos:notation "coho" ;
+    p:codeOf p:species .
+
+<urn:salmon-pilot:sasap-harvest:code/species/pink> a skos:Concept ;
+    skos:definition "Source common-name species category pink." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/species> ;
+    skos:notation "pink" ;
+    p:codeOf p:species .
+
+<urn:salmon-pilot:sasap-harvest:code/species/sockeye> a skos:Concept ;
+    skos:definition "Source common-name species category sockeye." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/species> ;
+    skos:notation "sockeye" ;
+    p:codeOf p:species .
+
+p:eligibility p:confidentialityThreshold 0.0 ;
+    p:directCommercialFlag "NA" ;
+    p:managementReportFlag "Report" ;
+    p:qualifyingFlag p:qualifyingFraction .
+
+p:profile a prov:Entity ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:374bdd99-f438-4f06-8f28-cc567b0247ad>,
+        <https://doi.org/10.5063/F1HM56Q3> ;
+    p:mappingRecord p:fishUnitMapping,
+        p:reportedNumberClassification ;
+    p:reviewStatus "agent-authored local interpretation; awaiting domain review" ;
+    p:unresolved <urn:salmon-pilot:sasap-harvest:gap/globalUnit>,
+        <urn:salmon-pilot:sasap-harvest:gap/rate>,
+        <urn:salmon-pilot:sasap-harvest:gap/stock>,
+        <urn:salmon-pilot:sasap-harvest:gap/trueHarvest>,
+        <urn:salmon-pilot:sasap-harvest:gap/uncertainty> .
+
+p:reportedHarvest rdfs:label "harvest" ;
+    dct:description "Source-reported harvest in numbers of fish. It may be an estimate with fractional fish and may omit confidential harvest. CSV values are in fish; plotting scales are separate." ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3> ;
+    p:citationLocator "EML attribute harvest; Rmd 58–81, 90–111, 143–160" ;
+    p:representsVariable p:ReportedHarvest ;
+    p:sourceColumn "harvest" .
+
+p:FisheryRecords a iadopt:Entity ;
+    rdfs:label "CFEC fishery records" ;
+    dct:description "Direct CFEC records within a single region, harvest year and species." ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3> .
+
+p:HarvestedSalmon a iadopt:Entity ;
+    rdfs:label "Harvested salmon represented by this record" ;
+    dct:description "Fish retained within the harvest category of the underlying sector." ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3> .
+
+p:ProcessorConfidentialityFraction a iadopt:Variable ;
+    rdfs:label "Share meeting CFEC confidentiality criterion" ;
+    dct:description "Direct CFEC commercial rows only. Rounded fraction of input records in the annual regional species group where CONFIDENTIAL is flagged, people_count > 3, permit_count > 3 and processor_count < 3. Fraction of fish withheld is unknown." ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3> ;
+    iadopt:hasObjectOfInterest p:FisheryRecords ;
+    iadopt:hasProperty p:QualifyingShare ;
+    p:usesUnit p:ProportionUnit .
+
+p:QualifyingShare a iadopt:Property ;
+    rdfs:label "Proportion of source records satisfying the published predicate" ;
+    dct:description "Published fraction rounded to two decimal places." ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3> .
+
+p:ReportedHarvest a iadopt:Variable ;
+    rdfs:label "Reported salmon harvest" ;
+    dct:description "Source-specific annual harvest quantity, expressed as numbers of fish, restricted by permitting sector and reporting coverage." ;
+    rdfs:seeAlso <https://w3id.org/smn/CatchAbundance> ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3> ;
+    iadopt:hasObjectOfInterest p:HarvestedSalmon ;
+    iadopt:hasProperty p:NumberReported ;
+    p:usesUnit p:FishNumberUnit .
+
+<urn:salmon-pilot:sasap-harvest:code/sector/Commercial> a skos:Concept ;
+    skos:definition "Commercial fishery harvest compiled from CFEC tickets or ADF&G management reports (preferred when present)." ;
+    skos:inScheme <urn:salmon-pilot:sasap-harvest:codes/sector> ;
+    skos:notation "Commercial" ;
+    p:codeOf p:sector .
+
+p:fishUnitMapping a rdf:Statement ;
+    rdf:object <http://qudt.org/vocab/unit/COUNT> ;
+    rdf:predicate skos:broadMatch ;
+    rdf:subject p:FishNumberUnit ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3>,
+        <https://qudt.org/vocab/unit/COUNT.ttl> ;
+    p:citationLocator "EML harvest attribute lines 417–424; QUDT unit:COUNT description and CountingUnit type. The counted entity remains source-specific and estimates can be fractional." ;
+    p:reviewStatus "source-evidenced project interpretation; awaiting domain review" .
+
+<urn:salmon-pilot:sasap-harvest:gap/globalUnit> rdfs:label "Global unit and exact cross-source match" ;
+    dct:description "CatchAbundance is a variable-level related candidate; it is neither a fish-count unit nor a documented equivalent of this four-sector compilation." ;
+    p:status "unresolved" .
+
+<urn:salmon-pilot:sasap-harvest:gap/rate> rdfs:label "Exploitation or harvest rate" ;
+    dct:description "There is no abundance denominator." ;
+    p:status "unresolved" .
+
+<urn:salmon-pilot:sasap-harvest:gap/stock> rdfs:label "Biological stock and harvest location" ;
+    dct:description "Regions are source assessments; residence allocation is used in two exceptional fisheries." ;
+    p:status "unresolved" .
+
+<urn:salmon-pilot:sasap-harvest:gap/trueHarvest> rdfs:label "True total harvest" ;
+    dct:description "Suppressed CFEC quantities are unknown. Absence of the specific processor signal is not a completeness test." ;
+    p:status "unresolved" .
+
+<urn:salmon-pilot:sasap-harvest:gap/uncertainty> rdfs:label "Row-specific observation precision" ;
+    dct:description "No row supplies confidence intervals or respondent counts." ;
+    p:status "unresolved" .
+
+p:harvestYear rdfs:label "year" ;
+    dct:description "Calendar year of harvest. It is neither return year nor brood year attribution." ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3> ;
+    p:citationLocator "EML attribute year" ;
+    p:sourceColumn "year" .
+
+p:qualifyingFraction rdfs:label "p_conf" ;
+    dct:description "Direct CFEC commercial rows only. Rounded fraction of input records in the annual regional species group where CONFIDENTIAL is flagged, people_count > 3, permit_count > 3 and processor_count < 3. Fraction of fish withheld is unknown." ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3> ;
+    p:appliesToSector <urn:salmon-pilot:sasap-harvest:code/sector/Commercial> ;
+    p:citationLocator "EML attribute p_conf; Rmd 34–56, 90–109" ;
+    p:representsVariable p:ProcessorConfidentialityFraction ;
+    p:sourceColumn "p_conf" .
+
+p:reportedNumberClassification a rdf:Statement ;
+    rdf:object <https://w3id.org/smn/Abundance> ;
+    rdf:predicate rdf:type ;
+    rdf:subject p:NumberReported ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3>,
+        <https://w3id.org/smn/0.0.3> ;
+    p:citationLocator "EML harvest attribute lines 417–424; SMN 0.0.3 Abundance definition and comment; qualified by harvested entity and source coverage." ;
+    p:reviewStatus "source-evidenced project interpretation; awaiting domain review" .
+
+p:NumberReported a iadopt:Property,
+        <https://w3id.org/smn/Abundance> ;
+    rdfs:label "Reported number harvested" ;
+    dct:description "Count or estimate of harvested fish as supplied by the relevant source." ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3> .
+
+p:reportFlag rdfs:label "source_report" ;
+    dct:description "Report identifies an ADF&G commercial management report. NA on a commercial row with numeric p_conf identifies direct CFEC data. NA on a noncommercial row is outside the field's scope." ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3> ;
+    p:citationLocator "EML attribute source_report; Rmd 99–111" ;
+    p:sourceColumn "source_report" .
+
+p:sector rdfs:label "sector" ;
+    dct:description "The four SASAP permitting sectors. Each has its own compilation and source scope." ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3> ;
+    p:citationLocator "EML abstract and attribute sector; Rmd 58–81, 88–111, 143–160" ;
+    p:sourceColumn "sector" .
+
+p:species rdfs:label "species" ;
+    dct:description "Harvested Pacific salmon species as one of the five common-name categories in the source EML." ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3> ;
+    p:citationLocator "EML attribute species" ;
+    p:sourceColumn "species" .
+
+p:harvestRegion rdfs:label "SASAP.Region" ;
+    dct:description "Source-assigned SASAP harvest region. Two cross-regional subsistence fisheries use permit-residence allocation assumptions." ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3> ;
+    p:citationLocator "EML methods (cross-regional fisheries) and attribute SASAP.Region; Rmd 125–159" ;
+    p:sourceColumn "SASAP.Region" .

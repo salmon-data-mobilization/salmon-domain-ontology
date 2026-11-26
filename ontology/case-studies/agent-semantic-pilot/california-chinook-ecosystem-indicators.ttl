@@ -1,0 +1,660 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix iop: <https://w3id.org/iadopt/ont/> .
+@prefix p: <urn:salmon-pilot:california-chinook:v1:> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+p:Profile dct:references <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086242.v1> ;
+    dct:source <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:observationUnit p:stock-indicator-brood-year-cell ;
+    p:reviewStatus "source-supported pilot interpretation; depositor confirmation outstanding" ;
+    p:sourceColumn p:field-value ;
+    p:sourceSHA256 "0f13b0d473f8a1d548011e05ac3f814b18354b45be06bfeefa08374ca7b99554" .
+
+p:cvsc-brood-year-summary rdfs:label "One study brood year of Central Valley spring Chinook upriver migration conditions." ;
+    p:keyField p:field-brood_year .
+
+p:derived-fraction-field prov:wasDerivedFrom p:field-value ;
+    p:conditionalMeasurement p:series-CVSC-temp_u ;
+    p:sourceHeader "fraction_of_days" ;
+    p:sourceTable "cvsc_upriver_fraction" .
+
+p:field-source_record_number dct:description "One-based record position in the deposited long CSV, excluding its header." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceHeader "source_record_number" .
+
+p:series-CVSC-adult_spawning_escapement_pfmc_sheet_b1 p:forIndicator p:code-indicator-adult_spawning_escapement_pfmc_sheet_b1 ;
+    p:forStock p:code-stock-CVSC ;
+    p:sourceColumn p:field-value ;
+    p:status "no-populated-source-cells" .
+
+p:series-CVSC-adult_spawning_escapement_pfmc_sheet_b4 p:forIndicator p:code-indicator-adult_spawning_escapement_pfmc_sheet_b4 ;
+    p:forStock p:code-stock-CVSC ;
+    p:sourceColumn p:field-value ;
+    p:status "no-populated-source-cells" .
+
+p:series-CVSC-flow_i a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 36." ;
+    skos:definition "Tenth percentile of seven-day mean Butte Creek flows during September–December. Original discharge unit unverified." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-flow_i ;
+    p:forStock p:code-stock-CVSC ;
+    p:sourceColumn p:field-value ;
+    p:status "scale-unresolved" .
+
+p:series-CVSC-flow_o a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 36." ;
+    skos:definition "February–June mean flow at Colusa from USGS gauge 11389500. Original discharge unit unverified." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-flow_o ;
+    p:forStock p:code-stock-CVSC ;
+    p:sourceColumn p:field-value ;
+    p:status "scale-unresolved" .
+
+p:series-CVSC-flow_u a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 35." ;
+    skos:definition "Mean June–September discharge in Butte Creek from daily means derived from hourly flow. Original discharge unit unverified." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-flow_u ;
+    p:forStock p:code-stock-CVSC ;
+    p:sourceColumn p:field-value ;
+    p:status "scale-unresolved" .
+
+p:series-CVSC-hatchery_and_in_river_escapement_grand_tab a iop:Variable ;
+    dct:bibliographicCitation "Methods lines 163–169 and Table 1 p. 35. Author R lines 624–627." ;
+    skos:definition "Estimated spring Chinook returning to natural areas and hatcheries. Excludes harvest and differs from natural-area-only escapement." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086242.v1>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    iop:hasProperty p:abundance-property-CVSC-hatchery_and_in_river_escapement_grand_tab ;
+    p:forIndicator p:code-indicator-hatchery_and_in_river_escapement_grand_tab ;
+    p:forStock p:code-stock-CVSC ;
+    p:sourceColumn p:field-value ;
+    p:status "qualified-with-companion" ;
+    p:storedUnit p:unit-fish .
+
+p:series-CVSC-in_river_escapement_grand_tab a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 36 and Methods lines 163–165. Figshare abbreviations file row 9." ;
+    skos:definition "Central Valley spring Chinook returning to natural spawning areas, excluding hatcheries." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    iop:hasProperty p:abundance-property-CVSC-in_river_escapement_grand_tab ;
+    p:forIndicator p:code-indicator-in_river_escapement_grand_tab ;
+    p:forStock p:code-stock-CVSC ;
+    p:sourceColumn p:field-value ;
+    p:status "qualified-with-companion" ;
+    p:storedUnit p:unit-fish .
+
+p:series-CVSC-krill p:forIndicator p:code-indicator-krill ;
+    p:forStock p:code-stock-CVSC ;
+    p:sourceColumn p:field-value ;
+    p:status "no-populated-source-cells" .
+
+p:series-CVSC-npgo a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 34." ;
+    skos:definition "March–May mean North Pacific Gyre Oscillation index. Native index scale unverified." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-npgo ;
+    p:forStock p:code-stock-CVSC ;
+    p:sourceColumn p:field-value ;
+    p:status "scale-unresolved" .
+
+p:series-CVSC-ocean_three p:forIndicator p:code-indicator-ocean_three ;
+    p:forStock p:code-stock-CVSC ;
+    p:sourceColumn p:field-value ;
+    p:status "no-populated-source-cells" .
+
+p:series-CVSC-pred_buff a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 34 and Methods lines 218–231." ;
+    skos:definition "Marine predator-buffering composite using standardized murre diet observations and alternative prey series." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-pred_buff ;
+    p:forStock p:code-stock-CVSC ;
+    p:sourceColumn p:field-value ;
+    p:status "qualified-with-companion" ;
+    p:storedUnit p:unit-z-score .
+
+p:series-CVSC-si p:forIndicator p:code-indicator-si ;
+    p:forStock p:code-stock-CVSC ;
+    p:sourceColumn p:field-value ;
+    p:status "no-populated-source-cells" .
+
+p:series-CVSC-temp_i a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 36." ;
+    skos:definition "September–December mean water temperature in Butte Creek. Original temperature scale unverified." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-temp_i ;
+    p:forStock p:code-stock-CVSC ;
+    p:sourceColumn p:field-value ;
+    p:status "scale-unresolved" .
+
+p:series-CVSC-temp_o a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 36." ;
+    skos:definition "Outmigration proxy from Sacramento Basin May–June mean air temperature. Original temperature scale unverified." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-temp_o ;
+    p:forStock p:code-stock-CVSC ;
+    p:sourceColumn p:field-value ;
+    p:status "scale-unresolved" .
+
+p:series-KRFC-adult_spawning_escapement_pfmc_sheet_b1 p:forIndicator p:code-indicator-adult_spawning_escapement_pfmc_sheet_b1 ;
+    p:forStock p:code-stock-KRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "no-populated-source-cells" .
+
+p:series-KRFC-adult_spawning_escapement_pfmc_sheet_b4 a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 37. Figshare abbreviations file row 2." ;
+    skos:definition "Adult fall Chinook returning to Klamath and Trinity River natural spawning areas, excluding jacks and hatchery returns. PFMC table B4." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    iop:hasProperty p:abundance-property-KRFC-adult_spawning_escapement_pfmc_sheet_b4 ;
+    p:forIndicator p:code-indicator-adult_spawning_escapement_pfmc_sheet_b4 ;
+    p:forStock p:code-stock-KRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "qualified-with-companion" ;
+    p:storedUnit p:unit-fish .
+
+p:series-KRFC-flow_i a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 37, egg incubation flow." ;
+    skos:definition "Mean of standardized November–January low-flow statistics at Iron Gate, Scott, Shasta and Trinity–Lewiston gauges." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-flow_i ;
+    p:forStock p:code-stock-KRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "qualified-with-companion" ;
+    p:storedUnit p:unit-z-score .
+
+p:series-KRFC-flow_o a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 37." ;
+    skos:definition "February–June mean flow at Klamath, USGS gauge 11530500. Original discharge unit unverified." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-flow_o ;
+    p:forStock p:code-stock-KRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "scale-unresolved" .
+
+p:series-KRFC-flow_u a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 36." ;
+    skos:definition "September–October tenth percentile of seven-day mean flows at Iron Gate. Original discharge unit unverified." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-flow_u ;
+    p:forStock p:code-stock-KRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "scale-unresolved" .
+
+p:series-KRFC-hatchery_and_in_river_escapement_grand_tab p:forIndicator p:code-indicator-hatchery_and_in_river_escapement_grand_tab ;
+    p:forStock p:code-stock-KRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "no-populated-source-cells" .
+
+p:series-KRFC-in_river_escapement_grand_tab p:forIndicator p:code-indicator-in_river_escapement_grand_tab ;
+    p:forStock p:code-stock-KRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "no-populated-source-cells" .
+
+p:series-KRFC-krill a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 37." ;
+    skos:definition "Abundance-weighted average size of Euphausia pacifica, March–September. Original length unit unverified." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-krill ;
+    p:forStock p:code-stock-KRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "scale-unresolved" .
+
+p:series-KRFC-npgo a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 34." ;
+    skos:definition "March–May mean North Pacific Gyre Oscillation index. Native index scale unverified." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-npgo ;
+    p:forStock p:code-stock-KRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "scale-unresolved" .
+
+p:series-KRFC-ocean_three a iop:Variable ;
+    dct:bibliographicCitation "Methods lines 161–163 and Table 1 p. 36. Author R lines 620–622." ;
+    skos:definition "Postseason estimated preharvest ocean abundance of age-3 Klamath fall Chinook. The analysis multiplies the stored value by 1000 to obtain fish." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086242.v1>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    iop:hasProperty p:abundance-property-KRFC-ocean_three ;
+    p:forIndicator p:code-indicator-ocean_three ;
+    p:forStock p:code-stock-KRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "qualified-with-companion" ;
+    p:storedUnit p:unit-thousand-fish .
+
+p:series-KRFC-pred_buff p:forIndicator p:code-indicator-pred_buff ;
+    p:forStock p:code-stock-KRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "no-populated-source-cells" .
+
+p:series-KRFC-si p:forIndicator p:code-indicator-si ;
+    p:forStock p:code-stock-KRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "no-populated-source-cells" .
+
+p:series-KRFC-temp_i a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 37." ;
+    skos:definition "Mean maximum November–January water temperature at Klamath. Original temperature scale unverified." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-temp_i ;
+    p:forStock p:code-stock-KRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "scale-unresolved" .
+
+p:series-KRFC-temp_o a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 37." ;
+    skos:definition "Outmigration proxy from mean May–June daily maximum air temperature at Medford, Oregon. Original temperature scale unverified." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-temp_o ;
+    p:forStock p:code-stock-KRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "scale-unresolved" .
+
+p:series-KRFC-temp_u a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 37." ;
+    skos:definition "September–October mean maximum water temperature at Seiad Valley. Original temperature scale unverified." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-temp_u ;
+    p:forStock p:code-stock-KRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "scale-unresolved" .
+
+p:series-SRFC-adult_spawning_escapement_pfmc_sheet_b1 a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 34 and Methods lines 232–239. Figshare abbreviations file row 1." ;
+    skos:definition "Adult fall Chinook returning to Sacramento River natural spawning areas, excluding jacks and hatchery returns. PFMC table B1." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    iop:hasProperty p:abundance-property-SRFC-adult_spawning_escapement_pfmc_sheet_b1 ;
+    p:forIndicator p:code-indicator-adult_spawning_escapement_pfmc_sheet_b1 ;
+    p:forStock p:code-stock-SRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "qualified-with-companion" ;
+    p:storedUnit p:unit-fish .
+
+p:series-SRFC-adult_spawning_escapement_pfmc_sheet_b4 p:forIndicator p:code-indicator-adult_spawning_escapement_pfmc_sheet_b4 ;
+    p:forStock p:code-stock-SRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "no-populated-source-cells" .
+
+p:series-SRFC-flow_i a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 35, egg incubation flow." ;
+    skos:definition "Mean across eight Sacramento-area gauges of standardized October–December low-flow statistics." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-flow_i ;
+    p:forStock p:code-stock-SRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "qualified-with-companion" ;
+    p:storedUnit p:unit-z-score .
+
+p:series-SRFC-flow_o a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 35." ;
+    skos:definition "February–June mean flow at Colusa from USGS gauge 11389500. Original discharge unit unverified." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-flow_o ;
+    p:forStock p:code-stock-SRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "scale-unresolved" .
+
+p:series-SRFC-flow_u a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 34 and long-file SRFC flow_u domain." ;
+    skos:definition "September–October low-flow statistic at Colusa for adult upriver migration. The stored series contains negative values and Table 1 does not document this resource's scaling." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-flow_u ;
+    p:forStock p:code-stock-SRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "scale-unresolved" .
+
+p:series-SRFC-hatchery_and_in_river_escapement_grand_tab p:forIndicator p:code-indicator-hatchery_and_in_river_escapement_grand_tab ;
+    p:forStock p:code-stock-SRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "no-populated-source-cells" .
+
+p:series-SRFC-in_river_escapement_grand_tab p:forIndicator p:code-indicator-in_river_escapement_grand_tab ;
+    p:forStock p:code-stock-SRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "no-populated-source-cells" .
+
+p:series-SRFC-krill p:forIndicator p:code-indicator-krill ;
+    p:forStock p:code-stock-SRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "no-populated-source-cells" .
+
+p:series-SRFC-npgo a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 34." ;
+    skos:definition "March–May mean North Pacific Gyre Oscillation index. Native index scale unverified." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-npgo ;
+    p:forStock p:code-stock-SRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "scale-unresolved" .
+
+p:series-SRFC-ocean_three p:forIndicator p:code-indicator-ocean_three ;
+    p:forStock p:code-stock-SRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "no-populated-source-cells" .
+
+p:series-SRFC-pred_buff a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 34 and Methods lines 218–231." ;
+    skos:definition "Marine predator-buffering composite using standardized murre diet observations and alternative prey series." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-pred_buff ;
+    p:forStock p:code-stock-SRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "qualified-with-companion" ;
+    p:storedUnit p:unit-z-score .
+
+p:series-SRFC-si a iop:Variable ;
+    dct:bibliographicCitation "Methods lines 157–168 and Table 1 p. 34. Author R lines 616–618." ;
+    skos:definition "Sacramento Index for age 3 and older. Combines estimated ocean and river harvest and escapement as an index of potential returns." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086242.v1>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    iop:hasProperty p:abundance-property-SRFC-si ;
+    p:forIndicator p:code-indicator-si ;
+    p:forStock p:code-stock-SRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "qualified-with-companion" ;
+    p:storedUnit p:unit-fish .
+
+p:series-SRFC-temp_i a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 35 and Methods lines 223–229." ;
+    skos:definition "Composite of standardized modeled and measured October–December Red Bluff Diversion Dam incubation temperatures." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-temp_i ;
+    p:forStock p:code-stock-SRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "qualified-with-companion" ;
+    p:storedUnit p:unit-z-score .
+
+p:series-SRFC-temp_o a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 35." ;
+    skos:definition "Outmigration proxy from Sacramento Basin May–June mean air temperature. Original temperature scale unverified." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-temp_o ;
+    p:forStock p:code-stock-SRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "scale-unresolved" .
+
+p:series-SRFC-temp_u a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 34." ;
+    skos:definition "Mean maximum water temperature at Freeport during September–October adult migration. Original temperature scale requires direct evidence." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:forIndicator p:code-indicator-temp_u ;
+    p:forStock p:code-stock-SRFC ;
+    p:sourceColumn p:field-value ;
+    p:status "scale-unresolved" .
+
+p:abundance-property-CVSC-hatchery_and_in_river_escapement_grand_tab a <https://w3id.org/smn/Abundance> ;
+    rdfs:label "Salmon abundance characteristic in this stock-specific indicator" ;
+    dct:references <https://github.com/salmon-data-mobilization/salmon-domain-ontology/blob/e1ed7049009ee6bbf9a23794fd744f1062cf78e7/ontology/examples/fraser-stock-recruit-year-age.ttl#L143> ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128> .
+
+p:abundance-property-CVSC-in_river_escapement_grand_tab a <https://w3id.org/smn/Abundance> ;
+    rdfs:label "Salmon abundance characteristic in this stock-specific indicator" ;
+    dct:references <https://github.com/salmon-data-mobilization/salmon-domain-ontology/blob/e1ed7049009ee6bbf9a23794fd744f1062cf78e7/ontology/examples/fraser-stock-recruit-year-age.ttl#L143> ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128> .
+
+p:abundance-property-KRFC-adult_spawning_escapement_pfmc_sheet_b4 a <https://w3id.org/smn/Abundance> ;
+    rdfs:label "Salmon abundance characteristic in this stock-specific indicator" ;
+    dct:references <https://github.com/salmon-data-mobilization/salmon-domain-ontology/blob/e1ed7049009ee6bbf9a23794fd744f1062cf78e7/ontology/examples/fraser-stock-recruit-year-age.ttl#L143> ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128> .
+
+p:abundance-property-KRFC-ocean_three a <https://w3id.org/smn/Abundance> ;
+    rdfs:label "Salmon abundance characteristic in this stock-specific indicator" ;
+    dct:references <https://github.com/salmon-data-mobilization/salmon-domain-ontology/blob/e1ed7049009ee6bbf9a23794fd744f1062cf78e7/ontology/examples/fraser-stock-recruit-year-age.ttl#L143> ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128> .
+
+p:abundance-property-SRFC-adult_spawning_escapement_pfmc_sheet_b1 a <https://w3id.org/smn/Abundance> ;
+    rdfs:label "Salmon abundance characteristic in this stock-specific indicator" ;
+    dct:references <https://github.com/salmon-data-mobilization/salmon-domain-ontology/blob/e1ed7049009ee6bbf9a23794fd744f1062cf78e7/ontology/examples/fraser-stock-recruit-year-age.ttl#L143> ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128> .
+
+p:abundance-property-SRFC-si a <https://w3id.org/smn/Abundance> ;
+    rdfs:label "Salmon abundance characteristic in this stock-specific indicator" ;
+    dct:references <https://github.com/salmon-data-mobilization/salmon-domain-ontology/blob/e1ed7049009ee6bbf9a23794fd744f1062cf78e7/ontology/examples/fraser-stock-recruit-year-age.ttl#L143> ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128> .
+
+p:constraint-threshold a iop:Constraint ;
+    rdfs:label "Mean daily water temperature above 19.4 degrees Celsius" ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128> ;
+    iop:constrains p:entity-butte-creek-days .
+
+p:property-exceedance-fraction a iop:Property ;
+    rdfs:label "Fraction of monitored days meeting a threshold" ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128> .
+
+p:series-CVSC-temp_u a iop:Variable ;
+    dct:bibliographicCitation "Table 1 p. 36, adult upriver migration temperature entry." ;
+    skos:definition "Fraction of June–September days when mean daily Butte Creek water temperature exceeded 19.4 degrees Celsius. The threshold has a temperature unit and the stored measurement is a fraction of days." ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    iop:hasConstraint p:constraint-threshold ;
+    iop:hasObjectOfInterest p:entity-butte-creek-days ;
+    iop:hasProperty p:property-exceedance-fraction ;
+    p:forIndicator p:code-indicator-temp_u ;
+    p:forStock p:code-stock-CVSC ;
+    p:sourceColumn p:field-value ;
+    p:status "qualified-with-companion" ;
+    p:storedUnit p:unit-fraction .
+
+p:stock-indicator-brood-year-cell rdfs:label "One stock, indicator and brood-year entry in the deposited long table, including NA." ;
+    p:keyField p:field-brood_year,
+        p:field-indicator,
+        p:field-stock .
+
+p:unit-fraction rdfs:label "fraction of qualifying days, on the 0–1 scale" .
+
+p:unit-thousand-fish rdfs:label "one thousand fish" .
+
+p:entity-butte-creek-days a iop:Entity ;
+    rdfs:label "June to September days at the Butte Creek CDEC station" ;
+    prov:wasDerivedFrom <https://doi.org/10.1139/cjfas-2026-0128> .
+
+p:field-brood_year dct:description "Brood-year index for the stock series. Predictor windows and the age-three recruitment-year convention differ by measure." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceHeader "brood_year" .
+
+p:code-indicator-adult_spawning_escapement_pfmc_sheet_b1 a skos:Concept ;
+    skos:definition "SRFC: Adult fall Chinook returning to Sacramento River natural spawning areas, excluding jacks and hatchery returns. PFMC table B1." ;
+    skos:inScheme p:codes-indicator ;
+    skos:notation "adult_spawning_escapement_pfmc_sheet_b1" ;
+    skos:prefLabel "N spawn" ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceAbbreviation "NS" ;
+    p:sourceColumn p:field-indicator .
+
+p:code-indicator-adult_spawning_escapement_pfmc_sheet_b4 a skos:Concept ;
+    skos:definition "KRFC: Adult fall Chinook returning to Klamath and Trinity River natural spawning areas, excluding jacks and hatchery returns. PFMC table B4." ;
+    skos:inScheme p:codes-indicator ;
+    skos:notation "adult_spawning_escapement_pfmc_sheet_b4" ;
+    skos:prefLabel "N spawn" ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceAbbreviation "NS" ;
+    p:sourceColumn p:field-indicator .
+
+p:code-indicator-flow_i a skos:Concept ;
+    skos:definition "SRFC: Mean across eight Sacramento-area gauges of standardized October–December low-flow statistics. CVSC: Tenth percentile of seven-day mean Butte Creek flows during September–December. Original discharge unit unverified. KRFC: Mean of standardized November–January low-flow statistics at Iron Gate, Scott, Shasta and Trinity–Lewiston gauges." ;
+    skos:inScheme p:codes-indicator ;
+    skos:notation "flow_i" ;
+    skos:prefLabel "Flow (i)" ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceAbbreviation "Fi" ;
+    p:sourceColumn p:field-indicator .
+
+p:code-indicator-flow_o a skos:Concept ;
+    skos:definition "SRFC: February–June mean flow at Colusa from USGS gauge 11389500. Original discharge unit unverified. CVSC: February–June mean flow at Colusa from USGS gauge 11389500. Original discharge unit unverified. KRFC: February–June mean flow at Klamath, USGS gauge 11530500. Original discharge unit unverified." ;
+    skos:inScheme p:codes-indicator ;
+    skos:notation "flow_o" ;
+    skos:prefLabel "Flow (o)" ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceAbbreviation "Fo" ;
+    p:sourceColumn p:field-indicator .
+
+p:code-indicator-flow_u a skos:Concept ;
+    skos:definition "SRFC: September–October low-flow statistic at Colusa for adult upriver migration. The stored series contains negative values and Table 1 does not document this resource's scaling. CVSC: Mean June–September discharge in Butte Creek from daily means derived from hourly flow. Original discharge unit unverified. KRFC: September–October tenth percentile of seven-day mean flows at Iron Gate. Original discharge unit unverified." ;
+    skos:inScheme p:codes-indicator ;
+    skos:notation "flow_u" ;
+    skos:prefLabel "Flow (u)" ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceAbbreviation "Fu" ;
+    p:sourceColumn p:field-indicator .
+
+p:code-indicator-hatchery_and_in_river_escapement_grand_tab a skos:Concept ;
+    skos:definition "CVSC: Estimated spring Chinook returning to natural areas and hatcheries. Excludes harvest and differs from natural-area-only escapement." ;
+    skos:inScheme p:codes-indicator ;
+    skos:notation "hatchery_and_in_river_escapement_grand_tab" ;
+    skos:prefLabel "Central Valley spring hatchery and in-river escapement" ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086242.v1>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceColumn p:field-indicator .
+
+p:code-indicator-in_river_escapement_grand_tab a skos:Concept ;
+    skos:definition "CVSC: Central Valley spring Chinook returning to natural spawning areas, excluding hatcheries." ;
+    skos:inScheme p:codes-indicator ;
+    skos:notation "in_river_escapement_grand_tab" ;
+    skos:prefLabel "N spawn" ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceAbbreviation "NS" ;
+    p:sourceColumn p:field-indicator .
+
+p:code-indicator-krill a skos:Concept ;
+    skos:definition "KRFC: Abundance-weighted average size of Euphausia pacifica, March–September. Original length unit unverified." ;
+    skos:inScheme p:codes-indicator ;
+    skos:notation "krill" ;
+    skos:prefLabel "Krill" ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceAbbreviation "K" ;
+    p:sourceColumn p:field-indicator .
+
+p:code-indicator-npgo a skos:Concept ;
+    skos:definition "SRFC: March–May mean North Pacific Gyre Oscillation index. Native index scale unverified. CVSC: March–May mean North Pacific Gyre Oscillation index. Native index scale unverified. KRFC: March–May mean North Pacific Gyre Oscillation index. Native index scale unverified." ;
+    skos:inScheme p:codes-indicator ;
+    skos:notation "npgo" ;
+    skos:prefLabel "NPGO" ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceAbbreviation "NPGO" ;
+    p:sourceColumn p:field-indicator .
+
+p:code-indicator-ocean_three a skos:Concept ;
+    skos:definition "KRFC: Postseason estimated preharvest ocean abundance of age-3 Klamath fall Chinook. The analysis multiplies the stored value by 1000 to obtain fish." ;
+    skos:inScheme p:codes-indicator ;
+    skos:notation "ocean_three" ;
+    skos:prefLabel "Postseason age-3 Klamath ocean abundance" ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086242.v1>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceColumn p:field-indicator .
+
+p:code-indicator-pred_buff a skos:Concept ;
+    skos:definition "SRFC: Marine predator-buffering composite using standardized murre diet observations and alternative prey series. CVSC: Marine predator-buffering composite using standardized murre diet observations and alternative prey series." ;
+    skos:inScheme p:codes-indicator ;
+    skos:notation "pred_buff" ;
+    skos:prefLabel "Pred b" ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceAbbreviation "P" ;
+    p:sourceColumn p:field-indicator .
+
+p:code-indicator-si a skos:Concept ;
+    skos:definition "SRFC: Sacramento Index for age 3 and older. Combines estimated ocean and river harvest and escapement as an index of potential returns." ;
+    skos:inScheme p:codes-indicator ;
+    skos:notation "si" ;
+    skos:prefLabel "Sacramento Index" ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086242.v1>,
+        <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceColumn p:field-indicator .
+
+p:code-indicator-temp_i a skos:Concept ;
+    skos:definition "SRFC: Composite of standardized modeled and measured October–December Red Bluff Diversion Dam incubation temperatures. CVSC: September–December mean water temperature in Butte Creek. Original temperature scale unverified. KRFC: Mean maximum November–January water temperature at Klamath. Original temperature scale unverified." ;
+    skos:inScheme p:codes-indicator ;
+    skos:notation "temp_i" ;
+    skos:prefLabel "Temp (i)" ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceAbbreviation "Ti" ;
+    p:sourceColumn p:field-indicator .
+
+p:code-indicator-temp_o a skos:Concept ;
+    skos:definition "SRFC: Outmigration proxy from Sacramento Basin May–June mean air temperature. Original temperature scale unverified. CVSC: Outmigration proxy from Sacramento Basin May–June mean air temperature. Original temperature scale unverified. KRFC: Outmigration proxy from mean May–June daily maximum air temperature at Medford, Oregon. Original temperature scale unverified." ;
+    skos:inScheme p:codes-indicator ;
+    skos:notation "temp_o" ;
+    skos:prefLabel "Temp (o)" ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceAbbreviation "To" ;
+    p:sourceColumn p:field-indicator .
+
+p:code-indicator-temp_u a skos:Concept ;
+    skos:definition "SRFC: Mean maximum water temperature at Freeport during September–October adult migration. Original temperature scale requires direct evidence. CVSC: Fraction of June–September days when mean daily Butte Creek water temperature exceeded 19.4 degrees Celsius. The threshold has a temperature unit and the stored measurement is a fraction of days. KRFC: September–October mean maximum water temperature at Seiad Valley. Original temperature scale unverified." ;
+    skos:inScheme p:codes-indicator ;
+    skos:notation "temp_u" ;
+    skos:prefLabel "Temp (u)" ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceAbbreviation "Tu" ;
+    p:sourceColumn p:field-indicator .
+
+p:codes-stock a skos:ConceptScheme .
+
+p:field-stock dct:description "Depositor code for the Chinook stock series. The paper defines the three study stocks." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceHeader "stock" .
+
+p:unit-fish rdfs:label "individual fish (including estimates expressed in fish)" .
+
+p:unit-z-score rdfs:label "standardized score in the study reference frame" .
+
+p:code-stock-CVSC a skos:Concept ;
+    skos:definition "Study-specific stock abbreviation from the paper. This profile assigns no cross-dataset stock identity." ;
+    skos:inScheme p:codes-stock ;
+    skos:notation "CVSC" ;
+    skos:prefLabel "Central Valley spring Chinook" ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceColumn p:field-stock .
+
+p:code-stock-KRFC a skos:Concept ;
+    skos:definition "Study-specific stock abbreviation from the paper. This profile assigns no cross-dataset stock identity." ;
+    skos:inScheme p:codes-stock ;
+    skos:notation "KRFC" ;
+    skos:prefLabel "Klamath River fall Chinook" ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceColumn p:field-stock .
+
+p:code-stock-SRFC a skos:Concept ;
+    skos:definition "Study-specific stock abbreviation from the paper. This profile assigns no cross-dataset stock identity." ;
+    skos:inScheme p:codes-stock ;
+    skos:notation "SRFC" ;
+    skos:prefLabel "Sacramento River fall Chinook" ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceColumn p:field-stock .
+
+p:codes-indicator a skos:ConceptScheme .
+
+p:field-indicator dct:description "Depositor code selecting the response or predictor. Its definition and scale can depend on the stock." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceHeader "indicator" .
+
+p:field-value dct:description "Original result token, interpreted using stock and indicator together. NA is retained literally. There is no field-wide measurement or unit." ;
+    prov:wasDerivedFrom <https://doi.org/10.6084/m9.figshare.32086272.v1> ;
+    p:sourceHeader "value" .

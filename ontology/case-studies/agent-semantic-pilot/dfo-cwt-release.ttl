@@ -1,0 +1,1650 @@
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ia: <https://w3id.org/iadopt/ont/> .
+@prefix p: <urn:salmon-pilot:dfo-cwt-release:> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+<urn:salmon-pilot:dfo-cwt-release:code:coordinator:03> a skos:Concept ;
+    skos:definition "The regional coordinator recorded for this release is Fisheries and Oceans Canada." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:coordinator> ;
+    skos:notation "03" ;
+    skos:prefLabel "CDFO coordinator" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 6" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:coordinator:09> a skos:Concept ;
+    skos:definition "The regional coordinator recorded for this release is British Columbia Fish and Wildlife." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:coordinator> ;
+    skos:notation "09" ;
+    skos:prefLabel "BCFW coordinator" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 6" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:counting_method:B> a skos:Concept,
+        sosa:Procedure ;
+    skos:definition "The reporting agency uses records to estimate the number of fish without a coded wire tag." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:counting_method> ;
+    skos:notation "B" ;
+    skos:prefLabel "Book estimate" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 36" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:counting_method:C> a skos:Concept,
+        sosa:Procedure ;
+    skos:definition "The reported number of fish without a coded wire tag comes from a physical count." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:counting_method> ;
+    skos:notation "C" ;
+    skos:prefLabel "Physical enumeration" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 36" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:counting_method:E> a skos:Concept,
+        sosa:Procedure ;
+    skos:definition "The reported non-CWT fish number comes from an electronic counter." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:counting_method> ;
+    skos:notation "E" ;
+    skos:prefLabel "Electronic-counter estimate" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 36" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:counting_method:F> a skos:Concept,
+        sosa:Procedure ;
+    skos:definition "The reporter converts feeding information to an estimate of the number of non-CWT fish." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:counting_method> ;
+    skos:notation "F" ;
+    skos:prefLabel "Feed-based conversion" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 36" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:counting_method:P> a skos:Concept,
+        sosa:Procedure ;
+    skos:definition "The release record identifies Petersen estimation as the basis for the non-CWT fish number." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:counting_method> ;
+    skos:notation "P" ;
+    skos:prefLabel "Petersen estimate" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 36" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:counting_method:V> a skos:Concept,
+        sosa:Procedure ;
+    skos:definition "The number of non-CWT fish is estimated by converting a volume measurement." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:counting_method> ;
+    skos:notation "V" ;
+    skos:prefLabel "Volume-based conversion" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 36" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:counting_method:W> a skos:Concept,
+        sosa:Procedure ;
+    skos:definition "The reporter estimates the number of non-CWT fish from weight." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:counting_method> ;
+    skos:notation "W" ;
+    skos:prefLabel "Weight-based estimate" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 36" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:cwt_1st_mark:0000> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and no other external mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:cwt_1st_mark> ;
+    skos:notation "0000" ;
+    skos:prefLabel "No adipose fin clip, no other external mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 28; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:cwt_1st_mark:5000> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and no other external mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:cwt_1st_mark> ;
+    skos:notation "5000" ;
+    skos:prefLabel "An adipose fin clip, no other external mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 28; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:cwt_1st_mark:5001> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and a left ventral fin mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:cwt_1st_mark> ;
+    skos:notation "5001" ;
+    skos:prefLabel "An adipose fin clip, a left ventral fin mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 28; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:cwt_1st_mark:5002> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and a right ventral fin mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:cwt_1st_mark> ;
+    skos:notation "5002" ;
+    skos:prefLabel "An adipose fin clip, a right ventral fin mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 28; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:cwt_1st_mark:5056> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and left ventral and right maxillary marks to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:cwt_1st_mark> ;
+    skos:notation "5056" ;
+    skos:prefLabel "An adipose fin clip, left ventral and right maxillary marks" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 28; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:cwt_1st_mark:5072> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and right ventral and left maxillary marks to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:cwt_1st_mark> ;
+    skos:notation "5072" ;
+    skos:prefLabel "An adipose fin clip, right ventral and left maxillary marks" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 28; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:cwt_1st_mark:5073> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and right ventral and right maxillary marks to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:cwt_1st_mark> ;
+    skos:notation "5073" ;
+    skos:prefLabel "An adipose fin clip, right ventral and right maxillary marks" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 28; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:cwt_1st_mark:5110> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and a left maxillary mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:cwt_1st_mark> ;
+    skos:notation "5110" ;
+    skos:prefLabel "An adipose fin clip, a left maxillary mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 28; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:cwt_1st_mark:5120> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and a right maxillary mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:cwt_1st_mark> ;
+    skos:notation "5120" ;
+    skos:prefLabel "An adipose fin clip, a right maxillary mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 28; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:cwt_1st_mark:5202> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and a fluorescent-filament visual implant to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:cwt_1st_mark> ;
+    skos:notation "5202" ;
+    skos:prefLabel "An adipose fin clip, a fluorescent-filament visual implant" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 28; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:cwt_2nd_mark:5000> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and no other external mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:cwt_2nd_mark> ;
+    skos:notation "5000" ;
+    skos:prefLabel "An adipose fin clip, no other external mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 30; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:cwt_2nd_mark:5001> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and a left ventral fin mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:cwt_2nd_mark> ;
+    skos:notation "5001" ;
+    skos:prefLabel "An adipose fin clip, a left ventral fin mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 30; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:0000> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and no other external mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "0000" ;
+    skos:prefLabel "No adipose fin clip, no other external mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:0001> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and a left ventral fin mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "0001" ;
+    skos:prefLabel "No adipose fin clip, a left ventral fin mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:0002> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and a right ventral fin mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "0002" ;
+    skos:prefLabel "No adipose fin clip, a right ventral fin mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:0009> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and unspecified or unknown other marks to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "0009" ;
+    skos:prefLabel "No adipose fin clip, unspecified or unknown other marks" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:0053> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and left ventral and left maxillary marks to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "0053" ;
+    skos:prefLabel "No adipose fin clip, left ventral and left maxillary marks" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:0072> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and right ventral and left maxillary marks to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "0072" ;
+    skos:prefLabel "No adipose fin clip, right ventral and left maxillary marks" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:0073> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and right ventral and right maxillary marks to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "0073" ;
+    skos:prefLabel "No adipose fin clip, right ventral and right maxillary marks" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:0090> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and a left pectoral fin mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "0090" ;
+    skos:prefLabel "No adipose fin clip, a left pectoral fin mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:0100> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and a right pectoral fin mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "0100" ;
+    skos:prefLabel "No adipose fin clip, a right pectoral fin mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:0110> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and a left maxillary mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "0110" ;
+    skos:prefLabel "No adipose fin clip, a left maxillary mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:0111> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and left and right maxillary marks to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "0111" ;
+    skos:prefLabel "No adipose fin clip, left and right maxillary marks" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:0120> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and a right maxillary mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "0120" ;
+    skos:prefLabel "No adipose fin clip, a right maxillary mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:0140> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and an anal fin mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "0140" ;
+    skos:prefLabel "No adipose fin clip, an anal fin mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:5000> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and no other external mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "5000" ;
+    skos:prefLabel "An adipose fin clip, no other external mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:5001> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and a left ventral fin mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "5001" ;
+    skos:prefLabel "An adipose fin clip, a left ventral fin mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:5002> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and a right ventral fin mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "5002" ;
+    skos:prefLabel "An adipose fin clip, a right ventral fin mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:5009> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and unspecified or unknown other marks to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "5009" ;
+    skos:prefLabel "An adipose fin clip, unspecified or unknown other marks" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:5056> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and left ventral and right maxillary marks to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "5056" ;
+    skos:prefLabel "An adipose fin clip, left ventral and right maxillary marks" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:5110> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and a left maxillary mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "5110" ;
+    skos:prefLabel "An adipose fin clip, a left maxillary mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:5120> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and a right maxillary mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "5120" ;
+    skos:prefLabel "An adipose fin clip, a right maxillary mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:5130> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and a dorsal fin mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "5130" ;
+    skos:prefLabel "An adipose fin clip, a dorsal fin mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_1st_mark:5202> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and a fluorescent-filament visual implant to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> ;
+    skos:notation "5202" ;
+    skos:prefLabel "An adipose fin clip, a fluorescent-filament visual implant" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 32; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_2nd_mark:0000> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and no other external mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_2nd_mark> ;
+    skos:notation "0000" ;
+    skos:prefLabel "No adipose fin clip, no other external mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 34; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_2nd_mark:0001> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and a left ventral fin mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_2nd_mark> ;
+    skos:notation "0001" ;
+    skos:prefLabel "No adipose fin clip, a left ventral fin mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 34; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_2nd_mark:0002> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and a right ventral fin mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_2nd_mark> ;
+    skos:notation "0002" ;
+    skos:prefLabel "No adipose fin clip, a right ventral fin mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 34; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_2nd_mark:0009> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and unspecified or unknown other marks to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_2nd_mark> ;
+    skos:notation "0009" ;
+    skos:prefLabel "No adipose fin clip, unspecified or unknown other marks" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 34; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_2nd_mark:0100> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and a right pectoral fin mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_2nd_mark> ;
+    skos:notation "0100" ;
+    skos:prefLabel "No adipose fin clip, a right pectoral fin mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 34; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_2nd_mark:0110> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and a left maxillary mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_2nd_mark> ;
+    skos:notation "0110" ;
+    skos:prefLabel "No adipose fin clip, a left maxillary mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 34; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_2nd_mark:0120> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and a right maxillary mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_2nd_mark> ;
+    skos:notation "0120" ;
+    skos:prefLabel "No adipose fin clip, a right maxillary mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 34; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_2nd_mark:0130> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and a dorsal fin mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_2nd_mark> ;
+    skos:notation "0130" ;
+    skos:prefLabel "No adipose fin clip, a dorsal fin mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 34; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_2nd_mark:0500> a skos:Concept ;
+    skos:definition "The source assigns no adipose fin clip and an otolith mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_2nd_mark> ;
+    skos:notation "0500" ;
+    skos:prefLabel "No adipose fin clip, an otolith mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 34; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_2nd_mark:5000> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and no other external mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_2nd_mark> ;
+    skos:notation "5000" ;
+    skos:prefLabel "An adipose fin clip, no other external mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 34; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_2nd_mark:5001> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and a left ventral fin mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_2nd_mark> ;
+    skos:notation "5001" ;
+    skos:prefLabel "An adipose fin clip, a left ventral fin mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 34; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_2nd_mark:5002> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and a right ventral fin mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_2nd_mark> ;
+    skos:notation "5002" ;
+    skos:prefLabel "An adipose fin clip, a right ventral fin mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 34; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_2nd_mark:5009> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and unspecified or unknown other marks to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_2nd_mark> ;
+    skos:notation "5009" ;
+    skos:prefLabel "An adipose fin clip, unspecified or unknown other marks" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 34; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_2nd_mark:5073> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and right ventral and right maxillary marks to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_2nd_mark> ;
+    skos:notation "5073" ;
+    skos:prefLabel "An adipose fin clip, right ventral and right maxillary marks" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 34; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_2nd_mark:5110> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and a left maxillary mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_2nd_mark> ;
+    skos:notation "5110" ;
+    skos:prefLabel "An adipose fin clip, a left maxillary mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 34; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_2nd_mark:5120> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and a right maxillary mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_2nd_mark> ;
+    skos:notation "5120" ;
+    skos:prefLabel "An adipose fin clip, a right maxillary mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 34; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:non_cwt_2nd_mark:5140> a skos:Concept ;
+    skos:definition "The source assigns an adipose fin clip and an anal fin mark to fish in this particular mark slot. The paired count specifies the number of fish in that slot." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_2nd_mark> ;
+    skos:notation "5140" ;
+    skos:prefLabel "An adipose fin clip, an anal fin mark" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 34; chapter 9 mark tables, printed pages 62–64" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:rearing_type:H> a skos:Concept ;
+    skos:definition "The predominant rearing category includes fish that spent some part of their lives in a hatchery or other artificially enhanced environment." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:rearing_type> ;
+    skos:notation "H" ;
+    skos:prefLabel "Hatchery rearing" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 22" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:rearing_type:M> a skos:Concept ;
+    skos:definition "The group includes both hatchery-reared and wild fish, as in some migrant or marine tagging programs." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:rearing_type> ;
+    skos:notation "M" ;
+    skos:prefLabel "Mixed rearing" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 22" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:rearing_type:U> a skos:Concept ;
+    skos:definition "The releasing agency could not supply the predominant rearing category." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:rearing_type> ;
+    skos:notation "U" ;
+    skos:prefLabel "Unknown rearing" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 22" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:rearing_type:W> a skos:Concept ;
+    skos:definition "The agency reports wild rearing as the predominant category for this release group." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:rearing_type> ;
+    skos:notation "W" ;
+    skos:prefLabel "Wild rearing" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 22" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:record_code:N> a skos:Concept ;
+    skos:definition "This record identifies a release group with no coded-wire-tagged fish. Fish may carry other marks or non-coded wire." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:record_code> ;
+    skos:notation "N" ;
+    skos:prefLabel "Unassociated release group" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 1" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:record_code:T> a skos:Concept ;
+    skos:definition "The releasing agency uses its tag code to report a coded-wire-tag release group. The group can still have a reported count of zero." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:record_code> ;
+    skos:notation "T" ;
+    skos:prefLabel "Tagged release group" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 1" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:related_group_type:D> a skos:Concept ;
+    skos:definition "The associated related-group identifier connects releases in a double-index tagging study. This describes a relationship between distinct groups." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:related_group_type> ;
+    skos:notation "D" ;
+    skos:prefLabel "Double-index relationship" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 11" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:related_group_type:O> a skos:Concept ;
+    skos:definition "The related-group identifier links releases under a relationship other than double-index tagging." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:related_group_type> ;
+    skos:notation "O" ;
+    skos:prefLabel "Other relationship" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 11" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:release_agency:AFSP> a skos:Concept ;
+    skos:definition "The release record attributes the tagging agency role to the Aboriginal Fishery Strategy Program in British Columbia." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:release_agency> ;
+    skos:notation "AFSP" ;
+    skos:prefLabel "Aboriginal Fishery Strategy Program in British Columbia" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 5; chapter 7 agency coding, printed pages 44–48" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:release_agency:BCFW> a skos:Concept ;
+    skos:definition "The release record attributes the tagging agency role to British Columbia Fish and Wildlife." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:release_agency> ;
+    skos:notation "BCFW" ;
+    skos:prefLabel "British Columbia Fish and Wildlife" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 5; chapter 7 agency coding, printed pages 44–48" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:release_agency:CDFO> a skos:Concept ;
+    skos:definition "The release record attributes the tagging agency role to Fisheries and Oceans Canada." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:release_agency> ;
+    skos:notation "CDFO" ;
+    skos:prefLabel "Fisheries and Oceans Canada" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 5; chapter 7 agency coding, printed pages 44–48" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:release_agency:CDFR> a skos:Concept ;
+    skos:definition "The release record attributes the tagging agency role to the research branch of Fisheries and Oceans Canada." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:release_agency> ;
+    skos:notation "CDFR" ;
+    skos:prefLabel "research branch of Fisheries and Oceans Canada" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 5; chapter 7 agency coding, printed pages 44–48" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:release_stage:A> a skos:Concept ;
+    skos:definition "The majority of the reported group were classified as adults at release." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:release_stage> ;
+    skos:notation "A" ;
+    skos:prefLabel "Adult" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 21" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:release_stage:E> a skos:Concept ;
+    skos:definition "The majority of the reported group were classified as fry at emergence at release." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:release_stage> ;
+    skos:notation "E" ;
+    skos:prefLabel "Emergent fry" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 21" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:release_stage:F> a skos:Concept ;
+    skos:definition "The majority of the reported group were classified as fry that had been fed at release." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:release_stage> ;
+    skos:notation "F" ;
+    skos:prefLabel "Fed fry" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 21" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:release_stage:G> a skos:Concept ;
+    skos:definition "The majority of the reported group were classified as fingerlings at release." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:release_stage> ;
+    skos:notation "G" ;
+    skos:prefLabel "Fingerling" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 21" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:release_stage:M> a skos:Concept ;
+    skos:definition "The source reports multiple stages in the release group. Format 4.2 requires an explanatory comment." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:release_stage> ;
+    skos:notation "M" ;
+    skos:prefLabel "Multiple stages" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 21" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:release_stage:P> a skos:Concept ;
+    skos:definition "The majority of the reported group were classified as pre-smolts at release." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:release_stage> ;
+    skos:notation "P" ;
+    skos:prefLabel "Pre-smolt" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 21" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:release_stage:S> a skos:Concept ;
+    skos:definition "The majority of the reported group were classified as smolts at release." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:release_stage> ;
+    skos:notation "S" ;
+    skos:prefLabel "Smolt" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 21" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:release_stage:V> a skos:Concept ;
+    skos:definition "The majority of the reported group were classified as advanced fingerlings at release." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:release_stage> ;
+    skos:notation "V" ;
+    skos:prefLabel "Advanced fingerling" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 21" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:release_stage:Y> a skos:Concept ;
+    skos:definition "The majority of the reported group were classified as yearlings at release." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:release_stage> ;
+    skos:notation "Y" ;
+    skos:prefLabel "Yearling" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 21" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:release_stage:Z> a skos:Concept ;
+    skos:definition "The majority of the reported group were classified as zygotes at the eyed-egg stage at release." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:release_stage> ;
+    skos:notation "Z" ;
+    skos:prefLabel "Eyed eggs" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 21" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:release_strategy:FR> a skos:Concept ;
+    skos:definition "The agency identifies forced release as the predominant liberation strategy for this group." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:release_strategy> ;
+    skos:notation "FR" ;
+    skos:prefLabel "Forced release" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 24" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:release_strategy:MX> a skos:Concept ;
+    skos:definition "The agency reports a combination of release strategies for this group." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:release_strategy> ;
+    skos:notation "MX" ;
+    skos:prefLabel "Combination of strategies" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 24" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:release_strategy:VO> a skos:Concept ;
+    skos:definition "The agency identifies volitional release as the predominant strategy for this group." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:release_strategy> ;
+    skos:notation "VO" ;
+    skos:prefLabel "Volitional release" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 24" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:reporting_agency:CDFO> a skos:Concept ;
+    skos:definition "Fisheries and Oceans Canada submitted this exchange dataset as reporting agency." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:reporting_agency> ;
+    skos:notation "CDFO" ;
+    skos:prefLabel "Fisheries and Oceans Canada" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 4; chapter 7 agency coding, printed pages 44–48" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:run:1> a skos:Concept ;
+    skos:definition "The releasing agency assigns the group to the spring run category." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:run> ;
+    skos:notation "1" ;
+    skos:prefLabel "Spring run" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 14" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:run:2> a skos:Concept ;
+    skos:definition "The releasing agency assigns the group to the summer run category." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:run> ;
+    skos:notation "2" ;
+    skos:prefLabel "Summer run" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 14" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:run:3> a skos:Concept ;
+    skos:definition "The releasing agency assigns the group to the fall run category, which includes type S Coho." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:run> ;
+    skos:notation "3" ;
+    skos:prefLabel "Fall run" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 14" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:run:4> a skos:Concept ;
+    skos:definition "The releasing agency assigns the group to the winter run category." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:run> ;
+    skos:notation "4" ;
+    skos:prefLabel "Winter run" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 14" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:run:5> a skos:Concept ;
+    skos:definition "The releasing agency assigns the group to the hybrid run category." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:run> ;
+    skos:notation "5" ;
+    skos:prefLabel "Hybrid" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 14" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:run:6> a skos:Concept ;
+    skos:definition "The releasing agency assigns the group to the landlocked run category." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:run> ;
+    skos:notation "6" ;
+    skos:prefLabel "Landlocked" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 14" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:run:7> a skos:Concept ;
+    skos:definition "The releasing agency assigns the group to the late-fall category, which includes type N Coho." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:run> ;
+    skos:notation "7" ;
+    skos:prefLabel "Late fall" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 14" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:run:8> a skos:Concept ;
+    skos:definition "The releasing agency assigns the group to the late-fall upriver bright Chinook category." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:run> ;
+    skos:notation "8" ;
+    skos:prefLabel "Upriver bright Chinook, late fall" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 14" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:run:9> a skos:Concept ;
+    skos:definition "The releasing agency assigns the group to the late-winter run category." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:run> ;
+    skos:notation "9" ;
+    skos:prefLabel "Late winter" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 14" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:species:1> a skos:Concept ;
+    skos:definition "The reporting agency classifies the release group in the Chinook species category. The code identifies a group classification in the exchange." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:species> ;
+    skos:notation "1" ;
+    skos:prefLabel "Chinook" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 13" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:species:2> a skos:Concept ;
+    skos:definition "The reporting agency classifies the release group in the Coho species category. The code identifies a group classification in the exchange." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:species> ;
+    skos:notation "2" ;
+    skos:prefLabel "Coho" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 13" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:species:3> a skos:Concept ;
+    skos:definition "The reporting agency classifies the release group in the Steelhead species category. The code identifies a group classification in the exchange." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:species> ;
+    skos:notation "3" ;
+    skos:prefLabel "Steelhead" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 13" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:species:4> a skos:Concept ;
+    skos:definition "The reporting agency classifies the release group in the Sockeye species category. The code identifies a group classification in the exchange." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:species> ;
+    skos:notation "4" ;
+    skos:prefLabel "Sockeye" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 13" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:species:5> a skos:Concept ;
+    skos:definition "The reporting agency classifies the release group in the Chum species category. The code identifies a group classification in the exchange." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:species> ;
+    skos:notation "5" ;
+    skos:prefLabel "Chum" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 13" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:species:6> a skos:Concept ;
+    skos:definition "The reporting agency classifies the release group in the Pink species category. The code identifies a group classification in the exchange." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:species> ;
+    skos:notation "6" ;
+    skos:prefLabel "Pink" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 13" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:species:7> a skos:Concept ;
+    skos:definition "The reporting agency classifies the release group in the Masu species category. The code identifies a group classification in the exchange." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:species> ;
+    skos:notation "7" ;
+    skos:prefLabel "Masu" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 13" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:species:8> a skos:Concept ;
+    skos:definition "The reporting agency classifies the release group in the Cutthroat species category. The code identifies a group classification in the exchange." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:species> ;
+    skos:notation "8" ;
+    skos:prefLabel "Cutthroat" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 13" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:species:9> a skos:Concept ;
+    skos:definition "The reporting agency classifies the release group in the Atlantic salmon species category. The code identifies a group classification in the exchange." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:species> ;
+    skos:notation "9" ;
+    skos:prefLabel "Atlantic salmon" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 13" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:study_integrity:D> a skos:Concept ;
+    skos:definition "The reporter indicates that fish were destroyed and assumes zero survival. The code records an assumption; it provides no follow-up survival observation." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:study_integrity> ;
+    skos:notation "D" ;
+    skos:prefLabel "Fish destroyed" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 27" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:study_integrity:N> a skos:Concept ;
+    skos:definition "The reporter expects conditions within the normal range for the release group or study. The flag records an expectation." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:study_integrity> ;
+    skos:notation "N" ;
+    skos:prefLabel "Normal range expected" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 27" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:study_integrity:W> a skos:Concept ;
+    skos:definition "The reporter flags serious problems affecting the release group or study. Format 4.2 requires accompanying comments." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:study_integrity> ;
+    skos:notation "W" ;
+    skos:prefLabel "Serious study warning" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 27" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:study_type:B> a skos:Concept ;
+    skos:definition "The source assigns this release group to both experimental and production purposes." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:study_type> ;
+    skos:notation "B" ;
+    skos:prefLabel "Experimental and production" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 23" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:study_type:E> a skos:Concept ;
+    skos:definition "The agency assigns this release group to the experimental study category." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:study_type> ;
+    skos:notation "E" ;
+    skos:prefLabel "Experimental" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 23" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:study_type:I> a skos:Concept ;
+    skos:definition "The agency assigns this release group to the study category for other index streams." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:study_type> ;
+    skos:notation "I" ;
+    skos:prefLabel "Other index streams" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 23" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:study_type:O> a skos:Concept ;
+    skos:definition "The agency uses the residual study category for the release." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:study_type> ;
+    skos:notation "O" ;
+    skos:prefLabel "Other study" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 23" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:study_type:P> a skos:Concept ;
+    skos:definition "The agency reports this release under its production category." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:study_type> ;
+    skos:notation "P" ;
+    skos:prefLabel "Production" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 23" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:tag_reused:Y> a skos:Concept ;
+    skos:definition "The record is an original or subsequent use of a reused tag code. A blank retains its original status and must not be converted to a negative flag." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:tag_reused> ;
+    skos:notation "Y" ;
+    skos:prefLabel "Reused tag code" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 40" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:tag_type:0> a skos:Concept ;
+    skos:definition "The release record assigns the wire to the PSC exchange category for standard 1 mm binary wire." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:tag_type> ;
+    skos:notation "0" ;
+    skos:prefLabel "Standard 1 mm binary wire" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 8" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:tag_type:1> a skos:Concept ;
+    skos:definition "The release record assigns the wire to the PSC exchange category for H-type half tags." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:tag_type> ;
+    skos:notation "1" ;
+    skos:prefLabel "H-type half tags" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 8" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:tag_type:10> a skos:Concept ;
+    skos:definition "The release record assigns the wire to the PSC exchange category for sequential six-word binary wire." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:tag_type> ;
+    skos:notation "10" ;
+    skos:prefLabel "Sequential six-word binary wire" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 8" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:tag_type:11> a skos:Concept ;
+    skos:definition "The release record assigns the wire to the PSC exchange category for binary wire 1.5 mm long." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:tag_type> ;
+    skos:notation "11" ;
+    skos:prefLabel "Binary wire 1.5 mm long" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 8" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:tag_type:12> a skos:Concept ;
+    skos:definition "The release record assigns the wire to the PSC exchange category for standard 1 mm alphanumeric wire, including decimal tags." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:tag_type> ;
+    skos:notation "12" ;
+    skos:prefLabel "Standard 1 mm alphanumeric wire, including decimal tags" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 8" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:tag_type:13> a skos:Concept ;
+    skos:definition "The release record assigns the wire to the PSC exchange category for 1.5 mm alphanumeric wire, including decimal tags." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:tag_type> ;
+    skos:notation "13" ;
+    skos:prefLabel "1.5 mm alphanumeric wire, including decimal tags" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 8" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:tag_type:14> a skos:Concept ;
+    skos:definition "The release record assigns the wire to the PSC exchange category for sequential alphanumeric wire, including decimal tags." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:tag_type> ;
+    skos:notation "14" ;
+    skos:prefLabel "Sequential alphanumeric wire, including decimal tags" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 8" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:tag_type:15> a skos:Concept ;
+    skos:definition "The release record assigns the wire to the PSC exchange category for 0.5 mm alphanumeric wire, including decimal tags." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:tag_type> ;
+    skos:notation "15" ;
+    skos:prefLabel "0.5 mm alphanumeric wire, including decimal tags" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 8" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:tag_type:16> a skos:Concept ;
+    skos:definition "The release record assigns the wire to the PSC exchange category for blank-wire pseudo-tags, which do not bear a group-specific CWT code." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:tag_type> ;
+    skos:notation "16" ;
+    skos:prefLabel "Blank-wire pseudo-tags, which do not bear a group-specific cwt code" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 8" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:tag_type:2> a skos:Concept ;
+    skos:definition "The release record assigns the wire to the PSC exchange category for B-type half tags." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:tag_type> ;
+    skos:notation "2" ;
+    skos:prefLabel "B-type half tags" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 8" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:tag_type:3> a skos:Concept ;
+    skos:definition "The release record assigns the wire to the PSC exchange category for half-length tags with six words." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:tag_type> ;
+    skos:notation "3" ;
+    skos:prefLabel "Half-length tags with six words" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 8" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:tag_type:4> a skos:Concept ;
+    skos:definition "The release record assigns the wire to the PSC exchange category for X-ray binary wire." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:tag_type> ;
+    skos:notation "4" ;
+    skos:prefLabel "X-ray binary wire" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 8" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:tag_type:5> a skos:Concept ;
+    skos:definition "The release record assigns the wire to the PSC exchange category for standard colour-coded tags." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:tag_type> ;
+    skos:notation "5" ;
+    skos:prefLabel "Standard colour-coded tags" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 8" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:tag_type:6> a skos:Concept ;
+    skos:definition "The release record assigns the wire to the PSC exchange category for solid-colour tags." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:tag_type> ;
+    skos:notation "6" ;
+    skos:prefLabel "Solid-colour tags" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 8" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:tag_type:7> a skos:Concept ;
+    skos:definition "The release record assigns the wire to the PSC exchange category for striped-colour tags." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:tag_type> ;
+    skos:notation "7" ;
+    skos:prefLabel "Striped-colour tags" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 8" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:tag_type:8> a skos:Concept ;
+    skos:definition "The release record assigns the wire to the PSC exchange category for rare-earth tags." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:tag_type> ;
+    skos:notation "8" ;
+    skos:prefLabel "Rare-earth tags" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 8" .
+
+<urn:salmon-pilot:dfo-cwt-release:code:tag_type:9> a skos:Concept ;
+    skos:definition "The release record assigns the wire to the PSC exchange category for tags from a repeating sequence." ;
+    skos:inScheme <urn:salmon-pilot:dfo-cwt-release:scheme:tag_type> ;
+    skos:notation "9" ;
+    skos:prefLabel "Tags from a repeating sequence" ;
+    prov:wasDerivedFrom <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:sourceLocator "PSC 4.2 chapter 2 field 8" .
+
+<urn:salmon-pilot:dfo-cwt-release:field:avg_length> a csvw:Column ;
+    dct:description "Reported average fork length in millimetres of a fish in the group at release. Format 4.2, field 26, specifies the anatomical landmark." ;
+    dct:isPartOf p:profile ;
+    csvw:name "avg_length" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=29> ;
+    p:describesVariable <urn:salmon-pilot:dfo-cwt-release:variable:avg_length> ;
+    p:mappingStatus "Dataset-scoped measurement with explicit I-ADOPT decomposition; independent review pending." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:avg_weight> a csvw:Column ;
+    dct:description "Reported average weight in grams of a fish in the group at release." ;
+    dct:isPartOf p:profile ;
+    csvw:name "avg_weight" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=28> ;
+    p:describesVariable <urn:salmon-pilot:dfo-cwt-release:variable:avg_weight> ;
+    p:mappingStatus "Dataset-scoped measurement with explicit I-ADOPT decomposition; independent review pending." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:brood_year> a csvw:Column ;
+    dct:description "Calendar year when most parents of fish in this release group spawned." ;
+    dct:isPartOf p:profile ;
+    csvw:name "brood_year" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=18> ;
+    p:mappingStatus "Source meaning documented; stored lexical value retained." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:comments> a csvw:Column ;
+    dct:description "Permits summary of pertinent information regarding release group" ;
+    dct:isPartOf p:profile ;
+    csvw:name "comments" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=44> ;
+    p:mappingStatus "Source meaning documented; stored lexical value retained." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:coordinator> a csvw:Column ;
+    dct:description "Reporting coordinator for this release record." ;
+    dct:isPartOf p:profile ;
+    csvw:name "coordinator" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=9> ;
+    p:mappingStatus "Source code meanings documented for all observed values in this extract; external identity unresolved." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:cwt_1st_mark_count> a csvw:Column ;
+    dct:description "Reported number of fish with a coded-wire tag for the paired 1st mark class in this release record. The reporter corrects the number for tag loss and mortality." ;
+    dct:isPartOf p:profile ;
+    csvw:name "cwt_1st_mark_count" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=32> ;
+    p:describesVariable <urn:salmon-pilot:dfo-cwt-release:variable:cwt_1st_mark_count> ;
+    p:mappingStatus "Dataset-scoped measurement with explicit I-ADOPT decomposition; independent review pending." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:cwt_2nd_mark_count> a csvw:Column ;
+    dct:description "Reported number of fish with a coded-wire tag for the paired 2nd mark class in this release record. The reporter corrects the number for tag loss and mortality." ;
+    dct:isPartOf p:profile ;
+    csvw:name "cwt_2nd_mark_count" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=34> ;
+    p:describesVariable <urn:salmon-pilot:dfo-cwt-release:variable:cwt_2nd_mark_count> ;
+    p:mappingStatus "Dataset-scoped measurement with explicit I-ADOPT decomposition; independent review pending." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:first_sequential_number> a csvw:Column ;
+    dct:description "Smallest value in sequential number series; Field used for sequential tags only" ;
+    dct:isPartOf p:profile ;
+    csvw:name "first_sequential_number" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=12> ;
+    p:mappingStatus "Source meaning documented; stored lexical value retained." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:format_version> a csvw:Column ;
+    dct:description "Format version used to report data" ;
+    dct:isPartOf p:profile ;
+    csvw:name "format_version" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=5> ;
+    p:mappingStatus "Source meaning documented; stored lexical value retained." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:hatchery_location_code> a csvw:Column ;
+    dct:description "Hierarchical location code to geographically identify actual site of hatchery" ;
+    dct:isPartOf p:profile ;
+    csvw:name "hatchery_location_code" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=22> ;
+    p:mappingStatus "Unresolved external lookup. A cross-file site assertion needs the historical PSC Location record with hatchery scope under chapter 2 field 19." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:last_sequential_number> a csvw:Column ;
+    dct:description "Largest value in sequential number series; Field used for sequential tags only" ;
+    dct:isPartOf p:profile ;
+    csvw:name "last_sequential_number" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=13> ;
+    p:mappingStatus "Source meaning documented; stored lexical value retained." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:non_cwt_1st_mark_count> a csvw:Column ;
+    dct:description "Reported number of fish without a coded-wire tag for the paired 1st mark class in this release record." ;
+    dct:isPartOf p:profile ;
+    csvw:name "non_cwt_1st_mark_count" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=36> ;
+    p:describesVariable <urn:salmon-pilot:dfo-cwt-release:variable:non_cwt_1st_mark_count> ;
+    p:mappingStatus "Dataset-scoped measurement with explicit I-ADOPT decomposition; independent review pending." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:non_cwt_2nd_mark_count> a csvw:Column ;
+    dct:description "Reported number of fish without a coded-wire tag for the paired 2nd mark class in this release record." ;
+    dct:isPartOf p:profile ;
+    csvw:name "non_cwt_2nd_mark_count" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=38> ;
+    p:describesVariable <urn:salmon-pilot:dfo-cwt-release:variable:non_cwt_2nd_mark_count> ;
+    p:mappingStatus "Dataset-scoped measurement with explicit I-ADOPT decomposition; independent review pending." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:rearing_type> a csvw:Column ;
+    dct:description "Code indicating most prevalent rearing method for this release group" ;
+    dct:isPartOf p:profile ;
+    csvw:name "rearing_type" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=25> ;
+    p:mappingStatus "Source code meanings documented for all allowed values in the cited PSC 4.2 field table; external identity unresolved." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:related_group_id> a csvw:Column ;
+    dct:description "Specifies linkage among double index tag groups or other related groups" ;
+    dct:isPartOf p:profile ;
+    csvw:name "related_group_id" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=15> ;
+    p:mappingStatus "Source meaning documented; stored lexical value retained." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:related_group_type> a csvw:Column ;
+    dct:description "Code indicating whether this release group is double index tagging or otherwise" ;
+    dct:isPartOf p:profile ;
+    csvw:name "related_group_type" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=14> ;
+    p:mappingStatus "Source code meanings documented for all allowed values in the cited PSC 4.2 field table; external identity unresolved." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:release_agency> a csvw:Column ;
+    dct:description "Abbreviations for tagging agencies" ;
+    dct:isPartOf p:profile ;
+    csvw:name "release_agency" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=8> ;
+    p:mappingStatus "Source code meanings documented for all observed values in this extract; external identity unresolved." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:release_stage> a csvw:Column ;
+    dct:description "Code indicating stage of majority of release group at point of release" ;
+    dct:isPartOf p:profile ;
+    csvw:name "release_stage" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=24> ;
+    p:mappingStatus "Source code meanings documented for all allowed values in the cited PSC 4.2 field table; external identity unresolved." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:release_strategy> a csvw:Column ;
+    dct:description "Code indicating strategy used to liberate majority of release group" ;
+    dct:isPartOf p:profile ;
+    csvw:name "release_strategy" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=27> ;
+    p:mappingStatus "Source code meanings documented for all allowed values in the cited PSC 4.2 field table; external identity unresolved." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:reporting_agency> a csvw:Column ;
+    dct:description "Abbreviation for reporting agency of this dataset for this data exchange" ;
+    dct:isPartOf p:profile ;
+    csvw:name "reporting_agency" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=7> ;
+    p:mappingStatus "Source code meanings documented for all observed values in this extract; external identity unresolved." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:run> a csvw:Column ;
+    dct:description "Code to indicate run of this release group" ;
+    dct:isPartOf p:profile ;
+    csvw:name "run" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=17> ;
+    p:mappingStatus "Source code meanings documented for all allowed values in the cited PSC 4.2 field table; external identity unresolved." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:species> a csvw:Column ;
+    dct:description "Species category for this release group, using PSC exchange format 4.2, field 13." ;
+    dct:isPartOf p:profile ;
+    csvw:name "species" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=16> ;
+    p:mappingStatus "Source code meanings documented for all allowed values in the cited PSC 4.2 field table; external identity unresolved." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:stock_location_code> a csvw:Column ;
+    dct:description "Hierarchical coding scheme to identify the stock’s location or stream" ;
+    dct:isPartOf p:profile ;
+    csvw:name "stock_location_code" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=23> ;
+    p:mappingStatus "Unresolved external lookup. Chapter 2 field 20 refers to the PSC Location file for stock locations. A stock-location code alone supplies neither global stock identity nor an inferred coordinate." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:study_type> a csvw:Column ;
+    dct:description "Code indicating type of study reflected by release group" ;
+    dct:isPartOf p:profile ;
+    csvw:name "study_type" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=26> ;
+    p:mappingStatus "Source code meanings documented for all allowed values in the cited PSC 4.2 field table; external identity unresolved." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:submission_date> a csvw:Column ;
+    dct:description "Date of submission for this set of records. Date should be close to actual date when this row is sent to the RMPC" ;
+    dct:isPartOf p:profile ;
+    csvw:name "submission_date" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=6> ;
+    p:mappingStatus "Source meaning documented; stored lexical value retained." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:tag_code_or_release_id> a csvw:Column ;
+    dct:description "Tag code on a tagged release record, or the release ID assigned to an unassociated group. The literal identifies a row within this extract." ;
+    dct:isPartOf p:profile ;
+    csvw:name "tag_code_or_release_id" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=10> ;
+    p:mappingStatus "Source meaning documented; stored lexical value retained." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:tag_loss_rate> a csvw:Column ;
+    dct:description "Proportion of fish which shed the CWT from the tag loss sample (expressed as a decimal)" ;
+    dct:isPartOf p:profile ;
+    csvw:name "tag_loss_rate" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=40> ;
+    p:describesVariable <urn:salmon-pilot:dfo-cwt-release:variable:tag_loss_rate> ;
+    p:mappingStatus "Dataset-scoped measurement with explicit I-ADOPT decomposition; independent review pending." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:tag_reused> a csvw:Column ;
+    dct:description "Flag to indicate whether or not this record’s tag code has been re-used" ;
+    dct:isPartOf p:profile ;
+    csvw:name "tag_reused" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=43> ;
+    p:mappingStatus "Source code meanings documented for all allowed values in the cited PSC 4.2 field table; external identity unresolved." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:tag_type> a csvw:Column ;
+    dct:description "Wire type reported for this release group. The format includes pseudo-tag records." ;
+    dct:isPartOf p:profile ;
+    csvw:name "tag_type" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=11> ;
+    p:mappingStatus "Source code meanings documented for all allowed values in the cited PSC 4.2 field table; external identity unresolved." .
+
+<urn:salmon-pilot:dfo-cwt-release:gap:average-computation> a p:OpenQuestion ;
+    dct:description "The specific averaging algorithm and weights are unspecified." .
+
+<urn:salmon-pilot:dfo-cwt-release:gap:corrected-count> a p:OpenQuestion ;
+    dct:description "No accepted shared variable represents these exact adjusted tagged counts and mark slots in this pilot." .
+
+<urn:salmon-pilot:dfo-cwt-release:gap:non-cwt-counting-method> a p:OpenQuestion ;
+    dct:description "Local method identifiers represent exchange definitions. Shared procedure alignment has not been reviewed." .
+
+<urn:salmon-pilot:dfo-cwt-release:gap:record-identities> a p:OpenQuestion ;
+    dct:description "No release-to-stock, agency, global taxon or recovery identity is asserted." .
+
+p:release-group a ia:Entity ;
+    rdfs:seeAlso <https://w3id.org/smn/SalmonGroup> ;
+    skos:prefLabel "Group covered by one reported release record" .
+
+<urn:salmon-pilot:dfo-cwt-release:field:cwt_1st_mark> a csvw:Column ;
+    dct:description "Source mark pattern for the 1st mark class of fish with a coded-wire tag in the release group." ;
+    dct:isPartOf p:profile ;
+    csvw:name "cwt_1st_mark" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=31> ;
+    p:mappingStatus "Source code meanings documented for all observed values in this extract; external identity unresolved." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:cwt_2nd_mark> a csvw:Column ;
+    dct:description "Source mark pattern for the 2nd mark class of fish with a coded-wire tag in the release group." ;
+    dct:isPartOf p:profile ;
+    csvw:name "cwt_2nd_mark" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=33> ;
+    p:mappingStatus "Source code meanings documented for all observed values in this extract; external identity unresolved." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:non_cwt_1st_mark> a csvw:Column ;
+    dct:description "Source mark pattern for the 1st mark class of fish without a coded-wire tag in the release group." ;
+    dct:isPartOf p:profile ;
+    csvw:name "non_cwt_1st_mark" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=35> ;
+    p:mappingStatus "Source code meanings documented for all observed values in this extract; external identity unresolved." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:non_cwt_2nd_mark> a csvw:Column ;
+    dct:description "Source mark pattern for the 2nd mark class of fish without a coded-wire tag in the release group." ;
+    dct:isPartOf p:profile ;
+    csvw:name "non_cwt_2nd_mark" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=37> ;
+    p:mappingStatus "Source code meanings documented for all observed values in this extract; external identity unresolved." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:tag_loss_days> a csvw:Column ;
+    dct:description "Number of days fish held to measure tag loss; Fish tagged and released the same day are assigned ’0’" ;
+    dct:isPartOf p:profile ;
+    csvw:name "tag_loss_days" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=41> ;
+    p:describesVariable <urn:salmon-pilot:dfo-cwt-release:variable:tag_loss_days> ;
+    p:mappingStatus "Dataset-scoped measurement with explicit I-ADOPT decomposition; independent review pending." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:tag_loss_sample_size> a csvw:Column ;
+    dct:description "Number of fish sampled to calculate tag loss rate" ;
+    dct:isPartOf p:profile ;
+    csvw:name "tag_loss_sample_size" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=42> ;
+    p:describesVariable <urn:salmon-pilot:dfo-cwt-release:variable:tag_loss_sample_size> ;
+    p:mappingStatus "Dataset-scoped measurement with explicit I-ADOPT decomposition; independent review pending." .
+
+p:fish-body-mass a ia:Property ;
+    dct:isPartOf p:profile ;
+    rdfs:seeAlso <https://w3id.org/smn/FishWeight> ;
+    skos:prefLabel "Body mass of a fish" .
+
+p:fork-length a ia:Property ;
+    dct:isPartOf p:profile ;
+    rdfs:seeAlso <https://w3id.org/smn/forkLength> ;
+    skos:prefLabel "Fish fork length" .
+
+p:holding-duration a ia:Property ;
+    dct:isPartOf p:profile ;
+    skos:prefLabel "Duration the sampled fish were held to measure tag loss" .
+
+p:number-in-sample a ia:Property ;
+    dct:isPartOf p:profile ;
+    skos:prefLabel "Number of fish sampled to determine tag loss" .
+
+p:proportion-shedding-tag a ia:Property ;
+    dct:isPartOf p:profile ;
+    skos:prefLabel "Fraction of sampled fish that shed the coded wire tag" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:reporting_agency> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all observed values in this extract" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:tag_reused> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all allowed values in the cited PSC 4.2 field table" .
+
+<urn:salmon-pilot:dfo-cwt-release:variable:avg_length> a ia:Variable ;
+    dct:isPartOf p:profile ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    skos:prefLabel "Reported average fork length in millimetres of a fish in the group at release. Format 4.2, field 26, specifies the anatomical landmark." ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=29> ;
+    ia:hasConstraint p:at-release ;
+    ia:hasObjectOfInterest p:fish-in-release-group ;
+    ia:hasProperty p:fork-length ;
+    ia:hasStatisticalModifier p:reported-average ;
+    p:unit unit:MilliM .
+
+<urn:salmon-pilot:dfo-cwt-release:variable:avg_weight> a ia:Variable ;
+    dct:isPartOf p:profile ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    skos:prefLabel "Reported average weight in grams of a fish in the group at release." ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=28> ;
+    ia:hasConstraint p:at-release ;
+    ia:hasObjectOfInterest p:fish-in-release-group ;
+    ia:hasProperty p:fish-body-mass ;
+    ia:hasStatisticalModifier p:reported-average ;
+    p:unit unit:GM .
+
+<urn:salmon-pilot:dfo-cwt-release:variable:cwt_1st_mark_count> a ia:Variable ;
+    dct:isPartOf p:profile ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    skos:prefLabel "Reported number of fish with a coded-wire tag for the paired 1st mark class in this release record. The reporter corrects the number for tag loss and mortality." ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=32> ;
+    ia:hasConstraint p:1st-mark-slot,
+        p:corrected-for-tag-loss-and-mortality ;
+    ia:hasObjectOfInterest p:coded-wire-tagged-fish ;
+    ia:hasProperty p:number-of-fish ;
+    p:contextField <urn:salmon-pilot:dfo-cwt-release:field:cwt_1st_mark>,
+        <urn:salmon-pilot:dfo-cwt-release:field:first_release_date>,
+        <urn:salmon-pilot:dfo-cwt-release:field:last_release_date>,
+        <urn:salmon-pilot:dfo-cwt-release:field:record_code>,
+        <urn:salmon-pilot:dfo-cwt-release:field:release_location_code>,
+        <urn:salmon-pilot:dfo-cwt-release:field:study_integrity> ;
+    p:unit unit:COUNT .
+
+<urn:salmon-pilot:dfo-cwt-release:variable:cwt_2nd_mark_count> a ia:Variable ;
+    dct:isPartOf p:profile ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    skos:prefLabel "Reported number of fish with a coded-wire tag for the paired 2nd mark class in this release record. The reporter corrects the number for tag loss and mortality." ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=34> ;
+    ia:hasConstraint p:2nd-mark-slot,
+        p:corrected-for-tag-loss-and-mortality ;
+    ia:hasObjectOfInterest p:coded-wire-tagged-fish ;
+    ia:hasProperty p:number-of-fish ;
+    p:contextField <urn:salmon-pilot:dfo-cwt-release:field:cwt_2nd_mark>,
+        <urn:salmon-pilot:dfo-cwt-release:field:first_release_date>,
+        <urn:salmon-pilot:dfo-cwt-release:field:last_release_date>,
+        <urn:salmon-pilot:dfo-cwt-release:field:record_code>,
+        <urn:salmon-pilot:dfo-cwt-release:field:release_location_code>,
+        <urn:salmon-pilot:dfo-cwt-release:field:study_integrity> ;
+    p:unit unit:COUNT .
+
+<urn:salmon-pilot:dfo-cwt-release:variable:non_cwt_1st_mark_count> a ia:Variable ;
+    dct:isPartOf p:profile ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    skos:prefLabel "Reported number of fish without a coded-wire tag for the paired 1st mark class in this release record." ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=36> ;
+    ia:hasConstraint p:1st-mark-slot ;
+    ia:hasObjectOfInterest p:fish-without-coded-wire-tags ;
+    ia:hasProperty p:number-of-fish ;
+    p:contextField <urn:salmon-pilot:dfo-cwt-release:field:counting_method>,
+        <urn:salmon-pilot:dfo-cwt-release:field:first_release_date>,
+        <urn:salmon-pilot:dfo-cwt-release:field:last_release_date>,
+        <urn:salmon-pilot:dfo-cwt-release:field:non_cwt_1st_mark>,
+        <urn:salmon-pilot:dfo-cwt-release:field:record_code>,
+        <urn:salmon-pilot:dfo-cwt-release:field:release_location_code>,
+        <urn:salmon-pilot:dfo-cwt-release:field:study_integrity> ;
+    p:unit unit:COUNT .
+
+<urn:salmon-pilot:dfo-cwt-release:variable:non_cwt_2nd_mark_count> a ia:Variable ;
+    dct:isPartOf p:profile ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    skos:prefLabel "Reported number of fish without a coded-wire tag for the paired 2nd mark class in this release record." ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=38> ;
+    ia:hasConstraint p:2nd-mark-slot ;
+    ia:hasObjectOfInterest p:fish-without-coded-wire-tags ;
+    ia:hasProperty p:number-of-fish ;
+    p:contextField <urn:salmon-pilot:dfo-cwt-release:field:counting_method>,
+        <urn:salmon-pilot:dfo-cwt-release:field:first_release_date>,
+        <urn:salmon-pilot:dfo-cwt-release:field:last_release_date>,
+        <urn:salmon-pilot:dfo-cwt-release:field:non_cwt_2nd_mark>,
+        <urn:salmon-pilot:dfo-cwt-release:field:record_code>,
+        <urn:salmon-pilot:dfo-cwt-release:field:release_location_code>,
+        <urn:salmon-pilot:dfo-cwt-release:field:study_integrity> ;
+    p:unit unit:COUNT .
+
+<urn:salmon-pilot:dfo-cwt-release:variable:tag_loss_days> a ia:Variable ;
+    dct:isPartOf p:profile ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    skos:prefLabel "Number of days fish held to measure tag loss; Fish tagged and released the same day are assigned ’0’" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=41> ;
+    ia:hasConstraint p:tag-loss-assessment ;
+    ia:hasObjectOfInterest p:tag-loss-sample ;
+    ia:hasProperty p:holding-duration ;
+    p:unit unit:DAY .
+
+<urn:salmon-pilot:dfo-cwt-release:variable:tag_loss_rate> a ia:Variable ;
+    dct:isPartOf p:profile ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    skos:prefLabel "Proportion of fish which shed the CWT from the tag loss sample (expressed as a decimal)" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=40> ;
+    ia:hasConstraint p:tag-loss-assessment ;
+    ia:hasObjectOfInterest p:tag-loss-sample ;
+    ia:hasProperty p:proportion-shedding-tag ;
+    p:contextField <urn:salmon-pilot:dfo-cwt-release:field:tag_loss_days>,
+        <urn:salmon-pilot:dfo-cwt-release:field:tag_loss_sample_size> ;
+    p:unit unit:UNITLESS .
+
+<urn:salmon-pilot:dfo-cwt-release:variable:tag_loss_sample_size> a ia:Variable ;
+    dct:isPartOf p:profile ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    skos:prefLabel "Number of fish sampled to calculate tag loss rate" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=42> ;
+    ia:hasConstraint p:tag-loss-assessment ;
+    ia:hasObjectOfInterest p:tag-loss-sample ;
+    ia:hasProperty p:number-in-sample ;
+    p:unit unit:COUNT .
+
+p:1st-mark-slot a ia:Constraint ;
+    dct:isPartOf p:profile ;
+    skos:prefLabel "First mark-code slot provided for this tag class in a release record" ;
+    ia:constrains p:coded-wire-tagged-fish,
+        p:fish-without-coded-wire-tags .
+
+p:2nd-mark-slot a ia:Constraint ;
+    dct:isPartOf p:profile ;
+    skos:prefLabel "Second mark-code slot provided for this tag class in a release record" ;
+    ia:constrains p:coded-wire-tagged-fish,
+        p:fish-without-coded-wire-tags .
+
+p:at-release a ia:Constraint ;
+    dct:isPartOf p:profile ;
+    skos:prefLabel "At release of the group" ;
+    ia:constrains p:fish-in-release-group .
+
+p:corrected-for-tag-loss-and-mortality a ia:Constraint ;
+    dct:isPartOf p:profile ;
+    skos:prefLabel "Number reported after adjustment for tag loss and mortality" ;
+    ia:constrains p:number-of-fish .
+
+<urn:salmon-pilot:dfo-cwt-release:field:counting_method> a csvw:Column ;
+    dct:description "Technique used to determine numbers of fish without a CWT in the reported release group." ;
+    dct:isPartOf p:profile ;
+    csvw:name "counting_method" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=39> ;
+    p:mappingStatus "Source code meanings documented for all allowed values in the cited PSC 4.2 field table; external identity unresolved." .
+
+p:reported-average a ia:StatisticalModifier ;
+    dct:isPartOf p:profile ;
+    rdfs:seeAlso <https://w3id.org/smn/MeanStatisticalModifier> ;
+    skos:prefLabel "Average reported by the source; weighting and computation are unspecified" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:coordinator> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all observed values in this extract" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:cwt_2nd_mark> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all observed values in this extract" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:record_code> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all allowed values in the cited PSC 4.2 field table" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:related_group_type> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all allowed values in the cited PSC 4.2 field table" .
+
+p:fish-in-release-group a ia:Entity ;
+    dct:isPartOf p:profile ;
+    skos:prefLabel "Fish in the reported release group at release" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:release_strategy> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all allowed values in the cited PSC 4.2 field table" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:study_integrity> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all allowed values in the cited PSC 4.2 field table" .
+
+p:tag-loss-assessment a ia:Constraint ;
+    dct:isPartOf p:profile ;
+    skos:prefLabel "Within the reported tag-loss assessment" ;
+    ia:constrains p:tag-loss-sample .
+
+p:coded-wire-tagged-fish a ia:Entity ;
+    dct:isPartOf p:profile ;
+    skos:prefLabel "Fish in the reported release group that bear coded wire tags" .
+
+<urn:salmon-pilot:dfo-cwt-release:field:first_release_date> a csvw:Column ;
+    dct:description "Start of the reported release period; native date precision can be year, month, or day." ;
+    dct:isPartOf p:profile ;
+    csvw:name "first_release_date" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=19> ;
+    p:mappingStatus "Source meaning documented; stored lexical value retained." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:last_release_date> a csvw:Column ;
+    dct:description "End of the reported release period; native date precision can be year, month, or day." ;
+    dct:isPartOf p:profile ;
+    csvw:name "last_release_date" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=20> ;
+    p:mappingStatus "Source meaning documented; stored lexical value retained." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:record_code> a csvw:Column ;
+    dct:description "Code to indicate the CWT data file classification (class) of this individual record" ;
+    dct:isPartOf p:profile ;
+    csvw:name "record_code" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=4> ;
+    p:mappingStatus "Source code meanings documented for all allowed values in the cited PSC 4.2 field table; external identity unresolved." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:release_location_code> a csvw:Column ;
+    dct:description "Hierarchical location code to geographically identify actual release location" ;
+    dct:isPartOf p:profile ;
+    csvw:name "release_location_code" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=21> ;
+    p:mappingStatus "Unresolved external lookup. Compare the exact literal with the PSC Location file. Chapter 2 field 18 assigns release-site scope; the location registry was outside this intake." .
+
+<urn:salmon-pilot:dfo-cwt-release:field:study_integrity> a csvw:Column ;
+    dct:description "Release/study integrity flag. The flag can communicate an assumption about survival; realized survival requires other evidence." ;
+    dct:isPartOf p:profile ;
+    csvw:name "study_integrity" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a/attachments/Data_Dictionary_CWT_RL042.csv#row=30> ;
+    p:mappingStatus "Source code meanings documented for all allowed values in the cited PSC 4.2 field table; external identity unresolved." .
+
+p:fish-without-coded-wire-tags a ia:Entity ;
+    dct:isPartOf p:profile ;
+    skos:prefLabel "Fish without coded wire tags in the reported release group" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:rearing_type> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all allowed values in the cited PSC 4.2 field table" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:release_agency> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all observed values in this extract" .
+
+p:tag-loss-sample a ia:Entity ;
+    dct:isPartOf p:profile ;
+    skos:prefLabel "Fish sampled to assess loss of a coded wire tag" .
+
+p:number-of-fish a ia:Property,
+        <https://w3id.org/smn/Abundance> ;
+    dct:isPartOf p:profile ;
+    dct:source <https://github.com/salmon-data-mobilization/salmon-domain-ontology/blob/e1ed7049009ee6bbf9a23794fd744f1062cf78e7/ontology/modules/02-observation-measurement.ttl#L31-L37> ;
+    rdfs:comment "Release groups have a reported place and release interval. The four mark-specific variables describe quantities of fish in those groups. Class membership supports discovery; the local entity, correction and mark slot remain necessary before a comparison." ;
+    skos:prefLabel "Reported number of fish in the defined release group and mark category" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:study_type> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all allowed values in the cited PSC 4.2 field table" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:counting_method> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all allowed values in the cited PSC 4.2 field table" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:run> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all allowed values in the cited PSC 4.2 field table" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:species> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all allowed values in the cited PSC 4.2 field table" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:cwt_1st_mark> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all observed values in this extract" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:release_stage> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all allowed values in the cited PSC 4.2 field table" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_2nd_mark> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all observed values in this extract" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:tag_type> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all allowed values in the cited PSC 4.2 field table" .
+
+<urn:salmon-pilot:dfo-cwt-release:scheme:non_cwt_1st_mark> a skos:ConceptScheme ;
+    dct:source <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> ;
+    p:coverage "all observed values in this extract" .
+
+p:profile a prov:Entity ;
+    dct:creator "Codex, Salmon datagraph pilot" ;
+    dct:description "Project-authored interpretation by Codex; no publisher or independent scientific endorsement." ;
+    dct:references <https://open.canada.ca/data/en/dataset/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a> ;
+    prov:wasDerivedFrom <https://open.canada.ca/data/en/dataset/09f0e153-4573-4e5d-9ba3-fd0238b4bb7a>,
+        <https://www.rmpc.org/wp-content/uploads/2023/11/Specification-V4.2-2023-12.pdf> .

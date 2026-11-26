@@ -1,0 +1,771 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix iop: <https://w3id.org/iadopt/ont/> .
+@prefix p: <urn:salmon-pilot:pws-hatchery-origin:v1:> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+p:visit a rdfs:Class ;
+    rdfs:label "One source species and one stream on one survey date" ;
+    p:scope "Prince William Sound spawning-stream reach visit, 2013–2015" .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/AliveCount> a skos:Concept,
+        iop:Variable ;
+    dct:bibliographicCitation "KNB EML, otherEntity 94e7f3d5-ef63-4a37-a389-49e83a665900, attributeList/attribute[AliveCount]/attributeDefinition" ;
+    skos:definition "Number of alive Chum Salmon estimated in and around the stream reach during each day's survey." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    iop:hasObjectOfInterest p:chum-live-fish ;
+    iop:hasProperty p:chum-property-AliveCount ;
+    p:inTable p:chum_stream_proportions ;
+    p:sourceHeader "AliveCount" ;
+    p:storedUnit unit:NUM .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/CommonName> dct:bibliographicCitation "KNB EML, otherEntity 94e7f3d5-ef63-4a37-a389-49e83a665900, attributeList/attribute[CommonName]/attributeDefinition" ;
+    skos:definition "Common name of study species." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    p:inTable p:chum_stream_proportions ;
+    p:permittedCode p:code-CommonName-Chum-Salmon ;
+    p:sourceHeader "CommonName" .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/DeadCount> a skos:Concept,
+        iop:Variable ;
+    dct:bibliographicCitation "KNB EML, otherEntity 94e7f3d5-ef63-4a37-a389-49e83a665900, attributeList/attribute[DeadCount]/attributeDefinition" ;
+    skos:definition "Number of dead Chum Salmon estimated in and around the stream reach during each day's survey." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    iop:hasObjectOfInterest p:chum-dead-fish ;
+    iop:hasProperty p:chum-property-DeadCount ;
+    p:inTable p:chum_stream_proportions ;
+    p:sourceHeader "DeadCount" ;
+    p:storedUnit unit:NUM .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/NumberSpecimens> a skos:Concept,
+        iop:Variable ;
+    dct:bibliographicCitation "KNB EML, otherEntity 94e7f3d5-ef63-4a37-a389-49e83a665900, attributeList/attribute[NumberSpecimens]/attributeDefinition" ;
+    skos:definition "Number of individual Chum Salmon examined for sex, length, and otolith removal." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    iop:hasObjectOfInterest p:chum-examined-specimens ;
+    iop:hasProperty p:chum-property-NumberSpecimens ;
+    p:inTable p:chum_stream_proportions ;
+    p:sourceHeader "NumberSpecimens" ;
+    p:storedUnit unit:NUM .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/PercentStrays> a skos:Concept,
+        iop:Variable ;
+    dct:bibliographicCitation "KNB EML, otherEntity 94e7f3d5-ef63-4a37-a389-49e83a665900, attributeList/attribute[PercentStrays]/attributeDefinition" ;
+    skos:definition "Percentage of the number of otolith specimens read successfully (OK) determined to be of hatchery origin." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    iop:hasConstraint p:chum-successfully-read ;
+    iop:hasObjectOfInterest p:chum-readable-otoliths ;
+    iop:hasProperty p:chum-property-PercentStrays ;
+    p:collectionMethod p:otolithMethod ;
+    p:complement <urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/NumberUnmarked> ;
+    p:denominator <urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/NumberReadOK> ;
+    p:inTable p:chum_stream_proportions ;
+    p:numerator <urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/NumberMarked> ;
+    p:percentMultiplier 100 ;
+    p:sampleStatistic p:percentOfReadableSample ;
+    p:sourceHeader "PercentStrays" ;
+    p:storedUnit unit:PERCENT ;
+    p:useScope "Reported recipient-sample proportion for one species, stream and day." .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/Region> dct:bibliographicCitation "KNB EML, otherEntity 94e7f3d5-ef63-4a37-a389-49e83a665900, attributeList/attribute[Region]/attributeDefinition" ;
+    skos:definition "Region of Alaska. PWS = Prince William Sound." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    p:inTable p:chum_stream_proportions ;
+    p:permittedCode p:code-Region-PWS ;
+    p:sourceHeader "Region" .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/SpeciesCode> dct:bibliographicCitation "KNB EML, otherEntity 94e7f3d5-ef63-4a37-a389-49e83a665900, attributeList/attribute[SpeciesCode]/attributeDefinition" ;
+    skos:definition "Unique Alaska Department of Fish and Game species code. 450 = Chum Salmon." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    p:inTable p:chum_stream_proportions ;
+    p:permittedCode p:code-SpeciesCode-450 ;
+    p:sourceHeader "SpeciesCode" .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/StreamName> dct:bibliographicCitation "KNB EML, otherEntity 94e7f3d5-ef63-4a37-a389-49e83a665900, attributeList/attribute[StreamName]/attributeDefinition" ;
+    skos:definition "Name of study stream." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    p:inTable p:chum_stream_proportions ;
+    p:sourceHeader "StreamName" .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/SurveyJulienDate> dct:bibliographicCitation "KNB EML, otherEntity 94e7f3d5-ef63-4a37-a389-49e83a665900, attributeList/attribute[SurveyJulienDate]/attributeDefinition" ;
+    skos:definition "Julien date of stream survey." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    p:inTable p:chum_stream_proportions ;
+    p:sourceHeader "SurveyJulienDate" .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/SurveyYear> dct:bibliographicCitation "KNB EML, otherEntity 94e7f3d5-ef63-4a37-a389-49e83a665900, attributeList/attribute[SurveyYear]/attributeDefinition" ;
+    skos:definition "Year of stream survey." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    p:inTable p:chum_stream_proportions ;
+    p:sourceHeader "SurveyYear" .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/AliveCount> a skos:Concept,
+        iop:Variable ;
+    dct:bibliographicCitation "KNB EML, otherEntity 21b56580-8c83-4aa9-9fec-bf2e026732a4, attributeList/attribute[AliveCount]/attributeDefinition" ;
+    skos:definition "Number of alive Pink Salmon estimated in and around the stream reach during each day's survey." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    iop:hasObjectOfInterest p:pink-live-fish ;
+    iop:hasProperty p:pink-property-AliveCount ;
+    p:inTable p:pink_stream_proportions ;
+    p:sourceHeader "AliveCount" ;
+    p:storedUnit unit:NUM .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/CommonName> dct:bibliographicCitation "KNB EML, otherEntity 21b56580-8c83-4aa9-9fec-bf2e026732a4, attributeList/attribute[CommonName]/attributeDefinition" ;
+    skos:definition "Common name of study species." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    p:inTable p:pink_stream_proportions ;
+    p:permittedCode p:code-CommonName-Pink-Salmon ;
+    p:sourceHeader "CommonName" .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/DeadCount> a skos:Concept,
+        iop:Variable ;
+    dct:bibliographicCitation "KNB EML, otherEntity 21b56580-8c83-4aa9-9fec-bf2e026732a4, attributeList/attribute[DeadCount]/attributeDefinition" ;
+    skos:definition "Number of dead Pink Salmon estimated in and around the stream reach during each day's survey." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    iop:hasObjectOfInterest p:pink-dead-fish ;
+    iop:hasProperty p:pink-property-DeadCount ;
+    p:inTable p:pink_stream_proportions ;
+    p:sourceHeader "DeadCount" ;
+    p:storedUnit unit:NUM .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/NumberSpecimens> a skos:Concept,
+        iop:Variable ;
+    dct:bibliographicCitation "KNB EML, otherEntity 21b56580-8c83-4aa9-9fec-bf2e026732a4, attributeList/attribute[NumberSpecimens]/attributeDefinition" ;
+    skos:definition "Number of individual Pink Salmon examined for sex, length, and otolith removal." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    iop:hasObjectOfInterest p:pink-examined-specimens ;
+    iop:hasProperty p:pink-property-NumberSpecimens ;
+    p:inTable p:pink_stream_proportions ;
+    p:sourceHeader "NumberSpecimens" ;
+    p:storedUnit unit:NUM .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/PercentStrays> a skos:Concept,
+        iop:Variable ;
+    dct:bibliographicCitation "KNB EML, otherEntity 21b56580-8c83-4aa9-9fec-bf2e026732a4, attributeList/attribute[PercentStrays]/attributeDefinition" ;
+    skos:definition "Percentage of the number of otolith specimens read successfully (OK) determined to be of hatchery origin." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    iop:hasConstraint p:pink-successfully-read ;
+    iop:hasObjectOfInterest p:pink-readable-otoliths ;
+    iop:hasProperty p:pink-property-PercentStrays ;
+    p:collectionMethod p:otolithMethod ;
+    p:complement <urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/NumberUnmarked> ;
+    p:denominator <urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/NumberReadOK> ;
+    p:inTable p:pink_stream_proportions ;
+    p:numerator <urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/NumberMarked> ;
+    p:percentMultiplier 100 ;
+    p:sampleStatistic p:percentOfReadableSample ;
+    p:sourceHeader "PercentStrays" ;
+    p:storedUnit unit:PERCENT ;
+    p:useScope "Reported recipient-sample proportion for one species, stream and day." .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/Region> dct:bibliographicCitation "KNB EML, otherEntity 21b56580-8c83-4aa9-9fec-bf2e026732a4, attributeList/attribute[Region]/attributeDefinition" ;
+    skos:definition "Region of Alaska. PWS = Prince William Sound." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    p:inTable p:pink_stream_proportions ;
+    p:permittedCode p:code-Region-PWS ;
+    p:sourceHeader "Region" .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/SpeciesCode> dct:bibliographicCitation "KNB EML, otherEntity 21b56580-8c83-4aa9-9fec-bf2e026732a4, attributeList/attribute[SpeciesCode]/attributeDefinition" ;
+    skos:definition "Unique Alaska Department of Fish and Game species code. 440 = Pink Salmon." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    p:inTable p:pink_stream_proportions ;
+    p:permittedCode p:code-SpeciesCode-440 ;
+    p:sourceHeader "SpeciesCode" .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/StreamName> dct:bibliographicCitation "KNB EML, otherEntity 21b56580-8c83-4aa9-9fec-bf2e026732a4, attributeList/attribute[StreamName]/attributeDefinition" ;
+    skos:definition "Name of study stream." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    p:inTable p:pink_stream_proportions ;
+    p:sourceHeader "StreamName" .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/SurveyJulienDate> dct:bibliographicCitation "KNB EML, otherEntity 21b56580-8c83-4aa9-9fec-bf2e026732a4, attributeList/attribute[SurveyJulienDate]/attributeDefinition" ;
+    skos:definition "Julien date of stream survey." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    p:inTable p:pink_stream_proportions ;
+    p:sourceHeader "SurveyJulienDate" .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/SurveyYear> dct:bibliographicCitation "KNB EML, otherEntity 21b56580-8c83-4aa9-9fec-bf2e026732a4, attributeList/attribute[SurveyYear]/attributeDefinition" ;
+    skos:definition "Year of stream survey." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    p:inTable p:pink_stream_proportions ;
+    p:sourceHeader "SurveyYear" .
+
+p:profile dct:references <https://doi.org/10.1002/mcf2.10134> ;
+    dct:source <https://doi.org/10.5063/F1QV3JXF> ;
+    p:reviewState "agent-authored interpretation; no human scientific confirmation" .
+
+p:chum-dead-fish a iop:Entity ;
+    rdfs:label "Chum salmon dead fish" .
+
+p:chum-examined-specimens a iop:Entity ;
+    rdfs:label "Chum salmon examined specimens" .
+
+p:chum-live-fish a iop:Entity ;
+    rdfs:label "Chum salmon live fish" .
+
+p:chum-marked-otoliths a iop:Entity ;
+    rdfs:label "Chum salmon marked otoliths" .
+
+p:chum-property-AliveCount a iop:Property,
+        <https://w3id.org/smn/Abundance> ;
+    rdfs:label "Number estimated alive" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    p:scope "Estimated count in and around this survey reach on this date, separated by alive or dead state." .
+
+p:chum-property-DeadCount a iop:Property,
+        <https://w3id.org/smn/Abundance> ;
+    rdfs:label "Number estimated dead" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    p:scope "Estimated count in and around this survey reach on this date, separated by alive or dead state." .
+
+p:chum-property-NumberMarked a iop:Property ;
+    rdfs:label "Number of readable otolith specimens with hatchery mark" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    p:scope "Composition or effort for this survey sample." .
+
+p:chum-property-NumberReadOK a iop:Property ;
+    rdfs:label "Number of otolith specimens with readable origin" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    p:scope "Composition or effort for this survey sample." .
+
+p:chum-property-NumberSpecimens a iop:Property ;
+    rdfs:label "Number examined for biological sampling" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    p:scope "Composition or effort for this survey sample." .
+
+p:chum-property-NumberUnmarked a iop:Property ;
+    rdfs:label "Number of readable otolith specimens assigned natural origin" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    p:scope "Composition or effort for this survey sample." .
+
+p:chum-property-PercentStrays a iop:Property ;
+    rdfs:label "Percentage assigned hatchery origin among readable otolith specimens" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    p:scope "Composition or effort for this survey sample." .
+
+p:chum-successfully-read a iop:Constraint ;
+    skos:definition "Eligibility for the denominator requires successful determination of origin from the sampled otolith." ;
+    iop:constrains p:chum-readable-otoliths .
+
+p:chum-unmarked-otoliths a iop:Entity ;
+    rdfs:label "Chum salmon unmarked otoliths" .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/ADFGStreamCode> dct:bibliographicCitation "KNB EML, otherEntity 94e7f3d5-ef63-4a37-a389-49e83a665900, attributeList/attribute[ADFGStreamCode]/attributeDefinition" ;
+    skos:definition "Unique Alaska Department of Fish and Game stream identifier. See Alaska Department of Fish and Game's Anadromous Waters Catalog." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    p:inTable p:chum_stream_proportions ;
+    p:permittedCode p:code-ADFGStreamCode-221-10-10020,
+        p:code-ADFGStreamCode-221-20-10200,
+        p:code-ADFGStreamCode-221-20-10360,
+        p:code-ADFGStreamCode-221-30-10480,
+        p:code-ADFGStreamCode-221-40-10875,
+        p:code-ADFGStreamCode-221-40-10880,
+        p:code-ADFGStreamCode-221-40-10890,
+        p:code-ADFGStreamCode-221-40-10990,
+        p:code-ADFGStreamCode-222-10-12140,
+        p:code-ADFGStreamCode-222-10-12157,
+        p:code-ADFGStreamCode-222-10-12170,
+        p:code-ADFGStreamCode-222-20-12330,
+        p:code-ADFGStreamCode-222-20-12340,
+        p:code-ADFGStreamCode-222-20-12640,
+        p:code-ADFGStreamCode-223-30-13220,
+        p:code-ADFGStreamCode-224-10-14210,
+        p:code-ADFGStreamCode-224-10-14240,
+        p:code-ADFGStreamCode-224-10-14500,
+        p:code-ADFGStreamCode-224-10-14510,
+        p:code-ADFGStreamCode-224-10-14550,
+        p:code-ADFGStreamCode-224-40-14850,
+        p:code-ADFGStreamCode-225-20-15040,
+        p:code-ADFGStreamCode-226-20-16010,
+        p:code-ADFGStreamCode-226-20-16040,
+        p:code-ADFGStreamCode-226-20-16300,
+        p:code-ADFGStreamCode-226-30-16810,
+        p:code-ADFGStreamCode-226-40-16269,
+        p:code-ADFGStreamCode-227-20-17390,
+        p:code-ADFGStreamCode-227-20-17464,
+        p:code-ADFGStreamCode-227-20-17480,
+        p:code-ADFGStreamCode-227-20-17520,
+        p:code-ADFGStreamCode-228-40-18310,
+        p:code-ADFGStreamCode-228-60-18150 ;
+    p:sourceHeader "ADFGStreamCode" .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/NumberMarked> a skos:Concept,
+        iop:Variable ;
+    dct:bibliographicCitation "KNB EML, otherEntity 94e7f3d5-ef63-4a37-a389-49e83a665900, attributeList/attribute[NumberMarked]/attributeDefinition" ;
+    skos:definition "Number of successfully read otolith specimens determined to be of hatchery origin." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    iop:hasObjectOfInterest p:chum-marked-otoliths ;
+    iop:hasProperty p:chum-property-NumberMarked ;
+    p:inTable p:chum_stream_proportions ;
+    p:sourceHeader "NumberMarked" ;
+    p:storedUnit unit:NUM .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/NumberReadOK> a skos:Concept,
+        iop:Variable ;
+    dct:bibliographicCitation "KNB EML, otherEntity 94e7f3d5-ef63-4a37-a389-49e83a665900, attributeList/attribute[NumberReadOK]/attributeDefinition" ;
+    skos:definition "Number of otolith specimens read successfully (OK) to determine natural or hatchery origin." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    iop:hasObjectOfInterest p:chum-readable-otoliths ;
+    iop:hasProperty p:chum-property-NumberReadOK ;
+    p:inTable p:chum_stream_proportions ;
+    p:sourceHeader "NumberReadOK" ;
+    p:storedUnit unit:NUM .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/NumberUnmarked> a skos:Concept,
+        iop:Variable ;
+    dct:bibliographicCitation "KNB EML, otherEntity 94e7f3d5-ef63-4a37-a389-49e83a665900, attributeList/attribute[NumberUnmarked]/attributeDefinition" ;
+    skos:definition "Number of successfully read otolith specimens determined to be of natural origin." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    iop:hasObjectOfInterest p:chum-unmarked-otoliths ;
+    iop:hasProperty p:chum-property-NumberUnmarked ;
+    p:inTable p:chum_stream_proportions ;
+    p:sourceHeader "NumberUnmarked" ;
+    p:storedUnit unit:NUM .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/SurveyDate> dct:bibliographicCitation "KNB EML, otherEntity 94e7f3d5-ef63-4a37-a389-49e83a665900, attributeList/attribute[SurveyDate]/attributeDefinition" ;
+    skos:definition "Date of stream survey." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    p:inTable p:chum_stream_proportions ;
+    p:sourceHeader "SurveyDate" .
+
+p:code-ADFGStreamCode-222-20-12338 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "222-20-12338" ;
+    skos:prefLabel "Surplus C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> .
+
+p:code-CommonName-Chum-Salmon a skos:Concept ;
+    skos:inScheme p:scheme-CommonName ;
+    skos:notation "Chum Salmon" ;
+    skos:prefLabel "Chum Salmon" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-CommonName-Pink-Salmon a skos:Concept ;
+    skos:inScheme p:scheme-CommonName ;
+    skos:notation "Pink Salmon" ;
+    skos:prefLabel "Pink Salmon" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> .
+
+p:code-SpeciesCode-440 a skos:Concept ;
+    skos:inScheme p:scheme-SpeciesCode ;
+    skos:notation "440" ;
+    skos:prefLabel "Pink Salmon" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> .
+
+p:code-SpeciesCode-450 a skos:Concept ;
+    skos:inScheme p:scheme-SpeciesCode ;
+    skos:notation "450" ;
+    skos:prefLabel "Chum Salmon" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:pink-dead-fish a iop:Entity ;
+    rdfs:label "Pink salmon dead fish" .
+
+p:pink-examined-specimens a iop:Entity ;
+    rdfs:label "Pink salmon examined specimens" .
+
+p:pink-live-fish a iop:Entity ;
+    rdfs:label "Pink salmon live fish" .
+
+p:pink-marked-otoliths a iop:Entity ;
+    rdfs:label "Pink salmon marked otoliths" .
+
+p:pink-property-AliveCount a iop:Property,
+        <https://w3id.org/smn/Abundance> ;
+    rdfs:label "Number estimated alive" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    p:scope "Estimated count in and around this survey reach on this date, separated by alive or dead state." .
+
+p:pink-property-DeadCount a iop:Property,
+        <https://w3id.org/smn/Abundance> ;
+    rdfs:label "Number estimated dead" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    p:scope "Estimated count in and around this survey reach on this date, separated by alive or dead state." .
+
+p:pink-property-NumberMarked a iop:Property ;
+    rdfs:label "Number of readable otolith specimens with hatchery mark" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    p:scope "Composition or effort for this survey sample." .
+
+p:pink-property-NumberReadOK a iop:Property ;
+    rdfs:label "Number of otolith specimens with readable origin" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    p:scope "Composition or effort for this survey sample." .
+
+p:pink-property-NumberSpecimens a iop:Property ;
+    rdfs:label "Number examined for biological sampling" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    p:scope "Composition or effort for this survey sample." .
+
+p:pink-property-NumberUnmarked a iop:Property ;
+    rdfs:label "Number of readable otolith specimens assigned natural origin" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    p:scope "Composition or effort for this survey sample." .
+
+p:pink-property-PercentStrays a iop:Property ;
+    rdfs:label "Percentage assigned hatchery origin among readable otolith specimens" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    p:scope "Composition or effort for this survey sample." .
+
+p:pink-successfully-read a iop:Constraint ;
+    skos:definition "Eligibility for the denominator requires successful determination of origin from the sampled otolith." ;
+    iop:constrains p:pink-readable-otoliths .
+
+p:pink-unmarked-otoliths a iop:Entity ;
+    rdfs:label "Pink salmon unmarked otoliths" .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/ADFGStreamCode> dct:bibliographicCitation "KNB EML, otherEntity 21b56580-8c83-4aa9-9fec-bf2e026732a4, attributeList/attribute[ADFGStreamCode]/attributeDefinition" ;
+    skos:definition "Unique Alaska Department of Fish and Game stream identifier." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    p:inTable p:pink_stream_proportions ;
+    p:permittedCode p:code-ADFGStreamCode-221-10-10020,
+        p:code-ADFGStreamCode-221-20-10200,
+        p:code-ADFGStreamCode-221-20-10360,
+        p:code-ADFGStreamCode-221-30-10480,
+        p:code-ADFGStreamCode-221-40-10875,
+        p:code-ADFGStreamCode-221-40-10880,
+        p:code-ADFGStreamCode-221-40-10890,
+        p:code-ADFGStreamCode-221-40-10990,
+        p:code-ADFGStreamCode-222-10-12140,
+        p:code-ADFGStreamCode-222-10-12157,
+        p:code-ADFGStreamCode-222-10-12170,
+        p:code-ADFGStreamCode-222-20-12330,
+        p:code-ADFGStreamCode-222-20-12338,
+        p:code-ADFGStreamCode-222-20-12340,
+        p:code-ADFGStreamCode-222-20-12640,
+        p:code-ADFGStreamCode-223-30-13220,
+        p:code-ADFGStreamCode-224-10-14210,
+        p:code-ADFGStreamCode-224-10-14240,
+        p:code-ADFGStreamCode-224-10-14500,
+        p:code-ADFGStreamCode-224-10-14510,
+        p:code-ADFGStreamCode-224-10-14550,
+        p:code-ADFGStreamCode-224-40-14850,
+        p:code-ADFGStreamCode-225-20-15040,
+        p:code-ADFGStreamCode-226-20-16010,
+        p:code-ADFGStreamCode-226-20-16040,
+        p:code-ADFGStreamCode-226-20-16300,
+        p:code-ADFGStreamCode-226-30-16810,
+        p:code-ADFGStreamCode-226-40-16269,
+        p:code-ADFGStreamCode-227-20-17390,
+        p:code-ADFGStreamCode-227-20-17464,
+        p:code-ADFGStreamCode-227-20-17480,
+        p:code-ADFGStreamCode-227-20-17520,
+        p:code-ADFGStreamCode-228-40-18310,
+        p:code-ADFGStreamCode-228-60-18150 ;
+    p:sourceHeader "ADFGStreamCode" .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/NumberMarked> a skos:Concept,
+        iop:Variable ;
+    dct:bibliographicCitation "KNB EML, otherEntity 21b56580-8c83-4aa9-9fec-bf2e026732a4, attributeList/attribute[NumberMarked]/attributeDefinition" ;
+    skos:definition "Number of successfully read otolith specimens determined to be of hatchery origin." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    iop:hasObjectOfInterest p:pink-marked-otoliths ;
+    iop:hasProperty p:pink-property-NumberMarked ;
+    p:inTable p:pink_stream_proportions ;
+    p:sourceHeader "NumberMarked" ;
+    p:storedUnit unit:NUM .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/NumberReadOK> a skos:Concept,
+        iop:Variable ;
+    dct:bibliographicCitation "KNB EML, otherEntity 21b56580-8c83-4aa9-9fec-bf2e026732a4, attributeList/attribute[NumberReadOK]/attributeDefinition" ;
+    skos:definition "Number of otolith specimens read successfully (OK) to determine natural or hatchery origin." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    iop:hasObjectOfInterest p:pink-readable-otoliths ;
+    iop:hasProperty p:pink-property-NumberReadOK ;
+    p:inTable p:pink_stream_proportions ;
+    p:sourceHeader "NumberReadOK" ;
+    p:storedUnit unit:NUM .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/NumberUnmarked> a skos:Concept,
+        iop:Variable ;
+    dct:bibliographicCitation "KNB EML, otherEntity 21b56580-8c83-4aa9-9fec-bf2e026732a4, attributeList/attribute[NumberUnmarked]/attributeDefinition" ;
+    skos:definition "Number of successfully read otolith specimens determined to be of natural origin." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    iop:hasObjectOfInterest p:pink-unmarked-otoliths ;
+    iop:hasProperty p:pink-property-NumberUnmarked ;
+    p:inTable p:pink_stream_proportions ;
+    p:sourceHeader "NumberUnmarked" ;
+    p:storedUnit unit:NUM .
+
+<urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/SurveyDate> dct:bibliographicCitation "KNB EML, otherEntity 21b56580-8c83-4aa9-9fec-bf2e026732a4, attributeList/attribute[SurveyDate]/attributeDefinition" ;
+    skos:definition "Date of stream survey." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    p:inTable p:pink_stream_proportions ;
+    p:sourceHeader "SurveyDate" .
+
+p:scheme-Region a skos:ConceptScheme .
+
+p:code-ADFGStreamCode-221-10-10020 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "221-10-10020" ;
+    skos:prefLabel "Hartney C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-221-20-10200 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "221-20-10200" ;
+    skos:prefLabel "Spring C Pedigree" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-221-20-10360 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "221-20-10360" ;
+    skos:prefLabel "Sheep R" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-221-30-10480 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "221-30-10480" ;
+    skos:prefLabel "Beartrap R" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-221-40-10875 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "221-40-10875" ;
+    skos:prefLabel "Sunny R" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-221-40-10880 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "221-40-10880" ;
+    skos:prefLabel "Short C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-221-40-10890 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "221-40-10890" ;
+    skos:prefLabel "Fish C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-221-40-10990 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "221-40-10990" ;
+    skos:prefLabel "Lagoon C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-222-10-12140 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "222-10-12140" ;
+    skos:prefLabel "Long C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-222-10-12157 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "222-10-12157" ;
+    skos:prefLabel "Vanishing C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-222-10-12170 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "222-10-12170" ;
+    skos:prefLabel "Spring C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-222-20-12330 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "222-20-12330" ;
+    skos:prefLabel "Surplus C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-222-20-12340 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "222-20-12340" ;
+    skos:prefLabel "Wells R" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-222-20-12640 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "222-20-12640" ;
+    skos:prefLabel "Siwash R" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-223-30-13220 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "223-30-13220" ;
+    skos:prefLabel "Coghill R" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-224-10-14210 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "224-10-14210" ;
+    skos:prefLabel "Mill C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-224-10-14240 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "224-10-14240" ;
+    skos:prefLabel "Hummer C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-224-10-14500 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "224-10-14500" ;
+    skos:prefLabel "Tebenkof C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-224-10-14510 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "224-10-14510" ;
+    skos:prefLabel "BlackStone C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-224-10-14550 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "224-10-14550" ;
+    skos:prefLabel "Paulson C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-224-40-14850 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "224-40-14850" ;
+    skos:prefLabel "W. Finger C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-225-20-15040 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "225-20-15040" ;
+    skos:prefLabel "Comstock C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-226-20-16010 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "226-20-16010" ;
+    skos:prefLabel "Paddy C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-226-20-16040 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "226-20-16040" ;
+    skos:prefLabel "Erb C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-226-20-16300 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "226-20-16300" ;
+    skos:prefLabel "Bainbridge C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-226-30-16810 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "226-30-16810" ;
+    skos:prefLabel "Hogan Bay" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-226-40-16269 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "226-40-16269" ;
+    skos:prefLabel "Johnson C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-227-20-17390 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "227-20-17390" ;
+    skos:prefLabel "Swamp C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-227-20-17464 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "227-20-17464" ;
+    skos:prefLabel "Cabin C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-227-20-17480 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "227-20-17480" ;
+    skos:prefLabel "Gilmour C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-227-20-17520 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "227-20-17520" ;
+    skos:prefLabel "Stockdale C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-228-40-18310 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "228-40-18310" ;
+    skos:prefLabel "Double C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-ADFGStreamCode-228-60-18150 a skos:Concept ;
+    skos:inScheme p:scheme-ADFGStreamCode ;
+    skos:notation "228-60-18150" ;
+    skos:prefLabel "Constantine C" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:code-Region-PWS a skos:Concept ;
+    skos:inScheme p:scheme-Region ;
+    skos:notation "PWS" ;
+    skos:prefLabel "Prince William Sound" ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:otolithMethod a sosa:Procedure ;
+    dct:bibliographicCitation "Methods, Spawning stream sampling and Estimating hatchery proportions in spawning populations; Appendix 2." ;
+    skos:definition "Origin classification of otoliths from sampled dead or moribund fish during stream visits, using laboratory examination of thermal hatchery marks." ;
+    prov:wasDerivedFrom <https://doi.org/10.1002/mcf2.10134> .
+
+p:percentOfReadableSample skos:definition "Reported sample percentage from marked divided by successfully read otoliths, multiplied by 100." ;
+    prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> .
+
+p:scheme-CommonName a skos:ConceptScheme .
+
+p:scheme-SpeciesCode a skos:ConceptScheme .
+
+p:chum-readable-otoliths a iop:Entity ;
+    rdfs:label "Chum salmon readable otoliths" .
+
+p:pink-readable-otoliths a iop:Entity ;
+    rdfs:label "Pink salmon readable otoliths" .
+
+p:chum_stream_proportions prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:94e7f3d5-ef63-4a37-a389-49e83a665900> ;
+    p:fixedSpeciesCode "450" ;
+    p:keyField <urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/ADFGStreamCode>,
+        <urn:salmon-pilot:pws-hatchery-origin:v1:chum_stream_proportions/SurveyDate> ;
+    p:rowUnit p:visit .
+
+p:pink_stream_proportions prov:wasDerivedFrom <https://cn.dataone.org/cn/v2/resolve/urn:uuid:21b56580-8c83-4aa9-9fec-bf2e026732a4> ;
+    p:fixedSpeciesCode "440" ;
+    p:keyField <urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/ADFGStreamCode>,
+        <urn:salmon-pilot:pws-hatchery-origin:v1:pink_stream_proportions/SurveyDate> ;
+    p:rowUnit p:visit .
+
+p:scheme-ADFGStreamCode a skos:ConceptScheme .
