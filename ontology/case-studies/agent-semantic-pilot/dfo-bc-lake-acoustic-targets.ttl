@@ -18,7 +18,8 @@ lake:ArithmeticTargetAreaRatio rdfs:label "Computed target count per hectare of 
     lake:numerator lake:field-targets ;
     lake:unitExpression "fish-like acoustic targets ha^-1" .
 
-lake:Dataset dct:hasPart lake:great_central_lake_targets,
+lake:Dataset dct:hasPart lake:great_central_lake_numeric_proportions,
+        lake:great_central_lake_targets,
         lake:survey_inventory ;
     dct:license <https://open.canada.ca/en/open-government-licence-canada> ;
     dct:references <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/64489.pdf> ;
@@ -78,8 +79,6 @@ lake:SpeciesCompositionValidation skos:scopeNote "Recorded fractions can describ
 
 lake:SumOfReportedFractions a iop:Property ;
     rdfs:label "Arithmetic sum of the two source fractions" .
-
-lake:SurveyTransectDepthRecord rdfs:label "One cleaned Great Central Lake survey × transect × depth-stratum record. A record carries the source count of fish-like sonar targets and associated metadata." .
 
 lake:UpperDepthBoundary a iop:Property ;
     rdfs:label "Minimum stratum depth" .
@@ -184,17 +183,6 @@ lake:field-depth_min_m a iop:Variable ;
 
 lake:field-line_number skos:definition "Line number in the named original annual file. This differs from the cleaned CSV record number." .
 
-lake:field-prop_total a iop:Variable ;
-    qudt:unit unit:UNITLESS ;
-    skos:definition "Arithmetic sum of the two source-reported sockeye and stickleback fractions. Its calculation is known; the origin and validation of both inputs are unresolved. The observed total can exceed one. NA means missing." ;
-    prov:wasDerivedFrom lake:field-prop_sockeye,
-        lake:field-prop_stickleback ;
-    iop:hasConstraint lake:ReportedPairInSameRecord ;
-    iop:hasObjectOfInterest lake:ReportedSpeciesFractions ;
-    iop:hasProperty lake:SumOfReportedFractions ;
-    lake:inferenceStatus "Documented arithmetic sum; the two historical source assignments have unverified derivation." ;
-    lake:missingLexeme "NA" .
-
 lake:field-source_file skos:definition "Annual TARGETyy.DAT source filename for the inventory survey." .
 
 lake:field-survey_month skos:definition "Calendar month in which the survey occurred." .
@@ -209,6 +197,48 @@ lake:field-transect_length_m a iop:Variable ;
     iop:hasConstraint lake:BathymetricLevel ;
     iop:hasObjectOfInterest lake:TransectAtDepth ;
     iop:hasProperty lake:Length .
+
+lake:great_central_lake_numeric_proportions a csvw:Table ;
+    dct:description "A numeric projection of the three historical proportion fields for the same Great Central Lake source record. Join one-to-one to great_central_lake_targets on source_record_number. Each documented NA becomes a numeric null. No additional surveys or target observations are introduced." ;
+    csvw:column lake:great_central_lake_numeric_proportions--prop_sockeye,
+        lake:great_central_lake_numeric_proportions--prop_stickleback,
+        lake:great_central_lake_numeric_proportions--prop_total,
+        lake:great_central_lake_numeric_proportions--source_record_number ;
+    prov:wasDerivedFrom lake:great_central_lake_targets ;
+    lake:joinKey "source_record_number" ;
+    lake:observationUnit lake:SurveyTransectDepthRecord ;
+    lake:repeatedSourceRows 5538 ;
+    lake:tableId "great_central_lake_numeric_proportions" .
+
+lake:great_central_lake_numeric_proportions--prop_sockeye dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "prop_sockeye/proportions de saumons rouges" ;
+    prov:wasDerivedFrom lake:great_central_lake_targets--prop_sockeye ;
+    lake:nativeValueType "number" ;
+    lake:represents lake:field-prop_sockeye ;
+    lake:sourceField "prop_sockeye" ;
+    lake:sourceMissingToken "NA" .
+
+lake:great_central_lake_numeric_proportions--prop_stickleback dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "prop_stickleback/proportion d’épinoches" ;
+    prov:wasDerivedFrom lake:great_central_lake_targets--prop_stickleback ;
+    lake:nativeValueType "number" ;
+    lake:represents lake:field-prop_stickleback ;
+    lake:sourceField "prop_stickleback" ;
+    lake:sourceMissingToken "NA" .
+
+lake:great_central_lake_numeric_proportions--prop_total dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "prop_total/somme des proportions" ;
+    prov:wasDerivedFrom lake:great_central_lake_targets--prop_total ;
+    lake:nativeValueType "number" ;
+    lake:represents lake:field-prop_total ;
+    lake:sourceField "prop_total" ;
+    lake:sourceMissingToken "NA" .
+
+lake:great_central_lake_numeric_proportions--source_record_number csvw:name "source_record_number" ;
+    prov:wasDerivedFrom lake:great_central_lake_targets--source_record_number ;
+    lake:nativeValueType "string" ;
+    lake:represents lake:field-source_record_number ;
+    lake:sourceField "source_record_number" .
 
 lake:great_central_lake_targets--acoustic_source_file dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
     csvw:name "acoustic_source_file/nom du fichier source" ;
@@ -231,6 +261,7 @@ lake:great_central_lake_targets--acoustic_survey_notes dct:source <https://api-p
 lake:great_central_lake_targets--area_ha dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
     csvw:name "area_ha/superficie" ;
     lake:dictionaryEntry "area_ha" ;
+    lake:nativeValueType "number" ;
     lake:represents lake:field-area_ha ;
     lake:sourceField "area_ha" .
 
@@ -268,12 +299,14 @@ lake:great_central_lake_targets--depth_code dct:source <https://api-proxy.edh-cd
 lake:great_central_lake_targets--depth_max_m dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
     csvw:name "depth_max_m/profondeur maximale" ;
     lake:dictionaryEntry "depth_max_m" ;
+    lake:nativeValueType "number" ;
     lake:represents lake:field-depth_max_m ;
     lake:sourceField "depth_max_m" .
 
 lake:great_central_lake_targets--depth_min_m dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
     csvw:name "depth_min_m/profondeur minimale" ;
     lake:dictionaryEntry "depth_min_m" ;
+    lake:nativeValueType "number" ;
     lake:represents lake:field-depth_min_m ;
     lake:sourceField "depth_min_m" .
 
@@ -301,24 +334,6 @@ lake:great_central_lake_targets--line_number dct:source <https://api-proxy.edh-c
     lake:dictionaryEntry "line_number" ;
     lake:represents lake:field-line_number ;
     lake:sourceField "line_number" .
-
-lake:great_central_lake_targets--prop_sockeye dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
-    csvw:name "prop_sockeye/proportions de saumons rouges" ;
-    lake:dictionaryEntry "prop_sockeye" ;
-    lake:represents lake:field-prop_sockeye ;
-    lake:sourceField "prop_sockeye" .
-
-lake:great_central_lake_targets--prop_stickleback dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
-    csvw:name "prop_stickleback/proportion d’épinoches" ;
-    lake:dictionaryEntry "prop_stickleback" ;
-    lake:represents lake:field-prop_stickleback ;
-    lake:sourceField "prop_stickleback" .
-
-lake:great_central_lake_targets--prop_total dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
-    csvw:name "prop_total/somme des proportions" ;
-    lake:dictionaryEntry "prop_total" ;
-    lake:represents lake:field-prop_total ;
-    lake:sourceField "prop_total" .
 
 lake:great_central_lake_targets--sequential_date_replicate dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
     csvw:name "sequential_date_replicate/relevés répétés" ;
@@ -357,11 +372,6 @@ lake:great_central_lake_targets--source_cell_padding csvw:name "source_cell_padd
     lake:represents lake:field-source_cell_padding ;
     lake:sourceField "source_cell_padding" .
 
-lake:great_central_lake_targets--source_record_number csvw:name "source_record_number" ;
-    lake:packageGenerated true ;
-    lake:represents lake:field-source_record_number ;
-    lake:sourceField "source_record_number" .
-
 lake:great_central_lake_targets--survey_date dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
     csvw:name "survey_date/date de relevé" ;
     lake:dictionaryEntry "survey_date" ;
@@ -397,6 +407,7 @@ lake:great_central_lake_targets--target_survey_type dct:source <https://api-prox
 lake:great_central_lake_targets--targets dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
     csvw:name "targets/cibles" ;
     lake:dictionaryEntry "targets" ;
+    lake:nativeValueType "integer" ;
     lake:represents lake:field-targets ;
     lake:sourceField "targets" .
 
@@ -409,6 +420,7 @@ lake:great_central_lake_targets--transect dct:source <https://api-proxy.edh-cde.
 lake:great_central_lake_targets--transect_length_m dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
     csvw:name "transect_length_m/longueur du transect" ;
     lake:dictionaryEntry "transect_length_m" ;
+    lake:nativeValueType "number" ;
     lake:represents lake:field-transect_length_m ;
     lake:sourceField "transect_length_m" .
 
@@ -1143,6 +1155,8 @@ lake:LakeAtDepth a iop:Entity ;
 lake:ReportedSpeciesFractions a iop:Entity ;
     rdfs:label "Two source-reported species fractions" .
 
+lake:SurveyTransectDepthRecord rdfs:label "One cleaned Great Central Lake survey × transect × depth-stratum record. A record carries the source count of fish-like sonar targets and associated metadata." .
+
 lake:TransectAtDepth a iop:Entity ;
     rdfs:label "Lake transect at a specified depth" .
 
@@ -1167,6 +1181,107 @@ lake:field-lake skos:definition "Source lake label associated with the Lake Enri
 
 lake:field-lake_code skos:definition "Lake Enrichment Program identifier scoped to this catalogue. The inventory supplies the corresponding observed lake label." .
 
+lake:field-prop_total a iop:Variable ;
+    qudt:unit unit:UNITLESS ;
+    skos:definition "Arithmetic sum of the two source-reported sockeye and stickleback fractions. Its calculation is known; the origin and validation of both inputs are unresolved. The observed total can exceed one. NA means missing." ;
+    prov:wasDerivedFrom lake:field-prop_sockeye,
+        lake:field-prop_stickleback ;
+    iop:hasConstraint lake:ReportedPairInSameRecord ;
+    iop:hasObjectOfInterest lake:ReportedSpeciesFractions ;
+    iop:hasProperty lake:SumOfReportedFractions ;
+    lake:inferenceStatus "Documented arithmetic sum; the two historical source assignments have unverified derivation." ;
+    lake:missingLexeme "NA" .
+
+lake:field-sequential_date_replicate skos:definition "Publisher flag for surveys reviewed for temporal proximity. A repeated date sequence can represent a genuine repeat or a revised analysis." .
+
+lake:field-sounder_code skos:definition "Recorded instrument code. The dictionary gives 1 for FURUNO, 2 for SIMRAD and no BIOSONICS code. Check the recorded instrument label and issue flags." .
+
+lake:field-sounder_gain skos:definition "Source instrument sensitivity setting. A uniform physical unit, calibration and comparability across instrument models are unresolved." .
+
+lake:field-sounder_issues skos:definition "Publisher's comment about a code/model discrepancy or a missing or erroneous gain." .
+
+lake:field-sounder_type skos:definition "Source instrument or model label. A disagreement with the numeric code remains unresolved where flagged." .
+
+lake:field-source_cell_padding skos:definition "Package provenance. JSON indexed by one-based original field position records an omitted prefix and suffix for exact whitespace recovery." .
+
+lake:field-survey_date skos:definition "Calendar survey date. The cleaned CSV uses month/day/year even though the source dictionary describes ISO output." .
+
+lake:field-target_survey_code skos:definition "Program classification for intended survey type. The publisher inferred adult intent from survey text and otherwise assigned juvenile." .
+
+lake:field-target_survey_type skos:definition "Publisher's intended survey category, inferred from adult count, survey, estimate or similar text. JUVENILE is the default." .
+
+lake:field-targets a iop:Variable ;
+    qudt:unit unit:NUM ;
+    skos:definition "Recorded count of fish-like acoustic echoes in one survey, lake transect and depth interval. An uncounted layer can carry zero. The source field supplies neither individual species or age identification nor a calibrated biological density." ;
+    iop:hasConstraint lake:SurveyTransectStratum ;
+    iop:hasObjectOfInterest lake:FishLikeAcousticTargets ;
+    iop:hasProperty lake:Count ;
+    lake:countingMethod lake:HydroacousticEchoCounting .
+
+lake:great_central_lake_targets--prop_sockeye dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "prop_sockeye/proportions de saumons rouges" ;
+    lake:dictionaryEntry "prop_sockeye" ;
+    lake:nativeValueType "string" ;
+    lake:represents lake:field-prop_sockeye ;
+    lake:sourceField "prop_sockeye" .
+
+lake:great_central_lake_targets--prop_stickleback dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "prop_stickleback/proportion d’épinoches" ;
+    lake:dictionaryEntry "prop_stickleback" ;
+    lake:nativeValueType "string" ;
+    lake:represents lake:field-prop_stickleback ;
+    lake:sourceField "prop_stickleback" .
+
+lake:great_central_lake_targets--prop_total dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/5b5d3312-12e6-4265-b07b-c69dcc17a566/attachments/Data_dictionary_ATD_EN.csv> ;
+    csvw:name "prop_total/somme des proportions" ;
+    lake:dictionaryEntry "prop_total" ;
+    lake:nativeValueType "string" ;
+    lake:represents lake:field-prop_total ;
+    lake:sourceField "prop_total" .
+
+lake:great_central_lake_targets--source_record_number csvw:name "source_record_number" ;
+    lake:packageGenerated true ;
+    lake:represents lake:field-source_record_number ;
+    lake:sourceField "source_record_number" .
+
+lake:lake_code-code-1 a skos:Concept ;
+    skos:inScheme lake:lake_code-codes ;
+    skos:notation "1" ;
+    skos:prefLabel "Great Central Lk" ;
+    skos:scopeNote "Program lake identifier with the observed source label." .
+
+lake:sounder_code-code-1 a skos:Concept ;
+    skos:inScheme lake:sounder_code-codes ;
+    skos:notation "1" ;
+    skos:prefLabel "FURUNO (nominal code)" ;
+    skos:scopeNote "Check the independently recorded sounder name and discrepancy flag. BIOSONICS has no designated code." .
+
+lake:sounder_code-code-2 a skos:Concept ;
+    skos:inScheme lake:sounder_code-codes ;
+    skos:notation "2" ;
+    skos:prefLabel "SIMRAD (nominal code)" ;
+    skos:scopeNote "Check the independently recorded sounder name and discrepancy flag. BIOSONICS has no designated code." .
+
+lake:target_survey_code-code-1 a skos:Concept ;
+    skos:inScheme lake:target_survey_code-codes ;
+    skos:notation "1" ;
+    skos:prefLabel "Juvenile survey intent" ;
+    skos:scopeNote "Default where adult-survey wording was absent." .
+
+lake:target_survey_type-code-JUVENILE a skos:Concept ;
+    skos:inScheme lake:target_survey_type-codes ;
+    skos:notation "JUVENILE" ;
+    skos:prefLabel "Juvenile survey intent" ;
+    skos:scopeNote "Default where adult-survey wording was absent." .
+
+lake:AcousticDepthStratum a iop:Entity ;
+    rdfs:label "Depth interval in which echoes were counted" .
+
+lake:SurveyTransectStratum a iop:Constraint ;
+    rdfs:label "One source survey, lake transect and depth stratum" ;
+    iop:constrains lake:AcousticDepthStratum,
+        lake:FishLikeAcousticTargets .
+
 lake:field-prop_sockeye a iop:Variable ;
     qudt:unit unit:UNITLESS ;
     skos:definition "Source-reported share assigned to sockeye among targets. The derivation is undocumented. NA records a missing proportion, including cases DFO recoded after examining target counts or paired zeros." ;
@@ -1185,33 +1300,7 @@ lake:field-prop_stickleback a iop:Variable ;
     lake:inferenceStatus "Historical source allocation only. Unverified derivation." ;
     lake:missingLexeme "NA" .
 
-lake:field-sequential_date_replicate skos:definition "Publisher flag for surveys reviewed for temporal proximity. A repeated date sequence can represent a genuine repeat or a revised analysis." .
-
-lake:field-sounder_code skos:definition "Recorded instrument code. The dictionary gives 1 for FURUNO, 2 for SIMRAD and no BIOSONICS code. Check the recorded instrument label and issue flags." .
-
-lake:field-sounder_gain skos:definition "Source instrument sensitivity setting. A uniform physical unit, calibration and comparability across instrument models are unresolved." .
-
-lake:field-sounder_issues skos:definition "Publisher's comment about a code/model discrepancy or a missing or erroneous gain." .
-
-lake:field-sounder_type skos:definition "Source instrument or model label. A disagreement with the numeric code remains unresolved where flagged." .
-
-lake:field-source_cell_padding skos:definition "Package provenance. JSON indexed by one-based original field position records an omitted prefix and suffix for exact whitespace recovery." .
-
 lake:field-source_record_number skos:definition "One-based position after the header of the particular original cleaned CSV member. It identifies a file row and cannot join across members." .
-
-lake:field-survey_date skos:definition "Calendar survey date. The cleaned CSV uses month/day/year even though the source dictionary describes ISO output." .
-
-lake:field-target_survey_code skos:definition "Program classification for intended survey type. The publisher inferred adult intent from survey text and otherwise assigned juvenile." .
-
-lake:field-target_survey_type skos:definition "Publisher's intended survey category, inferred from adult count, survey, estimate or similar text. JUVENILE is the default." .
-
-lake:field-targets a iop:Variable ;
-    qudt:unit unit:NUM ;
-    skos:definition "Recorded count of fish-like acoustic echoes in one survey, lake transect and depth interval. An uncounted layer can carry zero. The source field supplies neither individual species or age identification nor a calibrated biological density." ;
-    iop:hasConstraint lake:SurveyTransectStratum ;
-    iop:hasObjectOfInterest lake:FishLikeAcousticTargets ;
-    iop:hasProperty lake:Count ;
-    lake:countingMethod lake:HydroacousticEchoCounting .
 
 lake:great_central_lake_targets a csvw:Table ;
     dct:description "The detail selection contains all 5,538 Great Central Lake rows from 123,818 cleaned target records. Coverage is 71 survey entries, six transects and 13 depth strata. The selected calendar dates are 1977-09-20 to 2007-02-05." ;
@@ -1256,44 +1345,6 @@ lake:great_central_lake_targets a csvw:Table ;
     lake:selection "Every FINAL row with lake_code equal to 1" ;
     lake:startDate "1977-09-20"^^xsd:date ;
     lake:tableId "great_central_lake_targets" .
-
-lake:lake_code-code-1 a skos:Concept ;
-    skos:inScheme lake:lake_code-codes ;
-    skos:notation "1" ;
-    skos:prefLabel "Great Central Lk" ;
-    skos:scopeNote "Program lake identifier with the observed source label." .
-
-lake:sounder_code-code-1 a skos:Concept ;
-    skos:inScheme lake:sounder_code-codes ;
-    skos:notation "1" ;
-    skos:prefLabel "FURUNO (nominal code)" ;
-    skos:scopeNote "Check the independently recorded sounder name and discrepancy flag. BIOSONICS has no designated code." .
-
-lake:sounder_code-code-2 a skos:Concept ;
-    skos:inScheme lake:sounder_code-codes ;
-    skos:notation "2" ;
-    skos:prefLabel "SIMRAD (nominal code)" ;
-    skos:scopeNote "Check the independently recorded sounder name and discrepancy flag. BIOSONICS has no designated code." .
-
-lake:target_survey_code-code-1 a skos:Concept ;
-    skos:inScheme lake:target_survey_code-codes ;
-    skos:notation "1" ;
-    skos:prefLabel "Juvenile survey intent" ;
-    skos:scopeNote "Default where adult-survey wording was absent." .
-
-lake:target_survey_type-code-JUVENILE a skos:Concept ;
-    skos:inScheme lake:target_survey_type-codes ;
-    skos:notation "JUVENILE" ;
-    skos:prefLabel "Juvenile survey intent" ;
-    skos:scopeNote "Default where adult-survey wording was absent." .
-
-lake:AcousticDepthStratum a iop:Entity ;
-    rdfs:label "Depth interval in which echoes were counted" .
-
-lake:SurveyTransectStratum a iop:Constraint ;
-    rdfs:label "One source survey, lake transect and depth stratum" ;
-    iop:constrains lake:AcousticDepthStratum,
-        lake:FishLikeAcousticTargets .
 
 lake:FishLikeAcousticTargets a iop:Entity ;
     rdfs:label "Fish-like echo targets on an echogram" .
