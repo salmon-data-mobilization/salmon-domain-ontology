@@ -43,24 +43,6 @@ cu:ProportionHarvested a ia:Property ;
     skos:notation "Chinook" ;
     cu:representsTaxon <http://purl.obolibrary.org/obo/NCBITaxon_74940> .
 
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Chitina_Subdistrict_Harvest_CV> rdfs:label "Chitina_Subdistrict_Harvest_CV" ;
-    dct:description "Coefficient of variation (standard error divided by estimate) for Chitina Subdistrict Harvest Total." ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Chitina_Subdistrict_Harvest_CV> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:reviewNote "Preserve the published decimal text when importing this field. The native numeric type can lose significant digits. Use exact decimal arithmetic where the source precision matters." ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Chitina_Subdistrict_Harvest_CV']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Chitina_Subdistrict_Harvest_SE> rdfs:label "Chitina_Subdistrict_Harvest_SE" ;
-    dct:description "Standard error for Chitina Subdistrict Harvest Total." ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Chitina_Subdistrict_Harvest_SE> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:reviewNote "Preserve the published decimal text when importing this field. The native numeric type can lose significant digits. Use exact decimal arithmetic where the source precision matters." ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Chitina_Subdistrict_Harvest_SE']" .
-
 <urn:salmon-mapping:copper-chinook:v1:field/calculation/Chitina_Subdistrict_Harvest_State> rdfs:label "Chitina_Subdistrict_Harvest_State" ;
     dct:description "Chitina Subdistrict, State Harvest" ;
     dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
@@ -97,42 +79,6 @@ cu:ProportionHarvested a ia:Property ;
     cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Subsistence_Harvest> ;
     cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Copper_District_Subsistence_Harvest']" .
 
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Glennallen_Subdistrict_Harvest_CV> rdfs:label "Glennallen_Subdistrict_Harvest_CV" ;
-    dct:description "Coefficient of variation (standard error divided by estimate) for Glennallen Subdistrict Harvest Total." ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_CV> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:reviewNote "Preserve the published decimal text when importing this field. The native numeric type can lose significant digits. Use exact decimal arithmetic where the source precision matters." ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Glennallen_Subdistrict_Harvest_CV']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Glennallen_Subdistrict_Harvest_SE> rdfs:label "Glennallen_Subdistrict_Harvest_SE" ;
-    dct:description "Standard error for Glennallen Subdistrict Harvest Total." ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_SE> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:reviewNote "Preserve the published decimal text when importing this field. The native numeric type can lose significant digits. Use exact decimal arithmetic where the source precision matters." ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Glennallen_Subdistrict_Harvest_SE']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Harvest_Rate> rdfs:label "Harvest_Rate" ;
-    dct:description "Fraction of the total annual run harvested, reported as a proportion. Numerator is Total_Harvest and denominator is Total_Run." ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Harvest_Rate> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:reviewNote "Preserve the published decimal text when importing this field. The native numeric type can lose significant digits. Use exact decimal arithmetic where the source precision matters." ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Harvest_Rate']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Inriver_CV> rdfs:label "Inriver_CV" ;
-    dct:description "Coefficient of variation (standard error divided by estimate) for Inriver Abundance." ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Inriver_CV> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:reviewNote "Preserve the published decimal text when importing this field. The native numeric type can lose significant digits. Use exact decimal arithmetic where the source precision matters." ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Inriver_CV']" .
-
 <urn:salmon-mapping:copper-chinook:v1:field/calculation/Inriver_Harvest> rdfs:label "Inriver_Harvest" ;
     dct:description "Total Inriver Harvest. The sum of Total Harvest for Chitina Subdistrict, Glennallen Subdistrict, and Sport Harvest." ;
     dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
@@ -140,33 +86,6 @@ cu:ProportionHarvested a ia:Property ;
     cu:missingMeaning "data not available" ;
     cu:missingToken "NA" ;
     cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Inriver_Harvest']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Inriver_LCI> rdfs:label "Inriver_LCI" ;
-    dct:description "Lower endpoint of the 95% confidence interval for Inriver Abundance." ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Inriver_LCI> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:reviewNote "Preserve the published decimal text when importing this field. The native numeric type can lose significant digits. Use exact decimal arithmetic where the source precision matters." ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Inriver_LCI']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Inriver_UCI> rdfs:label "Inriver_UCI" ;
-    dct:description "Upper endpoint of the 95% confidence interval for Inriver Abundance." ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Inriver_UCI> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:reviewNote "Preserve the published decimal text when importing this field. The native numeric type can lose significant digits. Use exact decimal arithmetic where the source precision matters." ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Inriver_UCI']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Sport_CV> rdfs:label "Sport_CV" ;
-    dct:description "Coefficient of variation (standard error divided by estimate) for Sport Harvest." ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Sport_CV> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:reviewNote "Preserve the published decimal text when importing this field. The native numeric type can lose significant digits. Use exact decimal arithmetic where the source precision matters." ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Sport_CV']" .
 
 <urn:salmon-mapping:copper-chinook:v1:field/calculation/Total_Harvest> rdfs:label "Total_Harvest" ;
     dct:description "Total Harvest. The sum of Inriver Harvest and Copper District Total Harvest." ;
@@ -176,8 +95,16 @@ cu:ProportionHarvested a ia:Property ;
     cu:missingToken "NA" ;
     cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Total_Harvest']" .
 
+<urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Chitina_Subdistrict_Harvest_CV> prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:field/calculation/Chitina_Subdistrict_Harvest_CV> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Chitina_Subdistrict_Harvest_CV> ;
+    cu:reviewNote "The original and keyed numeric CSV preserve all published digits. metasalmonpy v0.6.0 returns strings for this entire numeric-view field because some values fail its double-precision check. Read the declared numeric field with a decimal-capable reader." .
+
 <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Chitina_Subdistrict_Harvest_Federal> prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:field/calculation/Chitina_Subdistrict_Harvest_Federal> ;
     cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Chitina_Subdistrict_Harvest_Federal> .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Chitina_Subdistrict_Harvest_SE> prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:field/calculation/Chitina_Subdistrict_Harvest_SE> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Chitina_Subdistrict_Harvest_SE> ;
+    cu:reviewNote "The original and keyed numeric CSV preserve all published digits. metasalmonpy v0.6.0 returns strings for this entire numeric-view field because some values fail its double-precision check. Read the declared numeric field with a decimal-capable reader." .
 
 <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Copper_District_Donated_Harvest> prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:field/calculation/Copper_District_Donated_Harvest> ;
     cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Donated_Harvest> .
@@ -188,8 +115,16 @@ cu:ProportionHarvested a ia:Property ;
 <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Copper_District_Homepack_Harvest> prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:field/calculation/Copper_District_Homepack_Harvest> ;
     cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Homepack_Harvest> .
 
+<urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Glennallen_Subdistrict_Harvest_CV> prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:field/calculation/Glennallen_Subdistrict_Harvest_CV> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_CV> ;
+    cu:reviewNote "The original and keyed numeric CSV preserve all published digits. metasalmonpy v0.6.0 returns strings for this entire numeric-view field because some values fail its double-precision check. Read the declared numeric field with a decimal-capable reader." .
+
 <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Glennallen_Subdistrict_Harvest_Federal> prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:field/calculation/Glennallen_Subdistrict_Harvest_Federal> ;
     cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_Federal> .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Glennallen_Subdistrict_Harvest_SE> prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:field/calculation/Glennallen_Subdistrict_Harvest_SE> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_SE> ;
+    cu:reviewNote "The original and keyed numeric CSV preserve all published digits. metasalmonpy v0.6.0 returns strings for this entire numeric-view field because some values fail its double-precision check. Read the declared numeric field with a decimal-capable reader." .
 
 <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Glennallen_Subdistrict_Harvest_State> prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:field/calculation/Glennallen_Subdistrict_Harvest_State> ;
     cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_State> .
@@ -197,11 +132,31 @@ cu:ProportionHarvested a ia:Property ;
 <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Glennallen_Subdistrict_Harvest_Total> prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:field/calculation/Glennallen_Subdistrict_Harvest_Total> ;
     cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_Total> .
 
+<urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Harvest_Rate> prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:field/calculation/Harvest_Rate> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Harvest_Rate> ;
+    cu:reviewNote "The original and keyed numeric CSV preserve all published digits. metasalmonpy v0.6.0 returns strings for this entire numeric-view field because some values fail its double-precision check. Read the declared numeric field with a decimal-capable reader." .
+
 <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Inriver_Abundance> prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:field/calculation/Inriver_Abundance> ;
     cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Inriver_Abundance> .
 
+<urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Inriver_CV> prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:field/calculation/Inriver_CV> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Inriver_CV> ;
+    cu:reviewNote "The original and keyed numeric CSV preserve all published digits. metasalmonpy v0.6.0 returns strings for this entire numeric-view field because some values fail its double-precision check. Read the declared numeric field with a decimal-capable reader." .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Inriver_LCI> prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:field/calculation/Inriver_LCI> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Inriver_LCI> ;
+    cu:reviewNote "The original and keyed numeric CSV preserve all published digits. metasalmonpy v0.6.0 returns strings for this entire numeric-view field because some values fail its double-precision check. Read the declared numeric field with a decimal-capable reader." .
+
 <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Inriver_SE> prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:field/calculation/Inriver_SE> ;
     cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Inriver_SE> .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Inriver_UCI> prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:field/calculation/Inriver_UCI> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Inriver_UCI> ;
+    cu:reviewNote "The original and keyed numeric CSV preserve all published digits. metasalmonpy v0.6.0 returns strings for this entire numeric-view field because some values fail its double-precision check. Read the declared numeric field with a decimal-capable reader." .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Sport_CV> prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:field/calculation/Sport_CV> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Sport_CV> ;
+    cu:reviewNote "The original and keyed numeric CSV preserve all published digits. metasalmonpy v0.6.0 returns strings for this entire numeric-view field because some values fail its double-precision check. Read the declared numeric field with a decimal-capable reader." .
 
 <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Sport_Harvest> prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:field/calculation/Sport_Harvest> ;
     cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Sport_Harvest> .
@@ -334,15 +289,24 @@ cu:ProportionHarvested a ia:Property ;
 
 <urn:salmon-mapping:copper-chinook:v1:table/calculation_numeric> dct:references <https://www.adfg.alaska.gov/FedAidPDFs/FMS18-07.pdf> ;
     prov:wasDerivedFrom <urn:salmon-mapping:copper-chinook:v1:table/calculation> ;
-    cu:hasField <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Chitina_Subdistrict_Harvest_Federal>,
+    cu:hasField <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Chitina_Subdistrict_Harvest_CV>,
+        <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Chitina_Subdistrict_Harvest_Federal>,
+        <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Chitina_Subdistrict_Harvest_SE>,
         <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Copper_District_Donated_Harvest>,
         <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Copper_District_Educational_Harvest>,
         <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Copper_District_Homepack_Harvest>,
+        <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Glennallen_Subdistrict_Harvest_CV>,
         <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Glennallen_Subdistrict_Harvest_Federal>,
+        <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Glennallen_Subdistrict_Harvest_SE>,
         <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Glennallen_Subdistrict_Harvest_State>,
         <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Glennallen_Subdistrict_Harvest_Total>,
+        <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Harvest_Rate>,
         <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Inriver_Abundance>,
+        <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Inriver_CV>,
+        <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Inriver_LCI>,
         <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Inriver_SE>,
+        <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Inriver_UCI>,
+        <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Sport_CV>,
         <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Sport_Harvest>,
         <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Sport_SE>,
         <urn:salmon-mapping:copper-chinook:v1:field/calculation_numeric/Total_Escapement>,
@@ -359,6 +323,252 @@ cu:ProportionHarvested a ia:Property ;
         <urn:salmon-mapping:copper-chinook:v1:field/escapement/species> ;
     cu:observationUnit <urn:salmon-mapping:copper-chinook:v1:grain/escapement> .
 
+cu:CalendarReportingYear rdfs:label "Calendar year of observation or accounting" .
+
+<urn:salmon-mapping:copper-chinook:v1:entity/Chitina_Subdistrict_Harvest_Federal> a ia:Entity ;
+    rdfs:label "Chinook harvested in the source-defined Chitina Subdistrict Harvest Federal category." .
+
+<urn:salmon-mapping:copper-chinook:v1:entity/Chitina_Subdistrict_Harvest_State> a ia:Entity ;
+    rdfs:label "Chinook harvested in the source-defined Chitina Subdistrict Harvest State category." .
+
+<urn:salmon-mapping:copper-chinook:v1:entity/Chitina_Subdistrict_Harvest_Total> a ia:Entity ;
+    rdfs:label "Chinook harvested in the source-defined Chitina Subdistrict Harvest Total category." .
+
+<urn:salmon-mapping:copper-chinook:v1:entity/Copper_District_Commercial_Harvest> a ia:Entity ;
+    rdfs:label "Chinook harvested in the source-defined Copper District Commercial Harvest category." .
+
+<urn:salmon-mapping:copper-chinook:v1:entity/Copper_District_District_Total_Harvest> a ia:Entity ;
+    rdfs:label "Chinook harvested in the source-defined Copper District District Total Harvest category." .
+
+<urn:salmon-mapping:copper-chinook:v1:entity/Copper_District_Donated_Harvest> a ia:Entity ;
+    rdfs:label "Chinook harvested in the source-defined Copper District Donated Harvest category." .
+
+<urn:salmon-mapping:copper-chinook:v1:entity/Copper_District_Educational_Harvest> a ia:Entity ;
+    rdfs:label "Chinook harvested in the source-defined Copper District Educational Harvest category." .
+
+<urn:salmon-mapping:copper-chinook:v1:entity/Copper_District_Homepack_Harvest> a ia:Entity ;
+    rdfs:label "Chinook harvested in the source-defined Copper District Homepack Harvest category." .
+
+<urn:salmon-mapping:copper-chinook:v1:entity/Copper_District_Subsistence_Harvest> a ia:Entity ;
+    rdfs:label "Chinook harvested in the source-defined Copper District Subsistence Harvest category." .
+
+<urn:salmon-mapping:copper-chinook:v1:entity/Glennallen_Subdistrict_Harvest_Federal> a ia:Entity ;
+    rdfs:label "Chinook harvested in the source-defined Glennallen Subdistrict Harvest Federal category." .
+
+<urn:salmon-mapping:copper-chinook:v1:entity/Glennallen_Subdistrict_Harvest_State> a ia:Entity ;
+    rdfs:label "Chinook harvested in the source-defined Glennallen Subdistrict Harvest State category." .
+
+<urn:salmon-mapping:copper-chinook:v1:entity/Glennallen_Subdistrict_Harvest_Total> a ia:Entity ;
+    rdfs:label "Chinook harvested in the source-defined Glennallen Subdistrict Harvest Total category." .
+
+<urn:salmon-mapping:copper-chinook:v1:entity/Inriver_Abundance> a ia:Entity ;
+    rdfs:label "Chinook in the inriver run upstream of the lower-river mark–recapture project and before inriver harvest" .
+
+<urn:salmon-mapping:copper-chinook:v1:entity/Inriver_Harvest> a ia:Entity ;
+    rdfs:label "Chinook harvested in the source-defined Inriver Harvest category." .
+
+<urn:salmon-mapping:copper-chinook:v1:entity/Sport_Harvest> a ia:Entity ;
+    rdfs:label "Chinook harvested in the source-defined Sport Harvest category." .
+
+<urn:salmon-mapping:copper-chinook:v1:entity/Total_Escapement> a ia:Entity ;
+    rdfs:label "Copper River Chinook returning to spawn after inriver harvest" .
+
+<urn:salmon-mapping:copper-chinook:v1:entity/Total_Harvest> a ia:Entity ;
+    rdfs:label "Chinook harvested in the source-defined Total Harvest category." .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Chitina_Subdistrict_Harvest_CV> rdfs:label "Chitina_Subdistrict_Harvest_CV" ;
+    dct:description "Coefficient of variation (standard error divided by estimate) for Chitina Subdistrict Harvest Total." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Chitina_Subdistrict_Harvest_CV> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:reviewNote "The original and keyed numeric CSV preserve all published digits. metasalmonpy v0.6.0 returns strings for this entire numeric-view field because some values fail its double-precision check. Read the declared numeric field with a decimal-capable reader." ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Chitina_Subdistrict_Harvest_CV']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Chitina_Subdistrict_Harvest_Federal> rdfs:label "Chitina_Subdistrict_Harvest_Federal" ;
+    dct:description "Chitina Subdistrict, Federal Harvest" ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Chitina_Subdistrict_Harvest_Federal> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Chitina_Subdistrict_Harvest_Federal']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Chitina_Subdistrict_Harvest_SE> rdfs:label "Chitina_Subdistrict_Harvest_SE" ;
+    dct:description "Standard error for Chitina Subdistrict Harvest Total." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Chitina_Subdistrict_Harvest_SE> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:reviewNote "The original and keyed numeric CSV preserve all published digits. metasalmonpy v0.6.0 returns strings for this entire numeric-view field because some values fail its double-precision check. Read the declared numeric field with a decimal-capable reader." ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Chitina_Subdistrict_Harvest_SE']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Copper_District_Donated_Harvest> rdfs:label "Copper_District_Donated_Harvest" ;
+    dct:description "Copper District, Donated Harvest" ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Donated_Harvest> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Copper_District_Donated_Harvest']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Copper_District_Educational_Harvest> rdfs:label "Copper_District_Educational_Harvest" ;
+    dct:description "Copper District, Educational Harvest" ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Educational_Harvest> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Copper_District_Educational_Harvest']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Copper_District_Homepack_Harvest> rdfs:label "Copper_District_Homepack_Harvest" ;
+    dct:description "Copper District, Homepack Harvest" ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Homepack_Harvest> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Copper_District_Homepack_Harvest']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Glennallen_Subdistrict_Harvest_CV> rdfs:label "Glennallen_Subdistrict_Harvest_CV" ;
+    dct:description "Coefficient of variation (standard error divided by estimate) for Glennallen Subdistrict Harvest Total." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_CV> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:reviewNote "The original and keyed numeric CSV preserve all published digits. metasalmonpy v0.6.0 returns strings for this entire numeric-view field because some values fail its double-precision check. Read the declared numeric field with a decimal-capable reader." ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Glennallen_Subdistrict_Harvest_CV']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Glennallen_Subdistrict_Harvest_Federal> rdfs:label "Glennallen_Subdistrict_Harvest_Federal" ;
+    dct:description "Glennallen Subdistrict, Federal Harvest" ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_Federal> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Glennallen_Subdistrict_Harvest_Federal']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Glennallen_Subdistrict_Harvest_SE> rdfs:label "Glennallen_Subdistrict_Harvest_SE" ;
+    dct:description "Standard error for Glennallen Subdistrict Harvest Total." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_SE> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:reviewNote "The original and keyed numeric CSV preserve all published digits. metasalmonpy v0.6.0 returns strings for this entire numeric-view field because some values fail its double-precision check. Read the declared numeric field with a decimal-capable reader." ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Glennallen_Subdistrict_Harvest_SE']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Glennallen_Subdistrict_Harvest_State> rdfs:label "Glennallen_Subdistrict_Harvest_State" ;
+    dct:description "Glennallen Subdistrict, State Harvest" ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_State> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Glennallen_Subdistrict_Harvest_State']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Glennallen_Subdistrict_Harvest_Total> rdfs:label "Glennallen_Subdistrict_Harvest_Total" ;
+    dct:description "Glennallen Subdistrict, Total Harvest. The sum of state and federal harvest for Glennallen Subdistrict." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_Total> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Glennallen_Subdistrict_Harvest_Total']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Harvest_Rate> rdfs:label "Harvest_Rate" ;
+    dct:description "Fraction of the total annual run harvested, reported as a proportion. Numerator is Total_Harvest and denominator is Total_Run." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Harvest_Rate> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:reviewNote "The original and keyed numeric CSV preserve all published digits. metasalmonpy v0.6.0 returns strings for this entire numeric-view field because some values fail its double-precision check. Read the declared numeric field with a decimal-capable reader." ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Harvest_Rate']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Inriver_Abundance> rdfs:label "Inriver_Abundance" ;
+    dct:description "Annual estimated inriver Chinook abundance available before subtraction of inriver harvest." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Inriver_Abundance> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Inriver_Abundance']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Inriver_CV> rdfs:label "Inriver_CV" ;
+    dct:description "Coefficient of variation (standard error divided by estimate) for Inriver Abundance." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Inriver_CV> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:reviewNote "The original and keyed numeric CSV preserve all published digits. metasalmonpy v0.6.0 returns strings for this entire numeric-view field because some values fail its double-precision check. Read the declared numeric field with a decimal-capable reader." ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Inriver_CV']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Inriver_LCI> rdfs:label "Inriver_LCI" ;
+    dct:description "Lower endpoint of the 95% confidence interval for Inriver Abundance." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Inriver_LCI> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:reviewNote "The original and keyed numeric CSV preserve all published digits. metasalmonpy v0.6.0 returns strings for this entire numeric-view field because some values fail its double-precision check. Read the declared numeric field with a decimal-capable reader." ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Inriver_LCI']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Inriver_SE> rdfs:label "Inriver_SE" ;
+    dct:description "Standard error for Inriver Abundance." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Inriver_SE> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Inriver_SE']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Inriver_UCI> rdfs:label "Inriver_UCI" ;
+    dct:description "Upper endpoint of the 95% confidence interval for Inriver Abundance." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Inriver_UCI> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:reviewNote "The original and keyed numeric CSV preserve all published digits. metasalmonpy v0.6.0 returns strings for this entire numeric-view field because some values fail its double-precision check. Read the declared numeric field with a decimal-capable reader." ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Inriver_UCI']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Sport_CV> rdfs:label "Sport_CV" ;
+    dct:description "Coefficient of variation (standard error divided by estimate) for Sport Harvest." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Sport_CV> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:reviewNote "The original and keyed numeric CSV preserve all published digits. metasalmonpy v0.6.0 returns strings for this entire numeric-view field because some values fail its double-precision check. Read the declared numeric field with a decimal-capable reader." ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Sport_CV']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Sport_Harvest> rdfs:label "Sport_Harvest" ;
+    dct:description "Sport Harvest" ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Sport_Harvest> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Sport_Harvest']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Sport_SE> rdfs:label "Sport_SE" ;
+    dct:description "Standard error for Sport Harvest." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Sport_SE> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Sport_SE']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Total_Escapement> rdfs:label "Total_Escapement" ;
+    dct:description "Annual spawning escapement estimate for Copper River Chinook, calculated as inriver abundance less inriver harvest." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:datumType smn:EscapementEstimate ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Total_Escapement> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Total_Escapement']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Total_Run> rdfs:label "Total_Run" ;
+    dct:description "Total Run. The sum of Total Harvest and Total Escapement." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Total_Run> ;
+    cu:missingMeaning "data not available" ;
+    cu:missingToken "NA" ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Total_Run']" .
+
+<urn:salmon-mapping:copper-chinook:v1:field/calculation/Year> rdfs:label "Year" ;
+    dct:description "The year the data was sampled" ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    cu:reviewNote "The source records annual harvest and returning fish by observation year. No birth-year assignment appears." ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Year']" ;
+    cu:yearBasis cu:CalendarReportingYear .
+
 <urn:salmon-mapping:copper-chinook:v1:variable/Chitina_Subdistrict_Harvest_CV> a ia:Variable ;
     rdfs:label "Coefficient of variation (standard error divided by estimate) for Chitina Subdistrict Harvest Total." ;
     dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
@@ -372,6 +582,52 @@ cu:ProportionHarvested a ia:Property ;
     cu:statisticalModifier <urn:salmon-mapping:copper-chinook:v1:modifier/CV> ;
     cu:uncertaintyOf <urn:salmon-mapping:copper-chinook:v1:variable/Chitina_Subdistrict_Harvest_Total> ;
     cu:unit unit:UNITLESS .
+
+<urn:salmon-mapping:copper-chinook:v1:variable/Chitina_Subdistrict_Harvest_State> a ia:Variable ;
+    rdfs:label "Chitina Subdistrict, State Harvest" ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    ia:hasConstraint <urn:salmon-mapping:copper-chinook:v1:scope/Chitina_Subdistrict_Harvest_State> ;
+    ia:hasObjectOfInterest <urn:salmon-mapping:copper-chinook:v1:entity/Chitina_Subdistrict_Harvest_State> ;
+    ia:hasProperty <urn:salmon-mapping:copper-chinook:v1:property/NumberOfFish> ;
+    cu:measurementScope cu:CopperRiverChinookAnnualAccounting ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Chitina_Subdistrict_Harvest_State']" ;
+    cu:unit unit:COUNT .
+
+<urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Commercial_Harvest> a ia:Variable ;
+    rdfs:label "Copper District, Commercial Harvest" ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    ia:hasConstraint <urn:salmon-mapping:copper-chinook:v1:scope/Copper_District_Commercial_Harvest> ;
+    ia:hasObjectOfInterest <urn:salmon-mapping:copper-chinook:v1:entity/Copper_District_Commercial_Harvest> ;
+    ia:hasProperty <urn:salmon-mapping:copper-chinook:v1:property/NumberOfFish> ;
+    cu:measurementScope cu:CopperRiverChinookAnnualAccounting ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Copper_District_Commercial_Harvest']" ;
+    cu:unit unit:COUNT .
+
+<urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_District_Total_Harvest> a ia:Variable ;
+    rdfs:label "Copper District, Total Harvest. The sum of commercial, subsistence, homepack, donated, and educational harvest for Copper District." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    ia:hasConstraint <urn:salmon-mapping:copper-chinook:v1:scope/Copper_District_District_Total_Harvest> ;
+    ia:hasObjectOfInterest <urn:salmon-mapping:copper-chinook:v1:entity/Copper_District_District_Total_Harvest> ;
+    ia:hasProperty <urn:salmon-mapping:copper-chinook:v1:property/NumberOfFish> ;
+    cu:measurementScope cu:CopperRiverChinookAnnualAccounting ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Copper_District_District_Total_Harvest']" ;
+    cu:statisticalModifier smn:TotalStatisticalModifier ;
+    cu:sumsComponent <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Commercial_Harvest>,
+        <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Donated_Harvest>,
+        <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Educational_Harvest>,
+        <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Homepack_Harvest>,
+        <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Subsistence_Harvest> ;
+    cu:unit unit:COUNT .
+
+<urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Subsistence_Harvest> a ia:Variable ;
+    rdfs:label "Copper District, Subsistence Harvest" ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    ia:hasConstraint <urn:salmon-mapping:copper-chinook:v1:scope/Copper_District_Subsistence_Harvest> ;
+    ia:hasObjectOfInterest <urn:salmon-mapping:copper-chinook:v1:entity/Copper_District_Subsistence_Harvest> ;
+    ia:hasProperty <urn:salmon-mapping:copper-chinook:v1:property/NumberOfFish> ;
+    cu:measurementScope cu:CopperRiverChinookAnnualAccounting ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Copper_District_Subsistence_Harvest']" ;
+    cu:unit unit:COUNT .
 
 <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_CV> a ia:Variable ;
     rdfs:label "Coefficient of variation (standard error divided by estimate) for Glennallen Subdistrict Harvest Total." ;
@@ -455,241 +711,6 @@ cu:ProportionHarvested a ia:Property ;
     cu:uncertaintyOf <urn:salmon-mapping:copper-chinook:v1:variable/Sport_Harvest> ;
     cu:unit unit:UNITLESS .
 
-cu:CalendarReportingYear rdfs:label "Calendar year of observation or accounting" .
-
-<urn:salmon-mapping:copper-chinook:v1:entity/Chitina_Subdistrict_Harvest_Federal> a ia:Entity ;
-    rdfs:label "Chinook harvested in the source-defined Chitina Subdistrict Harvest Federal category." .
-
-<urn:salmon-mapping:copper-chinook:v1:entity/Chitina_Subdistrict_Harvest_State> a ia:Entity ;
-    rdfs:label "Chinook harvested in the source-defined Chitina Subdistrict Harvest State category." .
-
-<urn:salmon-mapping:copper-chinook:v1:entity/Chitina_Subdistrict_Harvest_Total> a ia:Entity ;
-    rdfs:label "Chinook harvested in the source-defined Chitina Subdistrict Harvest Total category." .
-
-<urn:salmon-mapping:copper-chinook:v1:entity/Copper_District_Commercial_Harvest> a ia:Entity ;
-    rdfs:label "Chinook harvested in the source-defined Copper District Commercial Harvest category." .
-
-<urn:salmon-mapping:copper-chinook:v1:entity/Copper_District_District_Total_Harvest> a ia:Entity ;
-    rdfs:label "Chinook harvested in the source-defined Copper District District Total Harvest category." .
-
-<urn:salmon-mapping:copper-chinook:v1:entity/Copper_District_Donated_Harvest> a ia:Entity ;
-    rdfs:label "Chinook harvested in the source-defined Copper District Donated Harvest category." .
-
-<urn:salmon-mapping:copper-chinook:v1:entity/Copper_District_Educational_Harvest> a ia:Entity ;
-    rdfs:label "Chinook harvested in the source-defined Copper District Educational Harvest category." .
-
-<urn:salmon-mapping:copper-chinook:v1:entity/Copper_District_Homepack_Harvest> a ia:Entity ;
-    rdfs:label "Chinook harvested in the source-defined Copper District Homepack Harvest category." .
-
-<urn:salmon-mapping:copper-chinook:v1:entity/Copper_District_Subsistence_Harvest> a ia:Entity ;
-    rdfs:label "Chinook harvested in the source-defined Copper District Subsistence Harvest category." .
-
-<urn:salmon-mapping:copper-chinook:v1:entity/Glennallen_Subdistrict_Harvest_Federal> a ia:Entity ;
-    rdfs:label "Chinook harvested in the source-defined Glennallen Subdistrict Harvest Federal category." .
-
-<urn:salmon-mapping:copper-chinook:v1:entity/Glennallen_Subdistrict_Harvest_State> a ia:Entity ;
-    rdfs:label "Chinook harvested in the source-defined Glennallen Subdistrict Harvest State category." .
-
-<urn:salmon-mapping:copper-chinook:v1:entity/Glennallen_Subdistrict_Harvest_Total> a ia:Entity ;
-    rdfs:label "Chinook harvested in the source-defined Glennallen Subdistrict Harvest Total category." .
-
-<urn:salmon-mapping:copper-chinook:v1:entity/Inriver_Abundance> a ia:Entity ;
-    rdfs:label "Chinook in the inriver run upstream of the lower-river mark–recapture project and before inriver harvest" .
-
-<urn:salmon-mapping:copper-chinook:v1:entity/Inriver_Harvest> a ia:Entity ;
-    rdfs:label "Chinook harvested in the source-defined Inriver Harvest category." .
-
-<urn:salmon-mapping:copper-chinook:v1:entity/Sport_Harvest> a ia:Entity ;
-    rdfs:label "Chinook harvested in the source-defined Sport Harvest category." .
-
-<urn:salmon-mapping:copper-chinook:v1:entity/Total_Escapement> a ia:Entity ;
-    rdfs:label "Copper River Chinook returning to spawn after inriver harvest" .
-
-<urn:salmon-mapping:copper-chinook:v1:entity/Total_Harvest> a ia:Entity ;
-    rdfs:label "Chinook harvested in the source-defined Total Harvest category." .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Chitina_Subdistrict_Harvest_Federal> rdfs:label "Chitina_Subdistrict_Harvest_Federal" ;
-    dct:description "Chitina Subdistrict, Federal Harvest" ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Chitina_Subdistrict_Harvest_Federal> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Chitina_Subdistrict_Harvest_Federal']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Copper_District_Donated_Harvest> rdfs:label "Copper_District_Donated_Harvest" ;
-    dct:description "Copper District, Donated Harvest" ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Donated_Harvest> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Copper_District_Donated_Harvest']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Copper_District_Educational_Harvest> rdfs:label "Copper_District_Educational_Harvest" ;
-    dct:description "Copper District, Educational Harvest" ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Educational_Harvest> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Copper_District_Educational_Harvest']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Copper_District_Homepack_Harvest> rdfs:label "Copper_District_Homepack_Harvest" ;
-    dct:description "Copper District, Homepack Harvest" ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Homepack_Harvest> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Copper_District_Homepack_Harvest']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Glennallen_Subdistrict_Harvest_Federal> rdfs:label "Glennallen_Subdistrict_Harvest_Federal" ;
-    dct:description "Glennallen Subdistrict, Federal Harvest" ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_Federal> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Glennallen_Subdistrict_Harvest_Federal']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Glennallen_Subdistrict_Harvest_State> rdfs:label "Glennallen_Subdistrict_Harvest_State" ;
-    dct:description "Glennallen Subdistrict, State Harvest" ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_State> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Glennallen_Subdistrict_Harvest_State']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Glennallen_Subdistrict_Harvest_Total> rdfs:label "Glennallen_Subdistrict_Harvest_Total" ;
-    dct:description "Glennallen Subdistrict, Total Harvest. The sum of state and federal harvest for Glennallen Subdistrict." ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_Total> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Glennallen_Subdistrict_Harvest_Total']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Inriver_Abundance> rdfs:label "Inriver_Abundance" ;
-    dct:description "Annual estimated inriver Chinook abundance available before subtraction of inriver harvest." ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Inriver_Abundance> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Inriver_Abundance']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Inriver_SE> rdfs:label "Inriver_SE" ;
-    dct:description "Standard error for Inriver Abundance." ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Inriver_SE> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Inriver_SE']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Sport_Harvest> rdfs:label "Sport_Harvest" ;
-    dct:description "Sport Harvest" ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Sport_Harvest> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Sport_Harvest']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Sport_SE> rdfs:label "Sport_SE" ;
-    dct:description "Standard error for Sport Harvest." ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Sport_SE> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Sport_SE']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Total_Escapement> rdfs:label "Total_Escapement" ;
-    dct:description "Annual spawning escapement estimate for Copper River Chinook, calculated as inriver abundance less inriver harvest." ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:datumType smn:EscapementEstimate ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Total_Escapement> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Total_Escapement']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Total_Run> rdfs:label "Total_Run" ;
-    dct:description "Total Run. The sum of Total Harvest and Total Escapement." ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:measures <urn:salmon-mapping:copper-chinook:v1:variable/Total_Run> ;
-    cu:missingMeaning "data not available" ;
-    cu:missingToken "NA" ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Total_Run']" .
-
-<urn:salmon-mapping:copper-chinook:v1:field/calculation/Year> rdfs:label "Year" ;
-    dct:description "The year the data was sampled" ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    cu:reviewNote "The source records annual harvest and returning fish by observation year. No birth-year assignment appears." ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Year']" ;
-    cu:yearBasis cu:CalendarReportingYear .
-
-<urn:salmon-mapping:copper-chinook:v1:variable/Chitina_Subdistrict_Harvest_SE> a ia:Variable ;
-    rdfs:label "Standard error for Chitina Subdistrict Harvest Total." ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    ia:hasConstraint <urn:salmon-mapping:copper-chinook:v1:scope/Chitina_Subdistrict_Harvest_Total> ;
-    ia:hasObjectOfInterest <urn:salmon-mapping:copper-chinook:v1:estimate/Chitina_Subdistrict_Harvest_Total> ;
-    ia:hasProperty <urn:salmon-mapping:copper-chinook:v1:property/SE> ;
-    cu:measurementScope cu:CopperRiverChinookAnnualAccounting ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Chitina_Subdistrict_Harvest_SE']" ;
-    cu:statisticalModifier <urn:salmon-mapping:copper-chinook:v1:modifier/SE> ;
-    cu:uncertaintyOf <urn:salmon-mapping:copper-chinook:v1:variable/Chitina_Subdistrict_Harvest_Total> ;
-    cu:unit unit:COUNT .
-
-<urn:salmon-mapping:copper-chinook:v1:variable/Chitina_Subdistrict_Harvest_State> a ia:Variable ;
-    rdfs:label "Chitina Subdistrict, State Harvest" ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    ia:hasConstraint <urn:salmon-mapping:copper-chinook:v1:scope/Chitina_Subdistrict_Harvest_State> ;
-    ia:hasObjectOfInterest <urn:salmon-mapping:copper-chinook:v1:entity/Chitina_Subdistrict_Harvest_State> ;
-    ia:hasProperty <urn:salmon-mapping:copper-chinook:v1:property/NumberOfFish> ;
-    cu:measurementScope cu:CopperRiverChinookAnnualAccounting ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Chitina_Subdistrict_Harvest_State']" ;
-    cu:unit unit:COUNT .
-
-<urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Commercial_Harvest> a ia:Variable ;
-    rdfs:label "Copper District, Commercial Harvest" ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    ia:hasConstraint <urn:salmon-mapping:copper-chinook:v1:scope/Copper_District_Commercial_Harvest> ;
-    ia:hasObjectOfInterest <urn:salmon-mapping:copper-chinook:v1:entity/Copper_District_Commercial_Harvest> ;
-    ia:hasProperty <urn:salmon-mapping:copper-chinook:v1:property/NumberOfFish> ;
-    cu:measurementScope cu:CopperRiverChinookAnnualAccounting ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Copper_District_Commercial_Harvest']" ;
-    cu:unit unit:COUNT .
-
-<urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_District_Total_Harvest> a ia:Variable ;
-    rdfs:label "Copper District, Total Harvest. The sum of commercial, subsistence, homepack, donated, and educational harvest for Copper District." ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    ia:hasConstraint <urn:salmon-mapping:copper-chinook:v1:scope/Copper_District_District_Total_Harvest> ;
-    ia:hasObjectOfInterest <urn:salmon-mapping:copper-chinook:v1:entity/Copper_District_District_Total_Harvest> ;
-    ia:hasProperty <urn:salmon-mapping:copper-chinook:v1:property/NumberOfFish> ;
-    cu:measurementScope cu:CopperRiverChinookAnnualAccounting ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Copper_District_District_Total_Harvest']" ;
-    cu:statisticalModifier smn:TotalStatisticalModifier ;
-    cu:sumsComponent <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Commercial_Harvest>,
-        <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Donated_Harvest>,
-        <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Educational_Harvest>,
-        <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Homepack_Harvest>,
-        <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Subsistence_Harvest> ;
-    cu:unit unit:COUNT .
-
-<urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Subsistence_Harvest> a ia:Variable ;
-    rdfs:label "Copper District, Subsistence Harvest" ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    ia:hasConstraint <urn:salmon-mapping:copper-chinook:v1:scope/Copper_District_Subsistence_Harvest> ;
-    ia:hasObjectOfInterest <urn:salmon-mapping:copper-chinook:v1:entity/Copper_District_Subsistence_Harvest> ;
-    ia:hasProperty <urn:salmon-mapping:copper-chinook:v1:property/NumberOfFish> ;
-    cu:measurementScope cu:CopperRiverChinookAnnualAccounting ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Copper_District_Subsistence_Harvest']" ;
-    cu:unit unit:COUNT .
-
-<urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_SE> a ia:Variable ;
-    rdfs:label "Standard error for Glennallen Subdistrict Harvest Total." ;
-    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
-    ia:hasConstraint <urn:salmon-mapping:copper-chinook:v1:scope/Glennallen_Subdistrict_Harvest_Total> ;
-    ia:hasObjectOfInterest <urn:salmon-mapping:copper-chinook:v1:estimate/Glennallen_Subdistrict_Harvest_Total> ;
-    ia:hasProperty <urn:salmon-mapping:copper-chinook:v1:property/SE> ;
-    cu:measurementScope cu:CopperRiverChinookAnnualAccounting ;
-    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Glennallen_Subdistrict_Harvest_SE']" ;
-    cu:statisticalModifier <urn:salmon-mapping:copper-chinook:v1:modifier/SE> ;
-    cu:uncertaintyOf <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_Total> ;
-    cu:unit unit:COUNT .
-
 <urn:salmon-mapping:copper-chinook:v1:estimate/Chitina_Subdistrict_Harvest_Total> a ia:Entity ;
     rdfs:label "Published annual estimate of Chitina Subdistrict Harvest Total" .
 
@@ -757,6 +778,18 @@ cu:CalendarReportingYear rdfs:label "Calendar year of observation or accounting"
     cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Chitina_Subdistrict_Harvest_Federal']" ;
     cu:unit unit:COUNT .
 
+<urn:salmon-mapping:copper-chinook:v1:variable/Chitina_Subdistrict_Harvest_SE> a ia:Variable ;
+    rdfs:label "Standard error for Chitina Subdistrict Harvest Total." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    ia:hasConstraint <urn:salmon-mapping:copper-chinook:v1:scope/Chitina_Subdistrict_Harvest_Total> ;
+    ia:hasObjectOfInterest <urn:salmon-mapping:copper-chinook:v1:estimate/Chitina_Subdistrict_Harvest_Total> ;
+    ia:hasProperty <urn:salmon-mapping:copper-chinook:v1:property/SE> ;
+    cu:measurementScope cu:CopperRiverChinookAnnualAccounting ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Chitina_Subdistrict_Harvest_SE']" ;
+    cu:statisticalModifier <urn:salmon-mapping:copper-chinook:v1:modifier/SE> ;
+    cu:uncertaintyOf <urn:salmon-mapping:copper-chinook:v1:variable/Chitina_Subdistrict_Harvest_Total> ;
+    cu:unit unit:COUNT .
+
 <urn:salmon-mapping:copper-chinook:v1:variable/Copper_District_Donated_Harvest> a ia:Variable ;
     rdfs:label "Copper District, Donated Harvest" ;
     dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
@@ -795,6 +828,18 @@ cu:CalendarReportingYear rdfs:label "Calendar year of observation or accounting"
     ia:hasProperty <urn:salmon-mapping:copper-chinook:v1:property/NumberOfFish> ;
     cu:measurementScope cu:CopperRiverChinookAnnualAccounting ;
     cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Glennallen_Subdistrict_Harvest_Federal']" ;
+    cu:unit unit:COUNT .
+
+<urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_SE> a ia:Variable ;
+    rdfs:label "Standard error for Glennallen Subdistrict Harvest Total." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F14F1P0T> ;
+    ia:hasConstraint <urn:salmon-mapping:copper-chinook:v1:scope/Glennallen_Subdistrict_Harvest_Total> ;
+    ia:hasObjectOfInterest <urn:salmon-mapping:copper-chinook:v1:estimate/Glennallen_Subdistrict_Harvest_Total> ;
+    ia:hasProperty <urn:salmon-mapping:copper-chinook:v1:property/SE> ;
+    cu:measurementScope cu:CopperRiverChinookAnnualAccounting ;
+    cu:sourceLocator "EML dataTable[2]/attributeList/attribute[attributeName='Glennallen_Subdistrict_Harvest_SE']" ;
+    cu:statisticalModifier <urn:salmon-mapping:copper-chinook:v1:modifier/SE> ;
+    cu:uncertaintyOf <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_Total> ;
     cu:unit unit:COUNT .
 
 <urn:salmon-mapping:copper-chinook:v1:variable/Glennallen_Subdistrict_Harvest_State> a ia:Variable ;
