@@ -8,12 +8,54 @@
 @prefix smn: <https://w3id.org/smn/> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
 @prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 hc:Dataset a csvw:TableGroup ;
     rdfs:label "Hood Canal steelhead monitoring sample records"@en ;
     dcterms:source <https://doi.org/10.1371/journal.pone.0339458>,
         <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
     csvw:table hc:fish_samples .
+
+hc:ParentSlotEndpoint a iadopt:Variable ;
+    rdfs:label "Fraction of recorded parental slots among eligible sampled natural juveniles"@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0339458> ;
+    rdfs:comment "One biological parental slot per potential parent, two per retained juvenile. The numerator counts populated identifiers only. Proportions describe assignment ascertainment. An adult release group roster, verified parent identities, comparable exposure and detection would be needed to estimate contributions. A blank assignment or a genotyping assay cannot establish an adult reproductive zero."@en ;
+    iadopt:hasConstraint hc:EligibleSample ;
+    iadopt:hasObjectOfInterest hc:AssessedJuvenileSlots ;
+    iadopt:hasProperty hc:RecordedSlotFraction ;
+    hc:broodYearField <urn:smn:hood-canal-steelhead-monitoring:field:BY> ;
+    hc:captureYearField <urn:smn:hood-canal-steelhead-monitoring:field:Year> ;
+    hc:denominatorEntity hc:AssessedJuvenileSlots ;
+    hc:firstParentField <urn:smn:hood-canal-steelhead-monitoring:field:Parent1> ;
+    hc:juvenileIdentifier <urn:smn:hood-canal-steelhead-monitoring:field:ID> ;
+    hc:lifeStageField <urn:smn:hood-canal-steelhead-monitoring:field:Lifestage> ;
+    hc:methodField <urn:smn:hood-canal-steelhead-monitoring:field:Method> ;
+    hc:riverField <urn:smn:hood-canal-steelhead-monitoring:field:River> ;
+    hc:sampleOriginField <urn:smn:hood-canal-steelhead-monitoring:field:Origin%20%28natural%20or%20hatchery%29> ;
+    hc:secondParentField <urn:smn:hood-canal-steelhead-monitoring:field:Parent2> ;
+    hc:slotsPerJuvenile 2 ;
+    hc:sourceKey <urn:smn:hood-canal-steelhead-monitoring:field:source_record_number> .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Lifestage:outside%20slot> a skos:Concept ;
+    rdfs:label "outside slot"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Observed life-stage classification supplied on this record; outside slot records did not meet the registered juvenile-stage rule."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Lifestage> ;
+    skos:notation "outside slot" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Lifestage:parr> a skos:Concept ;
+    rdfs:label "parr"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Observed life-stage classification supplied on this record; outside slot records did not meet the registered juvenile-stage rule."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Lifestage> ;
+    skos:notation "parr" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Lifestage:smolt> a skos:Concept ;
+    rdfs:label "smolt"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Observed life-stage classification supplied on this record; outside slot records did not meet the registered juvenile-stage rule."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Lifestage> ;
+    skos:notation "smolt" .
 
 <urn:smn:hood-canal-steelhead-monitoring:code:Method:Hook%26Line> a skos:Concept ;
     rdfs:label "Hook&Line"@en ;
@@ -41,6 +83,13 @@ hc:Dataset a csvw:TableGroup ;
     skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Method> ;
     skos:notation "Screw trap" ;
     hc:samplingProcedure hc:ScrewTrapCapture .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Origin%20%28natural%20or%20hatchery%29:natural> a skos:Concept ;
+    rdfs:label "natural"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Origin classification recorded for the sampled fish. Parental origin and study treatment are separate."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Origin%20%28natural%20or%20hatchery%29> ;
+    skos:notation "natural" .
 
 <urn:smn:hood-canal-steelhead-monitoring:code:Reach:1> a skos:Concept ;
     rdfs:label "1"@en ;
@@ -225,6 +274,12 @@ hc:Dataset a csvw:TableGroup ;
 hc:BodyMassProperty a iadopt:Property ;
     rdfs:label "Body mass"@en .
 
+hc:CaptureYear a skos:Concept ;
+    rdfs:label "Calendar year of collection"@en .
+
+hc:EligibleSample a iadopt:Constraint ;
+    rdfs:label "Sampled juvenile, natural origin, identifiable within a river and brood cohort and with an eligible observed stage and capture method"@en .
+
 hc:FishSampleRecord a skos:Concept ;
     rdfs:label "Fish sampling encounter record"@en ;
     rdfs:comment "One recorded fish sampling encounter in the published worksheet."@en .
@@ -237,16 +292,24 @@ hc:HookLineCapture a sosa:Procedure ;
     dcterms:source <https://doi.org/10.1371/journal.pone.0339458> ;
     rdfs:comment "The study sampled juveniles with hook and line in late August to early September, except in 2023. The paper describes a 170 mm upper length cutoff for its parr analysis. The deposited records require an explicit filter to implement that rule."@en .
 
+hc:RecordedSlotFraction a iadopt:Property ;
+    rdfs:label "Proportion of parental identifier slots populated"@en .
+
 hc:Schema a csvw:Schema ;
     rdfs:label "Fish sample table schema"@en ;
     csvw:column <urn:smn:hood-canal-steelhead-monitoring:field:BY>,
         <urn:smn:hood-canal-steelhead-monitoring:field:FLmm>,
         <urn:smn:hood-canal-steelhead-monitoring:field:ID>,
+        <urn:smn:hood-canal-steelhead-monitoring:field:Lifestage>,
         <urn:smn:hood-canal-steelhead-monitoring:field:Method>,
+        <urn:smn:hood-canal-steelhead-monitoring:field:Origin%20%28natural%20or%20hatchery%29>,
+        <urn:smn:hood-canal-steelhead-monitoring:field:Parent1>,
+        <urn:smn:hood-canal-steelhead-monitoring:field:Parent2>,
         <urn:smn:hood-canal-steelhead-monitoring:field:Reach>,
         <urn:smn:hood-canal-steelhead-monitoring:field:River>,
         <urn:smn:hood-canal-steelhead-monitoring:field:Suppstage>,
         <urn:smn:hood-canal-steelhead-monitoring:field:WTgm>,
+        <urn:smn:hood-canal-steelhead-monitoring:field:Year>,
         <urn:smn:hood-canal-steelhead-monitoring:field:source_record_number> .
 
 <urn:smn:hood-canal-steelhead-monitoring:field:FLmm> a skos:Concept,
@@ -268,7 +331,7 @@ hc:Schema a csvw:Schema ;
 hc:fish_samples a csvw:Table ;
     rdfs:label "Fish sampling records"@en ;
     dcterms:conformsTo <https://doi.org/10.1371/journal.pone.0339458> ;
-    rdfs:comment "The study targeted natural juvenile O. mykiss in the field. Stream fish can have resident or anadromous parents. Individual ancestry, life stage, capture year and date are outside the selected native fields. Single-fish length or weight does not estimate population abundance."@en ;
+    rdfs:comment "The study targeted natural juvenile O. mykiss in the field. Stream fish can have resident or anadromous parents. The original observed stage, capture year, source origin and parental slots are retained. Individual ancestry, an adult roster, sampling date and detection probabilities are unavailable in this extract. Single-fish length or weight does not estimate population abundance."@en ;
     csvw:tableSchema hc:Schema ;
     hc:collectionMethodColumn <urn:smn:hood-canal-steelhead-monitoring:field:Method> ;
     hc:observationUnit hc:FishSampleRecord ;
@@ -298,6 +361,13 @@ hc:fish_samples a csvw:Table ;
     iadopt:hasProperty hc:BodyMassProperty ;
     hc:collectionMethodColumn <urn:smn:hood-canal-steelhead-monitoring:field:Method> .
 
+hc:AssessedJuvenileSlots a iadopt:Entity ;
+    rdfs:label "Possible parental slots for assessed natural juveniles"@en .
+
+hc:CandidateParentSlot a skos:Concept ;
+    rdfs:label "Recorded candidate parent identifier slot"@en ;
+    rdfs:comment "A nonmissing source identifier on a sampled offspring. The field encodes a candidate assignment from the paper’s FRANz procedure. Text alone cannot verify a particular adult, its origin, or reproductive success. Blank records may arise through nonassignment, limited parent sampling or absent information; a specific cause is unknown."@en .
+
 hc:IndividualMeasurement a iadopt:Constraint ;
     rdfs:label "Single sampled fish at capture"@en ;
     rdfs:comment "The observation represents one fish measurement. No pooling or statistical summary of multiple fish is specified."@en ;
@@ -307,6 +377,33 @@ hc:ScrewTrapCapture a sosa:Procedure ;
     rdfs:label "Screw trap capture"@en ;
     dcterms:source <https://doi.org/10.1371/journal.pone.0339458> ;
     rdfs:comment "The study sampled lower-river screw traps from April to June. Capture by this method does not establish individual life stage, emigration success, total migrant production or a population denominator."@en .
+
+<urn:smn:hood-canal-steelhead-monitoring:field:Reach> a skos:Concept,
+        csvw:Column ;
+    rdfs:label "Recorded sampling reach"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Local reach label, number or station descriptor within the river. The workbook supplies no global reach identifier or coordinates for this column."@en ;
+    csvw:name "Reach" ;
+    hc:codeScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> ;
+    hc:term <urn:smn:hood-canal-steelhead-monitoring:field:Reach> .
+
+<urn:smn:hood-canal-steelhead-monitoring:field:Suppstage> a skos:Concept,
+        csvw:Column ;
+    rdfs:label "Recorded supplementation phase code"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Publisher stage code within the monitoring experiment. The published brood-year windows broadly correspond to the observed codes, with disagreements for 2019. This is a study-period grouping present in controls and supplemented rivers."@en ;
+    csvw:name "Suppstage" ;
+    hc:codeScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Suppstage> ;
+    hc:term <urn:smn:hood-canal-steelhead-monitoring:field:Suppstage> .
+
+<urn:smn:hood-canal-steelhead-monitoring:scheme:Origin%20%28natural%20or%20hatchery%29> a skos:ConceptScheme ;
+    rdfs:label "Origin of the sampled fish source codes"@en .
+
+hc:ControlRiver a skos:Concept ;
+    rdfs:label "Unsupplemented control study river"@en .
+
+hc:SupplementedRiver a skos:Concept ;
+    rdfs:label "Supplemented study river"@en .
 
 <urn:smn:hood-canal-steelhead-monitoring:field:BY> a skos:Concept,
         csvw:Column ;
@@ -326,14 +423,47 @@ hc:ScrewTrapCapture a sosa:Procedure ;
     csvw:name "ID" ;
     hc:term <urn:smn:hood-canal-steelhead-monitoring:field:ID> .
 
-<urn:smn:hood-canal-steelhead-monitoring:field:Reach> a skos:Concept,
+<urn:smn:hood-canal-steelhead-monitoring:field:Lifestage> a skos:Concept,
         csvw:Column ;
-    rdfs:label "Recorded sampling reach"@en ;
+    rdfs:label "Observed life stage"@en ;
     dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
-    rdfs:comment "Local reach label, number or station descriptor within the river. The workbook supplies no global reach identifier or coordinates for this column."@en ;
-    csvw:name "Reach" ;
-    hc:codeScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> ;
-    hc:term <urn:smn:hood-canal-steelhead-monitoring:field:Reach> .
+    rdfs:comment "Life stage or outside-slot classification in the worksheet. Read the individual field independently of capture gear."@en ;
+    csvw:name "Lifestage" ;
+    hc:codeScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Lifestage> ;
+    hc:term <urn:smn:hood-canal-steelhead-monitoring:field:Lifestage> .
+
+<urn:smn:hood-canal-steelhead-monitoring:field:Origin%20%28natural%20or%20hatchery%29> a skos:Concept,
+        csvw:Column ;
+    rdfs:label "Origin of the sampled fish"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Recorded natural or hatchery origin of the sampled juvenile. This is separate from river supplementation and parental origin."@en ;
+    csvw:name "Origin (natural or hatchery)" ;
+    hc:codeScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Origin%20%28natural%20or%20hatchery%29> ;
+    hc:term <urn:smn:hood-canal-steelhead-monitoring:field:Origin%20%28natural%20or%20hatchery%29> .
+
+<urn:smn:hood-canal-steelhead-monitoring:field:Parent1> a skos:Concept,
+        csvw:Column ;
+    rdfs:label "First candidate parental identifier"@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0339458>,
+        <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Text label in the first parental assignment slot for this sampled offspring. Blank means no recorded assignment in this slot. Parental sex, adult identity and biological failure are not established."@en ;
+    csvw:name "Parent1" ;
+    hc:assignmentRole hc:CandidateParentSlot ;
+    hc:assignmentSubject hc:SampledFish ;
+    hc:term <urn:smn:hood-canal-steelhead-monitoring:field:Parent1> ;
+    hc:valueDatatype xsd:string .
+
+<urn:smn:hood-canal-steelhead-monitoring:field:Parent2> a skos:Concept,
+        csvw:Column ;
+    rdfs:label "Second candidate parental identifier"@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0339458>,
+        <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Text label in the second parental assignment slot for this sampled offspring. Blank means no recorded assignment in this slot. No maternal versus paternal ordering is assumed."@en ;
+    csvw:name "Parent2" ;
+    hc:assignmentRole hc:CandidateParentSlot ;
+    hc:assignmentSubject hc:SampledFish ;
+    hc:term <urn:smn:hood-canal-steelhead-monitoring:field:Parent2> ;
+    hc:valueDatatype xsd:string .
 
 <urn:smn:hood-canal-steelhead-monitoring:field:River> a skos:Concept,
         csvw:Column ;
@@ -344,24 +474,14 @@ hc:ScrewTrapCapture a sosa:Procedure ;
     hc:codeScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:River> ;
     hc:term <urn:smn:hood-canal-steelhead-monitoring:field:River> .
 
-<urn:smn:hood-canal-steelhead-monitoring:field:Suppstage> a skos:Concept,
+<urn:smn:hood-canal-steelhead-monitoring:field:Year> a skos:Concept,
         csvw:Column ;
-    rdfs:label "Recorded supplementation phase code"@en ;
+    rdfs:label "Collection year"@en ;
     dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
-    rdfs:comment "Publisher stage code within the monitoring experiment. The published brood-year windows broadly correspond to the observed codes, with disagreements for 2019. This is a study-period grouping present in controls and supplemented rivers."@en ;
-    csvw:name "Suppstage" ;
-    hc:codeScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Suppstage> ;
-    hc:term <urn:smn:hood-canal-steelhead-monitoring:field:Suppstage> .
-
-hc:ControlRiver a skos:Concept ;
-    rdfs:label "Unsupplemented control study river"@en .
-
-hc:SampledFish a iadopt:Entity ;
-    rdfs:label "Individual fish at the sampled encounter"@en ;
-    rdfs:comment "Fish recorded by this monitoring program. Taxonomic screening and life stage are separate from capture method."@en .
-
-hc:SupplementedRiver a skos:Concept ;
-    rdfs:label "Supplemented study river"@en .
+    rdfs:comment "Calendar year of sampling, distinct from the birth cohort in BY."@en ;
+    csvw:name "Year" ;
+    hc:term <urn:smn:hood-canal-steelhead-monitoring:field:Year> ;
+    hc:yearBasis hc:CaptureYear .
 
 <urn:smn:hood-canal-steelhead-monitoring:field:source_record_number> a skos:Concept,
         csvw:Column ;
@@ -371,11 +491,18 @@ hc:SupplementedRiver a skos:Concept ;
     csvw:name "source_record_number" ;
     hc:term <urn:smn:hood-canal-steelhead-monitoring:field:source_record_number> .
 
+<urn:smn:hood-canal-steelhead-monitoring:scheme:Lifestage> a skos:ConceptScheme ;
+    rdfs:label "Observed life stage source codes"@en .
+
 <urn:smn:hood-canal-steelhead-monitoring:scheme:Method> a skos:ConceptScheme ;
     rdfs:label "Recorded sampling method source codes"@en .
 
 <urn:smn:hood-canal-steelhead-monitoring:scheme:Suppstage> a skos:ConceptScheme ;
     rdfs:label "Recorded supplementation phase code source codes"@en .
+
+hc:SampledFish a iadopt:Entity ;
+    rdfs:label "Individual fish at the sampled encounter"@en ;
+    rdfs:comment "Fish recorded by this monitoring program. Taxonomic screening and life stage are separate from capture method."@en .
 
 <urn:smn:hood-canal-steelhead-monitoring:field:Method> a skos:Concept,
         csvw:Column ;
