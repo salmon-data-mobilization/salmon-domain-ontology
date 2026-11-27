@@ -22,4 +22,10 @@ Load the files as separate named graphs. An I-ADOPT variable can link to a local
 
 ## Cross-dataset comparison
 
-The [Bristol Bay commercial sockeye comparison](comparisons/bristol-bay-commercial-sockeye.ttl) links two of these thirteen datasets for a specific question. It pairs annual reported commercial harvest in fish with the median of eligible catch-stratum weights in pounds per fish. Analysts choose the published-summary target and a disclosure rule. Different contributing records limit interpretations about the same catch, individual growth and causal effects. The [scope query](comparisons/bristol-bay-commercial-sockeye.rq) and [executable controls](comparisons/check_bristol_bay.py) check both source profiles and the comparison together. [Harvest compilation](https://doi.org/10.5063/F1HM56Q3) · [Weight calculation](https://doi.org/10.5063/F1NC5ZGW)
+The [Bristol Bay commercial sockeye comparison](comparisons/bristol-bay-commercial-sockeye.ttl) links two of these thirteen datasets for a specific question. It pairs annual reported commercial harvest in fish with the median of eligible catch-stratum weights in pounds per fish. Analysts choose the published-summary target and either retain all reported values with their disclosure flags or screen out direct-CFEC rows with positive flags. Different contributing records limit interpretations about the same catch, individual growth and causal effects. The [scope query](comparisons/bristol-bay-commercial-sockeye.rq) and [executable controls](comparisons/check_bristol_bay.py) check both source profiles and the comparison together. [Harvest compilation](https://doi.org/10.5063/F1HM56Q3) · [Weight calculation](https://doi.org/10.5063/F1NC5ZGW)
+
+To reproduce the two 1975–2016 policies and the 1995–2016 screened sensitivity, run the comparison check with Python and RDFLib (tested with Python 3.13 and RDFLib 7.6.0), passing the two published CSVs. Its JSON output includes each year’s original disclosure flags, inclusion decision and the Spearman rank correlation for each panel.
+
+```sh
+python3 comparisons/check_bristol_bay.py --harvest-csv /path/to/Harvest_All_Sectors.csv --weights-csv /path/to/weights.csv
+```

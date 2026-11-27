@@ -9,7 +9,7 @@ b:comparison
     dct:description "An analyst may compare how the reported regional commercial harvest in fish and the median retained commercial stratum weight in pounds per fish vary across matched calendar years. Each owns its own sampling frame. The comparison retains the units and provenance of both summaries."@en ;
     dct:source <https://doi.org/10.5063/F1HM56Q3>, <https://doi.org/10.5063/F1NC5ZGW> ;
     b:permits b:PublishedAnnualSummaries ;
-    b:eligibleUnder b:NoPositiveProcessorFlag ;
+    b:eligibleUnder b:AsReportedWithFlags, b:NoPositiveProcessorFlag ;
     b:requiresAnalystSelection b:ResearchTarget, b:DisclosurePolicy ;
     b:firstHarvestYear 1975 ; b:lastHarvestYear 2016 ;
     b:harvestField h:reportedHarvest ;
@@ -27,6 +27,11 @@ b:comparison
 b:PublishedAnnualSummaries rdfs:label "Descriptive comparison of the two published regional series"@en ;
     dct:description "Pair one published sockeye row from each source for the same Bristol Bay commercial harvest year. Keep the source-reported count or estimate in fish and the unweighted median of gear-stratum net pounds per fish as separate variables. Any association concerns annual summary values. The product of these measures is not an estimate of total harvested biomass."@en .
 
+b:AsReportedWithFlags rdfs:label "Use published commercial harvest values with their disclosure flags retained"@en ;
+    b:usesFlag h:reportFlag ; b:usesFraction h:qualifyingFraction ;
+    dct:description "For the as-reported primary comparison, retain every numeric published pair with a valid source flag: Report with p_conf NA or direct CFEC (source_report NA) with a published fraction from zero through one. Preserve the original source_report and p_conf alongside each included value, including positive flags. This describes the released annual series and cannot certify completeness or reveal withheld fish."@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:374bdd99-f438-4f06-8f28-cc567b0247ad> .
+
 b:NoPositiveProcessorFlag rdfs:label "Use commercial harvest with no explicit positive processor-confidentiality signal"@en ;
     b:usesFlag h:reportFlag ; b:usesFraction h:qualifyingFraction ; b:usesRule h:eligibility ;
     dct:description "Retain a management-report harvest with source_report Report and p_conf NA, or a direct commercial harvest with source_report NA and published numerical p_conf equal to zero. Require a present, numeric weight and harvest. A positive direct flag, including a partial flag, withholds that pair. p_conf measures the rounded share of source records meeting a processor-confidentiality condition. It does not measure the proportion of fish omitted. A passing row can still have unobserved catch."@en ;
@@ -36,7 +41,7 @@ b:ResearchTarget rdfs:label "Analyst choice of inference target"@en ;
     dct:description "Select the published-summary target explicitly. Claims about individual fish, identical contributing catch or causation require different evidence. A choice of trend, association statistic, year window or inferential model is separate from pairing the data."@en .
 
 b:DisclosurePolicy rdfs:label "Analyst choice of row eligibility"@en ;
-    dct:description "Select and disclose the no-positive-processor-flag rule to use this contract. Computing on all visible values or choosing a stricter completeness threshold answers a different question and needs a separately documented rule. A missing weight cell gives no estimate."@en .
+    dct:description "Select exactly one policy before pairing. AsReportedWithFlags describes the published series including flagged rows. NoPositiveProcessorFlag screens direct rows with a positive flag and keeps the valid management-report pairs. Either policy requires the original source flags and a recorded harvest and weight. Neither policy certifies completeness. A narrower date window is a separate analyst decision."@en .
 
 b:NamedCommercialReportingRegion rdfs:label "Bristol Bay commercial reporting geography documented for both series"@en ;
     b:harvestLineage b:DistrictAndReportCompilation ; b:weightLineage b:CommercialAreaStrata ;

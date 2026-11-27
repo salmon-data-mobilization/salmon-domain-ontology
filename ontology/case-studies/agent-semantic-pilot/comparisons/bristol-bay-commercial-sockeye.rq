@@ -28,7 +28,12 @@ ASK {
   b:DistrictAndReportCompilation dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6619074a-3037-41a6-8dbf-9bf2988cabec>,
     <https://cn.dataone.org/cn/v2/resolve/urn:uuid:18817acf-efb4-4ae9-909c-dcbb164ec6d7> .
   b:CommercialAreaStrata dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:49a6d2fa-d47a-482c-8a28-d8a9623dc16e> .
-  VALUES (?target ?rule) {(b:PublishedAnnualSummaries b:NoPositiveProcessorFlag)}
+  VALUES (?target ?rule) {
+    (b:PublishedAnnualSummaries b:AsReportedWithFlags)
+    (b:PublishedAnnualSummaries b:NoPositiveProcessorFlag)
+  }
+  FILTER NOT EXISTS { b:request b:disclosureRule ?otherRule . FILTER(?otherRule != ?rule) }
+  FILTER NOT EXISTS { b:request b:target ?otherPurpose . FILTER(?otherPurpose != ?target) }
   VALUES (?hf ?wf) {(h:reportedHarvest <urn:salmon-profile:sasap-regional-weights:field/weights/median_wgt>)}
   VALUES (?hr ?wr) {(<urn:salmon-pilot:sasap-harvest:code/SASAP.Region/Bristol%20Bay> <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Bristol%20Bay>)}
   VALUES (?hs ?ws ?sector) {(<urn:salmon-pilot:sasap-harvest:code/species/sockeye> <urn:salmon-profile:sasap-regional-weights:code/Species/sockeye> <urn:salmon-pilot:sasap-harvest:code/sector/Commercial>)}
@@ -52,7 +57,9 @@ ASK {
   w:StratumMeanNetWeight w:numerator w:NetPounds ; w:denominator w:NumberOfFish .
   FILTER(datatype(?hy) = xsd:integer && datatype(?wy) = xsd:integer && ?hy = ?wy && ?hy >= ?first && ?hy <= ?last)
   FILTER(isNumeric(?hv) && isNumeric(?wv) && ?hv >= 0 && ?wv >= 0)
-  FILTER((?flag = ?report && ?fraction = "NA") || (?flag = ?direct && isNumeric(?fraction) && ?fraction = ?cutoff))
+  FILTER((?flag = ?report && ?fraction = "NA") ||
+         (?flag = ?direct && isNumeric(?fraction) && ?fraction >= 0 && ?fraction <= 1 &&
+           (?rule = b:AsReportedWithFlags || (?rule = b:NoPositiveProcessorFlag && ?fraction = ?cutoff))))
   FILTER NOT EXISTS { b:comparison b:permits ?other . FILTER(?other != ?target) }
   # A cross-frame equivalence invalidates the comparison contract, in either direction.
   FILTER NOT EXISTS {
