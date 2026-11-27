@@ -1,0 +1,1378 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix iadopt: <https://w3id.org/iadopt/ont/> .
+@prefix p: <urn:salmon-profile:sasap-regional-weights:> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix smn: <https://w3id.org/smn/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+p:dataset rdfs:label "Regional weights of commercially harvested salmon in Alaska"@en ;
+    dct:description "An absent species–region–year may reflect no commercial fishery or confidential commercial data. The release provides no cell-specific reason. The 13-region study frame includes Arctic, for which weights.csv has no rows." ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:references <https://repository.library.noaa.gov/view/noaa/59080/noaa_59080_DS1.pdf> ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1NC5ZGW> ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1NC5ZGW> ;
+    p:coverageLimitation p:NoFisheryOrConfidential ;
+    p:hasTable <urn:salmon-profile:sasap-regional-weights:table/district_regions>,
+        <urn:salmon-profile:sasap-regional-weights:table/harvest_regions>,
+        <urn:salmon-profile:sasap-regional-weights:table/weights> .
+
+p:excludesArea skos:definition "Source area deliberately omitted from the calculation." .
+
+p:lookupRegion skos:definition "Project regional category assigned to the source area or district by this lookup." .
+
+p:method skos:definition "Source-documented calculation procedure." .
+
+p:missingCoverage skos:definition "Documented interpretation of absent groups." .
+
+p:probability skos:definition "Empirical cumulative probability supplied to R quantile." .
+
+p:spreadAround skos:definition "Central group statistic whose empirical stratum-ratio spread the tail describes." .
+
+p:statisticalModifier skos:definition "Statistic applied to the retained source ratios." .
+
+p:uncertainty skos:definition "Interpretation of spread or unresolved precision for a published statistic." .
+
+p:usesDistrictAggregatesFor skos:definition "SASAP regions assigned values from aggregated district data in the published calculation." .
+
+p:AreaAssignment rdfs:label "Area label to SASAP regional assignment"@en .
+
+p:DistrictAssignment rdfs:label "District to SASAP regional assignment"@en .
+
+p:FifthPercentile a skos:Concept ;
+    rdfs:label "Fifth percentile of stratum-average net pounds per fish"@en .
+
+p:HarvestYear rdfs:label "Calendar year of harvest"@en .
+
+p:NetPounds rdfs:label "Net landed pounds in a retained source stratum"@en .
+
+p:NinetyFifthPercentile a skos:Concept ;
+    rdfs:label "Ninety-fifth percentile of stratum-average net pounds per fish"@en .
+
+p:NoPublishedSamplingPrecision rdfs:label "Sampling variance and confidence bounds on the group median are unavailable"@en .
+
+p:NumberOfFish rdfs:label "Number of commercially harvested fish in the same source stratum"@en .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Adak%20Western%20Aleutians> a skos:Concept ;
+    rdfs:label "Adak Western Aleutians"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label Adak Western Aleutians" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "Adak Western Aleutians" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Bristol%20Bay> a skos:Concept ;
+    rdfs:label "Bristol Bay"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label Bristol Bay" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "Bristol Bay" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Chignik> a skos:Concept ;
+    rdfs:label "Chignik"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label Chignik" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "Chignik" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Cook%20Inlet%20Lower> a skos:Concept ;
+    rdfs:label "Cook Inlet Lower"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label Cook Inlet Lower" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "Cook Inlet Lower" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Cook%20Inlet%20Upper> a skos:Concept ;
+    rdfs:label "Cook Inlet Upper"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label Cook Inlet Upper" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "Cook Inlet Upper" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Dutch%20Harbor> a skos:Concept ;
+    rdfs:label "Dutch Harbor"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label Dutch Harbor" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "Dutch Harbor" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Juneau%20Hanies> a skos:Concept ;
+    rdfs:label "Juneau Hanies"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label Juneau Hanies" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "Juneau Hanies" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Ketchikan%20Craig> a skos:Concept ;
+    rdfs:label "Ketchikan Craig"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label Ketchikan Craig" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "Ketchikan Craig" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Kodiak> a skos:Concept ;
+    rdfs:label "Kodiak"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label Kodiak" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "Kodiak" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Kotzebue%2C%20Norton%20Sound> a skos:Concept ;
+    rdfs:label "Kotzebue, Norton Sound"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label Kotzebue, Norton Sound" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "Kotzebue, Norton Sound" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Kuskokwim> a skos:Concept ;
+    rdfs:label "Kuskokwim"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label Kuskokwim" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "Kuskokwim" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/North%20Peninsula> a skos:Concept ;
+    rdfs:label "North Peninsula"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label North Peninsula" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "North Peninsula" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/PWS%20Copper%20Bering%20Rivers> a skos:Concept ;
+    rdfs:label "PWS Copper Bering Rivers"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label PWS Copper Bering Rivers" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "PWS Copper Bering Rivers" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/PWS%20Eastern%20District> a skos:Concept ;
+    rdfs:label "PWS Eastern District"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label PWS Eastern District" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "PWS Eastern District" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/PWS%20excluding%20CRBRED> a skos:Concept ;
+    rdfs:label "PWS excluding CRBRED"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label PWS excluding CRBRED" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "PWS excluding CRBRED" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Petersburg%20Wrangell> a skos:Concept ;
+    rdfs:label "Petersburg Wrangell"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label Petersburg Wrangell" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "Petersburg Wrangell" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Sitka%20Pelican> a skos:Concept ;
+    rdfs:label "Sitka Pelican"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label Sitka Pelican" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "Sitka Pelican" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/South%20Peninsula> a skos:Concept ;
+    rdfs:label "South Peninsula"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label South Peninsula" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "South Peninsula" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Yakutat> a skos:Concept ;
+    rdfs:label "Yakutat"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label Yakutat" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "Yakutat" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Yukon> a skos:Concept ;
+    rdfs:label "Yukon"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label Yukon" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "Yukon" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/101> a skos:Concept ;
+    rdfs:label "101"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 101" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "101" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/102> a skos:Concept ;
+    rdfs:label "102"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 102" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "102" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/103> a skos:Concept ;
+    rdfs:label "103"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 103" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "103" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/104> a skos:Concept ;
+    rdfs:label "104"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 104" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "104" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/105> a skos:Concept ;
+    rdfs:label "105"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 105" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "105" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/106> a skos:Concept ;
+    rdfs:label "106"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 106" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "106" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/107> a skos:Concept ;
+    rdfs:label "107"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 107" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "107" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/108> a skos:Concept ;
+    rdfs:label "108"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 108" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "108" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/109> a skos:Concept ;
+    rdfs:label "109"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 109" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "109" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/110> a skos:Concept ;
+    rdfs:label "110"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 110" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "110" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/111> a skos:Concept ;
+    rdfs:label "111"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 111" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "111" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/112> a skos:Concept ;
+    rdfs:label "112"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 112" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "112" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/113> a skos:Concept ;
+    rdfs:label "113"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 113" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "113" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/114> a skos:Concept ;
+    rdfs:label "114"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 114" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "114" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/115> a skos:Concept ;
+    rdfs:label "115"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 115" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "115" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/116> a skos:Concept ;
+    rdfs:label "116"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 116" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "116" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/130> a skos:Concept ;
+    rdfs:label "130"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 130" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "130" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/150> a skos:Concept ;
+    rdfs:label "150"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 150" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "150" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/152> a skos:Concept ;
+    rdfs:label "152"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 152" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "152" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/154> a skos:Concept ;
+    rdfs:label "154"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 154" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "154" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/156> a skos:Concept ;
+    rdfs:label "156"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 156" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "156" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/157> a skos:Concept ;
+    rdfs:label "157"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 157" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "157" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/181> a skos:Concept ;
+    rdfs:label "181"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 181" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "181" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/182> a skos:Concept ;
+    rdfs:label "182"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 182" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "182" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/183> a skos:Concept ;
+    rdfs:label "183"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 183" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "183" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/185> a skos:Concept ;
+    rdfs:label "185"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 185" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "185" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/186> a skos:Concept ;
+    rdfs:label "186"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 186" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "186" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/189> a skos:Concept ;
+    rdfs:label "189"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 189" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "189" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/191> a skos:Concept ;
+    rdfs:label "191"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 191" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "191" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/192> a skos:Concept ;
+    rdfs:label "192"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 192" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "192" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/200> a skos:Concept ;
+    rdfs:label "200"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 200" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "200" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/212> a skos:Concept ;
+    rdfs:label "212"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 212" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "212" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/221> a skos:Concept ;
+    rdfs:label "221"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 221" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "221" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/222> a skos:Concept ;
+    rdfs:label "222"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 222" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "222" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/223> a skos:Concept ;
+    rdfs:label "223"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 223" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "223" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/224> a skos:Concept ;
+    rdfs:label "224"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 224" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "224" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/225> a skos:Concept ;
+    rdfs:label "225"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 225" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "225" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/226> a skos:Concept ;
+    rdfs:label "226"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 226" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "226" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/227> a skos:Concept ;
+    rdfs:label "227"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 227" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "227" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/228> a skos:Concept ;
+    rdfs:label "228"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 228" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "228" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/229> a skos:Concept ;
+    rdfs:label "229"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 229" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "229" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/231> a skos:Concept ;
+    rdfs:label "231"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 231" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "231" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/232> a skos:Concept ;
+    rdfs:label "232"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 232" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "232" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/241> a skos:Concept ;
+    rdfs:label "241"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 241" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "241" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/243> a skos:Concept ;
+    rdfs:label "243"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 243" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "243" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/244> a skos:Concept ;
+    rdfs:label "244"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 244" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "244" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/245> a skos:Concept ;
+    rdfs:label "245"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 245" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "245" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/246> a skos:Concept ;
+    rdfs:label "246"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 246" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "246" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/247> a skos:Concept ;
+    rdfs:label "247"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 247" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "247" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/249> a skos:Concept ;
+    rdfs:label "249"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 249" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "249" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/251> a skos:Concept ;
+    rdfs:label "251"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 251" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "251" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/252> a skos:Concept ;
+    rdfs:label "252"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 252" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "252" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/253> a skos:Concept ;
+    rdfs:label "253"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 253" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "253" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/254> a skos:Concept ;
+    rdfs:label "254"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 254" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "254" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/255> a skos:Concept ;
+    rdfs:label "255"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 255" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "255" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/256> a skos:Concept ;
+    rdfs:label "256"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 256" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "256" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/257> a skos:Concept ;
+    rdfs:label "257"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 257" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "257" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/258> a skos:Concept ;
+    rdfs:label "258"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 258" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "258" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/259> a skos:Concept ;
+    rdfs:label "259"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 259" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "259" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/262> a skos:Concept ;
+    rdfs:label "262"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 262" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "262" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/271> a skos:Concept ;
+    rdfs:label "271"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 271" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "271" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/272> a skos:Concept ;
+    rdfs:label "272"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 272" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "272" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/273> a skos:Concept ;
+    rdfs:label "273"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 273" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "273" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/275> a skos:Concept ;
+    rdfs:label "275"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 275" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "275" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/281> a skos:Concept ;
+    rdfs:label "281"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 281" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "281" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/282> a skos:Concept ;
+    rdfs:label "282"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 282" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "282" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/283> a skos:Concept ;
+    rdfs:label "283"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 283" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "283" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/284> a skos:Concept ;
+    rdfs:label "284"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 284" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "284" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/285> a skos:Concept ;
+    rdfs:label "285"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 285" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "285" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/302> a skos:Concept ;
+    rdfs:label "302"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 302" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "302" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/305> a skos:Concept ;
+    rdfs:label "305"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 305" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "305" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/311> a skos:Concept ;
+    rdfs:label "311"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 311" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "311" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/312> a skos:Concept ;
+    rdfs:label "312"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 312" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "312" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/313> a skos:Concept ;
+    rdfs:label "313"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 313" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "313" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/314> a skos:Concept ;
+    rdfs:label "314"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 314" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "314" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/315> a skos:Concept ;
+    rdfs:label "315"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 315" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "315" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/316> a skos:Concept ;
+    rdfs:label "316"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 316" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "316" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/317> a skos:Concept ;
+    rdfs:label "317"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 317" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "317" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/318> a skos:Concept ;
+    rdfs:label "318"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 318" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "318" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/320> a skos:Concept ;
+    rdfs:label "320"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 320" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "320" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/321> a skos:Concept ;
+    rdfs:label "321"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 321" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "321" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/322> a skos:Concept ;
+    rdfs:label "322"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 322" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "322" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/324> a skos:Concept ;
+    rdfs:label "324"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 324" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "324" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/325> a skos:Concept ;
+    rdfs:label "325"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 325" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "325" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/326> a skos:Concept ;
+    rdfs:label "326"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 326" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "326" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/331> a skos:Concept ;
+    rdfs:label "331"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 331" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "331" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/332> a skos:Concept ;
+    rdfs:label "332"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 332" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "332" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/333> a skos:Concept ;
+    rdfs:label "333"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 333" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "333" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/334> a skos:Concept ;
+    rdfs:label "334"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 334" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "334" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/335> a skos:Concept ;
+    rdfs:label "335"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 335" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "335" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/356> a skos:Concept ;
+    rdfs:label "356"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 356" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "356" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/357> a skos:Concept ;
+    rdfs:label "357"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 357" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "357" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/358> a skos:Concept ;
+    rdfs:label "358"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 358" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "358" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/456> a skos:Concept ;
+    rdfs:label "456"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 456" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "456" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/457> a skos:Concept ;
+    rdfs:label "457"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 457" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "457" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/55> a skos:Concept ;
+    rdfs:label "55"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 55" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "55" .
+
+<urn:salmon-profile:sasap-regional-weights:code/District/856> a skos:Concept ;
+    rdfs:label "856"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    skos:definition "ADF&G commercial fishing district code 856" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    skos:notation "856" .
+
+<urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Statewide> a skos:Concept ;
+    rdfs:label "Statewide"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "SASAP regional grouping Statewide" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/SASAPRegion> ;
+    skos:notation "Statewide" .
+
+<urn:salmon-profile:sasap-regional-weights:code/Species/chinook> a skos:Concept ;
+    rdfs:label "chinook"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b> ;
+    skos:definition "Oncorhynchus tshawytscha" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/Species> ;
+    skos:notation "chinook" .
+
+<urn:salmon-profile:sasap-regional-weights:code/Species/chum> a skos:Concept ;
+    rdfs:label "chum"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b> ;
+    skos:definition "Oncorhynchus keta" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/Species> ;
+    skos:notation "chum" .
+
+<urn:salmon-profile:sasap-regional-weights:code/Species/coho> a skos:Concept ;
+    rdfs:label "coho"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b> ;
+    skos:definition "Oncorhynchus kisutch" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/Species> ;
+    skos:notation "coho" .
+
+<urn:salmon-profile:sasap-regional-weights:code/Species/pink> a skos:Concept ;
+    rdfs:label "pink"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b> ;
+    skos:definition "Oncorhynchus gorbuscha" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/Species> ;
+    skos:notation "pink" .
+
+<urn:salmon-profile:sasap-regional-weights:code/Species/sockeye> a skos:Concept ;
+    rdfs:label "sockeye"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b> ;
+    skos:definition "Oncorhynchus nerka" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/Species> ;
+    skos:notation "sockeye" .
+
+<urn:salmon-profile:sasap-regional-weights:field/district_regions/District> rdfs:label "District"@en ;
+    dct:description "ADF&G commercial statistical district identifier. Preserve it as a lexical code." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    p:codeScheme <urn:salmon-profile:sasap-regional-weights:scheme/District> ;
+    p:hasCode <urn:salmon-profile:sasap-regional-weights:code/District/101>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/102>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/103>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/104>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/105>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/106>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/107>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/108>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/109>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/110>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/111>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/112>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/113>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/114>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/115>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/116>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/130>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/150>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/152>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/154>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/156>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/157>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/181>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/182>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/183>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/185>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/186>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/189>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/191>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/192>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/200>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/212>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/221>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/222>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/223>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/224>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/225>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/226>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/227>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/228>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/229>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/231>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/232>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/241>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/243>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/244>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/245>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/246>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/247>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/249>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/251>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/252>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/253>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/254>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/255>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/256>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/257>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/258>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/259>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/262>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/271>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/272>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/273>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/275>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/281>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/282>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/283>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/284>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/285>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/302>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/305>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/311>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/312>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/313>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/314>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/315>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/316>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/317>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/318>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/320>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/321>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/322>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/324>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/325>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/326>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/331>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/332>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/333>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/334>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/335>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/356>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/357>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/358>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/456>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/457>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/55>,
+        <urn:salmon-profile:sasap-regional-weights:code/District/856> .
+
+<urn:salmon-profile:sasap-regional-weights:field/district_regions/SASAP.Region> rdfs:label "SASAP.Region"@en ;
+    dct:description "SASAP project region of harvest or district assignment. The geographic grouping is not a natal-stock determination." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    p:codeScheme <urn:salmon-profile:sasap-regional-weights:scheme/SASAPRegion> ;
+    p:hasCode <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Alaska%20Peninsula%20and%20Aleutian%20Islands>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Bristol%20Bay>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Chignik>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Cook%20Inlet>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Copper%20River>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Kodiak>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Kotzebue>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Kuskokwim>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Norton%20Sound>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Prince%20William%20Sound>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Southeast>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Yukon> .
+
+<urn:salmon-profile:sasap-regional-weights:field/harvest_regions/ADFG_Area> rdfs:label "ADFG_Area"@en ;
+    dct:description "ADF&G commercial fishing area label. Some areas require the more specific district data to allocate landings to SASAP regions." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    p:codeScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    p:hasCode <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Adak%20Western%20Aleutians>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Bristol%20Bay>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Chignik>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Cook%20Inlet%20Lower>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Cook%20Inlet%20Upper>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Dutch%20Harbor>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/EEZ%20Bering%20Sea>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/EEZ%20Gulf%20of%20Alaska>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Juneau%20Hanies>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Ketchikan%20Craig>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Kodiak>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Kotzebue%2C%20Norton%20Sound>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Kuskokwim>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/North%20Peninsula>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/PWS%20Copper%20Bering%20Rivers>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/PWS%20Eastern%20District>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/PWS%20excluding%20CRBRED>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Petersburg%20Wrangell>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Sitka%20Pelican>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/South%20Peninsula>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Yakutat>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/Yukon> .
+
+<urn:salmon-profile:sasap-regional-weights:field/harvest_regions/SASAPRegions> rdfs:label "SASAPRegions"@en ;
+    dct:description "Project region assigned to the commercial area. Two EEZ areas map to Statewide in this lookup but were excluded from the weight calculation." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    p:codeScheme <urn:salmon-profile:sasap-regional-weights:scheme/SASAPRegion> ;
+    p:hasCode <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Alaska%20Peninsula%20and%20Aleutian%20Islands>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Bristol%20Bay>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Chignik>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Cook%20Inlet>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Copper%20River>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Kodiak>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Kotzebue>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Kuskokwim>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Prince%20William%20Sound>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Southeast>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Statewide>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Yukon> .
+
+<urn:salmon-profile:sasap-regional-weights:field/weights/Species> rdfs:label "Species"@en ;
+    dct:description "Salmon species in the commercial harvest. The lexical values are taxon labels. Origin, sex and age are unspecified." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b> ;
+    p:codeScheme <urn:salmon-profile:sasap-regional-weights:scheme/Species> ;
+    p:hasCode <urn:salmon-profile:sasap-regional-weights:code/Species/chinook>,
+        <urn:salmon-profile:sasap-regional-weights:code/Species/chum>,
+        <urn:salmon-profile:sasap-regional-weights:code/Species/coho>,
+        <urn:salmon-profile:sasap-regional-weights:code/Species/pink>,
+        <urn:salmon-profile:sasap-regional-weights:code/Species/sockeye> .
+
+<urn:salmon-profile:sasap-regional-weights:field/weights/YEAR> rdfs:label "YEAR"@en ;
+    dct:description "Calendar year of commercial harvest. Brood and return cohorts are unknown." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b> ;
+    p:yearBasis p:HarvestYear .
+
+<urn:salmon-profile:sasap-regional-weights:field/weights/median_wgt> rdfs:label "median_wgt"@en ;
+    dct:description "The median (p=0.50) of retained commercial harvest-stratum average net pounds per landed fish. Each stratum ratio gets equal weight in the regional species/year quantile. These empirical endpoints describe between-stratum spread. Fish-level dispersion, sampling error and confidence limits on the median are unavailable." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b> ;
+    p:measures <urn:salmon-profile:sasap-regional-weights:variable/median_wgt> .
+
+<urn:salmon-profile:sasap-regional-weights:field/weights/p05_wgt> rdfs:label "p05_wgt"@en ;
+    dct:description "The fifth percentile (p=0.05) of retained commercial harvest-stratum average net pounds per landed fish. Each stratum ratio gets equal weight in the regional species/year quantile. These empirical endpoints describe between-stratum spread. Fish-level dispersion, sampling error and confidence limits on the median are unavailable." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b> ;
+    p:measures <urn:salmon-profile:sasap-regional-weights:variable/p05_wgt> .
+
+<urn:salmon-profile:sasap-regional-weights:field/weights/p95_wgt> rdfs:label "p95_wgt"@en ;
+    dct:description "The ninety-fifth percentile (p=0.95) of retained commercial harvest-stratum average net pounds per landed fish. Each stratum ratio gets equal weight in the regional species/year quantile. These empirical endpoints describe between-stratum spread. Fish-level dispersion, sampling error and confidence limits on the median are unavailable." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b> ;
+    p:measures <urn:salmon-profile:sasap-regional-weights:variable/p95_wgt> .
+
+<urn:salmon-profile:sasap-regional-weights:grain/district_regions> rdfs:label "One ADF&G commercial fishing district and its assigned SASAP harvest region. Lookup evidence only."@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1NC5ZGW> .
+
+<urn:salmon-profile:sasap-regional-weights:grain/harvest_regions> rdfs:label "One ADF&G commercial fishing area label and its assigned SASAP category. The lookup includes categories excluded in the actual weight calculation."@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1NC5ZGW> .
+
+<urn:salmon-profile:sasap-regional-weights:grain/weights> rdfs:label "One published species, SASAP commercial-harvest region and calendar harvest year, summarized over eligible input strata. The table contains no individual fish or sampling counts."@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1NC5ZGW> .
+
+<urn:salmon-profile:sasap-regional-weights:table/weights> rdfs:label "weights"@en ;
+    dct:references <https://repository.library.noaa.gov/view/noaa/59080/noaa_59080_DS1.pdf> ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b> ;
+    p:hasField <urn:salmon-profile:sasap-regional-weights:field/weights/SASAP.Region>,
+        <urn:salmon-profile:sasap-regional-weights:field/weights/Species>,
+        <urn:salmon-profile:sasap-regional-weights:field/weights/YEAR>,
+        <urn:salmon-profile:sasap-regional-weights:field/weights/median_wgt>,
+        <urn:salmon-profile:sasap-regional-weights:field/weights/p05_wgt>,
+        <urn:salmon-profile:sasap-regional-weights:field/weights/p95_wgt> ;
+    p:missingCoverage p:NoFisheryOrConfidential ;
+    p:observationUnit <urn:salmon-profile:sasap-regional-weights:grain/weights> ;
+    p:originalSHA256 "bf153faf9cf3f6d83820b7dbc761a794ba2f89d0ff64674a69d79554a24d28d5" ;
+    p:regionalKey <urn:salmon-profile:sasap-regional-weights:field/weights/SASAP.Region> ;
+    p:reviewNote "Schwoerer et al. (2023), footnote 9, cites this deposit for Prince William Sound pink salmon. Its quoted range does not reproduce from the published median_wgt series.",
+        "The release permits both no commercial fishery and suppression. No record assigns an absent combination a cause." .
+
+<urn:salmon-profile:sasap-regional-weights:variable/p05_wgt> a iadopt:Variable ;
+    rdfs:label "fifth percentile of commercial stratum-average net pounds per fish"@en ;
+    dct:description "The fifth percentile (p=0.05) of retained commercial harvest-stratum average net pounds per landed fish. Each stratum ratio gets equal weight in the regional species/year quantile. These empirical endpoints describe between-stratum spread. Fish-level dispersion, sampling error and confidence limits on the median are unavailable." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:7718d2c4-7193-4da7-8d1d-6526a1ffe2b2> ;
+    qudt:unit <http://qudt.org/vocab/unit/LB> ;
+    iadopt:hasConstraint p:CommercialLandings ;
+    iadopt:hasObjectOfInterest p:HarvestedSalmon ;
+    iadopt:hasProperty p:StratumMeanNetWeight ;
+    p:method p:QuantileOfRatios ;
+    p:probability 0.05 ;
+    p:spreadAround <urn:salmon-profile:sasap-regional-weights:variable/median_wgt> ;
+    p:statisticalModifier p:FifthPercentile ;
+    p:uncertainty p:EmpiricalBetweenStratumSpread .
+
+<urn:salmon-profile:sasap-regional-weights:variable/p95_wgt> a iadopt:Variable ;
+    rdfs:label "ninety-fifth percentile of commercial stratum-average net pounds per fish"@en ;
+    dct:description "The ninety-fifth percentile (p=0.95) of retained commercial harvest-stratum average net pounds per landed fish. Each stratum ratio gets equal weight in the regional species/year quantile. These empirical endpoints describe between-stratum spread. Fish-level dispersion, sampling error and confidence limits on the median are unavailable." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:7718d2c4-7193-4da7-8d1d-6526a1ffe2b2> ;
+    qudt:unit <http://qudt.org/vocab/unit/LB> ;
+    iadopt:hasConstraint p:CommercialLandings ;
+    iadopt:hasObjectOfInterest p:HarvestedSalmon ;
+    iadopt:hasProperty p:StratumMeanNetWeight ;
+    p:method p:QuantileOfRatios ;
+    p:probability 0.95 ;
+    p:reviewNote "The calculation takes empirical quantiles of retained stratum means. No variance model or interval estimator for the median is supplied." ;
+    p:spreadAround <urn:salmon-profile:sasap-regional-weights:variable/median_wgt> ;
+    p:statisticalModifier p:NinetyFifthPercentile ;
+    p:uncertainty p:EmpiricalBetweenStratumSpread .
+
+p:EmpiricalBetweenStratumSpread rdfs:label "Spread of commercial stratum ratios within the region, species and harvest year"@en .
+
+p:NoFisheryOrConfidential rdfs:label "Absent groups may represent no fishery or suppressed data; the specific reason is undisclosed"@en .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/EEZ%20Bering%20Sea> a skos:Concept ;
+    rdfs:label "EEZ Bering Sea"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label EEZ Bering Sea" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "EEZ Bering Sea" .
+
+<urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/EEZ%20Gulf%20of%20Alaska> a skos:Concept ;
+    rdfs:label "EEZ Gulf of Alaska"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "ADF&G commercial area label EEZ Gulf of Alaska" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> ;
+    skos:notation "EEZ Gulf of Alaska" .
+
+<urn:salmon-profile:sasap-regional-weights:field/weights/SASAP.Region> rdfs:label "SASAP.Region"@en ;
+    dct:description "SASAP project region of harvest or district assignment. The geographic grouping is not a natal-stock determination." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b> ;
+    p:codeScheme <urn:salmon-profile:sasap-regional-weights:scheme/SASAPRegion> ;
+    p:hasCode <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Alaska%20Peninsula%20and%20Aleutian%20Islands>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Bristol%20Bay>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Chignik>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Cook%20Inlet>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Copper%20River>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Kodiak>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Kotzebue>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Kuskokwim>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Norton%20Sound>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Prince%20William%20Sound>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Southeast>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Yukon> ;
+    p:reviewNote "The EML defines where harvest occurred. These inputs provide no natal-origin assignments." .
+
+<urn:salmon-profile:sasap-regional-weights:table/district_regions> rdfs:label "district_regions"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
+    p:hasField <urn:salmon-profile:sasap-regional-weights:field/district_regions/District>,
+        <urn:salmon-profile:sasap-regional-weights:field/district_regions/SASAP.Region> ;
+    p:observationUnit <urn:salmon-profile:sasap-regional-weights:grain/district_regions> ;
+    p:originalSHA256 "1ea63ed0d53e94ff27dcfe7aea098f5157376daa8ea4eac5bfff0741e9fe16be" ;
+    p:records p:DistrictAssignment .
+
+<urn:salmon-profile:sasap-regional-weights:table/harvest_regions> rdfs:label "harvest_regions"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    p:hasField <urn:salmon-profile:sasap-regional-weights:field/harvest_regions/ADFG_Area>,
+        <urn:salmon-profile:sasap-regional-weights:field/harvest_regions/SASAPRegions> ;
+    p:observationUnit <urn:salmon-profile:sasap-regional-weights:grain/harvest_regions> ;
+    p:originalSHA256 "aa408d7bf303cabab37b66f7aa253d91ae0f34e9f9de339713c5d6899420bbd8" ;
+    p:records p:AreaAssignment .
+
+p:CommercialLandings a iadopt:Constraint ;
+    rdfs:label "Eligible Alaska commercial salmon landings after area and gear filters"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:7718d2c4-7193-4da7-8d1d-6526a1ffe2b2> .
+
+p:HarvestedSalmon a iadopt:Entity ;
+    rdfs:label "Salmon represented in the commercial harvest strata"@en .
+
+p:QuantileOfRatios rdfs:label "Empirical unweighted quantile of eligible catch-stratum ratios"@en ;
+    dct:description "Unweighted default R quantiles of retained commercial stratum ratios NETPOUNDS/No_of_Fish, grouped by Species, SASAP.Region and YEAR." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:7718d2c4-7193-4da7-8d1d-6526a1ffe2b2> ;
+    prov:wasDerivedFrom <https://doi.org/10.5063/F1T151XN> ;
+    p:excludesArea <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/EEZ%20Bering%20Sea>,
+        <urn:salmon-profile:sasap-regional-weights:code/ADFG_Area/EEZ%20Gulf%20of%20Alaska> ;
+    p:reviewNote "Gear filters exclude herring gillnet and pelagic/mid-water trawl; zero fish denominators are removed. The workflow computes stratum count n, which is absent from the released six-column result." ;
+    p:sourceLocator "weights.Rmd lines 26–84; gear exclusions lines 69–70; ratio and empirical probabilities lines 76–83." ;
+    p:usesDistrictAggregatesFor <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Kotzebue>,
+        <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Norton%20Sound> ;
+    p:usesLookup <urn:salmon-profile:sasap-regional-weights:table/district_regions>,
+        <urn:salmon-profile:sasap-regional-weights:table/harvest_regions> .
+
+p:StratumMeanNetWeight a iadopt:Property,
+        smn:FishWeight ;
+    rdfs:label "Net landed weight per fish in a retained commercial harvest stratum"@en ;
+    p:denominator p:NumberOfFish ;
+    p:numerator p:NetPounds .
+
+<urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Alaska%20Peninsula%20and%20Aleutian%20Islands> a skos:Concept ;
+    rdfs:label "Alaska Peninsula and Aleutian Islands"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "SASAP regional grouping Alaska Peninsula and Aleutian Islands" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/SASAPRegion> ;
+    skos:notation "Alaska Peninsula and Aleutian Islands" .
+
+<urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Bristol%20Bay> a skos:Concept ;
+    rdfs:label "Bristol Bay"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "SASAP regional grouping Bristol Bay" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/SASAPRegion> ;
+    skos:notation "Bristol Bay" .
+
+<urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Chignik> a skos:Concept ;
+    rdfs:label "Chignik"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "SASAP regional grouping Chignik" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/SASAPRegion> ;
+    skos:notation "Chignik" .
+
+<urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Cook%20Inlet> a skos:Concept ;
+    rdfs:label "Cook Inlet"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "SASAP regional grouping Cook Inlet" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/SASAPRegion> ;
+    skos:notation "Cook Inlet" .
+
+<urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Copper%20River> a skos:Concept ;
+    rdfs:label "Copper River"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "SASAP regional grouping Copper River" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/SASAPRegion> ;
+    skos:notation "Copper River" .
+
+<urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Kodiak> a skos:Concept ;
+    rdfs:label "Kodiak"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "SASAP regional grouping Kodiak" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/SASAPRegion> ;
+    skos:notation "Kodiak" .
+
+<urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Kuskokwim> a skos:Concept ;
+    rdfs:label "Kuskokwim"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "SASAP regional grouping Kuskokwim" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/SASAPRegion> ;
+    skos:notation "Kuskokwim" .
+
+<urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Norton%20Sound> a skos:Concept ;
+    rdfs:label "Norton Sound"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b> ;
+    skos:definition "SASAP regional grouping Norton Sound" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/SASAPRegion> ;
+    skos:notation "Norton Sound" .
+
+<urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Prince%20William%20Sound> a skos:Concept ;
+    rdfs:label "Prince William Sound"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "SASAP regional grouping Prince William Sound" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/SASAPRegion> ;
+    skos:notation "Prince William Sound" .
+
+<urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Southeast> a skos:Concept ;
+    rdfs:label "Southeast"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "SASAP regional grouping Southeast" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/SASAPRegion> ;
+    skos:notation "Southeast" .
+
+<urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Yukon> a skos:Concept ;
+    rdfs:label "Yukon"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "SASAP regional grouping Yukon" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/SASAPRegion> ;
+    skos:notation "Yukon" .
+
+<urn:salmon-profile:sasap-regional-weights:variable/median_wgt> a iadopt:Variable ;
+    rdfs:label "median of commercial stratum-average net pounds per fish"@en ;
+    dct:description "The median (p=0.50) of retained commercial harvest-stratum average net pounds per landed fish. Each stratum ratio gets equal weight in the regional species/year quantile. These empirical endpoints describe between-stratum spread. Fish-level dispersion, sampling error and confidence limits on the median are unavailable." ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:7718d2c4-7193-4da7-8d1d-6526a1ffe2b2> ;
+    qudt:unit <http://qudt.org/vocab/unit/LB> ;
+    iadopt:hasConstraint p:CommercialLandings ;
+    iadopt:hasObjectOfInterest p:HarvestedSalmon ;
+    iadopt:hasProperty p:StratumMeanNetWeight ;
+    p:method p:QuantileOfRatios ;
+    p:probability 0.50 ;
+    p:reviewNote "Each input average derives from a commercial stratum, and the quantile operates on those ratios.",
+        "The calculation uses commercial catch. The R Markdown proposes using these commercial estimates in the other fisheries; that is a transfer assumption.",
+        "The publisher computes separate ratios, then takes the unweighted sample median of those ratios." ;
+    p:statisticalModifier smn:MedianStatisticalModifier ;
+    p:uncertainty p:NoPublishedSamplingPrecision .
+
+<urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Kotzebue> a skos:Concept ;
+    rdfs:label "Kotzebue"@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:29f290b6-ce74-41c2-9549-0276ac0f0c8b>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> ;
+    skos:definition "SASAP regional grouping Kotzebue" ;
+    skos:inScheme <urn:salmon-profile:sasap-regional-weights:scheme/SASAPRegion> ;
+    skos:notation "Kotzebue" .
+
+<urn:salmon-profile:sasap-regional-weights:scheme/Species> a skos:ConceptScheme ;
+    rdfs:label "Published Species codes"@en .
+
+<urn:salmon-profile:sasap-regional-weights:scheme/SASAPRegion> a skos:ConceptScheme ;
+    rdfs:label "Published SASAPRegion codes"@en .
+
+<urn:salmon-profile:sasap-regional-weights:scheme/ADFG_Area> a skos:ConceptScheme ;
+    rdfs:label "Published ADFG_Area codes"@en .
+
+<urn:salmon-profile:sasap-regional-weights:scheme/District> a skos:ConceptScheme ;
+    rdfs:label "Published District codes"@en .
+

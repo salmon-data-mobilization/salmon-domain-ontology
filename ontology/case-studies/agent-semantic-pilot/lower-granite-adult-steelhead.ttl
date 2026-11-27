@@ -1,0 +1,314 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iop: <https://w3id.org/iadopt/ont/> .
+@prefix lg: <urn:salmon:profile:lower-granite-adult-steelhead:> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix smn: <https://w3id.org/smn/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+lg:aggregationTreatment rdfs:label "Whether the source value aggregates across sampled individuals" .
+
+lg:bindsTerm rdfs:label "Native dictionary term IRI" .
+
+lg:code-GenSex-F a skos:Concept ;
+    rdfs:label "Female" ;
+    dcterms:source <https://ndownloader.figshare.com/files/45268114> ;
+    rdfs:comment "Female genetic sex assignment in this study." ;
+    skos:inScheme lg:scheme-GenSex ;
+    skos:notation "F" .
+
+lg:code-GenSex-M a skos:Concept ;
+    rdfs:label "Male" ;
+    dcterms:source <https://ndownloader.figshare.com/files/45268114> ;
+    rdfs:comment "Male genetic sex assignment in this study." ;
+    skos:inScheme lg:scheme-GenSex ;
+    skos:notation "M" .
+
+lg:code-Genstock-GRROND a skos:Concept ;
+    rdfs:label "Grande Ronde River" ;
+    dcterms:source <https://doi.org/10.1002/ece3.6708> ;
+    rdfs:comment "Grande Ronde River genetic reporting group assigned to the sampled steelhead; geography does not confirm a natal site." ;
+    skos:inScheme lg:scheme-Genstock ;
+    skos:notation "GRROND" .
+
+lg:code-Genstock-IMNAHA a skos:Concept ;
+    rdfs:label "Imnaha River" ;
+    dcterms:source <https://doi.org/10.1002/ece3.6708> ;
+    rdfs:comment "Imnaha River genetic reporting group assigned to the sampled steelhead; geography does not confirm a natal site." ;
+    skos:inScheme lg:scheme-Genstock ;
+    skos:notation "IMNAHA" .
+
+lg:code-Genstock-LOCLWR a skos:Concept ;
+    rdfs:label "Lower Clearwater River" ;
+    dcterms:source <https://doi.org/10.1002/ece3.6708> ;
+    rdfs:comment "Lower Clearwater River genetic reporting group assigned to the sampled steelhead; geography does not confirm a natal site." ;
+    skos:inScheme lg:scheme-Genstock ;
+    skos:notation "LOCLWR" .
+
+lg:code-Genstock-LOSALM a skos:Concept ;
+    rdfs:label "Lower Salmon River" ;
+    dcterms:source <https://doi.org/10.1002/ece3.6708> ;
+    rdfs:comment "Lower Salmon River genetic reporting group assigned to the sampled steelhead; geography does not confirm a natal site." ;
+    skos:inScheme lg:scheme-Genstock ;
+    skos:notation "LOSALM" .
+
+lg:code-Genstock-LSNAKE a skos:Concept ;
+    rdfs:label "Lower Snake River" ;
+    dcterms:source <https://doi.org/10.1002/ece3.6708> ;
+    rdfs:comment "Lower Snake River genetic reporting group assigned to the sampled steelhead; geography does not confirm a natal site." ;
+    skos:inScheme lg:scheme-Genstock ;
+    skos:notation "LSNAKE" .
+
+lg:code-Genstock-MFSALM a skos:Concept ;
+    rdfs:label "Middle Fork Salmon River" ;
+    dcterms:source <https://doi.org/10.1002/ece3.6708> ;
+    rdfs:comment "Middle Fork Salmon River genetic reporting group assigned to the sampled steelhead; geography does not confirm a natal site." ;
+    skos:inScheme lg:scheme-Genstock ;
+    skos:notation "MFSALM" .
+
+lg:code-Genstock-SFCLWR a skos:Concept ;
+    rdfs:label "South Fork Clearwater River" ;
+    dcterms:source <https://doi.org/10.1002/ece3.6708> ;
+    rdfs:comment "South Fork Clearwater River genetic reporting group assigned to the sampled steelhead; geography does not confirm a natal site." ;
+    skos:inScheme lg:scheme-Genstock ;
+    skos:notation "SFCLWR" .
+
+lg:code-Genstock-SFSALM a skos:Concept ;
+    rdfs:label "South Fork Salmon River" ;
+    dcterms:source <https://doi.org/10.1002/ece3.6708> ;
+    rdfs:comment "South Fork Salmon River genetic reporting group assigned to the sampled steelhead; geography does not confirm a natal site." ;
+    skos:inScheme lg:scheme-Genstock ;
+    skos:notation "SFSALM" .
+
+lg:code-Genstock-UPCLWR a skos:Concept ;
+    rdfs:label "Upper Clearwater River" ;
+    dcterms:source <https://doi.org/10.1002/ece3.6708> ;
+    rdfs:comment "Upper Clearwater River genetic reporting group assigned to the sampled steelhead; geography does not confirm a natal site." ;
+    skos:inScheme lg:scheme-Genstock ;
+    skos:notation "UPCLWR" .
+
+lg:code-Genstock-UPSALM a skos:Concept ;
+    rdfs:label "Upper Salmon River" ;
+    dcterms:source <https://doi.org/10.1002/ece3.6708> ;
+    rdfs:comment "Upper Salmon River genetic reporting group assigned to the sampled steelhead; geography does not confirm a natal site." ;
+    skos:inScheme lg:scheme-Genstock ;
+    skos:notation "UPSALM" .
+
+lg:codeScheme rdfs:label "Code-value scheme" .
+
+lg:cohortConvention rdfs:label "Source last ocean year convention" .
+
+lg:dataset a dcat:Dataset ;
+    dcterms:bibliographicCitation "Vosbigian, Wendling, Copeland and Falcy, Figshare v2, CC BY 4.0. The local profile and ordinals are additions." ;
+    dcterms:creator "Ryan Vosbigian, Logan Wendling, Timothy Copeland and Matthew R. Falcy" ;
+    dcterms:hasPart lg:adult_trap ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:references <https://doi.org/10.1139/cjfas-2023-0374> ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.23233604.v2> ;
+    rdfs:comment "Companion annual regional pink abundance and study script are supporting evidence only. They are outside the SDP of sampled individual steelhead." .
+
+lg:hasField rdfs:label "Table field" .
+
+lg:incrementMillimetres rdfs:label "Documented measurement step in millimetres" .
+
+lg:measurementProcedure rdfs:label "Procedure used to assign the column value" .
+
+lg:observationUnit rdfs:label "Unit described by one row" .
+
+lg:primaryKey rdfs:label "In-file key" .
+
+lg:sourceName rdfs:label "Column name in native package" .
+
+lg:studyOriginScope rdfs:label "Origin scope of the study sample" .
+
+lg:studyPopulation rdfs:label "Study population" .
+
+lg:taxon rdfs:label "Species of the study sample" .
+
+lg:valueAuthority rdfs:label "Authority for the cohort value" .
+
+lg:adultTrapSampling a skos:Concept,
+        sosa:Procedure ;
+    rdfs:label "Sampling at the Lower Granite Dam Adult Salmon Trap" ;
+    dcterms:source <https://ndownloader.figshare.com/files/45268111> .
+
+lg:adult_trap rdfs:label "Lower Granite adult steelhead trap records" ;
+    dcterms:source <https://ndownloader.figshare.com/files/40944206> ;
+    lg:hasField lg:field-CollectionDate,
+        lg:field-ForkLengthmm,
+        lg:field-GenSex,
+        lg:field-Genstock,
+        lg:field-LastOceanYear,
+        lg:field-SaltwaterAge,
+        lg:field-source_column_1,
+        lg:field-source_record_number ;
+    lg:observationUnit lg:trapSample ;
+    lg:primaryKey lg:field-source_record_number .
+
+lg:asRecorded a skos:Concept ;
+    rdfs:label "Deposited last ocean year takes precedence even if a date rule disagrees" .
+
+lg:field-CollectionDate rdfs:label "CollectionDate" ;
+    lg:bindsTerm lg:term-CollectionDate ;
+    lg:sourceName "CollectionDate" .
+
+lg:field-ForkLengthmm rdfs:label "ForkLengthmm" ;
+    lg:bindsTerm lg:term-ForkLengthmm ;
+    lg:sourceName "ForkLengthmm" .
+
+lg:field-GenSex rdfs:label "GenSex" ;
+    lg:bindsTerm lg:term-GenSex ;
+    lg:sourceName "GenSex" .
+
+lg:field-Genstock rdfs:label "Genstock" ;
+    lg:bindsTerm lg:term-Genstock ;
+    lg:sourceName "Genstock" .
+
+lg:field-LastOceanYear rdfs:label "LastOceanYear" ;
+    lg:bindsTerm lg:term-LastOceanYear ;
+    lg:sourceName "LastOceanYear" .
+
+lg:field-SaltwaterAge rdfs:label "SaltwaterAge" ;
+    lg:bindsTerm lg:term-SaltwaterAge ;
+    lg:sourceName "SaltwaterAge" .
+
+lg:field-source_column_1 rdfs:label "source_column_1" ;
+    lg:bindsTerm lg:term-source_column_1 ;
+    lg:sourceName "source_column_1" .
+
+lg:geneticSexAssignment a skos:Concept ;
+    rdfs:label "Genetic sex assignment" ;
+    dcterms:source <https://ndownloader.figshare.com/files/45268114> .
+
+lg:geneticStockAssignment a skos:Concept ;
+    rdfs:label "Genetic stock assignment" ;
+    dcterms:source <https://doi.org/10.1002/ece3.6708> .
+
+lg:julyJune a skos:Concept ;
+    rdfs:label "July through subsequent June final ocean cohort convention" .
+
+lg:nearestCentimetre a iop:Constraint ;
+    rdfs:label "Rounded to the nearest centimetre" ;
+    dcterms:source <https://ndownloader.figshare.com/files/45268111> ;
+    rdfs:comment "Reporting unit mm; measurement step 10 mm. No individual uncertainty interval inferred." ;
+    iop:constrains lg:forkLengthProperty ;
+    lg:incrementMillimetres 10 .
+
+lg:scaleAged a iop:Constraint ;
+    rdfs:label "Ocean residence inferred from scales" ;
+    dcterms:source <https://ndownloader.figshare.com/files/45268111> ;
+    iop:constrains lg:oceanWinters .
+
+lg:scaleReading a skos:Concept ;
+    rdfs:label "Ocean age inferred from fish scales" .
+
+lg:term-CollectionDate a skos:Concept ;
+    rdfs:label "Trap capture date" ;
+    dcterms:source <https://ndownloader.figshare.com/files/45268111> ;
+    rdfs:comment "Month/day/year at the Lower Granite adult fish trap. Preserved as reported. Date describes capture in freshwater, not the day of ocean exit or spawning." .
+
+lg:term-ForkLengthmm a skos:Concept,
+        iop:Variable ;
+    rdfs:label "Individual fork length" ;
+    dcterms:source <https://ndownloader.figshare.com/files/45268111> ;
+    qudt:unit unit:MilliM ;
+    rdfs:comment "Measured fork length of the trapped adult, rounded to the nearest centimetre and reported in millimetres. Resolution 10 mm. A single fish measurement, no aggregation denominator, growth rate or measurement error estimate.",
+        "The source specifies centimetre resolution; every deposited length is a multiple of 10 mm.",
+        "Year-level pink abundance is a proxy for exposure. Shared years, age, stock and sex enter the authors’ association models; direct competition or individual growth trajectories were not measured." ;
+    iop:hasConstraint lg:nearestCentimetre ;
+    iop:hasObjectOfInterest lg:sampledAdult ;
+    iop:hasProperty lg:forkLengthProperty ;
+    lg:aggregationTreatment lg:individualValue ;
+    lg:measurementProcedure smn:FishForkLengthMeasurementMethod .
+
+lg:term-GenSex a skos:Concept ;
+    rdfs:label "Genetic sex" ;
+    dcterms:source <https://ndownloader.figshare.com/files/45268111>,
+        <https://ndownloader.figshare.com/files/45268114> ;
+    rdfs:comment "Sex assigned to the individual, female (F) or male (M). Study script calls this genetic sex. No per-record assay or uncertainty field." ;
+    lg:codeScheme lg:scheme-GenSex ;
+    lg:measurementProcedure lg:geneticSexAssignment .
+
+lg:term-Genstock a skos:Concept ;
+    rdfs:label "Genetic stock assignment" ;
+    dcterms:source <https://doi.org/10.1002/ece3.6708>,
+        <https://ndownloader.figshare.com/files/45268111> ;
+    rdfs:comment "Genetically assigned Snake River reporting group of the individual. Ten codes. No observed natal tributary, per-fish assignment probability or management-population identity is published here.",
+        "The published values support genetic reporting-group assignment. Natal site observations and per-fish assignment probabilities are absent." ;
+    lg:codeScheme lg:scheme-Genstock ;
+    lg:measurementProcedure lg:geneticStockAssignment .
+
+lg:term-LastOceanYear a skos:Concept ;
+    rdfs:label "Final ocean year cohort" ;
+    dcterms:source <https://ndownloader.figshare.com/files/45268111> ;
+    rdfs:comment "1,851 records have a different collection year. July–June substitution also fails on three deposited rows.",
+        "Last calendar year in ocean, assigned under a July through following June return convention. Preserve the supplied value: three June 30, 2016 records (19143–19145) carry 2016. Capture year differs on 1,851 records. Neither brood year nor guaranteed date arithmetic.",
+        "Three individuals captured June 30, 2016 carry final ocean year 2016; preserve all three and document the exception." ;
+    lg:cohortConvention lg:julyJune ;
+    lg:valueAuthority lg:asRecorded .
+
+lg:term-SaltwaterAge a skos:Concept,
+        iop:Variable ;
+    rdfs:label "Scale-derived ocean winters" ;
+    dcterms:source <https://ndownloader.figshare.com/files/45268111> ;
+    qudt:unit unit:NUM ;
+    rdfs:comment "Integer count of winters spent in the ocean inferred from scales. Classes 1, 2 and 3. The study treats this quantity as a factor in its models. Freshwater age, total age and individual ageing uncertainty are unreported.",
+        "Only winters in the ocean are counted. Freshwater ages and brood years cannot be obtained from these values alone." ;
+    iop:hasConstraint lg:scaleAged ;
+    iop:hasObjectOfInterest lg:sampledAdult ;
+    iop:hasProperty lg:oceanWinters ;
+    lg:aggregationTreatment lg:individualValue ;
+    lg:measurementProcedure lg:scaleReading .
+
+lg:term-source_column_1 a skos:Concept ;
+    rdfs:label "Unlabelled publisher column" ;
+    dcterms:source <https://ndownloader.figshare.com/files/40944206> ;
+    rdfs:comment "It is consecutive and unique in this file, but the deposited dictionary documents neither an identifier system nor an individual identity linkage.",
+        "Original first column, blank header. Values match row positions. Persistent fish, tag or sampling identifiers are undocumented." .
+
+lg:term-source_record_number a skos:Concept ;
+    rdfs:label "Source row ordinal" ;
+    dcterms:source <https://ndownloader.figshare.com/files/40944206> ;
+    rdfs:comment "One-based row added by intake. Resolves the original record in the pinned file only." .
+
+lg:trapSample rdfs:label "Sample record for an individual returning adult steelhead" ;
+    dcterms:source <https://doi.org/10.1139/cjfas-2023-0374>,
+        <https://ndownloader.figshare.com/files/45268111> ;
+    rdfs:comment "One record for an individual adult steelhead sampled at the Lower Granite Dam adult fish trap on its return to the Snake River basin. The studied return sample is described as natural-origin. No individual origin field, sampling fraction, population census or verified permanent fish ID.",
+        "Study records are sampled fish. No sampling fraction or passage denominator appears in these data." ;
+    lg:measurementProcedure lg:adultTrapSampling ;
+    lg:studyPopulation lg:sampledAdult .
+
+lg:field-source_record_number rdfs:label "source_record_number" ;
+    lg:bindsTerm lg:term-source_record_number ;
+    lg:sourceName "source_record_number" .
+
+lg:forkLengthProperty a iop:Property,
+        smn:forkLength ;
+    rdfs:label "Fork length of the trapped fish" ;
+    dcterms:source <https://ndownloader.figshare.com/files/45268111> .
+
+lg:individualValue rdfs:label "Individual fish value without aggregation" ;
+    dcterms:source <https://ndownloader.figshare.com/files/45268111> ;
+    rdfs:comment "No aggregate statistical modifier is asserted on either individual-level variable." .
+
+lg:oceanWinters a iop:Property ;
+    rdfs:label "Number of winters in saltwater" ;
+    dcterms:source <https://ndownloader.figshare.com/files/45268111> .
+
+lg:sampledAdult a iop:Entity ;
+    rdfs:label "Returning adult steelhead in the study sample",
+        "Sampled returning adult steelhead" ;
+    dcterms:source <https://doi.org/10.1139/cjfas-2023-0374>,
+        <https://ndownloader.figshare.com/files/45268111> ;
+    lg:studyOriginScope smn:NaturalOrigin ;
+    lg:taxon <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8022> .
+
+lg:scheme-GenSex a skos:ConceptScheme .
+
+lg:scheme-Genstock a skos:ConceptScheme .
+

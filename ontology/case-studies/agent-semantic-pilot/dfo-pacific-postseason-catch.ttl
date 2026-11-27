@@ -1,0 +1,1463 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix iadopt: <https://w3id.org/iadopt/ont/> .
+@prefix p: <urn:salmon-pilot:dfo-pacific-postseason-catch:> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix smn: <https://w3id.org/smn/> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:ESTIMATE_TYPE:POST-SEASON> a skos:Concept ;
+    skos:definition "DFO labels this release preliminary post-season. The 2009 revision covers additional fisheries and endorses revised estimates as final. No source links the revision at cell level to these archive records." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:ESTIMATE_TYPE> ;
+    skos:notation "POST-SEASON" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:FISHERY:SALMON%20GILL%20NET> a skos:Concept ;
+    skos:definition "SALMON GILL NET denotes the commercial gill net salmon gear sector." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:FISHERY> ;
+    skos:notation "SALMON GILL NET" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:LICENCE_AREA:AREA%20C%20-%20SALMON%20GILLNET> a skos:Concept ;
+    skos:definition "Commercial salmon area C licence for the gillnet sector, with the original label and spacing preserved. No historical polygon is assigned." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:LICENCE_AREA> ;
+    skos:notation "AREA C - SALMON GILLNET" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:LICENCE_AREA:AREA%20D%20-%20SALMON%20GILLNET> a skos:Concept ;
+    skos:definition "Commercial salmon area D licence for the gillnet sector, with the original label and spacing preserved. No historical polygon is assigned." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:LICENCE_AREA> ;
+    skos:notation "AREA D - SALMON GILLNET" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:LICENCE_AREA:AREA%20E%20-%20SALMON%20GILLNET> a skos:Concept ;
+    skos:definition "Commercial salmon area E licence for the gillnet sector, with the original label and spacing preserved. No historical polygon is assigned." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:LICENCE_AREA> ;
+    skos:notation "AREA E - SALMON GILLNET" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:1> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 1. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "1" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:10> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 10. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "10" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:11> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 11. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "11" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:12> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 12. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "12" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:121> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 121. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "121" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:13> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 13. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "13" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:14> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 14. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "14" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:16> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 16. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "16" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:17> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 17. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "17" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:18> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 18. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "18" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:19> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 19. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "19" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:2> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 2. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "2" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:20> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 20. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "20" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:21> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 21. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "21" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:23> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 23. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "23" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:25> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 25. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "25" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:29> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 29. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "29" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:3> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 3. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "3" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:4> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 4. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "4" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:5> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 5. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "5" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:6> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 6. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "6" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:7> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 7. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "7" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:MGMT_AREA:8> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 8. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    skos:notation "8" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:gillnet:NOTES:CATCH%20FIGURES%20OMITTED%20DUE%20TO%20PRIVACY%20RESTRICTIONS.> a skos:Concept ;
+    skos:definition "DFO withheld catch figures in this stratum for privacy. The five blank species estimates remain unknown. The separately printed effort can be used as effort." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:NOTES> ;
+    skos:notation "CATCH FIGURES OMITTED DUE TO PRIVACY RESTRICTIONS." ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> ;
+    p:disclosureMeaning p:catchWithheld ;
+    p:reviewNote "The note names catch figures only, and every row carrying it retains a positive effort value." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:ESTIMATE_TYPE:POST-SEASON> a skos:Concept ;
+    skos:definition "DFO labels this release preliminary post-season. The 2009 revision covers additional fisheries and endorses revised estimates as final. No source links the revision at cell level to these archive records." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:ESTIMATE_TYPE> ;
+    skos:notation "POST-SEASON" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:FISHERY:SALMON%20SEINE> a skos:Concept ;
+    skos:definition "SALMON SEINE denotes the commercial seine salmon gear sector." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:FISHERY> ;
+    skos:notation "SALMON SEINE" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:LICENCE_AREA:AREA%20A%20-%20SALMON%20SEINE> a skos:Concept ;
+    skos:definition "Commercial salmon area A licence for the seine sector, with the original label and spacing preserved. No historical polygon is assigned." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:LICENCE_AREA> ;
+    skos:notation "AREA A - SALMON SEINE" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:LICENCE_AREA:AREA%20B%20-%20SALMON%20SEINE> a skos:Concept ;
+    skos:definition "Commercial salmon area B licence for the seine sector, with the original label and spacing preserved. No historical polygon is assigned." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:LICENCE_AREA> ;
+    skos:notation "AREA B - SALMON SEINE" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:LICENCE_AREA:AREA%20B-%20SALMON%20SEINE> a skos:Concept ;
+    skos:definition "Commercial salmon area B licence for the seine sector, with the original label and spacing preserved. No historical polygon is assigned." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:LICENCE_AREA> ;
+    skos:notation "AREA B- SALMON SEINE" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:1> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 1. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "1" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:12> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 12. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "12" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:13> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 13. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "13" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:14> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 14. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "14" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:16> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 16. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "16" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:18> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 18. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "18" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:19> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 19. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "19" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:2> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 2. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "2" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:20> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 20. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "20" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:21> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 21. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "21" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:23> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 23. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "23" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:25> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 25. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "25" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:29> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 29. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "29" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:3> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 3. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "3" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:4> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 4. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "4" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:5> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 5. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "5" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:6> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 6. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "6" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:7> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 7. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "7" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:MGMT_AREA:8> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 8. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    skos:notation "8" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:seine:NOTES:CATCH%20FIGURES%20OMITTED%20DUE%20TO%20PRIVACY%20RESTRICTIONS.> a skos:Concept ;
+    skos:definition "DFO withheld catch figures in this stratum for privacy. The five blank species estimates remain unknown. The separately printed effort can be used as effort." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:NOTES> ;
+    skos:notation "CATCH FIGURES OMITTED DUE TO PRIVACY RESTRICTIONS." ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> ;
+    p:disclosureMeaning p:catchWithheld ;
+    p:reviewNote "The note names catch figures only, and every row carrying it retains a positive effort value." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:ESTIMATE_TYPE:POST-SEASON> a skos:Concept ;
+    skos:definition "DFO labels this release preliminary post-season. The 2009 revision covers additional fisheries and endorses revised estimates as final. No source links the revision at cell level to these archive records." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:ESTIMATE_TYPE> ;
+    skos:notation "POST-SEASON" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:FISHERY:SALMON%20TROLL> a skos:Concept ;
+    skos:definition "SALMON TROLL denotes the commercial troll salmon gear sector." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:FISHERY> ;
+    skos:notation "SALMON TROLL" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:LICENCE_AREA:AREA%20F%20-%20SALMON%20TROLL> a skos:Concept ;
+    skos:definition "Commercial salmon area F licence for the troll sector, with the original label and spacing preserved. No historical polygon is assigned." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:LICENCE_AREA> ;
+    skos:notation "AREA F - SALMON TROLL" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:LICENCE_AREA:AREA%20G%20-%20SALMON%20TROLL> a skos:Concept ;
+    skos:definition "Commercial salmon area G licence for the troll sector, with the original label and spacing preserved. No historical polygon is assigned." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:LICENCE_AREA> ;
+    skos:notation "AREA G - SALMON TROLL" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:LICENCE_AREA:AREA%20H%20-%20SALMON%20TROLL> a skos:Concept ;
+    skos:definition "Commercial salmon area H licence for the troll sector, with the original label and spacing preserved. No historical polygon is assigned." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:LICENCE_AREA> ;
+    skos:notation "AREA H - SALMON TROLL" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:101> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 101. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "101" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:102> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 102. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "102" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:103> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 103. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "103" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:104> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 104. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "104" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:105> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 105. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "105" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:106> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 106. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "106" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:107> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 107. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "107" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:108> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 108. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "108" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:11> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 11. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "11" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:12> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 12. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "12" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:121> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 121. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "121" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:123> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 123. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "123" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:124> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 124. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "124" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:125> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 125. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "125" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:126> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 126. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "126" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:127> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 127. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "127" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:13> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 13. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "13" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:14> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 14. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "14" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:142> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 142. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "142" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:15> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 15. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "15" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:16> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 16. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "16" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:17> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 17. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "17" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:18> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 18. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "18" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:19> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 19. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "19" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:2> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 2. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "2" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:20> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 20. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "20" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:21> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 21. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "21" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:23> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 23. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "23" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:24> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 24. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "24" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:25> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 25. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "25" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:26> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 26. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "26" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:27> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 27. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "27" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:MGMT_AREA:29> a skos:Concept ;
+    skos:definition "DFO Pacific Region fishing management area with printed identifier 29. This is the area fished, independent of the licence area and fish origin." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    skos:notation "29" ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:code:troll:NOTES:CATCH%20FIGURES%20OMITTED%20DUE%20TO%20PRIVACY%20RESTRICTIONS.> a skos:Concept ;
+    skos:definition "DFO withheld catch figures in this stratum for privacy. The five blank species estimates remain unknown. The separately printed effort can be used as effort." ;
+    skos:inScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:NOTES> ;
+    skos:notation "CATCH FIGURES OMITTED DUE TO PRIVACY RESTRICTIONS." ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> ;
+    p:disclosureMeaning p:catchWithheld ;
+    p:reviewNote "The note names catch figures only, and every row carrying it retains a positive effort value." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:ESTIMATE_TYPE> dct:description "Stage of the catch estimate. POST-SEASON denotes estimates after the fishing season. DFO labels this release preliminary post-season. The 2009 revision covers additional fisheries and endorses revised estimates as final. No source links the revision at cell level to these archive records." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:ESTIMATE_TYPE> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet> ;
+    p:nativeField "ESTIMATE_TYPE" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:gillnet:ESTIMATE_TYPE> ;
+    p:reviewNote "The 2009 final endorsement applies to separately revised estimates covering additional fisheries. The archive dictionary labels its field preliminary; record-level version linkage is unavailable." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:FISHERY> dct:description "Commercial fishing gear sector reported by DFO. Each resource contains a single sector. Personal vessel or fleet identifiers are unavailable." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:FISHERY> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet> ;
+    p:nativeField "FISHERY" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:gillnet:FISHERY> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:NOTES> dct:description "Free-text note attached to this source row. When DFO marks catch figures as omitted for privacy, the missing species counts are suppressed, and the reported effort remains usable on its own. The suppression threshold, vessel count and withheld numbers cannot be recovered. An empty note records no additional message." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:NOTES> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet> ;
+    p:nativeField "NOTES" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:gillnet:NOTES> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet_numeric:BOAT_DAYS> dct:description "Fishing effort in the stratum, measured in boat-days, the number of days fished by vessels in the management area. Distinct vessel counts, hours fished, gear deployments and fish encounters are unavailable. Blank effort has unknown cause. Five records have blank effort and report nonzero catch. A reported zero is retained and cannot serve as a rate denominator." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:BOAT_DAYS> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet_numeric> ;
+    p:nativeField "BOAT_DAYS" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:gillnet:BOAT_DAYS> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet_numeric:CALENDAR_YEAR> dct:description "Calendar year in which this fishery took place. This provides no brood year, natal cohort or statistical week." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:CALENDAR_YEAR> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet_numeric> ;
+    p:nativeField "CALENDAR_YEAR" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:gillnet:CALENDAR_YEAR> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet_numeric:CHINOOK_KEPT> dct:description "Post-season estimated number of chinook salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:CHINOOK_KEPT> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet_numeric> ;
+    p:nativeField "CHINOOK_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:gillnet:CHINOOK_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet_numeric:CHUM_KEPT> dct:description "Post-season estimated number of chum salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:CHUM_KEPT> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet_numeric> ;
+    p:nativeField "CHUM_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:gillnet:CHUM_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet_numeric:COHO_KEPT> dct:description "Post-season estimated number of coho salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:COHO_KEPT> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet_numeric> ;
+    p:nativeField "COHO_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:gillnet:COHO_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet_numeric:LICENCE_AREA> dct:description "Reported gear-specific licence area. Retain the printed code, including spacing. The area covered by a licence and the management area fished are separate dimensions." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:LICENCE_AREA> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:LICENCE_AREA> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet_numeric> ;
+    p:nativeField "LICENCE_AREA" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:gillnet:LICENCE_AREA> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet_numeric:MGMT_AREA> dct:description "DFO management area in which fishing effort and kept catch are reported. The printed code identifies fishing geography. Natal stock, river of origin and historical polygon boundaries cannot be assigned from this column." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:MGMT_AREA> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet_numeric> ;
+    p:nativeField "MGMT_AREA" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:gillnet:MGMT_AREA> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet_numeric:PINK_KEPT> dct:description "Post-season estimated number of pink salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:PINK_KEPT> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet_numeric> ;
+    p:nativeField "PINK_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:gillnet:PINK_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet_numeric:SOCKEYE_KEPT> dct:description "Post-season estimated number of sockeye salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:SOCKEYE_KEPT> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet_numeric> ;
+    p:nativeField "SOCKEYE_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:gillnet:SOCKEYE_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:ESTIMATE_TYPE> dct:description "Stage of the catch estimate. POST-SEASON denotes estimates after the fishing season. DFO labels this release preliminary post-season. The 2009 revision covers additional fisheries and endorses revised estimates as final. No source links the revision at cell level to these archive records." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:ESTIMATE_TYPE> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine> ;
+    p:nativeField "ESTIMATE_TYPE" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:seine:ESTIMATE_TYPE> ;
+    p:reviewNote "The 2009 final endorsement applies to separately revised estimates covering additional fisheries. The archive dictionary labels its field preliminary; record-level version linkage is unavailable." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:FISHERY> dct:description "Commercial fishing gear sector reported by DFO. Each resource contains a single sector. Personal vessel or fleet identifiers are unavailable." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:FISHERY> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine> ;
+    p:nativeField "FISHERY" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:seine:FISHERY> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:NOTES> dct:description "Free-text note attached to this source row. When DFO marks catch figures as omitted for privacy, the missing species counts are suppressed, and the reported effort remains usable on its own. The suppression threshold, vessel count and withheld numbers cannot be recovered. An empty note records no additional message." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:NOTES> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine> ;
+    p:nativeField "NOTES" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:seine:NOTES> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine_numeric:BOAT_DAYS> dct:description "Fishing effort in the stratum, measured in boat-days, the number of days fished by vessels in the management area. Distinct vessel counts, hours fished, gear deployments and fish encounters are unavailable. Blank effort has unknown cause. Five records have blank effort and report nonzero catch. A reported zero is retained and cannot serve as a rate denominator." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:BOAT_DAYS> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine_numeric> ;
+    p:nativeField "BOAT_DAYS" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:seine:BOAT_DAYS> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine_numeric:CALENDAR_YEAR> dct:description "Calendar year in which this fishery took place. This provides no brood year, natal cohort or statistical week." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:CALENDAR_YEAR> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine_numeric> ;
+    p:nativeField "CALENDAR_YEAR" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:seine:CALENDAR_YEAR> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine_numeric:CHINOOK_KEPT> dct:description "Post-season estimated number of chinook salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:CHINOOK_KEPT> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine_numeric> ;
+    p:nativeField "CHINOOK_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:seine:CHINOOK_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine_numeric:CHUM_KEPT> dct:description "Post-season estimated number of chum salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:CHUM_KEPT> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine_numeric> ;
+    p:nativeField "CHUM_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:seine:CHUM_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine_numeric:COHO_KEPT> dct:description "Post-season estimated number of coho salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:COHO_KEPT> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine_numeric> ;
+    p:nativeField "COHO_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:seine:COHO_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine_numeric:LICENCE_AREA> dct:description "Reported gear-specific licence area. Retain the printed code, including spacing. The area covered by a licence and the management area fished are separate dimensions." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:LICENCE_AREA> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:LICENCE_AREA> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine_numeric> ;
+    p:nativeField "LICENCE_AREA" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:seine:LICENCE_AREA> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine_numeric:MGMT_AREA> dct:description "DFO management area in which fishing effort and kept catch are reported. The printed code identifies fishing geography. Natal stock, river of origin and historical polygon boundaries cannot be assigned from this column." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:MGMT_AREA> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine_numeric> ;
+    p:nativeField "MGMT_AREA" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:seine:MGMT_AREA> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine_numeric:PINK_KEPT> dct:description "Post-season estimated number of pink salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:PINK_KEPT> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine_numeric> ;
+    p:nativeField "PINK_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:seine:PINK_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine_numeric:SOCKEYE_KEPT> dct:description "Post-season estimated number of sockeye salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:SOCKEYE_KEPT> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine_numeric> ;
+    p:nativeField "SOCKEYE_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:seine:SOCKEYE_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:ESTIMATE_TYPE> dct:description "Stage of the catch estimate. POST-SEASON denotes estimates after the fishing season. DFO labels this release preliminary post-season. The 2009 revision covers additional fisheries and endorses revised estimates as final. No source links the revision at cell level to these archive records." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:ESTIMATE_TYPE> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll> ;
+    p:nativeField "ESTIMATE_TYPE" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:troll:ESTIMATE_TYPE> ;
+    p:reviewNote "The 2009 final endorsement applies to separately revised estimates covering additional fisheries. The archive dictionary labels its field preliminary; record-level version linkage is unavailable." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:FISHERY> dct:description "Commercial fishing gear sector reported by DFO. Each resource contains a single sector. Personal vessel or fleet identifiers are unavailable." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:FISHERY> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll> ;
+    p:nativeField "FISHERY" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:troll:FISHERY> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:NOTES> dct:description "Free-text note attached to this source row. When DFO marks catch figures as omitted for privacy, the missing species counts are suppressed, and the reported effort remains usable on its own. The suppression threshold, vessel count and withheld numbers cannot be recovered. An empty note records no additional message." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:NOTES> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll> ;
+    p:nativeField "NOTES" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:troll:NOTES> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll_numeric:BOAT_DAYS> dct:description "Fishing effort in the stratum, measured in boat-days, the number of days fished by vessels in the management area. Distinct vessel counts, hours fished, gear deployments and fish encounters are unavailable. Blank effort has unknown cause. Five records have blank effort and report nonzero catch. A reported zero is retained and cannot serve as a rate denominator." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:BOAT_DAYS> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll_numeric> ;
+    p:nativeField "BOAT_DAYS" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:troll:BOAT_DAYS> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll_numeric:CALENDAR_YEAR> dct:description "Calendar year in which this fishery took place. This provides no brood year, natal cohort or statistical week." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:CALENDAR_YEAR> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll_numeric> ;
+    p:nativeField "CALENDAR_YEAR" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:troll:CALENDAR_YEAR> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll_numeric:CHINOOK_KEPT> dct:description "Post-season estimated number of chinook salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:CHINOOK_KEPT> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll_numeric> ;
+    p:nativeField "CHINOOK_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:troll:CHINOOK_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll_numeric:CHUM_KEPT> dct:description "Post-season estimated number of chum salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:CHUM_KEPT> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll_numeric> ;
+    p:nativeField "CHUM_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:troll:CHUM_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll_numeric:COHO_KEPT> dct:description "Post-season estimated number of coho salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:COHO_KEPT> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll_numeric> ;
+    p:nativeField "COHO_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:troll:COHO_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll_numeric:LICENCE_AREA> dct:description "Reported gear-specific licence area. Retain the printed code, including spacing. The area covered by a licence and the management area fished are separate dimensions." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:LICENCE_AREA> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:LICENCE_AREA> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll_numeric> ;
+    p:nativeField "LICENCE_AREA" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:troll:LICENCE_AREA> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll_numeric:MGMT_AREA> dct:description "DFO management area in which fishing effort and kept catch are reported. The printed code identifies fishing geography. Natal stock, river of origin and historical polygon boundaries cannot be assigned from this column." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:MGMT_AREA> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll_numeric> ;
+    p:nativeField "MGMT_AREA" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:troll:MGMT_AREA> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll_numeric:PINK_KEPT> dct:description "Post-season estimated number of pink salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:PINK_KEPT> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll_numeric> ;
+    p:nativeField "PINK_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:troll:PINK_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll_numeric:SOCKEYE_KEPT> dct:description "Post-season estimated number of sockeye salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:SOCKEYE_KEPT> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll_numeric> ;
+    p:nativeField "SOCKEYE_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:troll:SOCKEYE_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:BOAT_DAYS> dct:description "Fishing effort in the stratum, measured in boat-days, the number of days fished by vessels in the management area. Distinct vessel counts, hours fished, gear deployments and fish encounters are unavailable. Blank effort has unknown cause. Five records have blank effort and report nonzero catch. A reported zero is retained and cannot serve as a rate denominator." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet> ;
+    p:nativeField "BOAT_DAYS" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:gillnet:BOAT_DAYS> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:CALENDAR_YEAR> dct:description "Calendar year in which this fishery took place. This provides no brood year, natal cohort or statistical week." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet> ;
+    p:nativeField "CALENDAR_YEAR" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:gillnet:CALENDAR_YEAR> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:CHINOOK_KEPT> dct:description "Post-season estimated number of chinook salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet> ;
+    p:nativeField "CHINOOK_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:gillnet:CHINOOK_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:CHUM_KEPT> dct:description "Post-season estimated number of chum salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet> ;
+    p:nativeField "CHUM_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:gillnet:CHUM_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:COHO_KEPT> dct:description "Post-season estimated number of coho salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet> ;
+    p:nativeField "COHO_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:gillnet:COHO_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:LICENCE_AREA> dct:description "Reported gear-specific licence area. Retain the printed code, including spacing. The area covered by a licence and the management area fished are separate dimensions." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:LICENCE_AREA> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet> ;
+    p:nativeField "LICENCE_AREA" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:gillnet:LICENCE_AREA> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:MGMT_AREA> dct:description "DFO management area in which fishing effort and kept catch are reported. The printed code identifies fishing geography. Natal stock, river of origin and historical polygon boundaries cannot be assigned from this column." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:gillnet:MGMT_AREA> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet> ;
+    p:nativeField "MGMT_AREA" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:gillnet:MGMT_AREA> ;
+    p:reviewNote "DFO gives a fishing management area. No fish origin, genetic assignment or stock crosswalk is supplied." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:PINK_KEPT> dct:description "Post-season estimated number of pink salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet> ;
+    p:nativeField "PINK_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:gillnet:PINK_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:gillnet:SOCKEYE_KEPT> dct:description "Post-season estimated number of sockeye salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet> ;
+    p:nativeField "SOCKEYE_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:gillnet:SOCKEYE_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:BOAT_DAYS> dct:description "Fishing effort in the stratum, measured in boat-days, the number of days fished by vessels in the management area. Distinct vessel counts, hours fished, gear deployments and fish encounters are unavailable. Blank effort has unknown cause. Five records have blank effort and report nonzero catch. A reported zero is retained and cannot serve as a rate denominator." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine> ;
+    p:nativeField "BOAT_DAYS" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:seine:BOAT_DAYS> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:CALENDAR_YEAR> dct:description "Calendar year in which this fishery took place. This provides no brood year, natal cohort or statistical week." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine> ;
+    p:nativeField "CALENDAR_YEAR" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:seine:CALENDAR_YEAR> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:CHINOOK_KEPT> dct:description "Post-season estimated number of chinook salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine> ;
+    p:nativeField "CHINOOK_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:seine:CHINOOK_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:CHUM_KEPT> dct:description "Post-season estimated number of chum salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine> ;
+    p:nativeField "CHUM_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:seine:CHUM_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:COHO_KEPT> dct:description "Post-season estimated number of coho salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine> ;
+    p:nativeField "COHO_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:seine:COHO_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:LICENCE_AREA> dct:description "Reported gear-specific licence area. Retain the printed code, including spacing. The area covered by a licence and the management area fished are separate dimensions.",
+        "The source prints AREA B - SALMON SEINE and AREA B- SALMON SEINE. Both convey the B label within the seine sector. They retain their separate printed forms in the native key." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:LICENCE_AREA> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine> ;
+    p:nativeField "LICENCE_AREA" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:seine:LICENCE_AREA> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:MGMT_AREA> dct:description "DFO management area in which fishing effort and kept catch are reported. The printed code identifies fishing geography. Natal stock, river of origin and historical polygon boundaries cannot be assigned from this column." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:seine:MGMT_AREA> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine> ;
+    p:nativeField "MGMT_AREA" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:seine:MGMT_AREA> ;
+    p:reviewNote "DFO gives a fishing management area. No fish origin, genetic assignment or stock crosswalk is supplied." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:PINK_KEPT> dct:description "Post-season estimated number of pink salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine> ;
+    p:nativeField "PINK_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:seine:PINK_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:seine:SOCKEYE_KEPT> dct:description "Post-season estimated number of sockeye salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine> ;
+    p:nativeField "SOCKEYE_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:seine:SOCKEYE_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:BOAT_DAYS> dct:description "Fishing effort in the stratum, measured in boat-days, the number of days fished by vessels in the management area. Distinct vessel counts, hours fished, gear deployments and fish encounters are unavailable. Blank effort has unknown cause. Five records have blank effort and report nonzero catch. A reported zero is retained and cannot serve as a rate denominator." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll> ;
+    p:nativeField "BOAT_DAYS" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:troll:BOAT_DAYS> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:CALENDAR_YEAR> dct:description "Calendar year in which this fishery took place. This provides no brood year, natal cohort or statistical week." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll> ;
+    p:nativeField "CALENDAR_YEAR" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:troll:CALENDAR_YEAR> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:CHINOOK_KEPT> dct:description "Post-season estimated number of chinook salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll> ;
+    p:nativeField "CHINOOK_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:troll:CHINOOK_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:CHUM_KEPT> dct:description "Post-season estimated number of chum salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll> ;
+    p:nativeField "CHUM_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:troll:CHUM_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:COHO_KEPT> dct:description "Post-season estimated number of coho salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll> ;
+    p:nativeField "COHO_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:troll:COHO_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:LICENCE_AREA> dct:description "Reported gear-specific licence area. Retain the printed code, including spacing. The area covered by a licence and the management area fished are separate dimensions." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:LICENCE_AREA> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll> ;
+    p:nativeField "LICENCE_AREA" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:troll:LICENCE_AREA> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:MGMT_AREA> dct:description "DFO management area in which fishing effort and kept catch are reported. The printed code identifies fishing geography. Natal stock, river of origin and historical polygon boundaries cannot be assigned from this column." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:codeScheme <urn:salmon-pilot:dfo-pacific-postseason-catch:scheme:troll:MGMT_AREA> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll> ;
+    p:nativeField "MGMT_AREA" ;
+    p:representsFieldConcept <urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:troll:MGMT_AREA> ;
+    p:reviewNote "DFO gives a fishing management area. No fish origin, genetic assignment or stock crosswalk is supplied." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:PINK_KEPT> dct:description "Post-season estimated number of pink salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll> ;
+    p:nativeField "PINK_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:troll:PINK_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:field:troll:SOCKEYE_KEPT> dct:description "Post-season estimated number of sockeye salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/data_dictionary_en_fr_pacific_region_pse_1996-2004.pdf> ;
+    p:inResource <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll> ;
+    p:nativeField "SOCKEYE_KEPT" ;
+    p:representsVariable <urn:salmon-pilot:dfo-pacific-postseason-catch:variable:troll:SOCKEYE_KEPT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:gillnet:ESTIMATE_TYPE> a skos:Concept ;
+    skos:definition "Stage of the catch estimate. POST-SEASON denotes estimates after the fishing season. DFO labels this release preliminary post-season. The 2009 revision covers additional fisheries and endorses revised estimates as final. No source links the revision at cell level to these archive records." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:gillnet:FISHERY> a skos:Concept ;
+    skos:definition "Commercial fishing gear sector reported by DFO. Each resource contains a single sector. Personal vessel or fleet identifiers are unavailable." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:gillnet:NOTES> a skos:Concept ;
+    skos:definition "Free-text note attached to this source row. When DFO marks catch figures as omitted for privacy, the missing species counts are suppressed, and the reported effort remains usable on its own. The suppression threshold, vessel count and withheld numbers cannot be recovered. An empty note records no additional message." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:seine:ESTIMATE_TYPE> a skos:Concept ;
+    skos:definition "Stage of the catch estimate. POST-SEASON denotes estimates after the fishing season. DFO labels this release preliminary post-season. The 2009 revision covers additional fisheries and endorses revised estimates as final. No source links the revision at cell level to these archive records." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:seine:FISHERY> a skos:Concept ;
+    skos:definition "Commercial fishing gear sector reported by DFO. Each resource contains a single sector. Personal vessel or fleet identifiers are unavailable." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:seine:NOTES> a skos:Concept ;
+    skos:definition "Free-text note attached to this source row. When DFO marks catch figures as omitted for privacy, the missing species counts are suppressed, and the reported effort remains usable on its own. The suppression threshold, vessel count and withheld numbers cannot be recovered. An empty note records no additional message." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:troll:ESTIMATE_TYPE> a skos:Concept ;
+    skos:definition "Stage of the catch estimate. POST-SEASON denotes estimates after the fishing season. DFO labels this release preliminary post-season. The 2009 revision covers additional fisheries and endorses revised estimates as final. No source links the revision at cell level to these archive records." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:troll:FISHERY> a skos:Concept ;
+    skos:definition "Commercial fishing gear sector reported by DFO. Each resource contains a single sector. Personal vessel or fleet identifiers are unavailable." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:troll:NOTES> a skos:Concept ;
+    skos:definition "Free-text note attached to this source row. When DFO marks catch figures as omitted for privacy, the missing species counts are suppressed, and the reported effort remains usable on its own. The suppression threshold, vessel count and withheld numbers cannot be recovered. An empty note records no additional message." .
+
+p:managerCombinedSources dct:description "Managers combine fisher-reported catch and effort with other information, including overflights. FOS was built in 2001. The commercial logbook program began in 1998 and participation became mandatory in 2001. Individual inputs and uncertainties are unavailable by record." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:gillnet:CALENDAR_YEAR> a skos:Concept ;
+    skos:definition "Calendar year in which this fishery took place. This provides no brood year, natal cohort or statistical week." ;
+    p:yearBasis p:fishingCalendarYear .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:gillnet:LICENCE_AREA> a skos:Concept ;
+    skos:definition "Reported gear-specific licence area. Retain the printed code, including spacing. The area covered by a licence and the management area fished are separate dimensions." ;
+    p:areaRole p:licenceArea .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:gillnet:MGMT_AREA> a skos:Concept ;
+    skos:definition "DFO management area in which fishing effort and kept catch are reported. The printed code identifies fishing geography. Natal stock, river of origin and historical polygon boundaries cannot be assigned from this column." ;
+    p:areaRole p:areaFished .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:seine:CALENDAR_YEAR> a skos:Concept ;
+    skos:definition "Calendar year in which this fishery took place. This provides no brood year, natal cohort or statistical week." ;
+    p:yearBasis p:fishingCalendarYear .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:seine:LICENCE_AREA> a skos:Concept ;
+    skos:definition "Reported gear-specific licence area. Retain the printed code, including spacing. The area covered by a licence and the management area fished are separate dimensions." ;
+    p:areaRole p:licenceArea .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:seine:MGMT_AREA> a skos:Concept ;
+    skos:definition "DFO management area in which fishing effort and kept catch are reported. The printed code identifies fishing geography. Natal stock, river of origin and historical polygon boundaries cannot be assigned from this column." ;
+    p:areaRole p:areaFished .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:troll:CALENDAR_YEAR> a skos:Concept ;
+    skos:definition "Calendar year in which this fishery took place. This provides no brood year, natal cohort or statistical week." ;
+    p:yearBasis p:fishingCalendarYear .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:troll:LICENCE_AREA> a skos:Concept ;
+    skos:definition "Reported gear-specific licence area. Retain the printed code, including spacing. The area covered by a licence and the management area fished are separate dimensions." ;
+    p:areaRole p:licenceArea .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:fieldMeaning:troll:MGMT_AREA> a skos:Concept ;
+    skos:definition "DFO management area in which fishing effort and kept catch are reported. The printed code identifies fishing geography. Natal stock, river of origin and historical polygon boundaries cannot be assigned from this column." ;
+    p:areaRole p:areaFished .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:variable:gillnet:BOAT_DAYS> a iadopt:Variable ;
+    dct:description "Fishing effort in the stratum, measured in boat-days, the number of days fished by vessels in the management area. Distinct vessel counts, hours fished, gear deployments and fish encounters are unavailable. Blank effort has unknown cause. Five records have blank effort and report nonzero catch. A reported zero is retained and cannot serve as a rate denominator." ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    iadopt:hasConstraint p:fishingInArea ;
+    iadopt:hasObjectOfInterest p:commercialVesselActivity ;
+    iadopt:hasProperty p:fishingEffort ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:gillnet> ;
+    p:missingness p:effortMissingReasonUnknown ;
+    p:reportingScope p:commercialOnly ;
+    p:statisticalModifier p:reportedEffort ;
+    p:unit p:boatDay .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:variable:gillnet:CHINOOK_KEPT> a iadopt:Variable ;
+    dct:description "Post-season estimated number of chinook salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    skos:broadMatch smn:CatchAbundance ;
+    iadopt:hasConstraint p:keptAdultsAndJacks ;
+    iadopt:hasObjectOfInterest <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:chinookSalmon> ;
+    iadopt:hasProperty p:numberOfRetainedFish ;
+    p:ageScope p:adultsAndJacks ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:gillnet> ;
+    p:missingness p:privacySuppressedCatch ;
+    p:reportingScope p:commercialOnly ;
+    p:retention p:kept ;
+    p:reviewNote "DFO records kept fish. The revision separately excludes discard/release mortality from its retained catch scope." ;
+    p:statisticalModifier p:postseasonEstimate ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:variable:gillnet:CHUM_KEPT> a iadopt:Variable ;
+    dct:description "Post-season estimated number of chum salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    skos:broadMatch smn:CatchAbundance ;
+    iadopt:hasConstraint p:keptAdultsAndJacks ;
+    iadopt:hasObjectOfInterest <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:chumSalmon> ;
+    iadopt:hasProperty p:numberOfRetainedFish ;
+    p:ageScope p:adultsAndJacks ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:gillnet> ;
+    p:missingness p:privacySuppressedCatch ;
+    p:reportingScope p:commercialOnly ;
+    p:retention p:kept ;
+    p:statisticalModifier p:postseasonEstimate ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:variable:gillnet:COHO_KEPT> a iadopt:Variable ;
+    dct:description "Post-season estimated number of coho salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    skos:broadMatch smn:CatchAbundance ;
+    iadopt:hasConstraint p:keptAdultsAndJacks ;
+    iadopt:hasObjectOfInterest <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:cohoSalmon> ;
+    iadopt:hasProperty p:numberOfRetainedFish ;
+    p:ageScope p:adultsAndJacks ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:gillnet> ;
+    p:missingness p:privacySuppressedCatch ;
+    p:reportingScope p:commercialOnly ;
+    p:retention p:kept ;
+    p:statisticalModifier p:postseasonEstimate ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:variable:gillnet:PINK_KEPT> a iadopt:Variable ;
+    dct:description "Post-season estimated number of pink salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    skos:broadMatch smn:CatchAbundance ;
+    iadopt:hasConstraint p:keptAdultsAndJacks ;
+    iadopt:hasObjectOfInterest <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:pinkSalmon> ;
+    iadopt:hasProperty p:numberOfRetainedFish ;
+    p:ageScope p:adultsAndJacks ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:gillnet> ;
+    p:missingness p:privacySuppressedCatch ;
+    p:reportingScope p:commercialOnly ;
+    p:retention p:kept ;
+    p:statisticalModifier p:postseasonEstimate ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:variable:gillnet:SOCKEYE_KEPT> a iadopt:Variable ;
+    dct:description "Post-season estimated number of sockeye salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    skos:broadMatch smn:CatchAbundance ;
+    iadopt:hasConstraint p:keptAdultsAndJacks ;
+    iadopt:hasObjectOfInterest <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:sockeyeSalmon> ;
+    iadopt:hasProperty p:numberOfRetainedFish ;
+    p:ageScope p:adultsAndJacks ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:gillnet> ;
+    p:missingness p:privacySuppressedCatch ;
+    p:reportingScope p:commercialOnly ;
+    p:retention p:kept ;
+    p:statisticalModifier p:postseasonEstimate ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:variable:seine:BOAT_DAYS> a iadopt:Variable ;
+    dct:description "Fishing effort in the stratum, measured in boat-days, the number of days fished by vessels in the management area. Distinct vessel counts, hours fished, gear deployments and fish encounters are unavailable. Blank effort has unknown cause. Five records have blank effort and report nonzero catch. A reported zero is retained and cannot serve as a rate denominator." ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    iadopt:hasConstraint p:fishingInArea ;
+    iadopt:hasObjectOfInterest p:commercialVesselActivity ;
+    iadopt:hasProperty p:fishingEffort ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:seine> ;
+    p:missingness p:effortMissingReasonUnknown ;
+    p:reportingScope p:commercialOnly ;
+    p:statisticalModifier p:reportedEffort ;
+    p:unit p:boatDay .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:variable:seine:CHINOOK_KEPT> a iadopt:Variable ;
+    dct:description "Post-season estimated number of chinook salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    skos:broadMatch smn:CatchAbundance ;
+    iadopt:hasConstraint p:keptAdultsAndJacks ;
+    iadopt:hasObjectOfInterest <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:chinookSalmon> ;
+    iadopt:hasProperty p:numberOfRetainedFish ;
+    p:ageScope p:adultsAndJacks ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:seine> ;
+    p:missingness p:privacySuppressedCatch ;
+    p:reportingScope p:commercialOnly ;
+    p:retention p:kept ;
+    p:reviewNote "DFO records kept fish. The revision separately excludes discard/release mortality from its retained catch scope." ;
+    p:statisticalModifier p:postseasonEstimate ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:variable:seine:CHUM_KEPT> a iadopt:Variable ;
+    dct:description "Post-season estimated number of chum salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    skos:broadMatch smn:CatchAbundance ;
+    iadopt:hasConstraint p:keptAdultsAndJacks ;
+    iadopt:hasObjectOfInterest <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:chumSalmon> ;
+    iadopt:hasProperty p:numberOfRetainedFish ;
+    p:ageScope p:adultsAndJacks ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:seine> ;
+    p:missingness p:privacySuppressedCatch ;
+    p:reportingScope p:commercialOnly ;
+    p:retention p:kept ;
+    p:statisticalModifier p:postseasonEstimate ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:variable:seine:COHO_KEPT> a iadopt:Variable ;
+    dct:description "Post-season estimated number of coho salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    skos:broadMatch smn:CatchAbundance ;
+    iadopt:hasConstraint p:keptAdultsAndJacks ;
+    iadopt:hasObjectOfInterest <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:cohoSalmon> ;
+    iadopt:hasProperty p:numberOfRetainedFish ;
+    p:ageScope p:adultsAndJacks ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:seine> ;
+    p:missingness p:privacySuppressedCatch ;
+    p:reportingScope p:commercialOnly ;
+    p:retention p:kept ;
+    p:statisticalModifier p:postseasonEstimate ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:variable:seine:PINK_KEPT> a iadopt:Variable ;
+    dct:description "Post-season estimated number of pink salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    skos:broadMatch smn:CatchAbundance ;
+    iadopt:hasConstraint p:keptAdultsAndJacks ;
+    iadopt:hasObjectOfInterest <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:pinkSalmon> ;
+    iadopt:hasProperty p:numberOfRetainedFish ;
+    p:ageScope p:adultsAndJacks ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:seine> ;
+    p:missingness p:privacySuppressedCatch ;
+    p:reportingScope p:commercialOnly ;
+    p:retention p:kept ;
+    p:statisticalModifier p:postseasonEstimate ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:variable:seine:SOCKEYE_KEPT> a iadopt:Variable ;
+    dct:description "Post-season estimated number of sockeye salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    skos:broadMatch smn:CatchAbundance ;
+    iadopt:hasConstraint p:keptAdultsAndJacks ;
+    iadopt:hasObjectOfInterest <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:sockeyeSalmon> ;
+    iadopt:hasProperty p:numberOfRetainedFish ;
+    p:ageScope p:adultsAndJacks ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:seine> ;
+    p:missingness p:privacySuppressedCatch ;
+    p:reportingScope p:commercialOnly ;
+    p:retention p:kept ;
+    p:statisticalModifier p:postseasonEstimate ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:variable:troll:BOAT_DAYS> a iadopt:Variable ;
+    dct:description "Fishing effort in the stratum, measured in boat-days, the number of days fished by vessels in the management area. Distinct vessel counts, hours fished, gear deployments and fish encounters are unavailable. Blank effort has unknown cause. Five records have blank effort and report nonzero catch. A reported zero is retained and cannot serve as a rate denominator." ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    iadopt:hasConstraint p:fishingInArea ;
+    iadopt:hasObjectOfInterest p:commercialVesselActivity ;
+    iadopt:hasProperty p:fishingEffort ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:troll> ;
+    p:missingness p:effortMissingReasonUnknown ;
+    p:reportingScope p:commercialOnly ;
+    p:statisticalModifier p:reportedEffort ;
+    p:unit p:boatDay .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:variable:troll:CHINOOK_KEPT> a iadopt:Variable ;
+    dct:description "Post-season estimated number of chinook salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    skos:broadMatch smn:CatchAbundance ;
+    iadopt:hasConstraint p:keptAdultsAndJacks ;
+    iadopt:hasObjectOfInterest <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:chinookSalmon> ;
+    iadopt:hasProperty p:numberOfRetainedFish ;
+    p:ageScope p:adultsAndJacks ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:troll> ;
+    p:missingness p:privacySuppressedCatch ;
+    p:reportingScope p:commercialOnly ;
+    p:retention p:kept ;
+    p:reviewNote "DFO records kept fish. The revision separately excludes discard/release mortality from its retained catch scope." ;
+    p:statisticalModifier p:postseasonEstimate ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:variable:troll:CHUM_KEPT> a iadopt:Variable ;
+    dct:description "Post-season estimated number of chum salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    skos:broadMatch smn:CatchAbundance ;
+    iadopt:hasConstraint p:keptAdultsAndJacks ;
+    iadopt:hasObjectOfInterest <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:chumSalmon> ;
+    iadopt:hasProperty p:numberOfRetainedFish ;
+    p:ageScope p:adultsAndJacks ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:troll> ;
+    p:missingness p:privacySuppressedCatch ;
+    p:reportingScope p:commercialOnly ;
+    p:retention p:kept ;
+    p:statisticalModifier p:postseasonEstimate ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:variable:troll:COHO_KEPT> a iadopt:Variable ;
+    dct:description "Post-season estimated number of coho salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    skos:broadMatch smn:CatchAbundance ;
+    iadopt:hasConstraint p:keptAdultsAndJacks ;
+    iadopt:hasObjectOfInterest <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:cohoSalmon> ;
+    iadopt:hasProperty p:numberOfRetainedFish ;
+    p:ageScope p:adultsAndJacks ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:troll> ;
+    p:missingness p:privacySuppressedCatch ;
+    p:reportingScope p:commercialOnly ;
+    p:retention p:kept ;
+    p:statisticalModifier p:postseasonEstimate ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:variable:troll:PINK_KEPT> a iadopt:Variable ;
+    dct:description "Post-season estimated number of pink salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    skos:broadMatch smn:CatchAbundance ;
+    iadopt:hasConstraint p:keptAdultsAndJacks ;
+    iadopt:hasObjectOfInterest <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:pinkSalmon> ;
+    iadopt:hasProperty p:numberOfRetainedFish ;
+    p:ageScope p:adultsAndJacks ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:troll> ;
+    p:missingness p:privacySuppressedCatch ;
+    p:reportingScope p:commercialOnly ;
+    p:retention p:kept ;
+    p:statisticalModifier p:postseasonEstimate ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:variable:troll:SOCKEYE_KEPT> a iadopt:Variable ;
+    dct:description "Post-season estimated number of sockeye salmon kept by the commercial gear in this fishing stratum, in pieces (fish), adults and jacks combined. Discarded or released fish, total fishing mortality, unobserved origin and separate age components cannot be inferred. A reported zero is an estimated zero retained fish. Privacy-suppressed blank catch is unknown. No standard error or confidence interval is supplied." ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    skos:broadMatch smn:CatchAbundance ;
+    iadopt:hasConstraint p:keptAdultsAndJacks ;
+    iadopt:hasObjectOfInterest <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:sockeyeSalmon> ;
+    iadopt:hasProperty p:numberOfRetainedFish ;
+    p:ageScope p:adultsAndJacks ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:troll> ;
+    p:missingness p:privacySuppressedCatch ;
+    p:reportingScope p:commercialOnly ;
+    p:retention p:kept ;
+    p:statisticalModifier p:postseasonEstimate ;
+    p:unit <http://qudt.org/vocab/unit/COUNT> .
+
+p:areaFished dct:description "Management area of fishing activity." .
+
+p:boatDay dct:description "One boat fishing for one day. Boat-days are cumulative vessel effort." .
+
+p:catchWithheld dct:description "Provider withheld commercial catch counts for privacy. Published effort is a separate quantity." .
+
+p:effortMissingReasonUnknown dct:description "No vessel effort figure was supplied. The reason is undocumented." .
+
+p:fishingCalendarYear dct:description "Calendar year when fishing took place." .
+
+p:fishingEffort a iadopt:Property ;
+    dct:description "Accumulated fishing effort of vessels in the published area and year." .
+
+p:fishingInArea a iadopt:Constraint ;
+    dct:description "Fishing activity in the source management area under the source commercial licence." ;
+    iadopt:constrains p:commercialVesselActivity .
+
+p:guardedRate dct:description "Retained fish in a given species, gear, year, licence and management cell per positive boat-day in that same cell. Only published counts and effort are eligible. The result is descriptive retained catch per unit effort. Catchability and fishing practice limit comparison." .
+
+p:licenceArea dct:description "Area associated with the commercial fishing licence." .
+
+p:reportedEffort dct:description "Published effort aggregated over the reporting cell." .
+
+p:commercialVesselActivity a iadopt:Entity ;
+    dct:description "Fishing by commercial salmon vessels in the licensed sector and published management area." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:entity:chinookSalmon> a iadopt:Entity ;
+    dct:description "Chinook salmon in the fishing stratum." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:entity:chumSalmon> a iadopt:Entity ;
+    dct:description "Chum salmon in the fishing stratum." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:entity:cohoSalmon> a iadopt:Entity ;
+    dct:description "Coho salmon in the fishing stratum." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:entity:pinkSalmon> a iadopt:Entity ;
+    dct:description "Pink salmon in the fishing stratum." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:entity:sockeyeSalmon> a iadopt:Entity ;
+    dct:description "Sockeye salmon in the fishing stratum." .
+
+p:release dct:description "Consult the applicable DFO fishery manager or biologist for the status of individual catch estimates. Gear-specific licence areas and management areas describe the fishery. The archive does not resolve natal stocks or population abundance.",
+        "Pacific Region commercial salmon estimates for the 1996–2004 fishing years. DFO excludes test fishing, recreational and First Nations data from this report. Managers combine fisher-reported catch and effort with other information, including overflights. FOS was built in 2001. The commercial logbook program began in 1998 and participation became mandatory in 2001. Individual inputs and uncertainties are unavailable by record. DFO labels this release preliminary post-season. The 2009 revision covers additional fisheries and endorses revised estimates as final. No source links the revision at cell level to these archive records." ;
+    dct:license <https://open.canada.ca/en/open-government-licence-canada> ;
+    dct:references <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/338513.pdf> ;
+    dct:source <https://open.canada.ca/data/en/dataset/82c7eaa7-7078-4d38-a880-25d53f00c579> ;
+    p:estimationApproach p:managerCombinedSources ;
+    p:fisheryScope p:commercialOnly ;
+    p:reviewNote "DFO CSAS 2009/031 pp. 1–3 distinguishes area-endorsed final revision and reports additional test, scientific and FNEO fisheries. No cell-level correspondence is published." .
+
+p:sourceRow dct:description "One annual commercial fishery estimate stratum for this gear, licence area as printed and management area of fishing. The five species columns are parallel retained-catch estimates for the same stratum. A vessel, trip, individual fish and natal stock cannot be identified." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:gear:gillnet> dct:description "DFO commercial salmon gillnet fishery." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:gear:seine> dct:description "DFO commercial salmon seine fishery." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:gear:troll> dct:description "DFO commercial salmon troll fishery." .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet_numeric> dct:description "Alternate integer representation of the same three-key source rows. Matched by original licence spelling, calendar year and management area. Adds no observations." ;
+    dct:isPartOf p:release ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet> ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:gillnet> ;
+    p:nativeKey "CALENDAR_YEAR,LICENCE_AREA,MGMT_AREA" ;
+    p:observationUnit p:sourceRow ;
+    p:sourceTableID "gillnet_numeric" .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine_numeric> dct:description "Alternate integer representation of the same three-key source rows. Matched by original licence spelling, calendar year and management area. Adds no observations." ;
+    dct:isPartOf p:release ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine> ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:seine> ;
+    p:nativeKey "CALENDAR_YEAR,LICENCE_AREA,MGMT_AREA" ;
+    p:observationUnit p:sourceRow ;
+    p:sourceTableID "seine_numeric" .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll_numeric> dct:description "Alternate integer representation of the same three-key source rows. Matched by original licence spelling, calendar year and management area. Adds no observations." ;
+    dct:isPartOf p:release ;
+    prov:wasDerivedFrom <urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll> ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:troll> ;
+    p:nativeKey "CALENDAR_YEAR,LICENCE_AREA,MGMT_AREA" ;
+    p:observationUnit p:sourceRow ;
+    p:sourceTableID "troll_numeric" .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:table:gillnet> dct:description "One annual commercial fishery estimate stratum for this gear, licence area as printed and management area of fishing. The five species columns are parallel retained-catch estimates for the same stratum. A vessel, trip, individual fish and natal stock cannot be identified." ;
+    dct:isPartOf p:release ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/gill_net_1996-2004_commercial_salmon_post-season_catch_en.csv> ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:gillnet> ;
+    p:nativeKey "CALENDAR_YEAR,LICENCE_AREA,MGMT_AREA" ;
+    p:observationUnit p:sourceRow ;
+    p:rateInterpretation p:guardedRate ;
+    p:sourceTableID "gillnet" .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:table:seine> dct:description "One annual commercial fishery estimate stratum for this gear, licence area as printed and management area of fishing. The five species columns are parallel retained-catch estimates for the same stratum. A vessel, trip, individual fish and natal stock cannot be identified." ;
+    dct:isPartOf p:release ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/seine_1996-2004_commercial_salmon_post-season_catch_en.csv> ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:seine> ;
+    p:nativeKey "CALENDAR_YEAR,LICENCE_AREA,MGMT_AREA" ;
+    p:observationUnit p:sourceRow ;
+    p:rateInterpretation p:guardedRate ;
+    p:sourceTableID "seine" .
+
+<urn:salmon-pilot:dfo-pacific-postseason-catch:table:troll> dct:description "One annual commercial fishery estimate stratum for this gear, licence area as printed and management area of fishing. The five species columns are parallel retained-catch estimates for the same stratum. A vessel, trip, individual fish and natal stock cannot be identified." ;
+    dct:isPartOf p:release ;
+    prov:wasDerivedFrom <https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/82c7eaa7-7078-4d38-a880-25d53f00c579/attachments/troll_1996-2004_commercial_salmon_post-season_catch_en.csv> ;
+    p:fishingGear <urn:salmon-pilot:dfo-pacific-postseason-catch:gear:troll> ;
+    p:nativeKey "CALENDAR_YEAR,LICENCE_AREA,MGMT_AREA" ;
+    p:observationUnit p:sourceRow ;
+    p:rateInterpretation p:guardedRate ;
+    p:sourceTableID "troll" .
+
+p:adultsAndJacks dct:description "Adults and jacks in one combined estimate." .
+
+p:kept dct:description "Retained by the commercial fishery." .
+
+p:keptAdultsAndJacks a iadopt:Constraint ;
+    dct:description "Fish retained from this commercial fishery, combining adults and jacks." ;
+    iadopt:constrains <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:chinookSalmon>,
+        <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:chumSalmon>,
+        <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:cohoSalmon>,
+        <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:pinkSalmon>,
+        <urn:salmon-pilot:dfo-pacific-postseason-catch:entity:sockeyeSalmon> .
+
+p:numberOfRetainedFish a iadopt:Property ;
+    dct:description "Number of retained fish measured in pieces." .
+
+p:postseasonEstimate dct:description "Manager-produced post-season estimate, described as preliminary by the release dictionary." .
+
+p:privacySuppressedCatch dct:description "Unknown number of retained fish in a cell marked by the source privacy note." .
+
+p:commercialOnly dct:description "Pacific Region commercial salmon estimates for the 1996–2004 fishing years. DFO excludes test fishing, recreational and First Nations data from this report." .
+
