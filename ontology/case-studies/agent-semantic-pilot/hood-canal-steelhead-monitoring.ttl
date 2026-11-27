@@ -1,0 +1,394 @@
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix hc: <urn:smn:hood-canal-steelhead-monitoring:> .
+@prefix iadopt: <https://w3id.org/iadopt/ont/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix smn: <https://w3id.org/smn/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+hc:Dataset a csvw:TableGroup ;
+    rdfs:label "Hood Canal steelhead monitoring sample records"@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0339458>,
+        <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    csvw:table hc:fish_samples .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Method:Hook%26Line> a skos:Concept ;
+    rdfs:label "Hook&Line"@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0339458>,
+        <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Hook and line, sampled in late August to early September except in 2023."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Method> ;
+    skos:notation "Hook&Line" ;
+    hc:samplingProcedure hc:HookLineCapture .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Method:Screw%20Trap> a skos:Concept ;
+    rdfs:label "Screw Trap"@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0339458>,
+        <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Lower-river screw trap, sampled April to June. Both source case variants denote this sampling procedure."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Method> ;
+    skos:notation "Screw Trap" ;
+    hc:samplingProcedure hc:ScrewTrapCapture .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Method:Screw%20trap> a skos:Concept ;
+    rdfs:label "Screw trap"@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0339458>,
+        <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Lower-river screw trap, sampled April to June. Both source case variants denote this sampling procedure."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Method> ;
+    skos:notation "Screw trap" ;
+    hc:samplingProcedure hc:ScrewTrapCapture .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Reach:1> a skos:Concept ;
+    rdfs:label "1"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Literal reach or station code in its river context. Exact geographic extent and cross-river equivalence are unverified."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> ;
+    skos:notation "1" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Reach:2> a skos:Concept ;
+    rdfs:label "2"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Literal reach or station code in its river context. Exact geographic extent and cross-river equivalence are unverified."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> ;
+    skos:notation "2" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Reach:3> a skos:Concept ;
+    rdfs:label "3"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Literal reach or station code in its river context. Exact geographic extent and cross-river equivalence are unverified."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> ;
+    skos:notation "3" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Reach:4> a skos:Concept ;
+    rdfs:label "4"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Literal reach or station code in its river context. Exact geographic extent and cross-river equivalence are unverified."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> ;
+    skos:notation "4" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Reach:5> a skos:Concept ;
+    rdfs:label "5"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Literal reach or station code in its river context. Exact geographic extent and cross-river equivalence are unverified."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> ;
+    skos:notation "5" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Reach:Below%20Barrier> a skos:Concept ;
+    rdfs:label "Below Barrier"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Literal reach or station code in its river context. Exact geographic extent and cross-river equivalence are unverified."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> ;
+    skos:notation "Below Barrier" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Reach:CCK-up> a skos:Concept ;
+    rdfs:label "CCK-up"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Literal reach or station code in its river context. Exact geographic extent and cross-river equivalence are unverified."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> ;
+    skos:notation "CCK-up" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Reach:Fan%20trap> a skos:Concept ;
+    rdfs:label "Fan trap"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Literal reach or station code in its river context. Exact geographic extent and cross-river equivalence are unverified."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> ;
+    skos:notation "Fan trap" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Reach:Lower> a skos:Concept ;
+    rdfs:label "Lower"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Literal reach or station code in its river context. Exact geographic extent and cross-river equivalence are unverified."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> ;
+    skos:notation "Lower" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Reach:Middle> a skos:Concept ;
+    rdfs:label "Middle"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Literal reach or station code in its river context. Exact geographic extent and cross-river equivalence are unverified."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> ;
+    skos:notation "Middle" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Reach:Screw%20Trap> a skos:Concept ;
+    rdfs:label "Screw Trap"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Literal reach or station code in its river context. Exact geographic extent and cross-river equivalence are unverified."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> ;
+    skos:notation "Screw Trap" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Reach:Screw%20trap> a skos:Concept ;
+    rdfs:label "Screw trap"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Literal reach or station code in its river context. Exact geographic extent and cross-river equivalence are unverified."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> ;
+    skos:notation "Screw trap" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Reach:UPPER> a skos:Concept ;
+    rdfs:label "UPPER"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Literal reach or station code in its river context. Exact geographic extent and cross-river equivalence are unverified."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> ;
+    skos:notation "UPPER" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Reach:Upper> a skos:Concept ;
+    rdfs:label "Upper"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Literal reach or station code in its river context. Exact geographic extent and cross-river equivalence are unverified."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> ;
+    skos:notation "Upper" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Reach:shoe%20creek> a skos:Concept ;
+    rdfs:label "shoe creek"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Literal reach or station code in its river context. Exact geographic extent and cross-river equivalence are unverified."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> ;
+    skos:notation "shoe creek" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:River:Big%20Beef> a skos:Concept ;
+    rdfs:label "Big Beef"@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0339458>,
+        <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Study river in the control group (Fig. 1)."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:River> ;
+    skos:notation "Big Beef" ;
+    hc:studyArm hc:ControlRiver .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:River:Dewatto> a skos:Concept ;
+    rdfs:label "Dewatto"@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0339458>,
+        <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Study river in the supplemented group (Fig. 1)."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:River> ;
+    skos:notation "Dewatto" ;
+    hc:studyArm hc:SupplementedRiver .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:River:Duckabush> a skos:Concept ;
+    rdfs:label "Duckabush"@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0339458>,
+        <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Study river in the supplemented group (Fig. 1)."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:River> ;
+    skos:notation "Duckabush" ;
+    hc:studyArm hc:SupplementedRiver .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:River:Little%20Quilcene> a skos:Concept ;
+    rdfs:label "Little Quilcene"@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0339458>,
+        <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Study river in the control group (Fig. 1)."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:River> ;
+    skos:notation "Little Quilcene" ;
+    hc:studyArm hc:ControlRiver .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:River:SF%20Skokomish> a skos:Concept ;
+    rdfs:label "SF Skokomish"@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0339458>,
+        <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Study river in the supplemented group (Fig. 1)."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:River> ;
+    skos:notation "SF Skokomish" ;
+    hc:studyArm hc:SupplementedRiver .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:River:Tahuya> a skos:Concept ;
+    rdfs:label "Tahuya"@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0339458>,
+        <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Study river in the control group (Fig. 1)."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:River> ;
+    skos:notation "Tahuya" ;
+    hc:studyArm hc:ControlRiver .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Suppstage:1> a skos:Concept ;
+    rdfs:label "1"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Stage 1, associated with the before period. Preserve the recorded code. Brood year 2019 has both codes 2 and 3 and some records lack BY."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Suppstage> ;
+    skos:notation "1" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Suppstage:2> a skos:Concept ;
+    rdfs:label "2"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Stage 2, associated with the during period. Preserve the recorded code. Brood year 2019 has both codes 2 and 3 and some records lack BY."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Suppstage> ;
+    skos:notation "2" .
+
+<urn:smn:hood-canal-steelhead-monitoring:code:Suppstage:3> a skos:Concept ;
+    rdfs:label "3"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Stage 3, associated with the after period. Preserve the recorded code. Brood year 2019 has both codes 2 and 3 and some records lack BY."@en ;
+    skos:inScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Suppstage> ;
+    skos:notation "3" .
+
+hc:BodyMassProperty a iadopt:Property ;
+    rdfs:label "Body mass"@en .
+
+hc:FishSampleRecord a skos:Concept ;
+    rdfs:label "Fish sampling encounter record"@en ;
+    rdfs:comment "One recorded fish sampling encounter in the published worksheet."@en .
+
+hc:ForkLengthProperty a iadopt:Property ;
+    rdfs:label "Fork length"@en .
+
+hc:HookLineCapture a sosa:Procedure ;
+    rdfs:label "Hook and line capture"@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0339458> ;
+    rdfs:comment "The study sampled juveniles with hook and line in late August to early September, except in 2023. The paper describes a 170 mm upper length cutoff for its parr analysis. The deposited records require an explicit filter to implement that rule."@en .
+
+hc:Schema a csvw:Schema ;
+    rdfs:label "Fish sample table schema"@en ;
+    csvw:column <urn:smn:hood-canal-steelhead-monitoring:field:BY>,
+        <urn:smn:hood-canal-steelhead-monitoring:field:FLmm>,
+        <urn:smn:hood-canal-steelhead-monitoring:field:ID>,
+        <urn:smn:hood-canal-steelhead-monitoring:field:Method>,
+        <urn:smn:hood-canal-steelhead-monitoring:field:Reach>,
+        <urn:smn:hood-canal-steelhead-monitoring:field:River>,
+        <urn:smn:hood-canal-steelhead-monitoring:field:Suppstage>,
+        <urn:smn:hood-canal-steelhead-monitoring:field:WTgm>,
+        <urn:smn:hood-canal-steelhead-monitoring:field:source_record_number> .
+
+<urn:smn:hood-canal-steelhead-monitoring:field:FLmm> a skos:Concept,
+        csvw:Column ;
+    rdfs:label "Fork length"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Fork length of the individually sampled fish in millimetres. Raw observation on one fish per record. Sampling method varies by row. No averaging, denominator, instrument calibration or precision estimate supplied."@en ;
+    csvw:name "FLmm" ;
+    hc:term <urn:smn:hood-canal-steelhead-monitoring:variable:FLmm> .
+
+<urn:smn:hood-canal-steelhead-monitoring:field:WTgm> a skos:Concept,
+        csvw:Column ;
+    rdfs:label "Body weight"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Recorded body mass of the individually sampled fish in grams. One unaggregated weight per nonblank cell, with no reported mean, denominator, uncertainty, instrument precision, or wet/dry preparation protocol."@en ;
+    csvw:name "WTgm" ;
+    hc:term <urn:smn:hood-canal-steelhead-monitoring:variable:WTgm> .
+
+hc:fish_samples a csvw:Table ;
+    rdfs:label "Fish sampling records"@en ;
+    dcterms:conformsTo <https://doi.org/10.1371/journal.pone.0339458> ;
+    rdfs:comment "The study targeted natural juvenile O. mykiss in the field. Stream fish can have resident or anadromous parents. Individual ancestry, life stage, capture year and date are outside the selected native fields. Single-fish length or weight does not estimate population abundance."@en ;
+    csvw:tableSchema hc:Schema ;
+    hc:collectionMethodColumn <urn:smn:hood-canal-steelhead-monitoring:field:Method> ;
+    hc:observationUnit hc:FishSampleRecord ;
+    hc:primaryKey <urn:smn:hood-canal-steelhead-monitoring:field:source_record_number> .
+
+<urn:smn:hood-canal-steelhead-monitoring:variable:FLmm> a skos:Concept,
+        iadopt:Variable ;
+    rdfs:label "Fork length of a sampled fish"@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0339458>,
+        <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    qudt:unit unit:MilliM ;
+    rdfs:comment "Fork length of the individually sampled fish in millimetres. Raw observation on one fish per record. Sampling method varies by row. No averaging, denominator, instrument calibration or precision estimate supplied."@en ;
+    iadopt:hasConstraint hc:IndividualMeasurement ;
+    iadopt:hasObjectOfInterest hc:SampledFish ;
+    iadopt:hasProperty hc:ForkLengthProperty ;
+    hc:collectionMethodColumn <urn:smn:hood-canal-steelhead-monitoring:field:Method> .
+
+<urn:smn:hood-canal-steelhead-monitoring:variable:WTgm> a skos:Concept,
+        iadopt:Variable ;
+    rdfs:label "Body weight of a sampled fish"@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0339458>,
+        <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    qudt:unit unit:GM ;
+    rdfs:comment "Recorded body mass of the individually sampled fish in grams. One unaggregated weight per nonblank cell, with no reported mean, denominator, uncertainty, instrument precision, or wet/dry preparation protocol."@en ;
+    iadopt:hasConstraint hc:IndividualMeasurement ;
+    iadopt:hasObjectOfInterest hc:SampledFish ;
+    iadopt:hasProperty hc:BodyMassProperty ;
+    hc:collectionMethodColumn <urn:smn:hood-canal-steelhead-monitoring:field:Method> .
+
+hc:IndividualMeasurement a iadopt:Constraint ;
+    rdfs:label "Single sampled fish at capture"@en ;
+    rdfs:comment "The observation represents one fish measurement. No pooling or statistical summary of multiple fish is specified."@en ;
+    iadopt:constrains hc:SampledFish .
+
+hc:ScrewTrapCapture a sosa:Procedure ;
+    rdfs:label "Screw trap capture"@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0339458> ;
+    rdfs:comment "The study sampled lower-river screw traps from April to June. Capture by this method does not establish individual life stage, emigration success, total migrant production or a population denominator."@en .
+
+<urn:smn:hood-canal-steelhead-monitoring:field:BY> a skos:Concept,
+        csvw:Column ;
+    rdfs:label "Brood year"@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0339458>,
+        <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Year of birth for the sampled fish when available. The paper describes scale ageing for wild-caught juveniles. This field is distinct from calendar year of collection."@en ;
+    csvw:name "BY" ;
+    hc:term <urn:smn:hood-canal-steelhead-monitoring:field:BY> ;
+    hc:yearBasis smn:BroodYearBasis .
+
+<urn:smn:hood-canal-steelhead-monitoring:field:ID> a skos:Concept,
+        csvw:Column ;
+    rdfs:label "Recorded fish sample identifier"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Publisher label for the sample. Repeated IDs prevent using this field as a specimen or encounter key."@en ;
+    csvw:name "ID" ;
+    hc:term <urn:smn:hood-canal-steelhead-monitoring:field:ID> .
+
+<urn:smn:hood-canal-steelhead-monitoring:field:Reach> a skos:Concept,
+        csvw:Column ;
+    rdfs:label "Recorded sampling reach"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Local reach label, number or station descriptor within the river. The workbook supplies no global reach identifier or coordinates for this column."@en ;
+    csvw:name "Reach" ;
+    hc:codeScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> ;
+    hc:term <urn:smn:hood-canal-steelhead-monitoring:field:Reach> .
+
+<urn:smn:hood-canal-steelhead-monitoring:field:River> a skos:Concept,
+        csvw:Column ;
+    rdfs:label "Study river"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Publisher study-river name. Treatment assignment attaches to the river in the study design."@en ;
+    csvw:name "River" ;
+    hc:codeScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:River> ;
+    hc:term <urn:smn:hood-canal-steelhead-monitoring:field:River> .
+
+<urn:smn:hood-canal-steelhead-monitoring:field:Suppstage> a skos:Concept,
+        csvw:Column ;
+    rdfs:label "Recorded supplementation phase code"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Publisher stage code within the monitoring experiment. The published brood-year windows broadly correspond to the observed codes, with disagreements for 2019. This is a study-period grouping present in controls and supplemented rivers."@en ;
+    csvw:name "Suppstage" ;
+    hc:codeScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Suppstage> ;
+    hc:term <urn:smn:hood-canal-steelhead-monitoring:field:Suppstage> .
+
+hc:ControlRiver a skos:Concept ;
+    rdfs:label "Unsupplemented control study river"@en .
+
+hc:SampledFish a iadopt:Entity ;
+    rdfs:label "Individual fish at the sampled encounter"@en ;
+    rdfs:comment "Fish recorded by this monitoring program. Taxonomic screening and life stage are separate from capture method."@en .
+
+hc:SupplementedRiver a skos:Concept ;
+    rdfs:label "Supplemented study river"@en .
+
+<urn:smn:hood-canal-steelhead-monitoring:field:source_record_number> a skos:Concept,
+        csvw:Column ;
+    rdfs:label "Source record number"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "One-based data-row ordinal. Add one to locate the physical Sheet1 row in Figshare version 1."@en ;
+    csvw:name "source_record_number" ;
+    hc:term <urn:smn:hood-canal-steelhead-monitoring:field:source_record_number> .
+
+<urn:smn:hood-canal-steelhead-monitoring:scheme:Method> a skos:ConceptScheme ;
+    rdfs:label "Recorded sampling method source codes"@en .
+
+<urn:smn:hood-canal-steelhead-monitoring:scheme:Suppstage> a skos:ConceptScheme ;
+    rdfs:label "Recorded supplementation phase code source codes"@en .
+
+<urn:smn:hood-canal-steelhead-monitoring:field:Method> a skos:Concept,
+        csvw:Column ;
+    rdfs:label "Recorded sampling method"@en ;
+    dcterms:source <https://doi.org/10.6084/m9.figshare.28315304.v1> ;
+    rdfs:comment "Capture gear or method for the fish sampling event. Both spellings of screw trap occur. Collection schedule, life stage and method of measuring the fish are separate attributes."@en ;
+    csvw:name "Method" ;
+    hc:codeScheme <urn:smn:hood-canal-steelhead-monitoring:scheme:Method> ;
+    hc:term <urn:smn:hood-canal-steelhead-monitoring:field:Method> .
+
+<urn:smn:hood-canal-steelhead-monitoring:scheme:River> a skos:ConceptScheme ;
+    rdfs:label "Study river source codes"@en .
+
+<urn:smn:hood-canal-steelhead-monitoring:scheme:Reach> a skos:ConceptScheme ;
+    rdfs:label "Recorded sampling reach source codes"@en .
+
