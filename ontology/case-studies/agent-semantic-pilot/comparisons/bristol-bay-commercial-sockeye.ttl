@@ -1,0 +1,65 @@
+@prefix b: <urn:salmon-comparison:bristol-bay-commercial-sockeye:> .
+@prefix h: <urn:salmon-pilot:sasap-harvest:> .
+@prefix w: <urn:salmon-profile:sasap-regional-weights:> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+b:comparison
+    rdfs:label "Comparison of two published annual Bristol Bay commercial sockeye summaries"@en ;
+    dct:description "An analyst may compare how the reported regional commercial harvest in fish and the median retained commercial stratum weight in pounds per fish vary across matched calendar years. Each owns its own sampling frame. The comparison retains the units and provenance of both summaries."@en ;
+    dct:source <https://doi.org/10.5063/F1HM56Q3>, <https://doi.org/10.5063/F1NC5ZGW> ;
+    b:permits b:PublishedAnnualSummaries ;
+    b:eligibleUnder b:NoPositiveProcessorFlag ;
+    b:requiresAnalystSelection b:ResearchTarget, b:DisclosurePolicy ;
+    b:firstHarvestYear 1975 ; b:lastHarvestYear 2016 ;
+    b:harvestField h:reportedHarvest ;
+    b:weightField <urn:salmon-profile:sasap-regional-weights:field/weights/median_wgt> ;
+    b:harvestTimeField h:harvestYear ;
+    b:weightTimeField <urn:salmon-profile:sasap-regional-weights:field/weights/YEAR> ;
+    b:harvestRegion <urn:salmon-pilot:sasap-harvest:code/SASAP.Region/Bristol%20Bay> ;
+    b:weightRegion <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Bristol%20Bay> ;
+    b:harvestSpecies <urn:salmon-pilot:sasap-harvest:code/species/sockeye> ;
+    b:weightSpecies <urn:salmon-profile:sasap-regional-weights:code/Species/sockeye> ;
+    b:harvestSector <urn:salmon-pilot:sasap-harvest:code/sector/Commercial> ;
+    b:spatialEvidence b:NamedCommercialReportingRegion ;
+    b:withholds b:IdenticalContributorFrame, b:IdenticalGearCoverage, b:IndividualGrowth, b:CausalEffect, b:PopulationAbundance .
+
+b:PublishedAnnualSummaries rdfs:label "Descriptive comparison of the two published regional series"@en ;
+    dct:description "Pair one published sockeye row from each source for the same Bristol Bay commercial harvest year. Keep the source-reported count or estimate in fish and the unweighted median of gear-stratum net pounds per fish as separate variables. Any association concerns annual summary values. The product of these measures is not an estimate of total harvested biomass."@en .
+
+b:NoPositiveProcessorFlag rdfs:label "Use commercial harvest with no explicit positive processor-confidentiality signal"@en ;
+    b:usesFlag h:reportFlag ; b:usesFraction h:qualifyingFraction ; b:usesRule h:eligibility ;
+    dct:description "Retain a management-report harvest with source_report Report and p_conf NA, or a direct commercial harvest with source_report NA and published numerical p_conf equal to zero. Require a present, numeric weight and harvest. A positive direct flag, including a partial flag, withholds that pair. p_conf measures the rounded share of source records meeting a processor-confidentiality condition. It does not measure the proportion of fish omitted. A passing row can still have unobserved catch."@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:374bdd99-f438-4f06-8f28-cc567b0247ad> .
+
+b:ResearchTarget rdfs:label "Analyst choice of inference target"@en ;
+    dct:description "Select the published-summary target explicitly. Claims about individual fish, identical contributing catch or causation require different evidence. A choice of trend, association statistic, year window or inferential model is separate from pairing the data."@en .
+
+b:DisclosurePolicy rdfs:label "Analyst choice of row eligibility"@en ;
+    dct:description "Select and disclose the no-positive-processor-flag rule to use this contract. Computing on all visible values or choosing a stricter completeness threshold answers a different question and needs a separately documented rule. A missing weight cell gives no estimate."@en .
+
+b:NamedCommercialReportingRegion rdfs:label "Bristol Bay commercial reporting geography documented for both series"@en ;
+    b:harvestLineage b:DistrictAndReportCompilation ; b:weightLineage b:CommercialAreaStrata ;
+    dct:description "The harvest code assigns Bristol Bay under the district lookup or the Bristol Bay management-report series. The weight code uses the named Bristol Bay commercial area and the harvest-region lookup. The independent district- and area-level replay separates North Peninsula into Alaska Peninsula and Aleutian Islands. This supports a comparison at the named regional reporting scale."@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6e4820f5-ddc5-4476-bb6a-7edd75f85395> .
+
+b:DistrictAndReportCompilation rdfs:label "Lineage of the published commercial harvest"@en ;
+    dct:description "In 1975–1996 harvest comes from CFEC district-assigned fish counts. Contributions from records with an assigned district but a blank AREA can enter the district sum. In 1997–2016 the compilation uses the Bristol Bay management-report totals. Appendix A3 on page 70 includes General District fish in the 2004 total and district-unassigned fish in the 2014 total."@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:374bdd99-f438-4f06-8f28-cc567b0247ad>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:8c7be2f1-f6dc-4155-9c33-ff338a675d82>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6619074a-3037-41a6-8dbf-9bf2988cabec>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:18817acf-efb4-4ae9-909c-dcbb164ec6d7> .
+
+b:CommercialAreaStrata rdfs:label "Lineage of the published regional weight"@en ;
+    dct:description "For Bristol Bay the weight program uses CFEC area aggregates, excludes specified gears and zero or missing fish denominators, and takes the unweighted median of eligible net-pound-to-fish ratios by species, regional code and harvest year. In all 42 sockeye years the eligible strata are drift gillnet (3) and set gillnet (4). The area aggregates have no ticket identifiers or district column. They cannot establish whether special district contributions to report totals are in the weight sample."@en ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:7718d2c4-7193-4da7-8d1d-6526a1ffe2b2>,
+        <https://cn.dataone.org/cn/v2/resolve/urn:uuid:49a6d2fa-d47a-482c-8a28-d8a9623dc16e>,
+        <https://doi.org/10.5063/F1T151XN> .
+
+b:IdenticalContributorFrame rdfs:label "The two statistics describe identical catch records or fish"@en ;
+    dct:description "Fifteen of 22 direct years and all 20 report years have a different published harvest count from the sum of fish in the eligible weight strata. Matching counts in the remaining seven years do not identify any ticket or individual."@en .
+b:IdenticalGearCoverage rdfs:label "The two series use identical sampling, gear coverage and fishing locations"@en .
+b:IndividualGrowth rdfs:label "Changes in individual fish growth or condition"@en .
+b:CausalEffect rdfs:label "Causal influence of commercial harvest on fish size"@en .
+b:PopulationAbundance rdfs:label "Abundance of the regional sockeye population"@en .

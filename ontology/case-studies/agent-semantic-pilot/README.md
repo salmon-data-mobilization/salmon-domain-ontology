@@ -19,3 +19,7 @@ These thirteen experimental Turtle profiles document agent-assessed meanings in 
 | [Alaska regional commercial salmon weights](sasap-regional-salmon-weights.ttl) | Median, fifth and ninety-fifth percentiles of catch-stratum average landed pounds per fish, by species, region and harvest year. [KNB dataset and calculation](https://doi.org/10.5063/F1NC5ZGW) |
 
 Load the files as separate named graphs. An I-ADOPT variable can link to a local property instance of the shared class smn:Abundance. Such a relationship supports a discovery query that retains the dataset and variable identity. It does not authorize pooling values. See the [worked abundance pattern](../../examples/fraser-stock-recruit-year-age.ttl) and the [namespace and mapping conventions](../../../CONVENTIONS.md).
+
+## Cross-dataset comparison
+
+The [Bristol Bay commercial sockeye comparison](comparisons/bristol-bay-commercial-sockeye.ttl) links two of these thirteen datasets for a specific question. It pairs annual reported commercial harvest in fish with the median of eligible catch-stratum weights in pounds per fish. Analysts choose the published-summary target and a disclosure rule. Different contributing records limit interpretations about the same catch, individual growth and causal effects. The [scope query](comparisons/bristol-bay-commercial-sockeye.rq) and [executable controls](comparisons/check_bristol_bay.py) check both source profiles and the comparison together. [Harvest compilation](https://doi.org/10.5063/F1HM56Q3) · [Weight calculation](https://doi.org/10.5063/F1NC5ZGW)

@@ -1,0 +1,65 @@
+PREFIX b: <urn:salmon-comparison:bristol-bay-commercial-sockeye:>
+PREFIX h: <urn:salmon-pilot:sasap-harvest:>
+PREFIX w: <urn:salmon-profile:sasap-regional-weights:>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX i: <https://w3id.org/iadopt/ont/>
+PREFIX smn: <https://w3id.org/smn/>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX unit: <http://qudt.org/vocab/unit/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# The caller supplies a proposed pair from two actual published regional rows and an explicit purpose and disclosure policy.
+# Success permits comparing those two published statistics for the paired year.
+ASK {
+  b:request b:target ?target ; b:disclosureRule ?rule ;
+    b:harvestRegion ?hr ; b:weightRegion ?wr ; b:harvestSpecies ?hs ; b:weightSpecies ?ws ;
+    b:harvestSector ?sector ; b:harvestYear ?hy ; b:weightYear ?wy ;
+    b:harvestField ?hf ; b:weightField ?wf ; b:sourceReport ?flag ; b:processorFraction ?fraction ;
+    b:harvestValue ?hv ; b:weightValue ?wv .
+  b:comparison b:permits ?target ; b:eligibleUnder ?rule ;
+    b:harvestRegion ?hr ; b:weightRegion ?wr ; b:harvestSpecies ?hs ; b:weightSpecies ?ws ;
+    b:harvestSector ?sector ; b:harvestField ?hf ; b:weightField ?wf ;
+    b:harvestTimeField ?ht ; b:weightTimeField ?wt ; b:firstHarvestYear ?first ; b:lastHarvestYear ?last ; b:spatialEvidence b:NamedCommercialReportingRegion ;
+    b:withholds b:IdenticalContributorFrame, b:IdenticalGearCoverage, b:IndividualGrowth, b:CausalEffect ;
+    b:requiresAnalystSelection b:ResearchTarget, b:DisclosurePolicy .
+  b:NamedCommercialReportingRegion b:harvestLineage b:DistrictAndReportCompilation ; b:weightLineage b:CommercialAreaStrata .
+  b:DistrictAndReportCompilation dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:6619074a-3037-41a6-8dbf-9bf2988cabec>,
+    <https://cn.dataone.org/cn/v2/resolve/urn:uuid:18817acf-efb4-4ae9-909c-dcbb164ec6d7> .
+  b:CommercialAreaStrata dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:49a6d2fa-d47a-482c-8a28-d8a9623dc16e> .
+  VALUES (?target ?rule) {(b:PublishedAnnualSummaries b:NoPositiveProcessorFlag)}
+  VALUES (?hf ?wf) {(h:reportedHarvest <urn:salmon-profile:sasap-regional-weights:field/weights/median_wgt>)}
+  VALUES (?hr ?wr) {(<urn:salmon-pilot:sasap-harvest:code/SASAP.Region/Bristol%20Bay> <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Bristol%20Bay>)}
+  VALUES (?hs ?ws ?sector) {(<urn:salmon-pilot:sasap-harvest:code/species/sockeye> <urn:salmon-profile:sasap-regional-weights:code/Species/sockeye> <urn:salmon-pilot:sasap-harvest:code/sector/Commercial>)}
+  ?hr h:codeOf h:harvestRegion ; skos:notation "Bristol Bay" .
+  ?hs h:codeOf h:species ; skos:notation "sockeye" .
+  ?sector h:codeOf h:sector ; skos:notation "Commercial" .
+  h:AnnualHarvestRecord h:grainDimension ?ht, h:harvestRegion, h:species, h:sector .
+  ?ht h:sourceColumn "year" .
+  ?hf h:sourceColumn "harvest" ; h:representsVariable h:ReportedHarvest .
+  h:ReportedHarvest i:hasProperty h:NumberReported ; i:hasObjectOfInterest h:HarvestedSalmon ; h:usesUnit h:FishNumberUnit .
+  h:FishNumberUnit skos:broadMatch unit:COUNT .
+  h:eligibility h:directCommercialFlag ?direct ; h:managementReportFlag ?report ; h:confidentialityThreshold ?cutoff .
+  <urn:salmon-profile:sasap-regional-weights:table/weights> w:hasField ?wf, ?wt, ?wregion, ?wspecies ; w:regionalKey ?wregion .
+  ?wr skos:notation "Bristol Bay" . ?wregion w:hasCode ?wr .
+  ?ws skos:notation "sockeye" . ?wspecies w:hasCode ?ws .
+  ?wt w:yearBasis w:HarvestYear .
+  ?wf w:measures <urn:salmon-profile:sasap-regional-weights:variable/median_wgt> .
+  <urn:salmon-profile:sasap-regional-weights:variable/median_wgt>
+    i:hasProperty w:StratumMeanNetWeight ; i:hasConstraint w:CommercialLandings ;
+    qudt:unit unit:LB ; w:method w:QuantileOfRatios ; w:statisticalModifier smn:MedianStatisticalModifier .
+  w:StratumMeanNetWeight w:numerator w:NetPounds ; w:denominator w:NumberOfFish .
+  FILTER(datatype(?hy) = xsd:integer && datatype(?wy) = xsd:integer && ?hy = ?wy && ?hy >= ?first && ?hy <= ?last)
+  FILTER(isNumeric(?hv) && isNumeric(?wv) && ?hv >= 0 && ?wv >= 0)
+  FILTER((?flag = ?report && ?fraction = "NA") || (?flag = ?direct && isNumeric(?fraction) && ?fraction = ?cutoff))
+  FILTER NOT EXISTS { b:comparison b:permits ?other . FILTER(?other != ?target) }
+  # A cross-frame equivalence invalidates the comparison contract, in either direction.
+  FILTER NOT EXISTS {
+    ?a ?equivalence ?z .
+    VALUES ?equivalence { owl:sameAs skos:exactMatch owl:equivalentClass owl:equivalentProperty }
+    FILTER((STRSTARTS(STR(?a),STR(h:)) && STRSTARTS(STR(?z),STR(w:))) ||
+           (STRSTARTS(STR(?a),STR(w:)) && STRSTARTS(STR(?z),STR(h:))) ||
+           STRSTARTS(STR(?a),STR(b:)) || STRSTARTS(STR(?z),STR(b:)))
+  }
+}
