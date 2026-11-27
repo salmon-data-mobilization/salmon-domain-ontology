@@ -430,3 +430,32 @@ p:sourceTable dct:description "One annual record contributed by WDFW in the NWFS
     p:observationUnit p:populationCountYear ;
     p:reviewNote "The NOAA assessment includes populations without a series in this resource. Its population codes do not establish complete ESU coverage." ;
     p:sourceTableID "chum_spawners" .
+
+# This qualification describes evidence for interpreting a field at a fixed scope.
+# It contains no annual observation, reported abundance or origin classification.
+p:lowerGorge2016Series33Interpretation a p:ScopedFieldInterpretation ;
+    rdfs:label "Age coverage of the matched Lower Gorge estimate"@en ;
+    p:onField <urn:salmon-profile:nwfsc-crchum2020:field:NUMBER_OF_SPAWNERS> ;
+    p:sourceResource p:sourceTable ;
+    p:sourcePopulation <urn:salmon-profile:nwfsc-crchum2020:code:NMFS_POPID:118> ;
+    p:countYearFilter "2016"^^<http://www.w3.org/2001/XMLSchema#gYear> ;
+    p:corroboratedBy p:wdfwStock2765Series33 ;
+    p:ageScope p:jacksExcluded ;
+    dct:description "For the matched 2016 Lower Gorge estimate, WDFW describes total spawner abundance excluding jacks. The numerical agreement supports this scoped interpretation. Direct record lineage across releases remains unresolved."@en ;
+    dct:source <https://data.wa.gov/resource/fgyz-n3uk.json?stock_number=2765&data_series_num=33&year=2016>, <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv#L50> .
+
+p:wdfwStock2765Series33 a p:PublisherSeriesReference ;
+    rdfs:label "WDFW SPI stock 2765, series 33"@en ;
+    dct:description "The state’s population-wide carcass mark–recapture series. Other series for this stock have different methods or origin scopes."@en ;
+    dct:source <https://data.wa.gov/resource/fgyz-n3uk.json?stock_number=2765&data_series_num=33&year=2016> .
+
+p:jacksExcluded a iadopt:Constraint ;
+    rdfs:label "Jacks excluded from the spawner estimate"@en ;
+    dct:description "WDFW designates the total-spawner series as excluding jacks. The scoped field interpretation identifies the component of the NOAA package for which this qualification was checked."@en ;
+    dct:source <https://data.wa.gov/resource/fgyz-n3uk.json?stock_number=2765&data_series_num=33&year=2016> .
+
+p:sourceTable p:keyScope p:chumReleaseKeyScope .
+p:chumReleaseKeyScope a p:KeyScope ;
+    rdfs:label "Population and count year within CRchum2020, VRData 2.3"@en ;
+    dct:description "Population ID and count year uniquely identify a row in this chum table. Adding SERIES distinguishes source series but does not guarantee a unique row elsewhere in VRData 2.3. The Upper Columbia steelhead survey file repeats the same series, population ID and count year with conflicting abundance and origin-fraction values. Check multiplicity within each input before joining."@en ;
+    dct:source <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/CRchum2020.csv>, <https://github.com/nwfsc-math-bio/VRData/blob/1511807c895c5adfd1b146a92023a9f93bffde31/data-raw/ICUCsthdSurvey2020.csv#L140-L141> .
