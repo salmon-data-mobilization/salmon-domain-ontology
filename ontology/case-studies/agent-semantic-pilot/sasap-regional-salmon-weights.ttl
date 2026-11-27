@@ -1197,7 +1197,7 @@ p:NoFisheryOrConfidential rdfs:label "Absent groups may represent no fishery or 
         <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Prince%20William%20Sound>,
         <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Southeast>,
         <urn:salmon-profile:sasap-regional-weights:code/SASAPRegion/Yukon> ;
-    p:reviewNote "The EML defines where harvest occurred. These inputs provide no natal-origin assignments." .
+    p:reviewNote "The publisher defines SASAP.Region as the SASAP region of harvest. That field definition contradicts the claim that it identifies natal population. The natal origins of the harvested fish remain unknown." .
 
 <urn:salmon-profile:sasap-regional-weights:table/district_regions> rdfs:label "district_regions"@en ;
     dct:source <https://cn.dataone.org/cn/v2/resolve/urn:uuid:0f6c40c8-d57d-4254-a11f-6fc6bab7189f> ;
@@ -1350,7 +1350,7 @@ p:StratumMeanNetWeight a iadopt:Property,
     p:method p:QuantileOfRatios ;
     p:probability 0.50 ;
     p:reviewNote "Each input average derives from a commercial stratum, and the quantile operates on those ratios.",
-        "The calculation uses commercial catch. The R Markdown proposes using these commercial estimates in the other fisheries; that is a transfer assumption.",
+        "The method reads commercial area and district landings and calculates the weight ratios from those records. Sport and subsistence fisheries appear as intended applications. Whether commercial weights represent either fishery remains unresolved.",
         "The publisher computes separate ratios, then takes the unweighted sample median of those ratios." ;
     p:statisticalModifier smn:MedianStatisticalModifier ;
     p:uncertainty p:NoPublishedSamplingPrecision .
