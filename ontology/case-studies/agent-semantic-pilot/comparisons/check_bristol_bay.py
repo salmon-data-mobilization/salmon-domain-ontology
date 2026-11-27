@@ -1,20 +1,35 @@
 """Test the Bristol Bay comparison with the two independently published source profiles."""
 import argparse
 import csv
+import hashlib
+import io
 from decimal import Decimal
 import json
 from pathlib import Path
 from statistics import correlation, mean
 
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import OWL, SKOS
+from rdflib.namespace import DCTERMS, OWL, PROV, SKOS
+from rdflib.plugins.sparql import prepareQuery
 
 HERE = Path(__file__).resolve().parent
 BRIDGE = HERE / "bristol-bay-commercial-sockeye.ttl"
 QUERY = (HERE / "bristol-bay-commercial-sockeye.rq").read_text()
+SCOPE_CHECK = prepareQuery(QUERY)
 H = Namespace("urn:salmon-pilot:sasap-harvest:")
 W = Namespace("urn:salmon-profile:sasap-regional-weights:")
 B = Namespace("urn:salmon-comparison:bristol-bay-commercial-sockeye:")
+
+HARVEST_DOI = URIRef("https://doi.org/10.5063/F1HM56Q3")
+WEIGHT_DOI = URIRef("https://doi.org/10.5063/F1NC5ZGW")
+# Exact public KNB objects, plus the verified native reserialization of the harvest CSV.
+FINGERPRINTS = {
+    "harvest": {
+        "d06ff470cfa4bd67796e26c1583a9c50ab64de3bdff7e143e94f0885417c1d18": "KNB publisher CSV",
+        "d70b29bcb260fa7cf945c1ef2f898565e44c550aeac6917ac90e95203d911922": "native harvest.csv",
+    },
+    "weights": {"bf153faf9cf3f6d83820b7dbc761a794ba2f89d0ff64674a69d79554a24d28d5": "KNB publisher and native weights.csv (identical bytes)"},
+}
 
 
 def load_profiles(bridge=True):
@@ -31,11 +46,12 @@ def request(graph, fields):
     for name, value in fields.items():
         if value is not None:
             graph.add((B.request, B[name], value))
-    return bool(graph.query(QUERY).askAnswer)
+    return bool(graph.query(SCOPE_CHECK).askAnswer)
 
 
 # Synthetic inputs exercise the decision logic. They are never loaded as publisher data.
 EXAMPLE = {
+    "harvestDataset": HARVEST_DOI, "weightDataset": WEIGHT_DOI,
     "target": B.PublishedAnnualSummaries, "disclosureRule": B.NoPositiveProcessorFlag,
     "harvestRegion": H["code/SASAP.Region/Bristol%20Bay"], "weightRegion": W["code/SASAPRegion/Bristol%20Bay"],
     "harvestSpecies": H["code/species/sockeye"], "weightSpecies": W["code/Species/sockeye"],
@@ -46,8 +62,30 @@ EXAMPLE = {
 }
 
 
+def bind_cells(g, harvested, weighed):
+    """Bind one cell per source. The normal caller passes records from the same byte buffers it verified."""
+    for subject, facts in ((B.harvestCell, harvested), (B.weightCell, weighed)):
+        g.remove((subject, None, None))
+        for predicate, value in facts.items():
+            g.add((subject, B[predicate], value))
+
+
+def synthetic_cells(g, changes=None):
+    # Synthetic evidence for exercising scope rules, never used to authenticate either CSV.
+    f = EXAMPLE | (changes or {})
+    bind_cells(g, {
+        "dataset": HARVEST_DOI, "field": EXAMPLE["harvestField"], "region": EXAMPLE["harvestRegion"],
+        "species": EXAMPLE["harvestSpecies"], "sector": EXAMPLE["harvestSector"], "year": EXAMPLE["harvestYear"],
+        "value": EXAMPLE["harvestValue"], "report": f["sourceReport"], "fraction": f["processorFraction"] if f["processorFraction"] is not None else Literal("missing"),
+    }, {
+        "dataset": WEIGHT_DOI, "field": EXAMPLE["weightField"], "region": EXAMPLE["weightRegion"],
+        "species": EXAMPLE["weightSpecies"], "year": EXAMPLE["weightYear"], "value": EXAMPLE["weightValue"],
+    })
+
+
 def check(baseline):
     g = load_profiles(bridge=not baseline)
+    synthetic_cells(g)
     initial = request(g, EXAMPLE)
     if baseline:
         assert not initial, "The two source profiles alone must not authorize this inference."
@@ -76,16 +114,38 @@ def check(baseline):
         "outside_verified_years": (False, {"harvestYear": Literal(1974), "weightYear": Literal(1974)}),
         "other_harvest_year": (False, {"weightYear": Literal(2001)}),
         "fifth_percentile": (False, {"weightField": W["field/weights/p05_wgt"]}),
+        "caller_value_disagrees_with_source_cell": (False, {"weightValue": Literal(Decimal("99"))}),
+        "caller_harvest_disagrees_with_source_cell": (False, {"harvestValue": Literal(Decimal("101"))}),
+        "caller_swapped_datasets": (False, {"harvestDataset": WEIGHT_DOI, "weightDataset": HARVEST_DOI}),
         "missing_weight": (False, {"weightValue": None}),
     }
-    result = {"schema_only_without_bridge": request(load_profiles(False), EXAMPLE), "paired_management_report": initial}
+    unbridged = load_profiles(False)
+    synthetic_cells(unbridged)
+    result = {"schema_only_without_bridge": request(unbridged, EXAMPLE), "paired_management_report": initial}
     assert result["schema_only_without_bridge"] is False
     for name, (expected, changes) in cases.items():
+        synthetic_cells(g, changes)
         result[name] = request(g, EXAMPLE | changes)
         assert result[name] == expected, name
+    synthetic_cells(g)
+    wrong = URIRef("https://doi.org/10.0000/unrelated")
+    for label, subject, predicate, correct in [
+        ("bridge_harvest_doi", B.comparison, DCTERMS.source, HARVEST_DOI),
+        ("bridge_weight_doi", B.comparison, DCTERMS.source, WEIGHT_DOI),
+        ("harvest_source_doi", H.profile, PROV.wasDerivedFrom, HARVEST_DOI),
+        ("weight_source_doi", W.dataset, PROV.wasDerivedFrom, WEIGHT_DOI),
+    ]:
+        g.remove((subject, predicate, correct))
+        g.add((subject, predicate, wrong))
+        result["substituted_" + label] = request(g, EXAMPLE)
+        assert not result["substituted_" + label]
+        g.add((subject, predicate, correct))
+        result["contradictory_" + label] = request(g, EXAMPLE)
+        assert not result["contradictory_" + label]
+        g.remove((subject, predicate, wrong))
     request(g, EXAMPLE)
     g.add((B.request, B.disclosureRule, B.AsReportedWithFlags))
-    result["ambiguous_policy"] = bool(g.query(QUERY).askAnswer)
+    result["ambiguous_policy"] = bool(g.query(SCOPE_CHECK).askAnswer)
     assert not result["ambiguous_policy"]
     provenance = (B.NamedCommercialReportingRegion, B.weightLineage, B.CommercialAreaStrata)
     g.remove(provenance)
@@ -99,6 +159,9 @@ def check(baseline):
     assert not result["missing_harvest_unit"]
     g.add(binding)
     for name, triple in [
+        ("contradictory_alternate_harvest_source_predicate", (H.profile, DCTERMS.source, wrong)),
+        ("contradictory_weight_identifier", (W.dataset, DCTERMS.identifier, wrong)),
+        ("contradictory_cell_dataset", (B.weightCell, B.dataset, wrong)),
         ("conflicting_explicit_permission",(B.comparison, B.permits, B.IdenticalContributorFrame)),
         ("forced_individual_identity",(H.HarvestedSalmon, OWL.sameAs, W.HarvestedSalmon)),
         ("forced_regional_exact_match",(EXAMPLE["weightRegion"], SKOS.exactMatch, EXAMPLE["harvestRegion"])),
@@ -110,9 +173,16 @@ def check(baseline):
     return {"bridge_loaded": True, "results": result}
 
 
-def _rows(path):
-    with path.open(encoding="utf-8-sig", newline="") as source:
-        return list(csv.DictReader(source))
+def verified_rows(path, role):
+    # Read once. The exact bytes checked here are the bytes parsed below.
+    content = path.read_bytes()
+    digest = hashlib.sha256(content).hexdigest()
+    packaging = FINGERPRINTS[role].get(digest)
+    if packaging is None:
+        raise ValueError(f"Unrecognized {role} CSV SHA-256 {digest}; expected a pinned publisher or native input.")
+    with io.StringIO(content.decode("utf-8-sig"), newline="") as source:
+        rows = list(csv.DictReader(source, strict=True))
+    return [(i, row) for i, row in enumerate(rows, 1)], {"sha256": digest, "packaging": packaging}
 
 
 def _midranks(values):
@@ -123,12 +193,45 @@ def _midranks(values):
     return [mean(positions[value]) for value in values]
 
 
+def source_pair(graph, h, w, policy):
+    """Project the two verified rows into source witnesses and a purpose-limited request."""
+    fraction = h["p_conf"]
+    harvested = {
+        "dataset": HARVEST_DOI, "field": H.reportedHarvest,
+        "region": H["code/SASAP.Region/" + h["SASAP.Region"].replace(" ", "%20")],
+        "species": H["code/species/" + h["species"]], "sector": H["code/sector/" + h["sector"]],
+        "year": Literal(int(h["year"])), "value": Literal(Decimal(h["harvest"])),
+        "report": Literal(h["source_report"]), "fraction": Literal("NA") if fraction == "NA" else Literal(Decimal(fraction)),
+    }
+    weighed = {
+        "dataset": WEIGHT_DOI, "field": W["field/weights/median_wgt"],
+        "region": W["code/SASAPRegion/" + w["SASAP.Region"].replace(" ", "%20")],
+        "species": W["code/Species/" + w["Species"]], "year": Literal(int(w["YEAR"])),
+        "value": Literal(Decimal(w["median_wgt"])),
+    }
+    bind_cells(graph, harvested, weighed)
+    return {
+        "target": B.PublishedAnnualSummaries, "disclosureRule": policy,
+        "harvestDataset": harvested["dataset"], "weightDataset": weighed["dataset"],
+        "harvestField": harvested["field"], "weightField": weighed["field"],
+        "harvestRegion": harvested["region"], "weightRegion": weighed["region"],
+        "harvestSpecies": harvested["species"], "weightSpecies": weighed["species"], "harvestSector": harvested["sector"],
+        "harvestYear": harvested["year"], "weightYear": weighed["year"],
+        "harvestValue": harvested["value"], "weightValue": weighed["value"],
+        "sourceReport": harvested["report"], "processorFraction": harvested["fraction"],
+    }
+
+
 def check_annual_pairs(harvest_path, weights_path):
-    harvest = [r for r in _rows(harvest_path) if (r["SASAP.Region"], r["species"], r["sector"]) == ("Bristol Bay", "sockeye", "Commercial")]
-    weights = [r for r in _rows(weights_path) if (r["SASAP.Region"], r["Species"]) == ("Bristol Bay", "sockeye")]
-    by_year = {r["YEAR"]: r for r in weights}
-    assert len(by_year) == len(weights) and len({r["year"] for r in harvest}) == len(harvest)
-    assert {r["year"] for r in harvest} == set(by_year) == {str(y) for y in range(1975, 2017)}
+    hrows, harvest_pin = verified_rows(harvest_path, "harvest")
+    wrows, weight_pin = verified_rows(weights_path, "weights")
+    harvest = [(i, r) for i, r in hrows if (r["SASAP.Region"], r["species"], r["sector"]) == ("Bristol Bay", "sockeye", "Commercial")]
+    weights = [(i, r) for i, r in wrows if (r["SASAP.Region"], r["Species"]) == ("Bristol Bay", "sockeye")]
+    by_year = {r["YEAR"]: (i, r) for i, r in weights}
+    if len(by_year) != len(weights) or len({r["year"] for _, r in harvest}) != len(harvest):
+        raise ValueError("A verified table has an ambiguous Bristol Bay annual key.")
+    if {r["year"] for _, r in harvest} != set(by_year) or set(by_year) != {str(y) for y in range(1975, 2017)}:
+        raise ValueError("Expected all and only the 42 paired Bristol Bay harvest years.")
     g = load_profiles()
     panels = [
         ("primary_as_reported_1975_2016", B.AsReportedWithFlags, 1975, 42, -0.5553034600),
@@ -139,27 +242,26 @@ def check_annual_pairs(harvest_path, weights_path):
     for name, policy, first_year, expected_n, expected_rho in panels:
         eligible = []
         decisions = []
-        for h in sorted(harvest, key=lambda r: r["year"]):
+        for h_ordinal, h in sorted(harvest, key=lambda item: item[1]["year"]):
             year = int(h["year"])
             if year < first_year:
                 continue
-            w = by_year[h["year"]]
+            w_ordinal, w = by_year[h["year"]]
             count, weight = Decimal(h["harvest"]), Decimal(w["median_wgt"])
             fraction = h["p_conf"]
-            candidate = EXAMPLE | {
-                "disclosureRule": policy, "harvestValue": Literal(count), "weightValue": Literal(weight),
-                "harvestYear": Literal(year), "weightYear": Literal(int(w["YEAR"])),
-                "sourceReport": Literal(h["source_report"]),
-                "processorFraction": Literal(fraction) if fraction == "NA" else Literal(Decimal(fraction)),
-            }
+            candidate = source_pair(g, h, w, policy)
             use = request(g, candidate)
-            decisions.append({"year": year, "source_report": h["source_report"], "p_conf": fraction, "included": use})
+            expected_member = policy == B.AsReportedWithFlags or h["source_report"] == "Report" or Decimal(fraction) == 0
+            if use != expected_member:
+                raise ValueError(f"Scientific scope decision disagrees with the independent flag rule in {year} under {name}.")
+            decisions.append({"harvest_source_row": h_ordinal, "weight_source_row": w_ordinal,
+                              "harvest_lexeme": h["harvest"], "median_weight_lexeme": w["median_wgt"], "year": year, "source_report": h["source_report"], "p_conf": fraction, "included": use})
             if use:
                 eligible.append((count, weight))
         rho = correlation(_midranks([a for a, _ in eligible]), _midranks([b for _, b in eligible]))
         assert len(eligible) == expected_n and abs(rho - expected_rho) < 1e-10, (name, len(eligible), rho)
         results[name] = {"policy": str(policy), "eligible": len(eligible), "candidate_years": len(decisions), "spearman_rho": rho, "decisions": decisions}
-    return results
+    return results, {"harvest": harvest_pin, "weights": weight_pin}
 
 
 if __name__ == "__main__":
@@ -172,5 +274,8 @@ if __name__ == "__main__":
         parser.error("Supply both CSVs for the three annual-panel retests, or omit both.")
     output = check(args.baseline)
     if args.harvest_csv:
-        output["panels"] = check_annual_pairs(args.harvest_csv, args.weights_csv)
+        try:
+            output["panels"], output["verified_inputs"] = check_annual_pairs(args.harvest_csv, args.weights_csv)
+        except ValueError as exc:
+            parser.error(str(exc))
     print(json.dumps(output, indent=2))

@@ -1,6 +1,7 @@
 PREFIX b: <urn:salmon-comparison:bristol-bay-commercial-sockeye:>
 PREFIX h: <urn:salmon-pilot:sasap-harvest:>
 PREFIX w: <urn:salmon-profile:sasap-regional-weights:>
+PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX dct: <http://purl.org/dc/terms/>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
@@ -10,10 +11,30 @@ PREFIX qudt: <http://qudt.org/schema/qudt/>
 PREFIX unit: <http://qudt.org/vocab/unit/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-# The caller supplies a proposed pair from two actual published regional rows and an explicit purpose and disclosure policy.
-# Success permits comparing those two published statistics for the paired year.
+# Scope and exact RDF-term agreement only. RDF supplied by a caller is not proof of its own authenticity.
+# The public CSV entrypoint hashes the bytes before parsing and binds these two cell witnesses from the verified rows.
 ASK {
-  b:request b:target ?target ; b:disclosureRule ?rule ;
+  b:comparison dct:source <https://doi.org/10.5063/F1HM56Q3>, <https://doi.org/10.5063/F1NC5ZGW> .
+  h:profile prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3> .
+  w:dataset prov:wasDerivedFrom <https://doi.org/10.5063/F1NC5ZGW> ;
+    dct:source <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1NC5ZGW> .
+  h:reportedHarvest prov:wasDerivedFrom <https://doi.org/10.5063/F1HM56Q3> .
+  # Reject contradictory identities even when the genuine DOI was left in place.
+  FILTER NOT EXISTS { b:comparison dct:source ?s . FILTER(?s NOT IN (<https://doi.org/10.5063/F1HM56Q3>, <https://doi.org/10.5063/F1NC5ZGW>)) }
+  FILTER NOT EXISTS { h:profile prov:wasDerivedFrom ?s . FILTER(?s NOT IN (<https://doi.org/10.5063/F1HM56Q3>, <https://cn.dataone.org/cn/v2/resolve/urn:uuid:374bdd99-f438-4f06-8f28-cc567b0247ad>)) }
+  FILTER NOT EXISTS { h:reportedHarvest prov:wasDerivedFrom ?s . FILTER(?s != <https://doi.org/10.5063/F1HM56Q3>) }
+  FILTER NOT EXISTS { w:dataset prov:wasDerivedFrom ?s . FILTER(?s != <https://doi.org/10.5063/F1NC5ZGW>) }
+  FILTER NOT EXISTS { w:dataset dct:source ?s . FILTER(?s != <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1NC5ZGW>) }
+  FILTER NOT EXISTS { h:profile (dct:source|dct:identifier) ?s . FILTER(?s NOT IN (<https://doi.org/10.5063/F1HM56Q3>, <https://cn.dataone.org/cn/v2/resolve/doi:10.5063/F1HM56Q3>, <https://cn.dataone.org/cn/v2/resolve/urn:uuid:374bdd99-f438-4f06-8f28-cc567b0247ad>, "10.5063/F1HM56Q3")) }
+  FILTER NOT EXISTS { w:dataset dct:identifier ?s . FILTER(?s NOT IN (<https://doi.org/10.5063/F1NC5ZGW>, "10.5063/F1NC5ZGW")) }
+  FILTER NOT EXISTS { b:harvestCell b:dataset ?s . FILTER(?s != <https://doi.org/10.5063/F1HM56Q3>) }
+  FILTER NOT EXISTS { b:weightCell b:dataset ?s . FILTER(?s != <https://doi.org/10.5063/F1NC5ZGW>) }
+  b:harvestCell b:dataset <https://doi.org/10.5063/F1HM56Q3> ; b:field ?hf ; b:region ?hr ; b:species ?hs ;
+    b:sector ?sector ; b:year ?hy ; b:value ?hv ; b:report ?flag ; b:fraction ?fraction .
+  b:weightCell b:dataset <https://doi.org/10.5063/F1NC5ZGW> ; b:field ?wf ; b:region ?wr ; b:species ?ws ;
+    b:year ?wy ; b:value ?wv .
+  b:request b:harvestDataset <https://doi.org/10.5063/F1HM56Q3> ; b:weightDataset <https://doi.org/10.5063/F1NC5ZGW> ;
+    b:target ?target ; b:disclosureRule ?rule ;
     b:harvestRegion ?hr ; b:weightRegion ?wr ; b:harvestSpecies ?hs ; b:weightSpecies ?ws ;
     b:harvestSector ?sector ; b:harvestYear ?hy ; b:weightYear ?wy ;
     b:harvestField ?hf ; b:weightField ?wf ; b:sourceReport ?flag ; b:processorFraction ?fraction ;
@@ -61,6 +82,12 @@ ASK {
          (?flag = ?direct && isNumeric(?fraction) && ?fraction >= 0 && ?fraction <= 1 &&
            (?rule = b:AsReportedWithFlags || (?rule = b:NoPositiveProcessorFlag && ?fraction = ?cutoff))))
   FILTER NOT EXISTS { b:comparison b:permits ?other . FILTER(?other != ?target) }
+  FILTER NOT EXISTS { b:request b:harvestDataset ?other . FILTER(?other != <https://doi.org/10.5063/F1HM56Q3>) }
+  FILTER NOT EXISTS { b:request b:weightDataset ?other . FILTER(?other != <https://doi.org/10.5063/F1NC5ZGW>) }
+  FILTER NOT EXISTS { b:request b:harvestValue ?other . FILTER(!sameTerm(?other,?hv)) }
+  FILTER NOT EXISTS { b:request b:weightValue ?other . FILTER(!sameTerm(?other,?wv)) }
+  FILTER NOT EXISTS { b:harvestCell b:value ?other . FILTER(!sameTerm(?other,?hv)) }
+  FILTER NOT EXISTS { b:weightCell b:value ?other . FILTER(!sameTerm(?other,?wv)) }
   # A cross-frame equivalence invalidates the comparison contract, in either direction.
   FILTER NOT EXISTS {
     ?a ?equivalence ?z .
