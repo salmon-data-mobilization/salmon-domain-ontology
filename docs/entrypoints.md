@@ -29,6 +29,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Immutable release snapshot from current docs: `make snapshot-release VERSION=X.Y.Z`
 - Immutable release snapshot with refresh: `make release-snapshot VERSION=X.Y.Z`
 - Main deliverables:
+  - `ontology/salmon-domain-ontology-integration-harness.ttl` — optional core + project profile; edit `ontology/modules/10-integration-harness.ttl`; test with `make test` and the pinned graph competency register.
   - `ontology/salmon-domain-ontology.ttl` - primary modular build
   - `ontology/salmon-domain-ontology-research.ttl` - research overlay build
   - `ontology/salmon-domain-ontology-rda-case-study.ttl` - case-study/profile-bridge build (working integration pilot, profile-scoped by default)

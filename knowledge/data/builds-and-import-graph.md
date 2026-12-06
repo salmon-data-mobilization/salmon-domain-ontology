@@ -11,13 +11,14 @@ psc:
 
 Verified 2026-08-12 against the working tree at commit `3995a17` (main).
 
-## The four build artifacts
+## Build artifacts
 
 | Artifact | Nature | Imports |
 |---|---|---|
 | `ontology/salmon-domain-ontology.ttl` | hand-authored MAIN composition root (21 lines) | modules 01–07 + `alignment-main`, by **absolute w3id IRIs** |
 | `ontology/salmon-domain-ontology-research.ttl` | research root (9 lines) | `<https://w3id.org/smn>` + `alignment-research` |
 | `ontology/salmon-domain-ontology-rda-case-study.ttl` | case-study root (10 lines) | `<https://w3id.org/smn>` + generated bridge modules 08/09 |
+| [`ontology/salmon-domain-ontology-integration-harness.ttl`](../../ontology/salmon-domain-ontology-integration-harness.ttl) | optional project profile composition root (added after the `3995a17` check above) | `<https://w3id.org/smn>` + hand-authored module 10; neither the core nor the flat artifact imports it |
 | `salmon-domain-ontology.ttl` (repo root) | **generated** import-stripped flattening of MAIN (`scripts/build_flat_smn_ttl.py`), drift-guarded by `make verify-flat-ttl` + CI | none |
 
 The root flat artifact shares a basename with the modular source — only a
