@@ -49,13 +49,6 @@ Use this decision path to reduce namespace burden while still allowing formal se
    - Keep detailed provenance + mapping rationale in the profile module.
 3. **Shared namespace promotion:** only move terms into `smn:` when reuse is stable across multiple agencies and semantics are policy-neutral.
 
-**Profile admission (2026-12-06).** Tie a new profile term to a registered
-competency question that needs its meaning after a search for reuse. Prefer
-SKOS; add profile OWL only if the question requires reasoning. Agents may mint
-in the profile module and may merge after CI, a passing positive/near-miss
-competency test and a cross-family review. This does not change the human gate
-for shared `smn:` terms or core OWL.
-
 ### Layer D — Mapping/bridge artifacts
 
 Machine-readable mappings that connect profile terms to shared domain terms.
