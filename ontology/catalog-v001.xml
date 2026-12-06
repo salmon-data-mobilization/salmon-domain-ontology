@@ -4,6 +4,8 @@
        (alignment pass F4): before this, only build_flat_smn_ttl.py could
        resolve module IRIs offline. -->
   <uri name="https://w3id.org/smn" uri="salmon-domain-ontology.ttl"/>
+  <uri name="https://w3id.org/smn/profile/integration-harness" uri="salmon-domain-ontology-integration-harness.ttl"/>
+  <uri name="https://w3id.org/smn/modules/10-integration-harness" uri="modules/10-integration-harness.ttl"/>
   <uri name="https://w3id.org/smn/modules/01-entity-systematics" uri="modules/01-entity-systematics.ttl"/>
   <uri name="https://w3id.org/smn/modules/02-observation-measurement" uri="modules/02-observation-measurement.ttl"/>
   <uri name="https://w3id.org/smn/modules/03-assessment-benchmarks" uri="modules/03-assessment-benchmarks.ttl"/>

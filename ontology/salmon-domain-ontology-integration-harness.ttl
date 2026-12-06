@@ -1,0 +1,6 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+<https://w3id.org/smn/profile/integration-harness> a owl:Ontology ;
+    dct:title "Optional integration harness build"@en ;
+    owl:imports <https://w3id.org/smn>, <https://w3id.org/smn/modules/10-integration-harness> .

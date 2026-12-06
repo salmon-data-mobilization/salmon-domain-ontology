@@ -50,9 +50,12 @@ independently checked it.
 **This repo is the far end of the commons' gap register.** A commons card that
 finds no term for a concept records a gap with a `mint_target`, and for shared
 all-agency biology that target is `smn` — here. Those gaps are drafted term
-requests, and they arrive with the sources already attached. Reading them is a
-reasonable way to decide what to mint next; **no agent mints from them
-unilaterally**, and the commons says so on its own side too.
+requests, and they arrive with the sources already attached. No agent mints a
+shared term unilaterally. Under the 2026-12-06 profile rule, agents may mint a
+profile-module term for a registered competency question after checking for
+reuse. Agents may merge that profile change after CI, a passing competency
+test and a cross-family review. Shared `smn:` terms and core OWL keep their
+existing human review and approval gate.
 
 ## Before changing docs / ontology / builds
 
