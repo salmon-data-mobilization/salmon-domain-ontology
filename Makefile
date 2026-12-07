@@ -8,6 +8,9 @@ ONTOLOGY_TTL := ontology/salmon-domain-ontology.ttl
 FLAT_TTL := salmon-domain-ontology.ttl
 COMPOSE_FLAT_TTL := $(FLAT_TTL)
 WIDOCO_INPUT := release/tmp/widoco-input.ttl
+PROFILE_QUESTIONS ?= ../smn-data-graph/competency/questions
+
+.PHONY: verify-profile-rules test-profile-rules
 
 .PHONY: help install-robot install-widoco check-robot check-widoco compose-case-study-modules compose-flat-ttl docs-widoco-input verify-ontology-parse verify-year-age-semantic-contract verify-term-definitions verify-flat-ttl verify-doc-term-anchors verify-doc-version-metadata test ci verify-generated-artifacts docs-widoco docs-serializations docs-postprocess docs-refresh snapshot-release release-snapshot release
 
@@ -19,6 +22,8 @@ help:
 	@echo "  compose-flat-ttl  Build flattened read-only root TTL from source imports"
 	@echo "  docs-widoco-input Build the root-ontology-only input used by WIDOCO"
 	@echo "  verify-ontology-parse  Parse all ontology Turtle files with rdflib"
+	@echo "  verify-profile-rules  Check harness modules (PROFILE_QUESTIONS: pinned graph question directory)"
+	@echo "  test-profile-rules  Exercise the profile verifier's invented fixtures"
 	@echo "  verify-year-age-semantic-contract  Verify year, age, abundance, and example semantics"
 	@echo "  verify-term-definitions  Fail on a local term with no definition and no exemption row"
 	@echo "  verify-flat-ttl  Verify committed flat TTL is in sync with source"
@@ -95,6 +100,12 @@ docs-widoco-input: compose-flat-ttl
 
 verify-ontology-parse:
 	@python3 scripts/verify_ontology_parse.py
+
+verify-profile-rules:
+	@python3 -I scripts/verify_profile_rules.py --questions "$(PROFILE_QUESTIONS)"
+
+test-profile-rules:
+	@python3 -I scripts/profile-rule-fixtures/check.py
 
 verify-year-age-semantic-contract:
 	@python3 scripts/verify_year_age_semantic_contract.py
