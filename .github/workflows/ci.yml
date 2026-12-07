@@ -33,6 +33,7 @@ jobs:
           ref: 9edb2b8326a1cbdeccf3630cd7d96ad2af38f5cc
           path: .profile-register
           sparse-checkout: competency/questions
+          sparse-checkout-cone-mode: false
           persist-credentials: false
 
       - name: Validate harness profile rules

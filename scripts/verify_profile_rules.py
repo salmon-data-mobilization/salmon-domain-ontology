@@ -67,8 +67,8 @@ def check_module(path, module, ns, questions):
         linked = set(graph.subjects(DCTERMS.isReferencedBy, ref))
         expected = {URIRef(t) for t in q['terms'] if local(URIRef(t))}
         require(linked <= expected, 'metadata', f'{ref}: linked subject not in question terms')
-        # A snapshot describes reverse references only for its own bytes.
-        if pin['sha256'] == digest:
+        # Active questions still need all their terms when the module changes.
+        if pin['sha256'] == digest or q['status'] == 'active':
             require(linked == expected, 'metadata', f'{ref}: term/reference mismatch')
         if q['status'] != 'active':
             continue
@@ -150,11 +150,16 @@ def verify(ontology, question_dir):
         filename = f'salmon-domain-ontology-{slug}.ttl'
         require(catalog.get(root) == filename, 'wiring', f'{root}: expected {filename}')
         build = turtle(ontology / filename)
+        for s, p, o in build:
+            require(s == root and ((p, o) == (RDF.type, OWL.Ontology) or p == OWL.imports or
+                    (p in {DCTERMS.title, RDFS.label, RDFS.comment} and isinstance(o, Literal))),
+                    'namespace', f'{root}: composition root states {s} {p} {o}')
         imports = set(build.objects(root, OWL.imports))
         require((root, RDF.type, OWL.Ontology) in build and URIRef(SMN) in imports,
                 'wiring', f'{root}: missing ontology header or shared core import')
         require(root != HARNESS or TEN in imports, 'wiring', f'{root}: missing module 10')
-        for iri in sorted(imports - {URIRef(SMN)} - CASE_STUDIES):
+        for iri in sorted(imports - {URIRef(SMN)}):
+            require(iri not in CASE_STUDIES, 'wiring', f'{root}: imports generated module {iri}')
             name = str(iri).removeprefix(MODULE)
             require(str(iri).startswith(MODULE) and re.fullmatch(r'[a-z0-9-]+', name),
                     'wiring', f'{root}: unexpected import {iri}')
