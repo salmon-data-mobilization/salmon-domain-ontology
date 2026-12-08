@@ -4,6 +4,7 @@ on:
   push:
     branches: [main, master]
   pull_request:
+    types: [opened, synchronize, reopened, edited]
 
 jobs:
   validation:
@@ -44,17 +45,18 @@ jobs:
           persist-credentials: false
 
       - name: Validate harness profile rules
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           base_args=()
           if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
-            git fetch --no-tags --depth=1 origin "$BASE_SHA"
+            # The tested commit is the PR merge commit: parent 1 is the base tip it was built on, parent 2 the PR head.
+            git fetch --no-tags --depth=2 origin "$GITHUB_SHA"
+            git rev-parse --verify --quiet "$GITHUB_SHA^2" > /dev/null
+            base_sha=$(git rev-parse --verify "$GITHUB_SHA^1")
             pin=ontology/profile-register.sha
-            entry=$(git ls-tree "$BASE_SHA" -- "$pin")
+            entry=$(git ls-tree "$base_sha" -- "$pin")
             base_file=$(mktemp -d)/profile-register.sha
             if [[ -n "$entry" ]]; then
-              git cat-file blob "$BASE_SHA:$pin" > "$base_file"
+              git cat-file blob "$base_sha:$pin" > "$base_file"
             fi
             base_args=("$base_file")
           fi
