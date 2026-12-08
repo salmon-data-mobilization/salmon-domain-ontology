@@ -106,6 +106,7 @@ verify-profile-rules:
 
 test-profile-rules:
 	@python3 -I scripts/profile-rule-fixtures/check.py
+	@python3 -I scripts/profile-rule-fixtures/check_register_pin.py
 
 verify-year-age-semantic-contract:
 	@python3 scripts/verify_year_age_semantic_contract.py
