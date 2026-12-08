@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 checker = Path(__file__).resolve().parents[1] / "check_register_pin.py"
 with TemporaryDirectory() as tmp:
     pin = Path(tmp) / "register.sha"
+    base_pin = Path(tmp) / "base.sha"
 
     def git(*args):
         return subprocess.check_output([
@@ -15,15 +16,31 @@ with TemporaryDirectory() as tmp:
             "-c", "commit.gpgsign=false", *args,
         ], text=True).strip()
 
-    def check(label, contents, error=None):
+    def run_checker(program, contents, *base_args):
         pin.write_bytes(contents.encode("ascii"))
-        result = subprocess.run([sys.executable, "-I", checker, pin, tmp], capture_output=True, text=True)
+        return subprocess.run([sys.executable, "-I", program, pin, tmp, *base_args], capture_output=True, text=True)
+
+    def check(label, contents, error=None, *, base_args=(), notice=None):
+        result = run_checker(checker, contents, *base_args)
         if error is None:
             result.check_returncode()
             assert result.stdout == contents.lower()
+            if notice:
+                assert notice in result.stderr, (label, result)
         else:
             assert result.returncode == 1 and result.stderr.strip() == error, (label, result)
         print(f"PASS: {label}")
+
+    def kill_mutant(label, old, new, contents, *base_args):
+        source = checker.read_text()
+        assert source.count(old) == 1, label
+        mutant = Path(tmp) / "mutant.py"
+        mutant.write_text(source.replace(old, new))
+        # The real checker rejected this input. Require the weakened one to accept it.
+        result = run_checker(mutant, contents, *base_args)
+        result.check_returncode()
+        assert result.stdout == contents.lower(), (label, result)
+        print(f"KILLED: {label}")
 
     git("init", "-q", "-b", "main")
     git("commit", "--allow-empty", "-qm", "base")
@@ -40,3 +57,28 @@ with TemporaryDirectory() as tmp:
     git("commit", "--allow-empty", "-qm", "side tip")
     check("checkout mismatch", base + "\n", "register checkout does not match pin")
     check("off-main commit", git("rev-parse", "HEAD") + "\n", "register pin is not on graph main")
+    side = git("rev-parse", "HEAD")
+    git("checkout", "-q", "main")
+    git("merge", "-q", "--no-ff", "-m", "merge side", side)
+    tip = git("rev-parse", "HEAD")
+    git("update-ref", "refs/remotes/origin/main", tip)
+    git("checkout", "-q", "--detach", side)
+    check("merged side-branch commit", side + "\n", "register pin is not on graph main")
+    kill_mutant("walk all parents", '"--first-parent", ', '', side + "\n")
+
+    git("checkout", "-q", "--detach", tip)
+    pr = (base_pin,)
+    check("no base file skips", tip + "\n", base_args=pr, notice="PR base has no register pin; skipping forward check")
+    base_pin.write_text(tip + "\n")
+    check("same pin", tip + "\n", base_args=pr)
+    git("checkout", "-q", "--detach", base)
+    ordering = "base pin is not at or behind the new pin on graph main"
+    check("backward pin", base + "\n", ordering, base_args=pr)
+    kill_mutant("allow either direction", 'chain[chain.index(sha):]', 'chain', base + "\n", *pr)
+    git("checkout", "-q", "--detach", tip)
+    base_pin.write_text(base + "\n")
+    check("forward pin", tip + "\n", base_args=pr)
+    base_pin.write_text(side + "\n")
+    check("base pin off the chain", tip + "\n", ordering, base_args=pr)
+    base_pin.write_bytes(b"")
+    check("empty base pin fails", tip + "\n", malformed, base_args=pr)

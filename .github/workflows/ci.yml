@@ -44,8 +44,21 @@ jobs:
           persist-credentials: false
 
       - name: Validate harness profile rules
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          python3 -I scripts/check_register_pin.py ontology/profile-register.sha .profile-register
+          base_args=()
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            git fetch --no-tags --depth=1 origin "$BASE_SHA"
+            pin=ontology/profile-register.sha
+            entry=$(git ls-tree "$BASE_SHA" -- "$pin")
+            base_file=$(mktemp -d)/profile-register.sha
+            if [[ -n "$entry" ]]; then
+              git cat-file blob "$BASE_SHA:$pin" > "$base_file"
+            fi
+            base_args=("$base_file")
+          fi
+          python3 -I scripts/check_register_pin.py ontology/profile-register.sha .profile-register "${base_args[@]}"
           make verify-profile-rules PROFILE_QUESTIONS=.profile-register/competency/questions
 
       - name: Check passing profile and reject each mutant
