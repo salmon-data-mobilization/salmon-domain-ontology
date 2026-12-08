@@ -36,6 +36,7 @@ Examples:
 - organization-specific method taxonomies and quality bins
 
 A profile can start in a local namespace (recommended default), and only later be promoted to a shared collaboration namespace such as `https://w3id.org/smn/profile/<program>/` if needed for cross-organization reuse.
+See [AGENTS.md](AGENTS.md) for the rule on when agents may mint and merge harness profile concepts.
 
 ## 2b) Profile publishing progression (practical)
 
