@@ -54,7 +54,7 @@ requests, and they arrive with the sources already attached. No agent mints from
 
 Under the 2026-12-06 rule, when no pinned vocabulary names the meaning a registered competency question needs, agents may mint a SKOS concept in the integration-harness module or a program profile the harness creates. Each term carries a definition, its source, the questions that need it and a status. Add profile OWL only when a registered question needs reasoning to answer.
 
-Agents may merge a **profile-only** pull request: one that changes only those harness profile modules and their wiring (composition root, catalog entry, module documentation), after CI passes, a positive/near-miss competency test passes and a model from a family other than the author's accepts the change in review. The generated case-study modules 08 and 09 are not harness profiles. A pull request that changes anything else is not covered by this rule. Shared `smn:` terms and core OWL keep their existing human review and approval gate.
+Agents may merge a **profile-only** pull request: one that changes only those harness profile modules and their wiring (composition root, catalog entry, module documentation, `ontology/profile-register.sha`), after CI passes, a positive/near-miss competency test passes and a model from a family other than the author's accepts the change in review. The generated case-study modules 08 and 09 are not harness profiles. A pull request that changes anything else is not covered by this rule. Shared `smn:` terms and core OWL keep their existing human review and approval gate.
 
 ## Before changing docs / ontology / builds
 

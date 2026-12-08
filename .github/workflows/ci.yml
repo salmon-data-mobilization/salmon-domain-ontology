@@ -4,6 +4,7 @@ on:
   push:
     branches: [main, master]
   pull_request:
+    types: [opened, synchronize, reopened, edited]
 
 jobs:
   validation:
@@ -26,18 +27,41 @@ jobs:
         run: |
           make test
 
-      - name: Read pinned competency question declarations
+      - name: Read register pin
+        id: register
+        run: |
+          sha=$(python3 -I scripts/check_register_pin.py ontology/profile-register.sha)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Check out pinned competency question declarations
         uses: actions/checkout@v4
         with:
           repository: salmon-data-mobilization/smn-data-graph
-          ref: 9edb2b8326a1cbdeccf3630cd7d96ad2af38f5cc
+          ref: ${{ steps.register.outputs.sha }}
+          fetch-depth: 0
           path: .profile-register
           sparse-checkout: competency/questions
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
       - name: Validate harness profile rules
-        run: make verify-profile-rules PROFILE_QUESTIONS=.profile-register/competency/questions
+        run: |
+          base_args=()
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            # The tested commit is the PR merge commit: parent 1 is the base tip it was built on, parent 2 the PR head.
+            git fetch --no-tags --depth=2 origin "$GITHUB_SHA"
+            git rev-parse --verify --quiet "$GITHUB_SHA^2" > /dev/null
+            base_sha=$(git rev-parse --verify "$GITHUB_SHA^1")
+            pin=ontology/profile-register.sha
+            entry=$(git ls-tree "$base_sha" -- "$pin")
+            base_file=$(mktemp -d)/profile-register.sha
+            if [[ -n "$entry" ]]; then
+              git cat-file blob "$base_sha:$pin" > "$base_file"
+            fi
+            base_args=("$base_file")
+          fi
+          python3 -I scripts/check_register_pin.py ontology/profile-register.sha .profile-register "${base_args[@]}"
+          make verify-profile-rules PROFILE_QUESTIONS=.profile-register/competency/questions
 
       - name: Check passing profile and reject each mutant
         run: make test-profile-rules
