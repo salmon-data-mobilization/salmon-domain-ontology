@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: If you use this ontology, please cite it using the metadata from this file.
+type: dataset
+title: Salmon Domain Ontology
+abstract: >-
+  The Salmon Domain Ontology (prefix smn, https://w3id.org/smn) is a shared
+  layer of salmon concepts for data integration across organizations. It
+  combines an ontology, which describes concepts and their relationships,
+  with controlled vocabularies, which give terms agreed definitions.
+  Organizations and programs connect their own ontologies and vocabularies
+  to this shared layer through reviewed mappings, and they keep the meanings
+  and responsibilities that belong to them.
+authors:
+  - given-names: Brett
+    family-names: Johnson
+    affiliation: Pacific Salmon Commission
+    orcid: https://orcid.org/0000-0001-9317-0364
+repository-code: https://github.com/salmon-data-mobilization/salmon-domain-ontology
+url: https://salmon-data-mobilization.github.io/salmon-domain-ontology/
+keywords:
+  - salmon
+  - ontology
+  - controlled vocabulary
+  - data integration
+  - interoperability
+  - OWL
+  - SKOS
+license: CC-BY-4.0
