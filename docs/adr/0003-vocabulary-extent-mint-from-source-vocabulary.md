@@ -44,9 +44,11 @@
 > - Status: the corrections are decision 9, not decision 8 (a stale
 >   cross-reference). (line 24)
 
+> **Source review (2026-12-22), not part of the original text.** An independent review checked this ADR against its sources and against the rulings. It changed the status line only. The number 0003 stays, because no other ADR on `main` uses it.
+
 ## Status
 
-Proposed
+Accepted when the pull request that carries this ADR merges (decision-maker: Brett Johnson); a proposal until then. The next paragraph describes the state before that merge.
 
 Date: 2026-08-17. Revised 2026-08-25. This ADR and the terms it describes are
 a **proposal for review**, not an accepted decision. The terms are written into
