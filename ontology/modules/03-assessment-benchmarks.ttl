@@ -90,7 +90,7 @@ smn:MetricBenchmark a owl:Class ;
 smn:ExploitationRate a owl:Class ;
   rdfs:label "Exploitation rate"@en ;
   iao:0000115 "The proportion of returning adult salmon removed by fishing activity over a defined period."@en ;
-  rdfs:subClassOf smn:TargetOrLimitRateOrAbundance ;
+  rdfs:subClassOf iao:0000109 ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Fisheries and Oceans Canada. Pacific Salmon - Glossary (Pacific Region). https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html."@en ;
   dcterms:source <https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html> .

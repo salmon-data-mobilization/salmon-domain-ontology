@@ -195,7 +195,6 @@ sosa:usedProcedure rdf:type owl:ObjectProperty .
 ###  https://w3id.org/smn/observedTaxonFamily
 <https://w3id.org/smn/observedTaxonFamily> rdf:type owl:ObjectProperty ;
                                            rdfs:domain sosa:Observation ;
-                                           rdfs:range obo:NCBITaxon_8015 ;
                                            rdfs:isDefinedBy <https://w3id.org/smn> ;
                                            rdfs:label "observed taxon family"@en .
 
@@ -203,7 +202,6 @@ sosa:usedProcedure rdf:type owl:ObjectProperty .
 ###  https://w3id.org/smn/observedTaxonSpecies
 <https://w3id.org/smn/observedTaxonSpecies> rdf:type owl:ObjectProperty ;
                                             rdfs:domain sosa:Observation ;
-                                            rdfs:range obo:NCBITaxon_8018 ;
                                             rdfs:isDefinedBy <https://w3id.org/smn> ;
                                             rdfs:label "observed taxon species"@en .
 
@@ -457,7 +455,7 @@ sosa:Sampling rdf:type owl:Class ;
 
 ###  https://w3id.org/smn/ExploitationRate
 <https://w3id.org/smn/ExploitationRate> rdf:type owl:Class ;
-                                        rdfs:subClassOf <https://w3id.org/smn/TargetOrLimitRateOrAbundance> ;
+                                        rdfs:subClassOf obo:IAO_0000109 ;
                                         obo:IAO_0000115 "The proportion of returning adult salmon removed by fishing activity over a defined period."@en ;
                                         obo:IAO_0000119 "Fisheries and Oceans Canada. Pacific Salmon - Glossary (Pacific Region). https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html."@en ;
                                         dcterms:source <https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html> ;
