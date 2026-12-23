@@ -43,7 +43,9 @@
   **Q6-8 (are the three Sockeye types flat peers) is NOT ruled** and nothing on
   the branch pre-empts it. (Correction, 2026-09-24: "ever" above is this entry's
   word, not the ruling's. Q6-1 reads "No minting species concepts or classes,
-  but literal species annotations are definitely allowed.")
+  but literal species annotations are definitely allowed.") (2026-12-22: the
+  `dwc:scientificNameID` triple is removed; the `rdfs:seeAlso` WoRMS record IRI
+  carries the ID. See the source-review note in ADR-0005.)
 - 2026-08-25 — **`SER` is not a code for river-type sockeye, and the shared
   layer must not map it as one.** Verified against DFO's own published data:
   the Conservation Unit data dictionary glosses `SP_QUAL` `SER` as *"River or
@@ -83,7 +85,8 @@
   ambiguous, with the real discriminator — freshwater age zero, no freshwater
   annulus — in the `skos:definition` instead. (2026-09-24: the terminology
   finding is recorded in salmon-knowledge-commons,
-  `concepts/sea-type-terminology.md`.)
+  `concepts/sea-type-terminology.md`.) (2026-12-22: "Ocean Type" is no longer an
+  `skos:altLabel`; the scope note keeps the string and its two senses.)
 - 2026-08-25 — **WoRMS content-negotiates to RDF where NCBI did not.**
   `https://www.marinespecies.org/aphia.php?p=taxdetails&id=254569` under
   `Accept: application/rdf+xml` redirects to `authority/metadata.php?lsid=…`
