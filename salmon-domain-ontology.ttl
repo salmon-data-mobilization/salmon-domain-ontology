@@ -479,7 +479,7 @@ sosa:ObservingProcedure rdfs:comment "Documentation-level bridge only: in salmon
 
 <https://w3id.org/smn/characteristicFor> a owl:ObjectProperty ;
     rdfs:label "characteristic for"@en ;
-    rdfs:domain sosa:Property ;
+    rdfs:domain sosa:ObservableProperty ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:range sosa:FeatureOfInterest .
 
@@ -1066,7 +1066,7 @@ sosa:Sampling skos:broadMatch <http://rs.tdwg.org/dwc/terms/Event> .
 <https://w3id.org/smn/Characteristic> a owl:Class ;
     rdfs:label "Characteristic"@en ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
-    rdfs:subClassOf sosa:Property .
+    rdfs:subClassOf sosa:ObservableProperty .
 
 <https://w3id.org/iadopt/ont/Constraint> a owl:Class .
 
