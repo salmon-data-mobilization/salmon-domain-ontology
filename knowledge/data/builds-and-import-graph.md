@@ -11,13 +11,14 @@ psc:
 
 Verified 2026-08-12 against the working tree at commit `3995a17` (main).
 
-## The four build artifacts
+## Build artifacts
 
 | Artifact | Nature | Imports |
 |---|---|---|
 | `ontology/salmon-domain-ontology.ttl` | hand-authored MAIN composition root (21 lines) | modules 01–07 + `alignment-main`, by **absolute w3id IRIs** |
 | `ontology/salmon-domain-ontology-research.ttl` | research root (9 lines) | `<https://w3id.org/smn>` + `alignment-research` |
 | `ontology/salmon-domain-ontology-rda-case-study.ttl` | case-study root (10 lines) | `<https://w3id.org/smn>` + generated bridge modules 08/09 |
+| [`ontology/salmon-domain-ontology-integration-harness.ttl`](../../ontology/salmon-domain-ontology-integration-harness.ttl) | optional project profile composition root (added after the `3995a17` check above) | `<https://w3id.org/smn>` + hand-authored module 10; neither the core nor the flat artifact imports it |
 | `salmon-domain-ontology.ttl` (repo root) | **generated** import-stripped flattening of MAIN (`scripts/build_flat_smn_ttl.py`), drift-guarded by `make verify-flat-ttl` + CI | none |
 
 The root flat artifact shares a basename with the modular source — only a
@@ -82,6 +83,15 @@ function only if the merge itself starts carrying the source bindings.
   and an ELK reasoner-gate job over the catalog-resolved closure.
 - **`verify_superclass_declarations.py` (added 2026-09-15, staged).**
   See "What the reasoner gate does not cover" below for why it exists.
+- **Definition gate (2026-09-24):** `verify_term_definitions.py`, in
+  `make test`, fails when a local `smn:` term in `ontology/modules/` has no
+  definition in the property CONVENTIONS §10 names for its kind
+  (`skos:definition` for SKOS, `iao:0000115` otherwise) and no row in
+  `ontology/definition-exemptions.csv`, and fails on a row whose term has since
+  been defined or is no longer local. It seeded that file with the 43 terms
+  undefined on `d45f8f7`, each row naming the hub queue item that will retire
+  it. `verify_year_age_semantic_contract.py` now takes the same per-kind rule
+  from it rather than stating its own copy.
 
 ## What the reasoner gate does not cover
 

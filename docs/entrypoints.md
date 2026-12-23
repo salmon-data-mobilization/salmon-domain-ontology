@@ -18,6 +18,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Verify flat TTL is up-to-date: `make verify-flat-ttl`
 - Verify ontology Turtle parses cleanly: `make verify-ontology-parse`
 - Verify year/age/abundance semantic contracts and the mixed-grain example: `make verify-year-age-semantic-contract`
+- Verify every local term has a definition, or a row in `ontology/definition-exemptions.csv` naming the item that will define or delete it: `make verify-term-definitions`
 - Verify WIDOCO term anchors stay stable: `make verify-doc-term-anchors`
 - Verify WIDOCO version metadata renders from source: `make verify-doc-version-metadata`
 - Verify every asserted superclass IRI is declared or vendored: `make verify-superclass-declarations` (**not a prerequisite of `make test` yet** — red over the modules as they stand; hub item B-143)
@@ -30,6 +31,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Immutable release snapshot from current docs: `make snapshot-release VERSION=X.Y.Z`
 - Immutable release snapshot with refresh: `make release-snapshot VERSION=X.Y.Z`
 - Main deliverables:
+  - `ontology/salmon-domain-ontology-integration-harness.ttl` — optional core + project profile; edit `ontology/modules/10-integration-harness.ttl`; test with `make test` and the pinned graph competency register.
   - `ontology/salmon-domain-ontology.ttl` - primary modular build
   - `ontology/salmon-domain-ontology-research.ttl` - research overlay build
   - `ontology/salmon-domain-ontology-rda-case-study.ttl` - case-study/profile-bridge build (working integration pilot, profile-scoped by default)
@@ -54,6 +56,10 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
   - Verify year-basis, age-axis, abundance, mapping, and worked-example contracts:
     ```bash
     make verify-year-age-semantic-contract
+    ```
+  - Verify every local `smn:` term has a definition, or an exemption row that is not stale:
+    ```bash
+    make verify-term-definitions
     ```
   - Verify documented `smn:` terms still expose stable WIDOCO `#/Term` anchors:
     ```bash
@@ -116,6 +122,11 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 
 - Optional metamodel view surface -> `ontology/views/salmon-data-metamodel.ttl` + supporting files under `ontology/views/` (kept out of the shared-core import spine by default)
 - Year/age competency example -> `ontology/examples/fraser-stock-recruit-year-age.ttl` (non-normative and deliberately not imported)
+- EFS shared-term and PSC bridge proposal -> `docs/proposals/2026-10-28-efs-bridge/README.md`
+  with draft Turtle and synthetic observations. It reuses the NERC S10 female
+  category and proposes a procedure plus a spawner-abundance result class.
+  These files are excluded from every ontology import spine and release;
+  they do not mint shared terms or record domain approval.
 
 - `https://w3id.org/smn` root, release, and canonical term-path routes are live via W3ID publication config; the term-dereferencing contract is mirrored under `docs/publishing/w3id-term-dereference-draft/`
 - Modeling rules and boundary decisions -> `CONVENTIONS.md` + `docs/migrations/phase2-boundary-rules.md`
