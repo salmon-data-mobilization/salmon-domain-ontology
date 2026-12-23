@@ -45,7 +45,8 @@
   word, not the ruling's. Q6-1 reads "No minting species concepts or classes,
   but literal species annotations are definitely allowed.") (2026-12-22: the
   `dwc:scientificNameID` triple is removed; the `rdfs:seeAlso` WoRMS record IRI
-  carries the ID. See the source-review note in ADR-0005.)
+  carries the ID. See the source-review note in ADR-0005.) (2026-12-22: Q6-8 now
+  has a proposed answer. See the last 2026-12-22 entry.)
 - 2026-08-25 — **`SER` is not a code for river-type sockeye, and the shared
   layer must not map it as one.** Verified against DFO's own published data:
   the Conservation Unit data dictionary glosses `SP_QUAL` `SER` as *"River or
@@ -70,7 +71,9 @@
   rule is the mechanism, and DFO CSAS Res. Doc. 2023/003, p. 6, names Widgeon
   Creek and the Harrison River as the Fraser's only confirmed ocean-type
   populations.) (2026-09-24: this finding is recorded in
-  salmon-knowledge-commons, `concepts/sockeye-ser-code-scope.md`.)
+  salmon-knowledge-commons, `concepts/sockeye-ser-code-scope.md`.) (2026-12-22:
+  the proposed target for `SER` is now `smn:SockeyeSeaRiverTypeLifeHistory`, and
+  the habitat value is renamed. See the last 2026-12-22 entry.)
 - 2026-08-25 — **Citation audit of the ADR-0003 terms, three findings.**
   (1) Holtby & Ciruna 2007 contains "sea-type" **exactly once, in a
   reference-list entry** (p. 80, the Gustafson & Winans 1999 title); its own
@@ -91,7 +94,8 @@
   (Correction, 2026-09-24: the Broodline glossary entry is on printed p. 328,
   PDF p. 336, not p. 327.) (Correction, 2026-12-22: finding (2) is right about
   that document only. DFO Stock Status Report D6-01 (1998) and the PSC Fraser
-  River Panel reports use "cycle line", so the name has a source.)
+  River Panel reports use "cycle line", so the name has a source.) (2026-12-22:
+  `smn:stratifiedByCycleLine` is held back. See the last 2026-12-22 entry.)
 - 2026-08-25 — **The sea-type "homograph" in the 2026-08-17 draft was
   backwards.** Gilbert 1913 coined "sea type" **in his Sockeye section**
   (p. 8), applied it across five species, and his chinook section (p. 13)
@@ -212,3 +216,4 @@
 - 2026-12-22 — The superclass gate is switched on (hub item B-158). Module 06 gains declaration stubs for six `obo:` and `geosparql:` superclasses, and `alignment-upper` imports the TDWG term documents for `dwc:Event` and `dwc:Organism`, vendored under `ontology/imports/` (CC BY 4.0, term version 2026-05-26). The staged list and `--staged` are gone, and `make test` runs the full check. The builds card records that TDWG's own namespace list declares no classes, and that its RDF carries no axioms beyond the class typing.
 - 2026-12-22 — SKOS mappings on classes (metasalmon hub item B-147): 16 of the 17 class rows in `alignment-main` become `rdfs:seeAlso`, the redundant `smn:IndicatorRiver` row is removed, and `make verify-mapping-policy` now fails on any SKOS semantic relation with a declared class at either end of the default build. `CONVENTIONS.md` sections 5 and 6 say to choose the predicate by resource kind first. Conventions card updated.
 - 2026-12-22 — Source review of the five split parts of PR 27 (PRs 31 to 35). The open questions were checked against primary sources. Applied: the duration values are defined by the first freshwater winter (ADR-0004); the sockeye types lose `dwc:scientificNameID` and their bare source strings as `skos:altLabel` (ADR-0005); the cycle lines are defined by return year, and the note that called "cycle line" a coinage is corrected (ADR-0006). Each ADR has a source-review note with the reasons. No IRI, scheme or concept count changed. Five questions of meaning stay with Brett Johnson, in the pull request descriptions.
+- 2026-12-22 — The five questions have proposed answers, one commit each in pull request 35, which now carries the whole of PR 27 and replaces PRs 31 to 34. Merging it accepts them. (1) `smn:SockeyeSeaRiverTypeLifeHistory` groups river-type and sea-type sockeye, and DFO's code `SER` maps to it (this answers Q6-8). (2) `smn:RiverineRearingHabitat` is renamed `smn:NonLakeRearingHabitat`. (3) The two axis properties may describe a Conservation Unit, population or stock, as well as a named type. (4) `smn:stratifiedByCycleLine` is held back, and `smn:hasCycleLine` asks for an age at return that is fixed or nearly fixed. (5) `CONVENTIONS.md` section 8b says that every value of a source enumeration is minted or explained. One correction does not depend on an answer: pink cycle lines are nearly closed under reproduction, not closed. Module 07 is at 14 schemes and 63 concepts. If an answer is undone, add an entry here that says so.

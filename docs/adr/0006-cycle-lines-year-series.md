@@ -38,8 +38,9 @@
 > **Corrections after the split (2026-09-24), not part of the original text.**
 > The passages below were corrected without a ruling, because each was an
 > error of fact, citation or cross-reference that the research on the split
-> found. The pull request that carries this ADR lists each correction with its
-> original wording and its evidence. Line numbers are the combined ADR's.
+> found. The original wording is in the combined ADR at commit `949ed95`, whose
+> line numbers are given here. The evidence for each correction is in the edit
+> history of the descriptions of pull requests 31 to 34.
 >
 > - Status: the corrections are decision 9, not decision 8 (a stale
 >   cross-reference). (line 24)
@@ -65,7 +66,7 @@
 > - Other evidence: the corrected `PKO`/`PKE` counts, and no public source for
 >   Fraser Pink's `Cyclic` value. (lines 1087–1089)
 
-> **Source review (2026-12-22), not part of the original text.** An independent review checked the terms of this ADR against their sources and applied the changes below. Where the text below differs, this note is current. No IRI and no preferred label changed.
+> **Source review (2026-12-22), not part of the original text.** An independent review checked the terms of this ADR against their sources and applied the changes below. Where the text below differs, this note is current. The review itself changed no IRI and no preferred label.
 >
 > - Decision 5 and open question 2: the name "cycle line" stays, and it is not this vocabulary's coinage. DFO (1998, Stock Status Report D6-01, p. 1) writes "The 1997 cycle or cycle line refers to the sequence of years 1997, 1993, 1989", and uses the separate term "dominant-year cycle line" for dominance. The Pacific Salmon Commission's Fraser River Panel report for 2016 uses it throughout, and Glaser et al. (2025, p. 1) use it for Fraser River pink salmon. So the name does not collide with the deferred dominance model.
 > - `skos:altLabel` "Broodline" moves from `smn:CycleLine` to the two lines, as "Odd-year broodline" and "Even-year broodline". Holtby and Ciruna (2007, glossary, p. 328) use the word for the fish of sequential generations, with coho as an example, not for a year series.
@@ -73,7 +74,7 @@
 > - Decision 5: the share of Fraser sockeye that return at age 4 depends on the source: about 80 percent in DFO Science Advisory Report 2022/003 and more than 92 percent in Peterman and Dorner (2011).
 > - Decision 5: the paragraph on pink said that age at return is "invariantly 2", that a line is "closed under reproduction", and that "every fish spawned on the odd line" returns on it. It is corrected in place to "almost always", "nearly closed" and "almost every fish". Hard et al. (1996, [Status review of pink salmon from Washington, Oregon, and California](https://repository.library.noaa.gov/view/noaa/6231), NOAA Tech. Memo. NMFS-NWFSC-25, p. 18) write that 1- and 3-year-old adults have been recorded but "almost all pink salmon are 2 years of age at maturity", and Holtby and Ciruna (2007, p. 23) write "nearly complete reproductive isolation". The scheme's scope note is corrected in the same way, and it now warns that the parity of a juvenile's sample year does not identify its line.
 >
-> One question is still open for Brett Johnson here: whether to hold back `smn:stratifiedByCycleLine`, and how strict `smn:hasCycleLine` is about age at return. The pull request that carries this ADR gives the proposed wording.
+> The review left one question for Brett Johnson here: whether to hold back `smn:stratifiedByCycleLine`, and how strict `smn:hasCycleLine` is about age at return (question 4). This ADR now carries a proposed answer, in the note at decision 5. Each answer is applied in its own commit, so that it can be undone on its own.
 
 ## Status
 

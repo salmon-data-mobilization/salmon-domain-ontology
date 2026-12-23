@@ -40,8 +40,9 @@
 > **Corrections after the split (2026-09-24), not part of the original text.**
 > The passages below were corrected without a ruling, because each was an
 > error of fact, citation or cross-reference that the research on the split
-> found. The pull request that carries this ADR lists each correction with its
-> original wording and its evidence. Line numbers are the combined ADR's.
+> found. The original wording is in the combined ADR at commit `949ed95`, whose
+> line numbers are given here. The evidence for each correction is in the edit
+> history of the descriptions of pull requests 31 to 34.
 >
 > - Status: the corrections are decision 9, not decision 8 (a stale
 >   cross-reference). (line 24)
@@ -77,13 +78,13 @@
 > - Other evidence: the corrected `PKO`/`PKE` counts, and no public source for
 >   Fraser Pink's `Cyclic` value. (lines 1087–1089)
 
-> **Source review (2026-12-22), not part of the original text.** An independent review checked the terms of this ADR against their sources and applied the changes below. Where the text below differs, this note is current. No IRI, preferred label or definition changed.
+> **Source review (2026-12-22), not part of the original text.** An independent review checked the terms of this ADR against their sources and applied the changes below. Where the text below differs, this note is current. The review itself changed no IRI, preferred label or definition.
 >
 > - Decision 1: `dwc:scientificNameID` is removed from the three types. The Darwin Core RDF guide (version 2026-10-13, section 2.6) says that Darwin Core ID terms must not be used when data are expressed as RDF. The WoRMS ID that ruling Q6-1 allows is still there, in the `rdfs:seeAlso` WoRMS record IRI (AphiaID 254569), so no new property is needed. `dwc:scientificName` stays by rulings Q6-1 and Q6-2. The same guide says that this property should have a `dwc:Identification` as its subject; that is a recommendation, and the rulings take precedence over it.
 > - Decision 9b and open question 3: the bare `skos:altLabel` strings "Lake Type", "River Type", "Sea Type" and "Ocean Type" are removed. The labels are now "Lake-type sockeye", "River-type sockeye" and "Sea-type sockeye", the usage of Wood, Riddell and Rutherford (1987). "Lake Type" names no species, "River Type" in DFO data is as broad as `SER`, and "Ocean Type" has two DFO senses. The scope notes keep each string and say how to map it.
 > - The scope note on `smn:LifeHistoryType` no longer says how `smn:Run` is modelled, because that is a separate open question, and it now says why kokanee is not minted.
 >
-> One question is still open for Brett Johnson here: whether river-type and sea-type get a shared broader concept (Q6-8). The pull request that carries this ADR gives the proposed wording.
+> The review left one question for Brett Johnson here: whether river-type and sea-type get a shared broader concept (question 1, which is Q6-8). This ADR now carries a proposed answer, in the note at Q6-8. Each answer is applied in its own commit, so that it can be undone on its own.
 
 ## Status
 

@@ -38,8 +38,9 @@
 > **Corrections after the split (2026-09-24), not part of the original text.**
 > The passages below were corrected without a ruling, because each was an
 > error of fact, citation or cross-reference that the research on the split
-> found. The pull request that carries this ADR lists each correction with its
-> original wording and its evidence. Line numbers are the combined ADR's.
+> found. The original wording is in the combined ADR at commit `949ed95`, whose
+> line numbers are given here. The evidence for each correction is in the edit
+> history of the descriptions of pull requests 31 to 34.
 >
 > - Status: the corrections are decision 9, not decision 8 (a stale
 >   cross-reference). (line 24)

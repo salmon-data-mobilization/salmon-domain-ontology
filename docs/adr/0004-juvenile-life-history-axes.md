@@ -37,8 +37,9 @@
 > **Corrections after the split (2026-09-24), not part of the original text.**
 > The passages below were corrected without a ruling, because each was an
 > error of fact, citation or cross-reference that the research on the split
-> found. The pull request that carries this ADR lists each correction with its
-> original wording and its evidence. Line numbers are the combined ADR's.
+> found. The original wording is in the combined ADR at commit `949ed95`, whose
+> line numbers are given here. The evidence for each correction is in the edit
+> history of the descriptions of pull requests 31 to 34.
 >
 > - Status: the corrections are decision 9, not decision 8 (a stale
 >   cross-reference). (line 24)
@@ -58,14 +59,14 @@
 >   327. (line 1003)
 > - Sources read: footnote 27 is about a genetic sample. (line 1005)
 
-> **Source review (2026-12-22), not part of the original text.** An independent review checked the terms of this ADR against their sources and applied the changes below. Where the text below differs, this note is current. No IRI and no preferred label changed.
+> **Source review (2026-12-22), not part of the original text.** An independent review checked the terms of this ADR against their sources and applied the changes below. Where the text below differs, this note is current. The review itself changed no IRI and no preferred label.
 >
 > - The two duration values are now defined by the first freshwater winter after emergence, not by "less than one year" and "one year or more". The scope note already used the winter as the test. Gilbert (1913) separates the types by whether the scale records a freshwater winter, and Beacham and Withler (2017, p. 2) say that sea-type fish "do not spend a winter in fresh water, and thus lack a freshwater annulus". Where months and the winter disagree, the winter governs.
 > - `skos:altLabel` "Yearling migrant" is now "Yearling-or-older migrant", because "yearling" alone means one winter and the value also covers two or more (Gustafson et al. 1997, p. 20). "Underyearling migrant" is added to the subyearling value; it is the word of Wood, Riddell and Rutherford (1987).
 > - The duration scheme's scope note now says that a value is not a hatchery release stage (PSC Format version 5.0, April 2026, release field 20).
 > - Decision 7: the ranges stay `skos:Concept` and the domains stay omitted. No OWL class duplicates a value.
 >
-> Two questions are still open for Brett Johnson: what the two axis properties may describe, and how the rearing-habitat axis is divided. The pull request that carries this ADR gives the proposed wording of each.
+> The review left two questions for Brett Johnson: how the rearing-habitat axis is divided (question 2), and what the two axis properties may describe (question 3). This ADR now carries a proposed answer to each, in the notes at decisions 4 and 2. Each answer is applied in its own commit, so that it can be undone on its own.
 
 ## Status
 
