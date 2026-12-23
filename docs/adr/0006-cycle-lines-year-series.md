@@ -65,9 +65,18 @@
 > - Other evidence: the corrected `PKO`/`PKE` counts, and no public source for
 >   Fraser Pink's `Cyclic` value. (lines 1087–1089)
 
+> **Source review (2026-12-22), not part of the original text.** An independent review checked the terms of this ADR against their sources and applied the changes below. Where the text below differs, this note is current. No IRI and no preferred label changed.
+>
+> - Decision 5 and open question 2: the name "cycle line" stays, and it is not this vocabulary's coinage. DFO (1998, Stock Status Report D6-01, p. 1) writes "The 1997 cycle or cycle line refers to the sequence of years 1997, 1993, 1989", and uses the separate term "dominant-year cycle line" for dominance. The Pacific Salmon Commission's Fraser River Panel report for 2016 uses it throughout, and Glaser et al. (2025, p. 1) use it for Fraser River pink salmon. So the name does not collide with the deferred dominance model.
+> - `skos:altLabel` "Broodline" moves from `smn:CycleLine` to the two lines, as "Odd-year broodline" and "Even-year broodline". Holtby and Ciruna (2007, glossary, p. 328) use the word for the fish of sequential generations, with coho as an example, not for a year series.
+> - The two lines are now defined by the years in which adults return and spawn, not "under the declared year basis", which nothing declared. 60 FR 51928 (1995) defines even-year and odd-year pink salmon by the year in which the fish mature.
+> - Decision 5: the share of Fraser sockeye that return at age 4 depends on the source: about 80 percent in DFO Science Advisory Report 2022/003 and more than 92 percent in Peterman and Dorner (2011).
+>
+> One question is still open for Brett Johnson here: whether to hold back `smn:stratifiedByCycleLine`, and how strict `smn:hasCycleLine` is about age at return. The pull request that carries this ADR gives the proposed wording.
+
 ## Status
 
-Proposed
+Accepted when the pull request that carries this ADR merges (decision-maker: Brett Johnson); a proposal until then. The next paragraph describes the state before that merge.
 
 Date: 2026-08-17. Revised 2026-08-25. This ADR and the terms it describes are
 a **proposal for review**, not an accepted decision. The terms are written into
