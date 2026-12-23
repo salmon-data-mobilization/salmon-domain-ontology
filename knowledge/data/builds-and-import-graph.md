@@ -81,7 +81,8 @@ function only if the merge itself starts carrying the source bindings.
   foreign-subject statements, tier-mixing per-file and across the spine,
   dual typing), `verify_method_shapes.py` (pyshacl behavioural fixture),
   and an ELK reasoner-gate job over the catalog-resolved closure.
-- **`verify_superclass_declarations.py` (added 2026-09-15, staged).**
+- **`verify_superclass_declarations.py` (added 2026-09-15; full gate in
+  `make test` since 2026-12-22).**
   See "What the reasoner gate does not cover" below for why it exists.
 - **Definition gate (2026-09-24):** `verify_term_definitions.py`, in
   `make test`, fails when a local `smn:` term in `ontology/modules/` has no
@@ -120,10 +121,11 @@ across 12 modules, plus 9 anonymous class expressions the check skips by
 design, resolved against 109 class declarations in the modules and the 3
 vendored imports. One of the nine (`sosa:Property`) is a wrong term in a
 namespace that *is* vendored; the other eight are namespaces never vendored at
-all (`obo:`/BFO/IAO/NCBITaxon, `dwc:`, `geosparql:`). The table, with
-lines and subjects, is in `docs/tech-debt.md`. The check is staged rather than
-enforcing until that list is empty. B-107 replaced `sosa:Property` on
-2026-12-22, which leaves the eight that hub item B-158 resolves.
+all (`obo:`/BFO/IAO/NCBITaxon, `dwc:`, `geosparql:`).
+
+All nine are resolved as of 2026-12-22, and the full check runs in `make test`. `sosa:Property` was replaced (B-107), the six `obo:` and `geosparql:` IRIs have declaration stubs in module 06, and `dwc:Event` and `dwc:Organism` come from vendored Darwin Core (B-158).
+
+**What vendoring Darwin Core does and does not buy (measured 2026-12-22).** TDWG publishes no single RDF file that declares the Darwin Core classes. The whole-namespace list, `http://rs.tdwg.org/dwc/terms.ttl`, types no term at all, while the per-term documents (`http://rs.tdwg.org/dwc/terms/Event.ttl`) do type their term, as `rdfs:Class`. So `alignment-upper` imports the two term documents smn needs, by document URL, and the catalog resolves them to byte copies in `ontology/imports/`. They bring labels, definitions and version history but no subclass, domain or disjointness axiom, so a reasoner concludes no more from them than from a stub.
 
 ## w3id dereference gaps (live-checked 2026-08-12)
 

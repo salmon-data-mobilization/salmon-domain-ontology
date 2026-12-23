@@ -50,10 +50,10 @@ three object kinds are handled explicitly rather than by falling through a
 
 ## What is deliberately not checked, and why
 
-- **Fillers inside anonymous class expressions.** `owl:someValuesFrom
-  geosparql:Feature` in `02-observation-measurement.ttl` is an undeclared IRI
-  in a restriction, not an asserted superclass. Widening to restriction
-  fillers is a real check and a separate one; B-143 is scoped to superclasses.
+- **Fillers inside anonymous class expressions.** An IRI in
+  `owl:someValuesFrom` is a restriction filler, not an asserted superclass.
+  Widening to restriction fillers is a real check and a separate one; B-143 is
+  scoped to superclasses.
 - **`rdfs:domain`, `rdfs:range`, `rdfs:subPropertyOf`.** Same reason. The
   first run of this script found six undeclared IRIs in domain/range position,
   including the second half of the `sosa:Property` defect, which B-107 fixed
@@ -64,34 +64,10 @@ three object kinds are handled explicitly rather than by falling through a
   per-closure variant — module 09's declaration does not reach module 02's
   build — is strictly stronger and is a different question from B-143's.
 
-## Staged mode, and what ends it
-
-`--staged` runs the same scan but treats the IRIs in `KNOWN_UNDECLARED` as
-already-reported rather than as new failures. It exists because the gate would
-otherwise arrive red over the modules as they stand, and a check that arrives
-red teaches its first reader to weaken it.
-
-Staged mode is not a mute button. It is fatal on three things:
-
-1. The two-direction fixture below, in both modes. The fixture is what proves
-   the gate works, so it is enforced from the day the gate lands, before the
-   gate itself is. A staged check whose demonstration is also staged rots
-   before it ever guards.
-2. Any undeclared superclass IRI **not** in `KNOWN_UNDECLARED`. New breakage
-   fails immediately; that is the protection the staged state still buys.
-3. Any entry in `KNOWN_UNDECLARED` that is **no longer** undeclared. The
-   baseline is required to shrink. This is what stops the staged state
-   becoming permanent: when an entry is resolved, this script goes red until
-   the entry is deleted, and the failure message says so and names the
-   switch-on condition. B-107 cleared the first one (`sosa:Property`) this way
-   on 2026-12-22.
-
-*Switch-on condition (dated 2026-09-15):* when `KNOWN_UNDECLARED` is empty,
-delete it, `REASONS`, `--staged` and `main()`'s staged branch, and change the
-`test` target in the Makefile from `verify-superclass-declarations-staged` to
-`verify-superclass-declarations`. Individual entries are retired by the
-conditions in `REASONS`, which every staged run prints. Hub item B-158 clears
-the remaining eight.
+The fixture below runs first on every invocation and is fatal: it is what
+proves the gate works. The gate landed staged on 2026-09-15, with the IRIs that
+already failed it on a recorded list; hub item B-158 resolved the last eight and
+removed the list on 2026-12-22.
 
 *Retirement of the whole script:* retires when an upstream gate run identically
 by smn, gcdfo and the PSC vocabularies checks referential integrity of asserted
@@ -103,7 +79,6 @@ the source.
 
 from __future__ import annotations
 
-import argparse
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -133,38 +108,6 @@ BUILTIN_CLASSES = {
     RDFS.Resource,
     RDFS.Literal,
     RDFS.Datatype,
-}
-
-# Why each baseline entry is still undeclared, with what retires it. Not an
-# exemption: every staged run reports these.
-REASONS = {
-    "stub": (
-        "the namespace is not vendored under ontology/imports/ and no module "
-        "declares a stub. smn uses these as superclass hooks and does not rely "
-        "on their axioms, so Brett ruled a bare declaration stub (CONVENTIONS "
-        "5b rule 2) on 2026-09-16. RETIRES WHEN hub item B-158 adds the stubs."
-    ),
-    "vendor": (
-        "Darwin Core is not vendored under ontology/imports/. smn:Deme, "
-        "smn:Population and smn:SurveyEvent rely on what it says, so Brett "
-        "ruled a vendored import on 2026-09-16. RETIRES WHEN hub item B-158 "
-        "vendors it."
-    ),
-}
-
-# Baseline: every undeclared superclass IRI in ontology/modules/ once B-107
-# landed, mapped to its reason in REASONS (first measured 2026-09-15 at d45f8f7,
-# when sosa:Property was the ninth). Staged mode reports these without failing;
-# it fails on anything not listed, and on any listed entry that is resolved.
-KNOWN_UNDECLARED = {
-    "http://purl.obolibrary.org/obo/BFO_0000015": "stub",
-    "http://purl.obolibrary.org/obo/IAO_0000030": "stub",
-    "http://purl.obolibrary.org/obo/IAO_0000109": "stub",
-    "http://purl.obolibrary.org/obo/NCBITaxon_8015": "stub",
-    "http://purl.obolibrary.org/obo/NCBITaxon_8018": "stub",
-    "http://rs.tdwg.org/dwc/terms/Event": "vendor",
-    "http://rs.tdwg.org/dwc/terms/Organism": "vendor",
-    "http://www.opengis.net/ont/geosparql#Feature": "stub",
 }
 
 
@@ -275,7 +218,7 @@ def scan(module_paths: list[Path], declared: set[URIRef]) -> tuple[dict, list, i
 
 # --- Two-direction fixture ---------------------------------------------------
 #
-# The demonstration B-143 asks for, run on every invocation in both modes: a
+# The demonstration B-143 asks for, run on every invocation: a
 # module asserting a superclass in a foreign namespace that nothing declares
 # turns the gate red, and removing that one assertion turns it green. The two
 # fixtures differ by exactly the FOREIGN_ASSERTION line and nothing else, so a
@@ -324,7 +267,7 @@ def _scan_fixture(turtle: str) -> tuple[set, list, int]:
 
 
 def self_test() -> list[str]:
-    """Both directions, plus the node kinds. Fatal in every mode."""
+    """Both directions, plus the node kinds."""
     failures = []
 
     red, red_malformed, red_anonymous = _scan_fixture(FIXTURE_RED)
@@ -375,37 +318,10 @@ def self_test() -> list[str]:
     if green != {FIXTURE_OBJECT_ONLY_IRI}:
         failures.append(f"fixture (green): unexpected result set {sorted(green)}")
 
-    # The baseline is only legible if every entry resolves to a reason that
-    # states what retires it, and only honest if no reason outlives its last
-    # entry. Both directions, so neither half rots unnoticed.
-    for iri, key in sorted(KNOWN_UNDECLARED.items()):
-        if key not in REASONS:
-            failures.append(
-                f"baseline entry {iri} cites reason {key!r}, which is not in "
-                "REASONS, so nothing records what would retire it"
-            )
-    for key in sorted(set(REASONS) - set(KNOWN_UNDECLARED.values())):
-        failures.append(
-            f"REASONS entry {key!r} is cited by no baseline entry; delete it "
-            "rather than leaving a retirement condition for nothing"
-        )
-
     return failures
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument(
-        "--staged",
-        action="store_true",
-        help=(
-            "report the IRIs in KNOWN_UNDECLARED without failing on them. "
-            "Still fatal on the fixture, on any IRI not in that baseline, and "
-            "on any baseline entry that has since been declared."
-        ),
-    )
-    args = parser.parse_args()
-
     fixture_failures = self_test()
     if fixture_failures:
         print("The two-direction fixture failed. The gate is not working:")
@@ -416,32 +332,16 @@ def main() -> None:
     module_paths = sorted(MODULE_DIR.glob("*.ttl"))
     import_paths = sorted(IMPORT_DIR.glob("*.ttl"))
     declared = collect_declared(module_paths + import_paths)
-    undeclared, malformed, anonymous = scan(module_paths, declared)
+    undeclared, failures, anonymous = scan(module_paths, declared)
 
-    failures = list(malformed)
-    baselined = {}
     for iri in sorted(undeclared):
         rendered = "\n".join(f"      {p}" for p in undeclared[iri])
-        if args.staged and iri in KNOWN_UNDECLARED:
-            baselined[iri] = rendered
-            continue
         failures.append(
             f"undeclared superclass IRI {iri}\n{rendered}\n"
             "      nothing in ontology/modules/ or ontology/imports/ declares "
-            "it as a class"
+            "it as a class; add a declaration stub or vendor its ontology "
+            "(CONVENTIONS 5b rule 7)"
         )
-
-    if args.staged:
-        stale = sorted(set(KNOWN_UNDECLARED) - set(undeclared))
-        for iri in stale:
-            failures.append(
-                f"stale baseline entry {iri}: it is declared now, or no module "
-                "asserts it as a superclass any more, so delete its "
-                "KNOWN_UNDECLARED entry in this file. When the baseline is "
-                "empty, delete it with --staged and switch the Makefile's test "
-                "target from verify-superclass-declarations-staged to "
-                "verify-superclass-declarations."
-            )
 
     if failures:
         for failure in failures:
@@ -454,23 +354,6 @@ def main() -> None:
         f"({len(import_paths)} vendored imports; {anonymous} anonymous "
         "superclass expressions skipped by design)."
     )
-    if baselined:
-        print(
-            f"\nSTAGED (hub item B-143): {len(baselined)} known undeclared "
-            "superclass IRIs are reported but not failing. This is a recorded "
-            "backlog, not an accepted state:"
-        )
-        for iri in sorted(baselined):
-            print(f"  [{KNOWN_UNDECLARED[iri]}] {iri}")
-            print(f"{baselined[iri]}")
-        print("\n  Reasons, each carrying what retires it:")
-        for key in sorted({KNOWN_UNDECLARED[iri] for iri in baselined}):
-            print(f"    [{key}] {REASONS[key]}")
-        print(
-            "\n  New undeclared superclasses still fail, in this mode too. "
-            "When the list above is empty the gate switches on; the exact "
-            "condition is in this script's docstring."
-        )
 
 
 if __name__ == "__main__":

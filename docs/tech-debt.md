@@ -4,66 +4,22 @@ This file tracks technical debt with rationale, impact, and remediation notes. K
 
 ## Active Technical Debt
 
-### 2026-09-15 — Eight asserted superclass IRIs are neither declared nor vendored
+### 2026-12-22 — Four undeclared foreign class IRIs the superclass check does not see
 
-**Description**: `make verify-superclass-declarations` (hub item B-143) is red over
-`ontology/modules/` as it stands. Eight IRIs are asserted as superclasses while
-nothing in `ontology/modules/` or `ontology/imports/` declares them as classes.
-The first run (2026-09-15 at `d45f8f7`) found nine; the ninth, `sosa:Property`,
-was a wrong term and was replaced on 2026-12-22 (hub item B-107). The script
-prints the live list, and the Makefile target is deliberately kept out of
-`make test` until the list is empty.
+**Description**: `make verify-superclass-declarations` checks `rdfs:subClassOf` objects only, and it reads all modules together rather than one build at a time. Four IRIs get past it:
 
-The remedy for each was ruled by Brett on 2026-09-16 and is hub item B-158:
-
-| IRI | Asserted at | Remedy |
+| IRI | Where | Why the check misses it |
 |---|---|---|
-| `obo:BFO_0000015` | `02-…:216` (`smn:Escapement`), `03-…:53` (`smn:StockAssessment`) | Declaration stub |
-| `obo:IAO_0000030` | `01-…:69`, `03-…:65,82`, `05-…:13,19` (5 subjects) | Declaration stub |
-| `obo:IAO_0000109` | `02-…:241`, `03-…:18,45` (3 subjects) | Declaration stub |
-| `obo:NCBITaxon_8015` | `02-…:202` (MIREOT mirror) | Declaration stub |
-| `obo:NCBITaxon_8018` | `02-…:206` (`smn:NCBITaxon_8018`) | Declaration stub |
-| `dwc:Event` | `02-…:224` (`smn:SurveyEvent`) | Vendor Darwin Core |
-| `dwc:Organism` | `01-…:86,94` (`smn:Deme`, `smn:Population`) | Vendor Darwin Core |
-| `geosparql:Feature` | `01-…:59` (`smn:GeographicFeature`) | Declaration stub |
+| `iadopt:Entity` | superclass of `smn:Entity`, module 01 | declared only in `alignment-research.ttl`, which the default build does not import |
+| `time:Instant` | restriction filler in `smn:SamplingEvent`, module 02 | not in superclass position |
+| `obo:IAO_0000104` | `rdfs:range` in `alignment-research.ttl` | not in superclass position |
+| `dwc:MaterialEntity` | `rdfs:domain` in `alignment-research.ttl` | not in superclass position |
 
-These are vendoring omissions rather than typos: this repository declares **zero**
-IRIs in each of `http://purl.obolibrary.org/obo/`,
-`http://rs.tdwg.org/dwc/terms/` and `http://www.opengis.net/ont/geosparql#`, so
-none of the eight has a declared neighbour it could be a misspelling of.
+**Impact**: Low. A consumer resolving one of the four gets no declaration back.
 
-A further five undeclared IRIs sit in `rdfs:domain`/`rdfs:range` position rather
-than superclass position and are **not** covered by the gate as scoped:
-`obo:IAO_0000104`, `obo:NCBITaxon_8015`, `obo:NCBITaxon_8018`,
-`dwc:MaterialEntity` and `xsd:gYear`. `xsd:gYear` is a datatype rather than a
-class and is correct there; the other four are the same debt in a different
-position.
+**Remediation**: one declaration stub each, or a check per build and per position.
 
-**Rationale**: The build never checked this. ELK treats an un-axiomatised IRI as
-a class about which nothing is known, so the closure stays consistent, no class
-is unsatisfiable, and `make verify-reasoner` passes over every one of these —
-verified 2026-09-15 by running the reasoner gate against a deliberately broken
-module and watching it pass green. `sosa:Property` therefore sat under
-`smn:Characteristic` from 2026-08-10 to 2026-09-14 through every CI run.
-
-**Impact**:
-- **Severity**: Medium
-- **Affected Areas**: the published class hierarchy; anything reasoning over or rendering `smn:` superclasses
-- **User Impact**: a consumer resolving an asserted superclass gets nothing back, so the hierarchy is narrower than it reads
-- **Maintenance Cost**: low while staged; the gate reports the list on every `make test`
-
-**Remediation**:
-- **Effort Estimate**: Small per IRI; the decision is the work, not the edit
-- **Approach**: hub item B-158 — stubs for the six `obo:` and `geosparql:` IRIs, a vendored Darwin Core import for the two `dwc:` IRIs
-- **Prerequisites**: none
-- **Risk**: low; each remedy is additive
-
-**Status**: Active — gate landed and staged; one of the nine resolved (B-107), eight ruled and waiting on B-158
-
-**Related Issues/PRs**:
-- `scripts/verify_superclass_declarations.py` (`KNOWN_UNDECLARED` is the machine-readable copy of this table)
-- `Makefile` (`verify-superclass-declarations`, `verify-superclass-declarations-staged`)
-- hub queue items B-143 (this gate), B-107 (`sosa:Property`) and B-158 (the other eight)
+**Status**: Active
 
 ### 2026-03-15 — WIDOCO changelog rendering errors on complex restrictions
 
@@ -90,6 +46,12 @@ module and watching it pass green. `sosa:Property` therefore sat under
 - `docs/context/widoco.md`
 
 ## Resolved Technical Debt
+
+### 2026-09-15 — Nine asserted superclass IRIs were neither declared nor vendored
+
+**Resolved Date**: 2026-12-22
+**Resolution**: B-107 replaced `sosa:Property`, a wrong term, with `sosa:ObservableProperty`. B-158 resolved the other eight as ruled on 2026-09-16: declaration stubs in module 06 for the six `obo:` and `geosparql:` IRIs, and the TDWG term documents for `dwc:Event` and `dwc:Organism` vendored under `ontology/imports/`. `make test` now runs the full `verify-superclass-declarations` check.
+**Lessons Learned**: the reasoner stays green over an undeclared superclass, so a name that refers to nothing needs its own check.
 
 ### 2026-03-15 — External SOSA/DWC protocol bridge no longer emits docs-refresh serialization noise
 
