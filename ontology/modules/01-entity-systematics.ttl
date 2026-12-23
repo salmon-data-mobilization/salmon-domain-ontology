@@ -142,3 +142,34 @@ smn:populationOf a owl:ObjectProperty ;
   rdfs:domain smn:Population ;
   rdfs:range smn:ReportingOrManagementStratum ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
+
+#################################################################
+# Life-history and cycle-line assertions
+# (proposed 2026-08-17, revised 2026-08-25 — see
+#  docs/adr/0005-sockeye-life-history-types-no-species-vocabulary.md and
+#  docs/adr/0006-cycle-lines-year-series.md)
+#
+# Both properties omit rdfs:domain deliberately. Their legitimate
+# subjects — smn:Population and the reporting or management strata
+# (smn:Stock, Conservation Units) — have no common superclass in this
+# build, and an OWL 2 EL-safe union domain is not expressible, so an
+# asserted domain would silently mis-type half the real subjects.
+# Retire the omission when a shared superclass over biological groups
+# and assessment strata exists.
+#################################################################
+
+smn:hasLifeHistory a owl:ObjectProperty ;
+  rdfs:label "has life history"@en ;
+  iao:0000115 "Relates a Conservation Unit, population, or stock to a named life-history type from smn:LifeHistoryTypeScheme."@en ;
+  rdfs:range skos:Concept ;
+  rdfs:seeAlso smn:LifeHistoryTypeScheme ;
+  rdfs:comment "One of the three life-history properties (Brett Johnson, 2026-08-24): this one assigns a named type, and smn:hasJuvenileFreshwaterResidenceDuration and smn:hasJuvenileRearingHabitat give the value on one axis, for a named type or directly for a group that no named type fits. No generic axis-value property is minted. Assertion is at Conservation Unit, population, or stock level, not for an individual fish (Brett Johnson, 2026-08-17). The range is skos:Concept because the values are SKOS concepts; take them from smn:LifeHistoryTypeScheme, whose members are species-scoped."@en ;
+  rdfs:isDefinedBy <https://w3id.org/smn> .
+
+smn:hasCycleLine a owl:ObjectProperty ;
+  rdfs:label "has cycle line"@en ;
+  iao:0000115 "Relates a Conservation Unit, population or stock to the one cycle line on which all, or nearly all, of its adults return, where age at return is fixed or nearly fixed."@en ;
+  rdfs:range skos:Concept ;
+  rdfs:seeAlso smn:CycleLineScheme ;
+  rdfs:comment "Use it only for a unit that one line identifies, such as a DFO odd-year or even-year pink Conservation Unit. A unit that spans both lines takes no value. Rare age-1 and age-3 pink adults do not prevent use. Fraser Sockeye units take no value: their age at return varies, and their lines are named by a year."@en ;
+  rdfs:isDefinedBy <https://w3id.org/smn> .

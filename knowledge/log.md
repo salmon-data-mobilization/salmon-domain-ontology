@@ -31,6 +31,147 @@
   never-declared smn:FisheriesReferencePointLower retarget the re-namespaced
   gcdfo:FisheriesReferencePointLower (gcdfo PR 78 carries the rename and the
   new gcdfo-to-smn SSSOM mapping set, 28 rows, pinned both sides).
+- 2026-08-25 — ADR-0003 reworked on five rulings (Brett Johnson, 2026-08-24/25)
+  plus a defect and a citation audit that were **not** asked for. Rulings:
+  species is a `dwc:scientificName` literal plus a WoRMS `dwc:scientificNameID`
+  and **smn mints no species concept or class, ever** (Q6-1); keep
+  `dwc:scientificName` on life-history concepts (Q6-2); **three** life-history
+  properties — `smn:hasLifeHistory`, `smn:hasJuvenileFreshwaterResidenceDuration`,
+  `smn:hasJuvenileRearingHabitat` — and no generic axis-value property (Q6-3);
+  **mint from the source vocabulary always** (Q6-4), now `CONVENTIONS.md` §8b
+  with reach beyond this PR; the flat-TTL prefix rewrite stands (Q6-5).
+  **Q6-8 (are the three Sockeye types flat peers) is NOT ruled** and nothing on
+  the branch pre-empts it. (Correction, 2026-09-24: "ever" above is this entry's
+  word, not the ruling's. Q6-1 reads "No minting species concepts or classes,
+  but literal species annotations are definitely allowed.") (2026-12-22: the
+  `dwc:scientificNameID` triple is removed; the `rdfs:seeAlso` WoRMS record IRI
+  carries the ID. See the source-review note in ADR-0005.) (2026-12-22: Q6-8 now
+  has a proposed answer. See the last 2026-12-22 entry.)
+- 2026-08-25 — **`SER` is not a code for river-type sockeye, and the shared
+  layer must not map it as one.** Verified against DFO's own published data:
+  the Conservation Unit data dictionary glosses `SP_QUAL` `SER` as *"River or
+  Ocean Type Sockeye Salmon"* (FR: *"type rivière ou océan"*), while the
+  `LIFE_HISTORY_TYPE` field it accompanies offers only *"Lake Type, River
+  Type"* — DFO's coded column cannot express the second half of DFO's own
+  code. `WIDGEON` (`FULL_CU_IN` = `SER-02`) and `HARRISON RIVER` (`SER-03`) are
+  filed under it and are the two populations Beacham & Withler (2017) study as
+  **sea-type**, defined by lacking a freshwater annulus. DFO CSAS **SAR
+  2022/003** says of DU24 Widgeon-RT that *"it is not a true river-type
+  population; these fish migrate to sea in their first year"*. The mechanism is
+  a residual rule in Holtby & Ciruna 2007 — lake-type if seen at/in/above a
+  lake >≈50 ha, *"otherwise it was considered river-type"* — plus footnote 27,
+  which records the Harrison assignment as an assumption (*"We have assumed the
+  latter"*). Consequence for mapping: `SER` decomposes onto the species
+  annotations plus `smn:RiverineRearingHabitat` **only**, never onto a named
+  life-history type, and a `gcdfo:SER` concept must carry no `exactMatch` or
+  `closeMatch` to `smn:SockeyeRiverTypeLifeHistory`. (Correction, 2026-09-24:
+  footnote 27 of Holtby & Ciruna 2007, p. 63, concerns "the “Harrison” population
+  sampled by Beacham et al. (2006a)", a genetic sample placed in the
+  ecotypic-by-genetic crosswalk, not the Harrison River CU's code; the residual
+  rule is the mechanism, and DFO CSAS Res. Doc. 2023/003, p. 6, names Widgeon
+  Creek and the Harrison River as the Fraser's only confirmed ocean-type
+  populations.) (2026-09-24: this finding is recorded in
+  salmon-knowledge-commons, `concepts/sockeye-ser-code-scope.md`.) (2026-12-22:
+  the proposed target for `SER` is now `smn:SockeyeSeaRiverTypeLifeHistory`, and
+  the habitat value is renamed. See the last 2026-12-22 entry.)
+- 2026-08-25 — **Citation audit of the ADR-0003 terms, three findings.**
+  (1) Holtby & Ciruna 2007 contains "sea-type" **exactly once, in a
+  reference-list entry** (p. 80, the Gustafson & Winans 1999 title); its own
+  sockeye trio is lake / river-ocean / **kokanee**, and it excludes kokanee
+  from CU definition. A full-text search for the term therefore *succeeds* and
+  is misleading — a bibliography hit is indistinguishable from a real one until
+  you open the page. (2) The same document contains "cycle line" **zero
+  times**; its term is **broodline**, with a glossary definition (p. 327) whose
+  conditional — *"if the age of reproduction is fixed or nearly so"* — is
+  exactly the invariance condition `smn:hasCycleLine` vs
+  `smn:stratifiedByCycleLine` splits over. Substance corroborated, label not.
+  (3) **Burgner 1991 was mis-cited for sea-type** and for both axes; it is the
+  customary citation for *lake-type* only, and could not be read (paywalled).
+  Correct attributions now on the terms: the label "sea-type sockeye" to Wood,
+  Riddell & Rutherford 1987; the scale term to Gilbert 1913 (read, and
+  cross-checked against a second scan); "river-type" to Semko 1954 via Wood et
+  al.; with Pavey et al. 2010's inverted attribution recorded as contested.
+  (Correction, 2026-09-24: the Broodline glossary entry is on printed p. 328,
+  PDF p. 336, not p. 327.) (Correction, 2026-12-22: finding (2) is right about
+  that document only. DFO Stock Status Report D6-01 (1998) and the PSC Fraser
+  River Panel reports use "cycle line", so the name has a source.) (2026-12-22:
+  `smn:stratifiedByCycleLine` is held back. See the last 2026-12-22 entry.)
+- 2026-08-25 — **The sea-type "homograph" in the 2026-08-17 draft was
+  backwards.** Gilbert 1913 coined "sea type" **in his Sockeye section**
+  (p. 8), applied it across five species, and his chinook section (p. 13)
+  defines its types *by reference to sockeye*; his contrasting term is "stream
+  type", and "lake type"/"river type" appear zero times. It was **chinook**
+  that renamed — Healey 1991 p. 314 designates it *"ocean-type" ("sea-type" in
+  Gilbert 1913)*. So the sockeye sense is the original and continuous one and
+  there is no homograph on that string. **The genuinely ambiguous label is
+  "ocean-type"**: DFO Res. Doc. 2017/074 p. 3 declares *"River-type is
+  synonymous with ocean-type"* (broad) while Res. Doc. 2023/003 p. 5 opposes
+  the two (narrow). Both current. Carried as an `skos:altLabel` flagged
+  ambiguous, with the real discriminator — freshwater age zero, no freshwater
+  annulus — in the `skos:definition` instead. (2026-09-24: the terminology
+  finding is recorded in salmon-knowledge-commons,
+  `concepts/sea-type-terminology.md`.) (2026-12-22: "Ocean Type" is no longer an
+  `skos:altLabel`; the scope note keeps the string and its two senses.)
+- 2026-08-25 — **WoRMS content-negotiates to RDF where NCBI did not.**
+  `https://www.marinespecies.org/aphia.php?p=taxdetails&id=254569` under
+  `Accept: application/rdf+xml` redirects to `authority/metadata.php?lsid=…`
+  and returns `application/rdf+xml` describing the LSID with Darwin Core terms;
+  AphiaID 254569 is `status: accepted`. This is the check that admits the one
+  `rdfs:seeAlso` in the proposal, and the contrast with the NCBI OBO PURL
+  (HTML under every RDF `Accept`, verified 2026-08-17) is why the earlier ones
+  were removed. Re-running it is what would retire the link. (2026-09-24: the
+  WoRMS finding is recorded in salmon-knowledge-commons,
+  `concepts/pacific-salmonid-taxonomic-authorities.md`.)
+- 2026-08-17 — SPSR-derived term proposal (branch
+  `feat/spsr-shared-life-history-schemes`, ADR-0003, **not merged**): the DFO
+  Conservation Unit species code is decomposed rather than minted whole. Four
+  SKOS schemes for module 07 — two species-neutral life-history axes
+  (juvenile freshwater residence, juvenile nursery habitat), one scheme of
+  species-scoped named types defined as combinations of them, and cycle line
+  — plus five object properties in modules 01/02. Cross-vocabulary card gains
+  the verified psc→smn anchoring state (one released target, hard allow-list,
+  wrong-kind and too-broad rejections, four recorded gaps). The conventions
+  card's module-07 inventory is deliberately **left at 10 schemes / 49
+  concepts**: it records what is released, and the proposal would make it
+  14/62 only on merge. If ADR-0003 is accepted, bump that count in the same
+  PR that merges it; if it is rejected or reshaped, nothing needs undoing.
+- 2026-08-17 — Reproducibility defect found while proposing those terms. It
+  was split out and merged on its own as PR 29; the 2026-08-21 entry below
+  records it.
+- 2026-08-17 — Three rulings recorded in ADR-0003 (Brett Johnson, 2026-08-17),
+  which reshaped that proposal after a taxonomic-authority and life-history
+  literature review. (1) **Steelhead is in scope**, and steelhead has no
+  taxonomic identifier in ITIS, WoRMS, NCBI, GBIF, or Catalogue of Life — it
+  is a vernacular of *O. mykiss* everywhere and is managed by NOAA as 11 DPSs.
+  With four of the seven CU codes, kokanee, and steelhead absent from every
+  taxonomic authority, and those authorities actively diverging (Lahontan and
+  Rio Grande cutthroat elevated by WoRMS/COL/GBIF but not ITIS/NCBI;
+  *Oncorhynchus lewisi* in none of the five), the proposed
+  `smn:SalmonSpeciesScheme` and its five species concepts were **withdrawn**.
+  (2) **Life-history type is asserted at CU / population / stock level, never
+  for an individual fish.** (3) **If a species reference is needed later it
+  goes in `smn`, never `gcdfo`** — `smn` is the shared all-agency layer. Also
+  verified by request, not report: the NCBI Taxonomy OBO PURL serves
+  `text/html` under `text/turtle`, `application/rdf+xml`, and
+  `application/ld+json` alike, so the withdrawn scheme's five `rdfs:seeAlso`
+  links resolved to documentation rather than data. (2026-09-25: the
+  taxonomic-authority findings above, apart from the DPS count, are recorded
+  in salmon-knowledge-commons, `concepts/pacific-salmonid-taxonomic-authorities.md`.)
+- 2026-08-17 — Correction to a fact recorded on the open branch
+  `fix/label-ambiguity-at-source` (PR 26), not yet on main: that branch's F9
+  section calls the `make verify-generated-artifacts` changelog failure
+  "environment- (likely network-) dependent". It is not. GitHub Actions
+  produces the same populated `<div id="changelog">` block, byte-for-byte,
+  that a local run produces — the local and CI diffs on PR 27 carry identical
+  blob hashes (a4268f7..df5d5f4). The committed `null` on main is simply
+  **stale**: it entered at `5279971`, the 0.0.3 re-cut, when WIDOCO could not
+  download the `owl:priorVersion` `https://w3id.org/smn/0.0.3` because that
+  snapshot had not yet reached Pages. Every branch that regenerates docs
+  inherits the failure until it commits the real block; PR 27 commits it.
+  **Resolved 2026-08-17:** PR 26 now carries the amended F9 paragraph and its
+  own regenerated block, so the card and this entry agree. The one residual
+  sensitivity, recorded there: an offline `make ci` still writes `null`, and
+  that is the broken direction.
 - 2026-08-14 — Release 0.0.3 cut: first release carrying the alignment-pass
   state (imported W3C SOSA-PROV alignment, CONVENTIONS 5b + CI gates,
   methods-as-SKOS in smn:MethodScheme, smn:StatisticalModifierScheme,
@@ -74,6 +215,8 @@
 - 2026-12-22 — The superclass gate's staged list drops from nine IRIs to eight, because B-107 replaced `sosa:Property`. The other eight are ruled (Brett, 2026-09-16) and wait on hub item B-158: declaration stubs for the six `obo:` and `geosparql:` IRIs, a vendored Darwin Core for the two `dwc:` IRIs. The gate's fixture now runs the gate's own scan code. It ran a separate copy before, so breaking the real scan left the fixture green and the gate passing.
 - 2026-12-22 — The superclass gate is switched on (hub item B-158). Module 06 gains declaration stubs for six `obo:` and `geosparql:` superclasses, and `alignment-upper` imports the TDWG term documents for `dwc:Event` and `dwc:Organism`, vendored under `ontology/imports/` (CC BY 4.0, term version 2026-05-26). The staged list and `--staged` are gone, and `make test` runs the full check. The builds card records that TDWG's own namespace list declares no classes, and that its RDF carries no axioms beyond the class typing.
 - 2026-12-22 — SKOS mappings on classes (metasalmon hub item B-147): 16 of the 17 class rows in `alignment-main` become `rdfs:seeAlso`, the redundant `smn:IndicatorRiver` row is removed, and `make verify-mapping-policy` now fails on any SKOS semantic relation with a declared class at either end of the default build. `CONVENTIONS.md` sections 5 and 6 say to choose the predicate by resource kind first. Conventions card updated.
+- 2026-12-22 — Source review of the five split parts of PR 27 (PRs 31 to 35). The open questions were checked against primary sources. Applied: the duration values are defined by the first freshwater winter (ADR-0004); the sockeye types lose `dwc:scientificNameID` and their bare source strings as `skos:altLabel` (ADR-0005); the cycle lines are defined by return year, and the note that called "cycle line" a coinage is corrected (ADR-0006). Each ADR has a source-review note with the reasons. No IRI, scheme or concept count changed. Five questions of meaning stay with Brett Johnson, in the pull request descriptions.
+- 2026-12-22 — The five questions have proposed answers, one commit each in pull request 35, which now carries the whole of PR 27 and replaces PRs 31 to 34. Merging it accepts them. (1) `smn:SockeyeSeaRiverTypeLifeHistory` groups river-type and sea-type sockeye, and DFO's code `SER` maps to it (this answers Q6-8). (2) `smn:RiverineRearingHabitat` is renamed `smn:NonLakeRearingHabitat`. (3) The two axis properties may describe a Conservation Unit, population or stock, as well as a named type. (4) `smn:stratifiedByCycleLine` is held back, and `smn:hasCycleLine` asks for an age at return that is fixed or nearly fixed. (5) `CONVENTIONS.md` section 8b says that every value of a source enumeration is minted or explained. One correction does not depend on an answer: pink cycle lines are nearly closed under reproduction, not closed. Module 07 is at 14 schemes and 63 concepts. If an answer is undone, add an entry here that says so.
 - 2026-12-23 — `smn:ExploitationRate` is now a subclass of `iao:0000109` (measurement datum) and not of `smn:TargetOrLimitRateOrAbundance` (proposed by an agent; merging the pull request accepts it). An exploitation rate can be observed or set as a target, so the general class takes neither side. With the DFO ontology loaded, the old parent put `gcdfo:ObservedExploitationRate` and `smn:TotalExploitationRate` under both `smn:ObservedRateOrAbundance` and `smn:TargetOrLimitRateOrAbundance`.
 - 2026-12-23 — `smn:observedTaxonFamily` and `smn:observedTaxonSpecies` no longer have a range (part of metasalmon hub item B-108, approved by Brett 2026-12-23). The old ranges, `obo:NCBITaxon_8015` and `obo:NCBITaxon_8018`, made every value a member of Salmonidae or a chum salmon, whatever species was recorded. The rest of B-108, the `smn:NCBITaxon_8018` class and the definitions of the two properties, is still open.
 - 2026-12-23 — Release 0.0.4 cut. No `smn:` term is added or removed since 0.0.3. `smn:Characteristic` and `smn:characteristicFor` use `sosa:ObservableProperty`, `smn:ExploitationRate` has a neutral parent, the two observed-taxon properties have no range, and mappings on classes are `rdfs:seeAlso`. `owl:priorVersion` now names an earlier release (0.0.3) and not the release itself, so the WIDOCO changelog has real content.
