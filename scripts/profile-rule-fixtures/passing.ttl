@@ -1,0 +1,15 @@
+@prefix h: <https://w3id.org/smn/profile/integration-harness/> .
+@prefix module: <https://w3id.org/smn/modules/10-integration-harness> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+@prefix ex: <https://example.org/> .
+
+module: a owl:Ontology .
+h:Sample a skos:Concept ; skos:prefLabel "Sample"@en ;
+    skos:definition "Invented profile check witness."@en ;
+    dct:source ex:source ; skos:relatedMatch ex:other ;
+    dct:isReferencedBy <https://github.com/salmon-data-mobilization/smn-data-graph/blob/main/competency/questions/fixture.toml> ;
+    vs:term_status "testing" .
