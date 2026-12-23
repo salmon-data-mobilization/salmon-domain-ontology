@@ -300,6 +300,8 @@ not contain. Dropping "Type" also removes a term that a reader can mistake for
 > no generic axis-value property, is in ADR-0004, whose part mints those
 > properties.
 
+> **2026-12-22, not part of the original text.** With the proposed answer to question 3, the two axis properties may also describe a Conservation Unit, population or stock directly. See the note at the end of decision 2 in ADR-0004.
+
 ### 3. Life-history type is asserted at Conservation Unit, population, or stock level (Brett Johnson, 2026-08-17)
 
 Not for individual fish. This collapses the level problem the first draft left

@@ -215,6 +215,8 @@ with a lake nursery" becomes a two-hop join through `skos:inScheme`, and the
 axis a triple belongs to stops being readable from the triple. Adding an axis
 is rare; reading a decomposition is not.
 
+> **Proposed answer to question 3 (2026-12-22), not part of the original text.** The two axis properties may describe a Conservation Unit, population or stock directly, as well as a named type. Without this, no Chinook group can use the axes, because no Chinook type is minted (decision 4), and the axes exist so that such a group can be described without a named type. On a group, the value describes its juveniles as a group, never one fish, which keeps the level that Brett Johnson ruled for `smn:hasLifeHistory` on 2026-08-17. A group with both kinds of juvenile carries both values, so a mixed population can now be stated. An agency code does not take these properties; it maps to a concept. The domain stays omitted, now because a concept and a group have no common superclass; this replaces the reason that decision 7 gives for these two properties. Merging the pull request that carries this ADR accepts the answer.
+
 ### 4. Life-history type is decomposed into axes; named types are species-scoped combinations
 
 The first draft's two flat concepts, `smn:LakeTypeLifeHistory` and
