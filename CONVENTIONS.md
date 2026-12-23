@@ -186,10 +186,8 @@ These close the policy gaps the alignment pass found (findings F1/F2/F5/F7).
    watching ELK report the closure consistent with zero unsatisfiable classes.
    A reasoner asks whether the axioms contradict each other; this rule asks
    whether a name refers to anything. Enforced by
-   `scripts/verify_superclass_declarations.py`, which carries both its own
-   retirement condition and the switch-on condition for its currently staged
-   state. *Currently staged:* eight IRIs predate the rule and are recorded in
-   `docs/tech-debt.md`; new violations already fail.
+   `scripts/verify_superclass_declarations.py`, which runs in `make test` and
+   carries its own retirement condition.
 
 ## 6) Profile-to-domain bridge pattern
 
