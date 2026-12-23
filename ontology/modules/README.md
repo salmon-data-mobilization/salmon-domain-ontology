@@ -40,6 +40,10 @@ These are not part of the permanent shared baseline by default. They are the **R
 
 Importantly, both modules stay in profile-space and map to `smn:` with conservative SKOS predicates unless there is explicit promotion criteria.
 
+## Integration harness project profile (10)
+
+The separate `../salmon-domain-ontology-integration-harness.ttl` entrypoint imports the shared build and hand-authored `10-integration-harness.ttl`. Module 10 is the collaboration profile used by the integration harness and its graph question register. It is not imported by the core, research or RDA build and does not enter the flat publication artifact. Resolve its imports offline using `../catalog-v001.xml`.
+
 ## Alignment modules (phase 2 migration)
 
 - `alignment-main.ttl` — conservative merge-safe upper-level alignment bridges.
