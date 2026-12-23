@@ -244,8 +244,8 @@
 
     <owl:ObjectProperty rdf:about="https://w3id.org/smn/hasCycleLine">
         <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <obo:IAO_0000115 xml:lang="en">Relates a Conservation Unit, population, or stock whose age at return is invariant to the cycle line that constitutes it as a reproductive lineage.</obo:IAO_0000115>
-        <rdfs:comment xml:lang="en">This property makes the strong claim: the year series is closed under reproduction, so the line is a lineage and not merely a stratification. It is valid only where age at return is invariant — Pink Salmon, which return at age 2. Assigning a line to an individual fish is likewise only valid under that same invariance. Where age at return varies, as in Fraser Sockeye, use smn:stratifiedByCycleLine on the return-year record instead; a fish spawned on one line can return on another, so the class is not closed and the claim would be false.</rdfs:comment>
+        <obo:IAO_0000115 xml:lang="en">Relates a Conservation Unit, population or stock to the one cycle line on which all, or nearly all, of its adults return, where age at return is fixed or nearly fixed.</obo:IAO_0000115>
+        <rdfs:comment xml:lang="en">Use it only for a unit that one line identifies, such as a DFO odd-year or even-year pink Conservation Unit. A unit that spans both lines takes no value. Rare age-1 and age-3 pink adults do not prevent use. Fraser Sockeye units take no value: their age at return varies, and their lines are named by a year.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">has cycle line</rdfs:label>
         <rdfs:seeAlso rdf:resource="https://w3id.org/smn/CycleLineScheme"/>
@@ -373,20 +373,6 @@
         <obo:IAO_0000115 xml:lang="en">Relates a population to the reporting or management stratum it belongs to.</obo:IAO_0000115>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">population of</rdfs:label>
-    </owl:ObjectProperty>
-
-
-
-    <!-- https://w3id.org/smn/stratifiedByCycleLine -->
-
-    <owl:ObjectProperty rdf:about="https://w3id.org/smn/stratifiedByCycleLine">
-        <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <obo:IAO_0000115 xml:lang="en">Relates a data record or observation carrying a return year to the cycle line that year falls in, as a stratification of the year series only.</obo:IAO_0000115>
-        <rdfs:comment xml:lang="en">The weak, always-safe claim: the subject year belongs to that residue class under the declared year basis. It asserts nothing about reproductive independence and nothing about the fish, which is why it is the correct property for a population with variable age at return such as Fraser Sockeye. Use smn:hasCycleLine, on the population rather than the record, where age at return is invariant and the line really is a lineage. Domain is deliberately omitted for the same reason as on smn:broodYear: the subject may be an observation or a table row.</rdfs:comment>
-        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
-        <rdfs:label xml:lang="en">stratified by cycle line</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/CycleLineScheme"/>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/ReturnYearBasis"/>
     </owl:ObjectProperty>
 
 

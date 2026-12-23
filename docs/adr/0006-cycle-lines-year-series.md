@@ -5,7 +5,7 @@
 > vocabulary*, was split, one per part of salmon-domain-ontology pull request
 > 27 (file `docs/adr/0003-life-history-axes-cycle-lines-no-species.md` at
 > commit `949ed95`). It is the part that mints the cycle-line scheme, its
-> three concepts, `smn:hasCycleLine` and `smn:stratifiedByCycleLine`. The
+> three concepts and `smn:hasCycleLine`. The
 > split rewords nothing. Every paragraph that is not a split note is the
 > original text, copied verbatim, and a passage that concerns more than one
 > part is copied into each, except the passages the next note lists, which
@@ -207,20 +207,13 @@ no public source for that value was found, so the claim is withdrawn.)
 
 <!-- commons-evidence E12 end -->
 
-**Two properties, because the subject and the semantics differ even though the
-range is shared:**
+**One property, for a unit that one line identifies:**
 
-- `smn:hasCycleLine` — subject is a CU, population, or stock; the line is
-  **lineage-defining**. Valid only where age at return is invariant. This is
-  also the only condition under which assigning a line to an individual **fish**
-  is valid.
-- `smn:stratifiedByCycleLine` — subject is a record or observation carrying a
-  return year; the line is a **stratification of the year series only**, with
-  no reproductive claim. This is the correct property for Fraser sockeye.
+- `smn:hasCycleLine` — subject is a CU, population, or stock; the line is the
+  one on which all, or nearly all, of its adults return. Valid only where age at
+  return is fixed or nearly fixed.
 
-A single property with a scope note would have been acceptable and cheaper. Two
-is chosen because the distinction is the whole content of the correction above,
-and a scope note is the part of a term that consumers skip.
+> **Proposed answer to question 4 (2026-12-22), not part of the original text.** This passage replaces the original, which proposed two properties. The second, for a record or observation that carries a return year, is held back and is not minted. Its only named use was Fraser sockeye, and this scheme has no Fraser sockeye line for it to point to, because those lines are named by a year. Mint a record-level property when a dataset needs one and there are values for it to take. `smn:hasCycleLine` no longer asks for an "invariant" age at return, which is too strict even for pink salmon (see the source review note above); it asks for one that is fixed or nearly fixed, the words of Holtby and Ciruna (2007, glossary, p. 328). A unit that spans both lines takes no value: that is so for six of the nine pink stock management units in [DFO's lookup table](https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/1ac00a39-4770-443d-8a6b-9656c06df6a3/attachments/SMU_CU_DU_Lookup_Table_7172025.csv). The original passage also said that a line may be assigned to an individual fish only under this condition; that sentence is dropped, because the property never took a fish as its subject. The property counts in decision 7 of ADR-0004, ADR-0005 and this ADR go from five to four; "twenty-two new shared terms" is the combined proposal's original figure. Merging the pull request that carries this ADR accepts the answer.
 
 <!-- commons-evidence E13 begin: salmon-domain evidence, not a decision (Holtby & Ciruna 2007 say broodline, never cycle line (glossary, printed p. 328)); a candidate for salmon-knowledge-commons -->
 
@@ -233,9 +226,8 @@ the age of reproduction is fixed or nearly so then all (or nearly all) of the
 fish spawning in a particular year are the offspring of fish that spawned in a
 single year"*, with "even-year and odd-year broodlines" in pink salmon named
 as the case. That conditional — *if the age of reproduction is fixed or nearly
-so* — is precisely the invariance condition this decision splits
-`smn:hasCycleLine` from `smn:stratifiedByCycleLine` over. **The substance of
-this decision is corroborated by the source; only the label is not.** The
+so* — is precisely the condition that `smn:hasCycleLine` depends on. **The
+substance of this decision is corroborated by the source; only the label is not.** The
 provenance notes on all four cycle-line terms were rewritten accordingly, and
 `smn:CycleLine` now carries `skos:altLabel "Broodline"@en`.
 
@@ -292,20 +284,20 @@ argument; this decision records only what it settles here.
 ### 7. The class/concept boundary is explicit, and no `skos:*Match` crosses it
 
 All thirteen vocabulary terms are `skos:Concept`, in `skos:ConceptScheme`s, in
-module 07. None is an `owl:Class`, and none reuses the IRI of one. The five new
+module 07. None is an `owl:Class`, and none reuses the IRI of one. The four new
 object properties are `owl:ObjectProperty` in modules 01 and 02; none is a
 concept.
 
-The five new properties that range on `skos:Concept` do so deliberately:
+The four new properties that range on `skos:Concept` do so deliberately:
 values come from a named scheme, pointed at with `rdfs:seeAlso`, in the same
 way `smn:broodYear` points at `smn:BroodYearBasis`. `rdfs:domain` is omitted on
-all five, for three reasons recorded in the module comments: for `smn:hasLifeHistory` and `smn:hasCycleLine`, the legitimate subjects have no common superclass in this build and an OWL 2 EL-safe union domain is not expressible (module 01, with a retirement condition);
-for `smn:stratifiedByCycleLine`, the subject may be an observation or a table row, as on `smn:broodYear`; and for the two axis properties, a `skos:Concept` domain
+all four, for two reasons recorded in the module comments: for `smn:hasLifeHistory` and `smn:hasCycleLine`, the legitimate subjects have no common superclass in this build and an OWL 2 EL-safe union domain is not expressible (module 01, with a retirement condition);
+and for the two axis properties, a `skos:Concept` domain
 would be true of every concept in module 07 and so say nothing (module 02). Only the module-01 omission records a retirement condition.
 
 > **Split note.** The counts in this decision are the combined proposal's. This
-> part's share is three concepts in one scheme, and two object properties, one
-> in module 01 and one in module 02.
+> part's share is three concepts in one scheme, and one object property, in
+> module 01.
 
 ### 8. The composite DFO code list stays out of the shared layer, and one of its codes does not decompose onto a named type
 
@@ -380,7 +372,7 @@ Three distinct problems, all now fixed:
   five species concepts.
 
 > **Split note.** The twenty-two-term figure is the combined proposal's. This
-> part's share is six terms: one scheme, three concepts and two properties.
+> part's share is five terms: one scheme, three concepts and one property.
 
 ### Neutral
 

@@ -356,9 +356,6 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#/populationOf" title="https://w3id.org/smn/populationOf">population of</a>
    </li>
-   <li>
-      <a href="#/stratifiedByCycleLine" title="https://w3id.org/smn/stratifiedByCycleLine">stratified by cycle line</a>
-   </li>
 </ul><h4>Data Properties</h4><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     class="hlist">
@@ -2474,7 +2471,6 @@ This section provides details for each class and property defined by Salmon Doma
   <li><a href="#/observedTaxonFamily" title="https://w3id.org/smn/observedTaxonFamily">observed taxon family</a></li>
   <li><a href="#/observedTaxonSpecies" title="https://w3id.org/smn/observedTaxonSpecies">observed taxon species</a></li>
   <li><a href="#/populationOf" title="https://w3id.org/smn/populationOf">population of</a></li>
-  <li><a href="#/stratifiedByCycleLine" title="https://w3id.org/smn/stratifiedByCycleLine">stratified by cycle line</a></li>
  </ul>
  <div class="entity" id="/basedOn">
   <h3>based on<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
@@ -2584,10 +2580,10 @@ This section provides details for each class and property defined by Salmon Doma
   <h3>has cycle line<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/hasCycleLine</p>
   <div class="comment">
-   <span class="markdown">Relates a Conservation Unit, population, or stock whose age at return is invariant to the cycle line that constitutes it as a reproductive lineage.</span>
+   <span class="markdown">Relates a Conservation Unit, population or stock to the one cycle line on which all, or nearly all, of its adults return, where age at return is fixed or nearly fixed.</span>
   </div>
   <div class="comment">
-   <span class="markdown">This property makes the strong claim: the year series is closed under reproduction, so the line is a lineage and not merely a stratification. It is valid only where age at return is invariant — Pink Salmon, which return at age 2. Assigning a line to an individual fish is likewise only valid under that same invariance. Where age at return varies, as in Fraser Sockeye, use smn:stratifiedByCycleLine on the return-year record instead; a fish spawned on one line can return on another, so the class is not closed and the claim would be false.</span>
+   <span class="markdown">Use it only for a unit that one line identifies, such as a DFO odd-year or even-year pink Conservation Unit. A unit that spans both lines takes no value. Rare age-1 and age-3 pink adults do not prevent use. Fraser Sockeye units take no value: their age at return varies, and their lines are named by a year.</span>
   </div>
   <dl class="definedBy">
    <dt>
@@ -2934,34 +2930,6 @@ This section provides details for each class and property defined by Salmon Doma
     </dt>
     <dd>
      <a href="#/hasPopulation" title="https://w3id.org/smn/hasPopulation">has population</a> <sup class="type-op" title="object property">op</sup>
-    </dd>
-   </dl>
-  </div>
- </div>
- <div class="entity" id="/stratifiedByCycleLine">
-  <h3>stratified by cycle line<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/smn/stratifiedByCycleLine</p>
-  <div class="comment">
-   <span class="markdown">Relates a data record or observation carrying a return year to the cycle line that year falls in, as a stratification of the year series only.</span>
-  </div>
-  <div class="comment">
-   <span class="markdown">The weak, always-safe claim: the subject year belongs to that residue class under the declared year basis. It asserts nothing about reproductive independence and nothing about the fish, which is why it is the correct property for a population with variable age at return such as Fraser Sockeye. Use smn:hasCycleLine, on the population rather than the record, where age at return is invariant and the line really is a lineage. Domain is deliberately omitted for the same reason as on smn:broodYear: the subject may be an observation or a table row.</span>
-  </div>
-  <dl class="definedBy">
-   <dt>
-    Is defined by
-   </dt>
-   <dd>
-    <a href="https://w3id.org/smn">https://w3id.org/smn</a>
-   </dd>
-  </dl>
-  <div class="description">
-   <dl>
-    <dt>
-     has range
-    </dt>
-    <dd>
-     <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
     </dd>
    </dl>
   </div>
@@ -7570,11 +7538,6 @@ This section provides details for each class and property defined by Salmon Doma
 </ul>
 </li>
 <li><a href="#/hasLifeHistory">https://w3id.org/smn/hasLifeHistory</a>
-<ul>
-<li>Added: Range http://www.w3.org/2004/02/skos/core#Concept</li>
-</ul>
-</li>
-<li><a href="#/stratifiedByCycleLine">https://w3id.org/smn/stratifiedByCycleLine</a>
 <ul>
 <li>Added: Range http://www.w3.org/2004/02/skos/core#Concept</li>
 </ul>

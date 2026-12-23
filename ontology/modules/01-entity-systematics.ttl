@@ -168,8 +168,8 @@ smn:hasLifeHistory a owl:ObjectProperty ;
 
 smn:hasCycleLine a owl:ObjectProperty ;
   rdfs:label "has cycle line"@en ;
-  iao:0000115 "Relates a Conservation Unit, population, or stock whose age at return is invariant to the cycle line that constitutes it as a reproductive lineage."@en ;
+  iao:0000115 "Relates a Conservation Unit, population or stock to the one cycle line on which all, or nearly all, of its adults return, where age at return is fixed or nearly fixed."@en ;
   rdfs:range skos:Concept ;
   rdfs:seeAlso smn:CycleLineScheme ;
-  rdfs:comment "This property makes the strong claim: the year series is closed under reproduction, so the line is a lineage and not merely a stratification. It is valid only where age at return is invariant — Pink Salmon, which return at age 2. Assigning a line to an individual fish is likewise only valid under that same invariance. Where age at return varies, as in Fraser Sockeye, use smn:stratifiedByCycleLine on the return-year record instead; a fish spawned on one line can return on another, so the class is not closed and the claim would be false."@en ;
+  rdfs:comment "Use it only for a unit that one line identifies, such as a DFO odd-year or even-year pink Conservation Unit. A unit that spans both lines takes no value. Rare age-1 and age-3 pink adults do not prevent use. Fraser Sockeye units take no value: their age at return varies, and their lines are named by a year."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn> .

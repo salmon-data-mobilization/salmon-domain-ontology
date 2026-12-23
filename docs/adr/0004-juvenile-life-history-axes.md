@@ -172,8 +172,8 @@ revision's open question 3 is not minted**:
 > **Split note.** The ruling's third property, and its row of this table, travel
 > with ADR-0005, whose part mints it. The two rows above are this part's.
 
-The two cycle-line properties of decision 5 are a separate construct and are
-not part of this count.
+The cycle-line property of decision 5 is a separate construct and is not part
+of this count.
 
 **The names, argued, because the ruling gives the first one and asks for the
 other two to be named from what the axes are.**
@@ -281,15 +281,15 @@ is exactly why the rearing-habitat scheme says so in a scope note.
 ### 7. The class/concept boundary is explicit, and no `skos:*Match` crosses it
 
 All thirteen vocabulary terms are `skos:Concept`, in `skos:ConceptScheme`s, in
-module 07. None is an `owl:Class`, and none reuses the IRI of one. The five new
+module 07. None is an `owl:Class`, and none reuses the IRI of one. The four new
 object properties are `owl:ObjectProperty` in modules 01 and 02; none is a
 concept.
 
-The five new properties that range on `skos:Concept` do so deliberately:
+The four new properties that range on `skos:Concept` do so deliberately:
 values come from a named scheme, pointed at with `rdfs:seeAlso`, in the same
 way `smn:broodYear` points at `smn:BroodYearBasis`. `rdfs:domain` is omitted on
-all five, for three reasons recorded in the module comments: for `smn:hasLifeHistory` and `smn:hasCycleLine`, the legitimate subjects have no common superclass in this build and an OWL 2 EL-safe union domain is not expressible (module 01, with a retirement condition);
-for `smn:stratifiedByCycleLine`, the subject may be an observation or a table row, as on `smn:broodYear`; and for the two axis properties, a `skos:Concept` domain
+all four, for two reasons recorded in the module comments: for `smn:hasLifeHistory` and `smn:hasCycleLine`, the legitimate subjects have no common superclass in this build and an OWL 2 EL-safe union domain is not expressible (module 01, with a retirement condition);
+and for the two axis properties, a `skos:Concept` domain
 would be true of every concept in module 07 and so say nothing (module 02). Only the module-01 omission records a retirement condition.
 
 > **Split note.** The counts in this decision are the combined proposal's. This
