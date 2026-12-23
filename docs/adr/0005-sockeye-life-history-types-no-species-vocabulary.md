@@ -355,6 +355,8 @@ and each defined as a combination of axis values.
 > **Split note.** The table's last row is ADR-0006's scheme, minted by a
 > separate part. This part, stacked on ADR-0004's, adds the third row.
 
+> **2026-12-22, not part of the original text.** With the proposed answer to question 1, the third row gains `smn:SockeyeSeaRiverTypeLifeHistory`, with `smn:SockeyeRiverTypeLifeHistory` and `smn:SockeyeSeaTypeLifeHistory` narrower than it. It has the non-lake rearing-habitat value and no duration value. See the note at Q6-8 below.
+
 The decomposition is machine-readable, not prose: each named type carries
 `smn:hasJuvenileFreshwaterResidenceDuration` and
 `smn:hasJuvenileRearingHabitat`.
@@ -507,6 +509,8 @@ codes decompose as "life-history type for `SEL`/`SER`, cycle line for
 
 > **Split note.** The `PKO` and `PKE` rows name ADR-0006's concepts, which a
 > tree carrying only this part and the parts beneath it does not contain.
+
+> **2026-12-22, not part of the original text.** With the proposed answer to question 1, the `SER` row has a named target: `smn:SockeyeSeaRiverTypeLifeHistory`, which carries the habitat value. This replaces "only" in that row, here and in "What would have to change downstream". `SER` still must not map to `smn:SockeyeRiverTypeLifeHistory`.
 
 `SER` spans two named types that disagree on the duration axis, so no named
 type is a correct target for it; the one thing it does assert about every
@@ -869,7 +873,9 @@ these schemes it appends the IRIs to `allowed_object_ids` in
 `data/external-sources.json`, adds reviewed rows to
 `data/external-mapping-review.csv`, and cuts a release.
 
-## Q6-8 — are the three Sockeye types flat peers? NOT RULED
+## Q6-8 — are the three Sockeye types flat peers?
+
+> **Proposed answer to question 1 (2026-12-22), not part of the original text.** This pull request applies option (b) below: it mints `smn:SockeyeSeaRiverTypeLifeHistory`, "Sea/river-type Sockeye life history", and puts river-type and sea-type under it. Wood et al. (2008) and Holtby and Ciruna (2007, glossary) both name this group, and DFO's code `SER` means exactly it. River-type and sea-type keep their values on both axes; the group has the rearing-habitat value only, so the scheme now says that a type is defined by one or more axis values, not by a combination. Module 07 goes to 14 schemes and 63 concepts, one more than the counts in these ADRs. The first of the two arguments for waiting is weaker than it was: with the proposed answer to question 3 (ADR-0004), a mixed population can carry both values of an axis. The section below is the original text, written before this answer, so "flat siblings", "deliberately left to Brett" and "No `smn:SockeyeSeaRiverTypeLifeHistory` is minted" are no longer current. Merging the pull request that carries this ADR accepts the answer.
 
 This is the one open question that changes what the artifact contains, and it
 is deliberately left to Brett. **As proposed, the three types are flat

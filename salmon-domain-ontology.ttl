@@ -435,7 +435,7 @@ smn:SockeyeLakeTypeLifeHistory a skos:Concept ;
     skos:definition "Life-history type of Sockeye Salmon in which juveniles rear in a nursery lake for at least one year before migrating to sea: yearling-or-older freshwater residence combined with lake rearing habitat."@en ;
     skos:inScheme smn:LifeHistoryTypeScheme ;
     skos:prefLabel "Lake-type Sockeye life history"@en ;
-    skos:scopeNote "DFO's Conservation Unit code SEL pairs this concept with the species, but DFO assigns the code by a habitat test alone: a population was classed lake-type if sockeye were seen at, in or above a lake larger than about 50 ha, and river-type otherwise (Holtby and Ciruna 2007, p. 17), and no evidence about juvenile freshwater residence is consulted. Its sibling code SER does not correspond to any one named type — see smn:SockeyeRiverTypeLifeHistory. The bare string \"Lake Type\" in DFO's LIFE_HISTORY_TYPE column is not an altLabel here, because it names no species: the glossary of Holtby and Ciruna (2007) explains lake-type with coho. Map that string to this concept only on a Sockeye Salmon row."@en ;
+    skos:scopeNote "DFO's Conservation Unit code SEL pairs this concept with the species, but DFO assigns the code by a habitat test alone: a population was classed lake-type if sockeye were seen at, in or above a lake larger than about 50 ha, and river-type otherwise (Holtby and Ciruna 2007, p. 17), and no evidence about juvenile freshwater residence is consulted. Its sibling code SER pairs smn:SockeyeSeaRiverTypeLifeHistory with the species. The bare string \"Lake Type\" in DFO's LIFE_HISTORY_TYPE column is not an altLabel here, because it names no species: the glossary of Holtby and Ciruna (2007) explains lake-type with coho. Map that string to this concept only on a Sockeye Salmon row."@en ;
     smn:hasJuvenileFreshwaterResidenceDuration smn:YearlingFreshwaterResidence ;
     smn:hasJuvenileRearingHabitat smn:LakeRearingHabitat .
 
@@ -446,11 +446,11 @@ smn:SockeyeRiverTypeLifeHistory a skos:Concept ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:seeAlso <https://www.marinespecies.org/aphia.php?p=taxdetails&id=254569> ;
     skos:altLabel "River-type sockeye"@en ;
-    skos:broader smn:LifeHistoryType ;
+    skos:broader smn:SockeyeSeaRiverTypeLifeHistory ;
     skos:definition "Life-history type of Sockeye Salmon in which juveniles rear in flowing water, or an associated slough, rather than in a lake, for at least one year and usually one or two, and so carry at least one freshwater annulus: yearling-or-older freshwater residence combined with non-lake rearing habitat."@en ;
     skos:inScheme smn:LifeHistoryTypeScheme ;
     skos:prefLabel "River-type Sockeye life history"@en ;
-    skos:scopeNote "This concept is NOT the whole of the DFO Conservation Unit species code SER, and mapping SER onto it alone is wrong. DFO's Conservation Unit data dictionary glosses SER as \"River or Ocean Type Sockeye Salmon\" (French: \"saumon rouge de type riviere ou ocean\"), so the code's non-species half is a disjunction of this concept and smn:SockeyeSeaTypeLifeHistory, which take opposite values on the freshwater residence duration axis. DFO's Conservation Unit lookup renders the same code with the shorter label RIVER TYPE SOCKEYE SALMON and files under it both WIDGEON (SER-02) and HARRISON RIVER (SER-03), which are the two populations the Sockeye literature identifies as sea-type; DFO CSAS Science Advisory Report 2022/003 states of designatable unit DU24, Widgeon-RT, that \"it is not a true river-type population; these fish migrate to sea in their first year and do not overwinter in freshwater stream habitat\", and calls it the only ocean-type population in that assessment. The breadth is deliberate and traceable rather than a slip: Holtby and Ciruna (2007), the framework DFO cites for its Conservation Units, names the second Sockeye life-history type the \"ocean-, stream- or river-type\", says its juveniles rear in flowing water and may smolt soon after emergence, and glosses it in the document glossary as juveniles adapted to rearing in flowing water instead of lakes. DFO's category is therefore cut on the rearing habitat axis, where this concept and smn:SockeyeSeaTypeLifeHistory agree, and not on the duration axis, where they differ. The bare string \"River Type\" in DFO's LIFE_HISTORY_TYPE column is as broad as SER, so it is not an altLabel here. A SER row cannot be resolved to a life-history type without population-level knowledge; the honest mapping of the code is to the species plus smn:NonLakeRearingHabitat, which is what SER actually asserts, and not to this concept. This concept is also not chinook stream-type: the English is near-identical, the species differs, and the chinook term additionally carries an adult behavioural syndrome that this concept does not assert."@en ;
+    skos:scopeNote "This concept is NOT the whole of the DFO Conservation Unit species code SER, and mapping SER onto it alone is wrong. DFO's Conservation Unit data dictionary glosses SER as \"River or Ocean Type Sockeye Salmon\" (French: \"saumon rouge de type riviere ou ocean\"), so the code's non-species half is a disjunction of this concept and smn:SockeyeSeaTypeLifeHistory, which take opposite values on the freshwater residence duration axis; smn:SockeyeSeaRiverTypeLifeHistory names that disjunction. DFO's Conservation Unit lookup renders the same code with the shorter label RIVER TYPE SOCKEYE SALMON and files under it both WIDGEON (SER-02) and HARRISON RIVER (SER-03), which are the two populations the Sockeye literature identifies as sea-type; DFO CSAS Science Advisory Report 2022/003 states of designatable unit DU24, Widgeon-RT, that \"it is not a true river-type population; these fish migrate to sea in their first year and do not overwinter in freshwater stream habitat\", and calls it the only ocean-type population in that assessment. The breadth is deliberate and traceable rather than a slip: Holtby and Ciruna (2007), the framework DFO cites for its Conservation Units, names the second Sockeye life-history type the \"ocean-, stream- or river-type\", says its juveniles rear in flowing water and may smolt soon after emergence, and glosses it in the document glossary as juveniles adapted to rearing in flowing water instead of lakes. DFO's category is therefore cut on the rearing habitat axis, where this concept and smn:SockeyeSeaTypeLifeHistory agree, and not on the duration axis, where they differ. The bare string \"River Type\" in DFO's LIFE_HISTORY_TYPE column is as broad as SER, so it is not an altLabel here. A SER row cannot be resolved to river-type or sea-type without population-level knowledge, so map the code to the species plus smn:SockeyeSeaRiverTypeLifeHistory, and not to this concept. This concept is also not chinook stream-type: the English is near-identical, the species differs, and the chinook term additionally carries an adult behavioural syndrome that this concept does not assert."@en ;
     smn:hasJuvenileFreshwaterResidenceDuration smn:YearlingFreshwaterResidence ;
     smn:hasJuvenileRearingHabitat smn:NonLakeRearingHabitat .
 
@@ -461,7 +461,7 @@ smn:SockeyeSeaTypeLifeHistory a skos:Concept ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:seeAlso <https://www.marinespecies.org/aphia.php?p=taxdetails&id=254569> ;
     skos:altLabel "Sea-type sockeye"@en ;
-    skos:broader smn:LifeHistoryType ;
+    skos:broader smn:SockeyeSeaRiverTypeLifeHistory ;
     skos:definition "Life-history type of Sockeye Salmon in which juveniles migrate seaward during their first year, rearing for weeks to months in flowing water, sloughs, or the estuary without overwintering in fresh water, and so carry no freshwater annulus: subyearling freshwater residence combined with non-lake rearing habitat."@en ;
     skos:inScheme smn:LifeHistoryTypeScheme ;
     skos:prefLabel "Sea-type Sockeye life history"@en ;
@@ -973,16 +973,6 @@ smn:MorphologicalCharacteristic a owl:Class ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:subClassOf smn:Characteristic .
 
-smn:NonLakeRearingHabitat a skos:Concept ;
-    obo:IAO_0000119 "Beacham, T.D. and Withler, R.E. 2017, PLOS ONE 12(9):e0183713, whose sea-type and river-type Sockeye Salmon both rear in river habitats, with sea-type juveniles rearing for several months in estuarine waters. The cut itself, lake or not lake, is that of Wood, C.C., Bickham, J.W., Nelson, R.J., Foote, C.J. and Patton, J.C. 2008, Recurrent evolution of life history ecotypes in sockeye salmon, Evolutionary Applications 1:207-221, who group the two forms because, by definition, neither rears in lakes."@en ;
-    dcterms:source <https://doi.org/10.1371/journal.pone.0183713> ;
-    rdfs:isDefinedBy <https://w3id.org/smn> ;
-    skos:broader smn:JuvenileRearingHabitat ;
-    skos:definition "Rearing habitat other than a lake: a river or stream, a side channel, a slough or an estuary."@en ;
-    skos:inScheme smn:JuvenileRearingHabitatScheme ;
-    skos:prefLabel "Non-lake rearing habitat"@en ;
-    skos:scopeNote "Narrower riverine and estuarine values are added when a dataset needs them."@en .
-
 smn:ObservedRateOrAbundance a owl:Class ;
     rdfs:label "Observed rate or abundance"@en ;
     obo:IAO_0000115 "A measurement datum representing an empirically observed rate, count, or abundance derived from monitoring or survey data."@en ;
@@ -995,6 +985,20 @@ smn:SalmonGroup a owl:Class ;
     rdfs:label "Salmon group"@en ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:subClassOf smn:Entity .
+
+smn:SockeyeSeaRiverTypeLifeHistory a skos:Concept ;
+    obo:IAO_0000119 "Wood, C.C., Bickham, J.W., Nelson, R.J., Foote, C.J. and Patton, J.C. 2008, Recurrent evolution of life history ecotypes in sockeye salmon, Evolutionary Applications 1:207-221, who refer to the river-type and sea-type forms collectively as the sea/river ecotype because, by definition, neither rears in lakes. The same group is the river/ocean-types of sockeye in the glossary of Holtby, L.B. and Ciruna, K.A. 2007, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070, and the code SER in the Conservation Unit data dictionary published with the Pacific salmon Conservation Unit datasets, which explains it as River or Ocean Type Sockeye Salmon."@en ;
+    dcterms:source <https://doi.org/10.1111/j.1752-4571.2008.00028.x> ;
+    dwc:scientificName "Oncorhynchus nerka" ;
+    rdfs:isDefinedBy <https://w3id.org/smn> ;
+    rdfs:seeAlso <https://www.marinespecies.org/aphia.php?p=taxdetails&id=254569> ;
+    skos:altLabel "Sea/river-type sockeye"@en ;
+    skos:broader smn:LifeHistoryType ;
+    skos:definition "Life-history type of Sockeye Salmon in which juveniles rear in flowing water, a slough or an estuary, and not in a lake, for any length of time before they migrate to sea. It covers the river-type and sea-type forms."@en ;
+    skos:inScheme smn:LifeHistoryTypeScheme ;
+    skos:prefLabel "Sea/river-type Sockeye life history"@en ;
+    skos:scopeNote "DFO's Conservation Unit code SER pairs this concept with the species. Use this concept when the source does not say whether juveniles spend a winter in fresh water, and use smn:SockeyeRiverTypeLifeHistory or smn:SockeyeSeaTypeLifeHistory when it does. This concept has a rearing-habitat value and no residence-duration value, because its two narrower types take opposite values on that axis. River-type is not narrower than sea-type here: Wood et al. (2008) call river-type a special case of sea-type, but they use sea-type there in the broad sense that this concept names."@en ;
+    smn:hasJuvenileRearingHabitat smn:NonLakeRearingHabitat .
 
 smn:YearlingFreshwaterResidence a skos:Concept ;
     obo:IAO_0000119 "Beacham, T.D. and Withler, R.E. 2017, PLOS ONE 12(9):e0183713, pages 1 and 2, whose lake-type juveniles rear in nursery lakes for at least one year and whose river-type juveniles rear in the river environment for at least one year. The figure of one to two years for river-type rearing is from Gustafson, R.G., Wainwright, T.C., Winans, G.A., Waknitz, F.W., Parker, L.T. and Waples, R.S. 1997, Status review of sockeye salmon from Washington and Oregon, NOAA Tech. Memo. NMFS-NWFSC-33, page 20."@en ;
@@ -1094,6 +1098,26 @@ smn:JuvenileRearingHabitat a skos:Concept ;
     skos:prefLabel "Juvenile rearing habitat"@en ;
     skos:topConceptOf smn:JuvenileRearingHabitatScheme .
 
+smn:LifeHistoryType a skos:Concept ;
+    obo:IAO_0000119 "Life history is one of the three primary characteristics used to delimit Pacific salmon Conservation Units, alongside ecotypology and genetics. Holtby, L.B. and Ciruna, K.A. 2007. Conservation Units for Pacific Salmon under the Wild Salmon Policy. DFO Canadian Science Advisory Secretariat Research Document 2007/070."@en ;
+    dcterms:source <https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2007/2007_070-eng.htm> ;
+    rdfs:isDefinedBy <https://w3id.org/smn> ;
+    skos:definition "A named, recurring pattern of habitat use and life-cycle timing that distinguishes one group of salmon from another within a single species."@en ;
+    skos:inScheme smn:LifeHistoryTypeScheme ;
+    skos:prefLabel "Life-history type"@en ;
+    skos:scopeNote "An open vocabulary; the minted narrower concepts cover Sockeye Salmon only, and smn:SockeyeSeaRiverTypeLifeHistory groups the river-type and sea-type forms against lake-type. Chinook ocean-type and stream-type are deliberately not minted: the bundle they name is not stable across the species range (Waples et al. 2004 report a deep interior-Columbia division alongside within-basin run-type divergence an order of magnitude smaller, and Moran et al. 2013 find the two-race model does not hold coast-wide), and Healey (1991, p. 319) found it difficult to decide whether the Sacramento winter run, which pairs stream-type adult behaviour with ocean-type juvenile behaviour, fits either race. The axis schemes exist so that such a group can be described exactly, one axis at a time, without forcing a named type that does not fit. Kokanee, the non-anadromous form of Oncorhynchus nerka, is not minted, because both axes end at seaward migration and kokanee do not migrate to sea; Holtby and Ciruna (2007, footnote 19 and pages 61 to 62) name it as the third sockeye life-history type and leave it outside their Conservation Units. Adult run timing is outside this scheme."@en ;
+    skos:topConceptOf smn:LifeHistoryTypeScheme .
+
+smn:NonLakeRearingHabitat a skos:Concept ;
+    obo:IAO_0000119 "Beacham, T.D. and Withler, R.E. 2017, PLOS ONE 12(9):e0183713, whose sea-type and river-type Sockeye Salmon both rear in river habitats, with sea-type juveniles rearing for several months in estuarine waters. The cut itself, lake or not lake, is that of Wood, C.C., Bickham, J.W., Nelson, R.J., Foote, C.J. and Patton, J.C. 2008, Recurrent evolution of life history ecotypes in sockeye salmon, Evolutionary Applications 1:207-221, who group the two forms because, by definition, neither rears in lakes."@en ;
+    dcterms:source <https://doi.org/10.1371/journal.pone.0183713> ;
+    rdfs:isDefinedBy <https://w3id.org/smn> ;
+    skos:broader smn:JuvenileRearingHabitat ;
+    skos:definition "Rearing habitat other than a lake: a river or stream, a side channel, a slough or an estuary."@en ;
+    skos:inScheme smn:JuvenileRearingHabitatScheme ;
+    skos:prefLabel "Non-lake rearing habitat"@en ;
+    skos:scopeNote "Narrower riverine and estuarine values are added when a dataset needs them."@en .
+
 smn:ReportingOrManagementStratum a owl:Class ;
     rdfs:label "Reporting or management stratum"@en ;
     obo:IAO_0000115 "An information-defined grouping of fish populations used for reporting, conservation assessment, or management purposes. Examples include Conservation Units (CUs), Stock Management Units (MUs), and Designatable Units (DUs)."@en ;
@@ -1162,16 +1186,6 @@ smn:Entity a owl:Class ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:subClassOf sosa:FeatureOfInterest,
         <https://w3id.org/iadopt/ont/Entity> .
-
-smn:LifeHistoryType a skos:Concept ;
-    obo:IAO_0000119 "Life history is one of the three primary characteristics used to delimit Pacific salmon Conservation Units, alongside ecotypology and genetics. Holtby, L.B. and Ciruna, K.A. 2007. Conservation Units for Pacific Salmon under the Wild Salmon Policy. DFO Canadian Science Advisory Secretariat Research Document 2007/070."@en ;
-    dcterms:source <https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2007/2007_070-eng.htm> ;
-    rdfs:isDefinedBy <https://w3id.org/smn> ;
-    skos:definition "A named, recurring pattern of habitat use and life-cycle timing that distinguishes one group of salmon from another within a single species."@en ;
-    skos:inScheme smn:LifeHistoryTypeScheme ;
-    skos:prefLabel "Life-history type"@en ;
-    skos:scopeNote "An open vocabulary; the minted narrower concepts cover Sockeye Salmon only, and they are asserted as flat siblings pending a ruling on whether the sea-type and river-type forms should instead be grouped against lake-type. Chinook ocean-type and stream-type are deliberately not minted: the bundle they name is not stable across the species range (Waples et al. 2004 report a deep interior-Columbia division alongside within-basin run-type divergence an order of magnitude smaller, and Moran et al. 2013 find the two-race model does not hold coast-wide), and Healey (1991, p. 319) found it difficult to decide whether the Sacramento winter run, which pairs stream-type adult behaviour with ocean-type juvenile behaviour, fits either race. The axis schemes exist so that such a group can be described exactly, one axis at a time, without forcing a named type that does not fit. Kokanee, the non-anadromous form of Oncorhynchus nerka, is not minted, because both axes end at seaward migration and kokanee do not migrate to sea; Holtby and Ciruna (2007, footnote 19 and pages 61 to 62) name it as the third sockeye life-history type and leave it outside their Conservation Units. Adult run timing is outside this scheme."@en ;
-    skos:topConceptOf smn:LifeHistoryTypeScheme .
 
 smn:Population a owl:Class ;
     rdfs:label "Population"@en ;
@@ -1296,18 +1310,18 @@ smn:CycleLineScheme a skos:ConceptScheme ;
     skos:prefLabel "Cycle line scheme"@en ;
     skos:scopeNote "The construct is a year series, not a lineage. Reproductive independence is an additional claim that holds only where age at return is invariant, and it is asserted with smn:hasCycleLine rather than built into these definitions. Pink Salmon return at age 2 invariantly, so the brood-year and return-year partitions coincide and each line is closed under reproduction. Fraser Sockeye are the counter-case: most return at age 4 (about 80 percent in DFO Science Advisory Report 2022/003, more than 92 percent in Peterman and Dorner 2011) but real age-3 and age-5 components exist, so a fish spawned on one line can return on another, the class is not closed, and the brood-year and return-year partitions of the same fish are not equivalent. Declaring a year basis from smn:YearBasisScheme therefore selects which assertion is being made; it does not reconcile the two."@en .
 
+<https://w3id.org/iadopt/ont/Constraint> a owl:Class .
+
+<https://w3id.org/iadopt/ont/StatisticalModifier> a owl:Class .
+
 smn:LifeHistoryTypeScheme a skos:ConceptScheme ;
     obo:IAO_0000119 "Life history is one of the three primary characteristics used to delimit Pacific salmon Conservation Units, alongside ecotypology and genetics. Holtby, L.B. and Ciruna, K.A. 2007. Conservation Units for Pacific Salmon under the Wild Salmon Policy. DFO Canadian Science Advisory Secretariat Research Document 2007/070."@en ;
     dcterms:source <https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2007/2007_070-eng.htm> ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
-    skos:definition "Controlled vocabulary of named salmon life-history types. Each concept is scoped to a single species and is defined as a combination of values from the life-history axis schemes rather than as a primitive."@en ;
+    skos:definition "Controlled vocabulary of named salmon life-history types. Each concept is scoped to a single species and is defined by one or more values from the life-history axis schemes rather than as a primitive."@en ;
     skos:hasTopConcept smn:LifeHistoryType ;
     skos:prefLabel "Life-history type scheme"@en ;
     skos:scopeNote "Every named type in this scheme is species-scoped, and a type from one species is never assumed to mean a type from another: sockeye river-type is not chinook stream-type despite the near-identical English. Species is carried on each concept as a dwc:scientificName literal plus an rdfs:seeAlso link to the WoRMS record, whose IRI holds the WoRMS ID, not as an smn: species concept, and no smn: species concept or class exists to point at (Brett Johnson, 2026-08-24). A flat cross-species enumeration of these names is the failure mode this scheme is shaped to prevent, because the strings are similar enough to merge automatically and wrong to merge. Assertion is at Conservation Unit, population, or stock level, never for an individual fish (Brett Johnson, 2026-08-17), using smn:hasLifeHistory. Cycle line has its own vocabulary, smn:CycleLineScheme; do not add cycle-line values here."@en .
-
-<https://w3id.org/iadopt/ont/Constraint> a owl:Class .
-
-<https://w3id.org/iadopt/ont/StatisticalModifier> a owl:Class .
 
 smn:AgeClassValue a skos:Concept ;
     obo:IAO_0000119 "Adapted and relabeled from GC DFO Salmon Ontology term gcdfo:AgeClassValue."@en ;

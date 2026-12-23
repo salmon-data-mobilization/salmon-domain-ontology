@@ -413,6 +413,8 @@ removed. (Issue numbers corrected 2026-09-24 from the hub's S9 record, which che
 > paragraph concern the terms of ADR-0004 and ADR-0005. This ADR's share is the
 > decomposition of `PKO` and `PKE` and issue #70, the cycle-line request.
 
+> **2026-12-22, not part of the original text.** With the proposed answer to question 1, `SER` decomposes onto `smn:SockeyeSeaRiverTypeLifeHistory`, which carries the habitat value. See ADR-0005.
+
 **SPSR** — stop using `smn:Life-HistoryCharacteristic` as a `vocabulary_iri`
 for SKOS codes (`spsr-inventory.r:842`); it is an `owl:Class`. Point
 life-history codes at `smn:LifeHistoryTypeScheme` and cycle codes at
