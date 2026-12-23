@@ -89,7 +89,9 @@
   cross-checked against a second scan); "river-type" to Semko 1954 via Wood et
   al.; with Pavey et al. 2010's inverted attribution recorded as contested.
   (Correction, 2026-09-24: the Broodline glossary entry is on printed p. 328,
-  PDF p. 336, not p. 327.)
+  PDF p. 336, not p. 327.) (Correction, 2026-12-22: finding (2) is right about
+  that document only. DFO Stock Status Report D6-01 (1998) and the PSC Fraser
+  River Panel reports use "cycle line", so the name has a source.)
 - 2026-08-25 — **The sea-type "homograph" in the 2026-08-17 draft was
   backwards.** Gilbert 1913 coined "sea type" **in his Sockeye section**
   (p. 8), applied it across five species, and his chinook section (p. 13)
@@ -191,3 +193,4 @@
   `d45f8f7` (41 for B-232, `smn:Run` for B-237, `smn:NCBITaxon_8018` for
   B-108), and `docs/annotation-gap-ledger.md` now points at it instead of
   keeping its own list. Builds card and conventions card updated.
+- 2026-12-22 — Source review of the five split parts of PR 27 (PRs 31 to 35). The open questions were checked against primary sources. Applied: the duration values are defined by the first freshwater winter (ADR-0004); the sockeye types lose `dwc:scientificNameID` and their bare source strings as `skos:altLabel` (ADR-0005); the cycle lines are defined by return year, and the note that called "cycle line" a coinage is corrected (ADR-0006). Each ADR has a source-review note with the reasons. No IRI, scheme or concept count changed. Five questions of meaning stay with Brett Johnson, in the pull request descriptions.

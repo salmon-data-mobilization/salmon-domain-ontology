@@ -69,7 +69,9 @@ family.
 ## What PSC actually anchors on smn today (verified 2026-08-17)
 
 Verified against `psc-salmon-vocabularies` `v0.1.0-alpha.3` (4 schemes, 38
-concepts). The step-2 methods migration worked: PSC's refusal is lifted and a
+concepts). Checked again on 2026-12-22 against `v0.1.0-alpha.8` (6 schemes, 51
+concepts): the nine psc→smn rows, the three permitted smn IRIs and the absence
+of any life-history, run-timing, cycle-line or rearing concept are unchanged. The step-2 methods migration worked: PSC's refusal is lifted and a
 `psc-to-smn` mapping set now exists.
 
 - **One released smn target, one predicate.** `dist/mappings/psc-to-smn.sssom.tsv`
