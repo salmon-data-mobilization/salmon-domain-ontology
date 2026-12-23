@@ -49,6 +49,20 @@
   The artifact now reads `smn:Term` instead of `<https://w3id.org/smn/Term>`,
   which is a large one-time diff in `salmon-domain-ontology.ttl` and
   `docs/smn.ttl` with no semantic content.
+- 2026-09-15 — Referential-integrity gate for asserted superclasses (hub item
+  B-143): `scripts/verify_superclass_declarations.py` plus CONVENTIONS 5b
+  rule 7. The finding worth carrying forward is negative and is now on the
+  builds card: **the ELK reasoner gate cannot see this defect and never
+  could**, because an un-axiomatised IRI is a class about which nothing is
+  known, so the closure stays consistent — demonstrated by running
+  `make verify-reasoner` against a deliberately broken module and watching it
+  pass green. The first run found **9 undeclared superclass IRIs**, not the 1
+  the item was cut from: `sosa:Property` (a wrong term in a namespace that is
+  vendored — item B-107) and eight in namespaces never vendored at all. Landed
+  staged rather than enforcing, because a check that arrives red teaches its
+  first reader to weaken it; the two-direction fixture and the
+  new-violation half are enforced from day one, and the staged half fails on a
+  stale baseline entry so the switch-on cannot be quietly skipped.
 - 2026-09-24 — Definition gate (metasalmon hub item B-231): new
   `make verify-term-definitions`, in `make test` and so in CI, fails on a local
   smn term with no definition and no row in `ontology/definition-exemptions.csv`,
@@ -57,3 +71,4 @@
   B-108), and `docs/annotation-gap-ledger.md` now points at it instead of
   keeping its own list. Builds card and conventions card updated.
 - 2026-12-22 — `smn:Characteristic` and the domain of `smn:characteristicFor` now name `sosa:ObservableProperty` in place of the undeclared `sosa:Property` (hub item B-107, ruled by Brett 2026-09-14). The chain from `smn:Abundance` now ends in declared terms: `smn:Characteristic`, `sosa:ObservableProperty`, `prov:Entity` (the last through the imported W3C SOSA–PROV alignment). Checked before and after over the default, research, case-study, harness, views, example and gcdfo-merged closures: the only new entailments are that the 15 characteristic classes are observable properties and `prov:Entity`; no class is unsatisfiable. One fact to know later: the vendored SOSA is the 2017 Recommendation, which has no `sosa:Property`, but the [2023 edition](https://www.w3.org/TR/vocab-ssn-2023/) (Working Draft, 2026-12-04) defines `sosa:Property` and deprecates `sosa:ObservableProperty`, so review this term if smn vendors that edition.
+- 2026-12-22 — The superclass gate's staged list drops from nine IRIs to eight, because B-107 replaced `sosa:Property`. The other eight are ruled (Brett, 2026-09-16) and wait on hub item B-158: declaration stubs for the six `obo:` and `geosparql:` IRIs, a vendored Darwin Core for the two `dwc:` IRIs. The gate's fixture now runs the gate's own scan code. It ran a separate copy before, so breaking the real scan left the fixture green and the gate passing.
