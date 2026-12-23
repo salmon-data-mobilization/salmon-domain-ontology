@@ -71,6 +71,7 @@
 > - `skos:altLabel` "Broodline" moves from `smn:CycleLine` to the two lines, as "Odd-year broodline" and "Even-year broodline". Holtby and Ciruna (2007, glossary, p. 328) use the word for the fish of sequential generations, with coho as an example, not for a year series.
 > - The two lines are now defined by the years in which adults return and spawn, not "under the declared year basis", which nothing declared. 60 FR 51928 (1995) defines even-year and odd-year pink salmon by the year in which the fish mature.
 > - Decision 5: the share of Fraser sockeye that return at age 4 depends on the source: about 80 percent in DFO Science Advisory Report 2022/003 and more than 92 percent in Peterman and Dorner (2011).
+> - Decision 5: the paragraph on pink said that age at return is "invariantly 2", that a line is "closed under reproduction", and that "every fish spawned on the odd line" returns on it. It is corrected in place to "almost always", "nearly closed" and "almost every fish". Hard et al. (1996, [Status review of pink salmon from Washington, Oregon, and California](https://repository.library.noaa.gov/view/noaa/6231), NOAA Tech. Memo. NMFS-NWFSC-25, p. 18) write that 1- and 3-year-old adults have been recorded but "almost all pink salmon are 2 years of age at maturity", and Holtby and Ciruna (2007, p. 23) write "nearly complete reproductive isolation". The scheme's scope note is corrected in the same way, and it now warns that the parity of a juvenile's sample year does not identify its line.
 >
 > One question is still open for Brett Johnson here: whether to hold back `smn:stratifiedByCycleLine`, and how strict `smn:hasCycleLine` is about age at return. The pull request that carries this ADR gives the proposed wording.
 
@@ -181,12 +182,12 @@ reproductively independent is a further claim, true in some populations and
 false in others, and it is now asserted where it holds rather than assumed
 everywhere.
 
-<!-- commons-evidence E11 begin: salmon-domain evidence, not a decision (pink age at return is invariant and Fraser sockeye's is not, so cycle-line classes differ in kind); a candidate for salmon-knowledge-commons -->
+<!-- commons-evidence E11 begin: salmon-domain evidence, not a decision (pink age at return is nearly fixed and Fraser sockeye's is not, so cycle-line classes differ in kind); a candidate for salmon-knowledge-commons -->
 
 **The first draft's section 3 claimed that a four-year Fraser Sockeye cycle
 "extends the same scheme without redefinition." It does not, and that claim is
-withdrawn.** For pink, age at return is invariantly 2, so a year's residue
-class is **closed under reproduction**: every fish spawned on the odd line
+withdrawn.** For pink, age at return is almost always 2, so a year's residue
+class is **nearly closed under reproduction**: almost every fish spawned on the odd line
 returns on the odd line, and the class is a lineage. For Fraser sockeye,
 more than 92% return at age 4 (Peterman & Dorner 2011, p. 13) with real age-3 and age-5 components, so a fish
 spawned on one line can return on another. The class is **not closed**, and
