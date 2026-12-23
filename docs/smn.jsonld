@@ -2646,7 +2646,7 @@
     "http://www.w3.org/2004/02/skos/core#scopeNote": [
       {
         "@language": "en",
-        "@value": "Species-neutral by construction. This is an axis a named life-history type is defined from, not a life-history type itself: a value here carries no claim about where juveniles reared, how adults behave, or what genetic structure the group has. It is also not age at maturity, which Healey (1991) treats as tactical variation within a race rather than as race-defining. The scheme is deliberately coarse — a two-valued cut at the first freshwater winter — because that cut is what a scale reader can actually determine: a fish that overwinters in fresh water lays down a freshwater annulus and one that does not, does not."
+        "@value": "Species-neutral by construction. This is an axis a named life-history type is defined from, not a life-history type itself: a value here carries no claim about where juveniles reared, how adults behave, or what genetic structure the group has. It is also not age at maturity, which Healey (1991) treats as tactical variation within a race rather than as race-defining. The scheme is deliberately coarse — a two-valued cut at the first freshwater winter — because that cut is what a scale reader can actually determine: a fish that overwinters in fresh water lays down a freshwater annulus and one that does not, does not. Where a duration in months and the freshwater winter disagree, the winter governs. A value describes the juvenile residence of a group. It is not a hatchery release stage: release_stage in the coded wire tag exchange format (Pacific Salmon Commission 2026, PSC Format version 5.0, release field 20) codes the stage of a release group at the point of release, so a value set from it is an inference about later residence, not an observation of it."
       }
     ]
   },
@@ -4465,6 +4465,10 @@
       {
         "@language": "en",
         "@value": "Subyearling migrant"
+      },
+      {
+        "@language": "en",
+        "@value": "Underyearling migrant"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#broader": [
@@ -4475,7 +4479,7 @@
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
         "@language": "en",
-        "@value": "Juvenile freshwater residence of less than one year: juveniles migrate seaward during their first year, without overwintering in fresh water, and therefore carry no freshwater annulus on the scale."
+        "@value": "Juvenile freshwater residence that ends before the first winter after emergence: juveniles migrate seaward during their first year, without overwintering in fresh water, and therefore carry no freshwater annulus on the scale."
       }
     ],
     "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -4940,7 +4944,7 @@
     "http://www.w3.org/2004/02/skos/core#altLabel": [
       {
         "@language": "en",
-        "@value": "Yearling migrant"
+        "@value": "Yearling-or-older migrant"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#broader": [
@@ -4951,7 +4955,7 @@
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
         "@language": "en",
-        "@value": "Juvenile freshwater residence of one year or more: juveniles overwinter at least once in fresh water before migrating seaward, and therefore carry at least one freshwater annulus on the scale."
+        "@value": "Juvenile freshwater residence that includes at least one winter after emergence, and usually lasts a year or more: juveniles overwinter at least once in fresh water before migrating seaward, and therefore carry at least one freshwater annulus on the scale."
       }
     ],
     "http://www.w3.org/2004/02/skos/core#inScheme": [

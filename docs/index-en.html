@@ -4909,7 +4909,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="http://www.w3.org/2004/02/skos/core#prefLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#prefLabel">pref Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Juvenile freshwater residence duration scheme"@en</span>
    </dd>
    <dd>
-    <a href="http://www.w3.org/2004/02/skos/core#scopeNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#scopeNote">scope Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Species-neutral by construction. This is an axis a named life-history type is defined from, not a life-history type itself: a value here carries no claim about where juveniles reared, how adults behave, or what genetic structure the group has. It is also not age at maturity, which Healey (1991) treats as tactical variation within a race rather than as race-defining. The scheme is deliberately coarse — a two-valued cut at the first freshwater winter — because that cut is what a scale reader can actually determine: a fish that overwinters in fresh water lays down a freshwater annulus and one that does not, does not."@en</span>
+    <a href="http://www.w3.org/2004/02/skos/core#scopeNote" target="_blank" title="http://www.w3.org/2004/02/skos/core#scopeNote">scope Note</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Species-neutral by construction. This is an axis a named life-history type is defined from, not a life-history type itself: a value here carries no claim about where juveniles reared, how adults behave, or what genetic structure the group has. It is also not age at maturity, which Healey (1991) treats as tactical variation within a race rather than as race-defining. The scheme is deliberately coarse — a two-valued cut at the first freshwater winter — because that cut is what a scale reader can actually determine: a fish that overwinters in fresh water lays down a freshwater annulus and one that does not, does not. Where a duration in months and the freshwater winter disagree, the winter governs. A value describes the juvenile residence of a group. It is not a hatchery release stage: release_stage in the coded wire tag exchange format (Pacific Salmon Commission 2026, PSC Format version 5.0, release field 20) codes the stage of a release group at the point of release, so a value set from it is an inference about later residence, not an observation of it."@en</span>
    </dd>
   </dl>
  </div>
@@ -6178,7 +6178,7 @@ This section provides details for each class and property defined by Salmon Doma
   <h3>Subyearling freshwater residence<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/SubyearlingFreshwaterResidence</p>
   <div class="comment">
-   <span class="markdown">Juvenile freshwater residence of less than one year: juveniles migrate seaward during their first year, without overwintering in fresh water, and therefore carry no freshwater annulus on the scale.</span>
+   <span class="markdown">Juvenile freshwater residence that ends before the first winter after emergence: juveniles migrate seaward during their first year, without overwintering in fresh water, and therefore carry no freshwater annulus on the scale.</span>
   </div>
   <dl class="definedBy">
    <dt>
@@ -6219,10 +6219,13 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Subyearling migrant"@en</span>
    </dd>
    <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Underyearling migrant"@en</span>
+   </dd>
+   <dd>
     <a href="http://www.w3.org/2004/02/skos/core#broader" target="_blank" title="http://www.w3.org/2004/02/skos/core#broader">broader</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#/JuvenileFreshwaterResidenceDuration" title="https://w3id.org/smn/JuvenileFreshwaterResidenceDuration">Juvenile freshwater residence duration</a> <sup class="type-ni" title="named individual">ni</sup>
    </dd>
    <dd>
-    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Juvenile freshwater residence of less than one year: juveniles migrate seaward during their first year, without overwintering in fresh water, and therefore carry no freshwater annulus on the scale."@en</span>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Juvenile freshwater residence that ends before the first winter after emergence: juveniles migrate seaward during their first year, without overwintering in fresh water, and therefore carry no freshwater annulus on the scale."@en</span>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#/JuvenileFreshwaterResidenceDurationScheme" title="https://w3id.org/smn/JuvenileFreshwaterResidenceDurationScheme">Juvenile freshwater residence duration scheme</a> <sup class="type-ni" title="named individual">ni</sup>
@@ -6564,7 +6567,7 @@ This section provides details for each class and property defined by Salmon Doma
   <h3>Yearling or older freshwater residence<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/YearlingFreshwaterResidence</p>
   <div class="comment">
-   <span class="markdown">Juvenile freshwater residence of one year or more: juveniles overwinter at least once in fresh water before migrating seaward, and therefore carry at least one freshwater annulus on the scale.</span>
+   <span class="markdown">Juvenile freshwater residence that includes at least one winter after emergence, and usually lasts a year or more: juveniles overwinter at least once in fresh water before migrating seaward, and therefore carry at least one freshwater annulus on the scale.</span>
   </div>
   <dl class="definedBy">
    <dt>
@@ -6602,13 +6605,13 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://doi.org/10.1371/journal.pone.0183713" target="_blank" title="https://doi.org/10.1371/journal.pone.0183713">journal.pone.0183713</a> <sup class="type-ep" title="external property">ep</sup>
    </dd>
    <dd>
-    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Yearling migrant"@en</span>
+    <a href="http://www.w3.org/2004/02/skos/core#altLabel" target="_blank" title="http://www.w3.org/2004/02/skos/core#altLabel">alt Label</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Yearling-or-older migrant"@en</span>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#broader" target="_blank" title="http://www.w3.org/2004/02/skos/core#broader">broader</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#/JuvenileFreshwaterResidenceDuration" title="https://w3id.org/smn/JuvenileFreshwaterResidenceDuration">Juvenile freshwater residence duration</a> <sup class="type-ni" title="named individual">ni</sup>
    </dd>
    <dd>
-    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Juvenile freshwater residence of one year or more: juveniles overwinter at least once in fresh water before migrating seaward, and therefore carry at least one freshwater annulus on the scale."@en</span>
+    <a href="http://www.w3.org/2004/02/skos/core#definition" target="_blank" title="http://www.w3.org/2004/02/skos/core#definition">definition</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Juvenile freshwater residence that includes at least one winter after emergence, and usually lasts a year or more: juveniles overwinter at least once in fresh water before migrating seaward, and therefore carry at least one freshwater annulus on the scale."@en</span>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#inScheme" target="_blank" title="http://www.w3.org/2004/02/skos/core#inScheme">in Scheme</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#/JuvenileFreshwaterResidenceDurationScheme" title="https://w3id.org/smn/JuvenileFreshwaterResidenceDurationScheme">Juvenile freshwater residence duration scheme</a> <sup class="type-ni" title="named individual">ni</sup>
