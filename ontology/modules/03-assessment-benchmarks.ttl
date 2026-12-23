@@ -41,7 +41,7 @@ smn:RecruitAbundance a owl:Class ;
 
 smn:TargetOrLimitRateOrAbundance a owl:Class ;
   rdfs:label "Target or limit rate or abundance"@en ;
-  iao:0000115 "A value specification representing a policy- or model-defined target or limit, such as TAC, UMSY, or reference points."@en ;
+  iao:0000115 "A value specification representing a policy- or model-defined target or limit, such as TAC or UMSY."@en ;
   rdfs:subClassOf iao:0000109 ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "GC DFO Salmon Ontology release 0.0.2, term gcdfo:TargetOrLimitRateOrAbundance."@en ;
@@ -69,7 +69,7 @@ smn:ReferencePoint a owl:Class ;
 
 smn:LimitReferencePoint a owl:Class ;
   rdfs:label "Limit reference point"@en ;
-  iao:0000115 "A lower threshold indicating stock status where stronger mitigation or rebuilding action is triggered."@en ;
+  iao:0000115 "A reference point that marks the stock status below which serious harm is occurring to the stock."@en ;
   rdfs:subClassOf smn:ReferencePoint ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Fisheries and Oceans Canada. Introduction to Stock Assessment - Glossary. https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html."@en ;
