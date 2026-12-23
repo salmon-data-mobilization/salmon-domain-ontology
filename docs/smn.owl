@@ -1844,7 +1844,7 @@
         <skos:definition xml:lang="en">Controlled vocabulary for the duration axis of juvenile salmon life history: how long juveniles remain in fresh water between emergence and seaward migration.</skos:definition>
         <skos:hasTopConcept rdf:resource="https://w3id.org/smn/JuvenileFreshwaterResidenceDuration"/>
         <skos:prefLabel xml:lang="en">Juvenile freshwater residence duration scheme</skos:prefLabel>
-        <skos:scopeNote xml:lang="en">Species-neutral by construction. This is an axis a named life-history type is defined from, not a life-history type itself: a value here carries no claim about where juveniles reared, how adults behave, or what genetic structure the group has. It is also not age at maturity, which Healey (1991) treats as tactical variation within a race rather than as race-defining. The scheme is deliberately coarse — a two-valued cut at the first freshwater winter — because that cut is what a scale reader can actually determine: a fish that overwinters in fresh water lays down a freshwater annulus and one that does not, does not.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">Species-neutral by construction. This is an axis a named life-history type is defined from, not a life-history type itself: a value here carries no claim about where juveniles reared, how adults behave, or what genetic structure the group has. It is also not age at maturity, which Healey (1991) treats as tactical variation within a race rather than as race-defining. The scheme is deliberately coarse — a two-valued cut at the first freshwater winter — because that cut is what a scale reader can actually determine: a fish that overwinters in fresh water lays down a freshwater annulus and one that does not, does not. Where a duration in months and the freshwater winter disagree, the winter governs. A value describes the juvenile residence of a group. It is not a hatchery release stage: release_stage in the coded wire tag exchange format (Pacific Salmon Commission 2026, PSC Format version 5.0, release field 20) codes the stage of a release group at the point of release, so a value set from it is an inference about later residence, not an observation of it.</skos:scopeNote>
     </owl:NamedIndividual>
 
 
@@ -2315,8 +2315,9 @@
         <dcterms:source rdf:resource="https://doi.org/10.1371/journal.pone.0183713"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <skos:altLabel xml:lang="en">Subyearling migrant</skos:altLabel>
+        <skos:altLabel xml:lang="en">Underyearling migrant</skos:altLabel>
         <skos:broader rdf:resource="https://w3id.org/smn/JuvenileFreshwaterResidenceDuration"/>
-        <skos:definition xml:lang="en">Juvenile freshwater residence of less than one year: juveniles migrate seaward during their first year, without overwintering in fresh water, and therefore carry no freshwater annulus on the scale.</skos:definition>
+        <skos:definition xml:lang="en">Juvenile freshwater residence that ends before the first winter after emergence: juveniles migrate seaward during their first year, without overwintering in fresh water, and therefore carry no freshwater annulus on the scale.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/smn/JuvenileFreshwaterResidenceDurationScheme"/>
         <skos:prefLabel xml:lang="en">Subyearling freshwater residence</skos:prefLabel>
         <skos:scopeNote xml:lang="en">The freshwater annulus is the operational test, and it is the reason this axis is cut here rather than at some other duration. Two boundaries are easy to get wrong. The incubation winter spent in the gravel as egg and alevin lays down no annulus and does not count against this value. And this value means no freshwater WINTER, not no freshwater rearing: a subyearling migrant may spend weeks or months in flowing water, sloughs, or the estuary first, which is why it can and does carry a value on the rearing habitat axis. A dataset that keys its equivalent category on residency duration rather than on the annulus is therefore measuring something adjacent, not the same thing, and the two usually but not always agree.</skos:scopeNote>
@@ -2424,9 +2425,9 @@
         <obo:IAO_0000119 xml:lang="en">Beacham, T.D. and Withler, R.E. 2017, PLOS ONE 12(9):e0183713, pages 1 and 2, whose lake-type juveniles rear in nursery lakes for at least one year and whose river-type juveniles rear in the river environment for at least one year. The figure of one to two years for river-type rearing is from Gustafson, R.G., Wainwright, T.C., Winans, G.A., Waknitz, F.W., Parker, L.T. and Waples, R.S. 1997, Status review of sockeye salmon from Washington and Oregon, NOAA Tech. Memo. NMFS-NWFSC-33, page 20.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://doi.org/10.1371/journal.pone.0183713"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
-        <skos:altLabel xml:lang="en">Yearling migrant</skos:altLabel>
+        <skos:altLabel xml:lang="en">Yearling-or-older migrant</skos:altLabel>
         <skos:broader rdf:resource="https://w3id.org/smn/JuvenileFreshwaterResidenceDuration"/>
-        <skos:definition xml:lang="en">Juvenile freshwater residence of one year or more: juveniles overwinter at least once in fresh water before migrating seaward, and therefore carry at least one freshwater annulus on the scale.</skos:definition>
+        <skos:definition xml:lang="en">Juvenile freshwater residence that includes at least one winter after emergence, and usually lasts a year or more: juveniles overwinter at least once in fresh water before migrating seaward, and therefore carry at least one freshwater annulus on the scale.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/smn/JuvenileFreshwaterResidenceDurationScheme"/>
         <skos:prefLabel xml:lang="en">Yearling or older freshwater residence</skos:prefLabel>
     </owl:NamedIndividual>

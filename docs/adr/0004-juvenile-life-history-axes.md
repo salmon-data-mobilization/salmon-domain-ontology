@@ -58,9 +58,18 @@
 >   327. (line 1003)
 > - Sources read: footnote 27 is about a genetic sample. (line 1005)
 
+> **Source review (2026-12-22), not part of the original text.** An independent review checked the terms of this ADR against their sources and applied the changes below. Where the text below differs, this note is current. No IRI and no preferred label changed.
+>
+> - The two duration values are now defined by the first freshwater winter after emergence, not by "less than one year" and "one year or more". The scope note already used the winter as the test. Gilbert (1913) separates the types by whether the scale records a freshwater winter, and Beacham and Withler (2017, p. 2) say that sea-type fish "do not spend a winter in fresh water, and thus lack a freshwater annulus". Where months and the winter disagree, the winter governs.
+> - `skos:altLabel` "Yearling migrant" is now "Yearling-or-older migrant", because "yearling" alone means one winter and the value also covers two or more (Gustafson et al. 1997, p. 20). "Underyearling migrant" is added to the subyearling value; it is the word of Wood, Riddell and Rutherford (1987).
+> - The duration scheme's scope note now says that a value is not a hatchery release stage (PSC Format version 5.0, April 2026, release field 20).
+> - Decision 7: the ranges stay `skos:Concept` and the domains stay omitted. No OWL class duplicates a value.
+>
+> Two questions are still open for Brett Johnson: what the two axis properties may describe, and how the rearing-habitat axis is divided. The pull request that carries this ADR gives the proposed wording of each.
+
 ## Status
 
-Proposed
+Accepted when the pull request that carries this ADR merges (decision-maker: Brett Johnson); a proposal until then. The next paragraph describes the state before that merge.
 
 Date: 2026-08-17. Revised 2026-08-25. This ADR and the terms it describes are
 a **proposal for review**, not an accepted decision. The terms are written into
