@@ -2803,7 +2803,7 @@
     "http://www.w3.org/2004/02/skos/core#scopeNote": [
       {
         "@language": "en",
-        "@value": "Species-neutral by construction. This is an axis a named life-history type is defined from, not a life-history type itself: a value here carries no claim about where juveniles reared, how adults behave, or what genetic structure the group has. It is also not age at maturity, which Healey (1991) treats as tactical variation within a race rather than as race-defining. The scheme is deliberately coarse — a two-valued cut at the first freshwater winter — because that cut is what a scale reader can actually determine: a fish that overwinters in fresh water lays down a freshwater annulus and one that does not, does not."
+        "@value": "Species-neutral by construction. This is an axis a named life-history type is defined from, not a life-history type itself: a value here carries no claim about where juveniles reared, how adults behave, or what genetic structure the group has. It is also not age at maturity, which Healey (1991) treats as tactical variation within a race rather than as race-defining. The scheme is deliberately coarse — a two-valued cut at the first freshwater winter — because that cut is what a scale reader can actually determine: a fish that overwinters in fresh water lays down a freshwater annulus and one that does not, does not. Where a duration in months and the freshwater winter disagree, the winter governs. A value describes the juvenile residence of a group. It is not a hatchery release stage: release_stage in the coded wire tag exchange format (Pacific Salmon Commission 2026, PSC Format version 5.0, release field 20) codes the stage of a release group at the point of release, so a value set from it is an inference about later residence, not an observation of it."
       }
     ]
   },
@@ -3009,7 +3009,7 @@
     "http://www.w3.org/2004/02/skos/core#scopeNote": [
       {
         "@language": "en",
-        "@value": "An open vocabulary; the minted narrower concepts cover Sockeye Salmon only, and they are asserted as flat siblings pending a ruling on whether the sea-type and river-type forms should instead be grouped against lake-type. Chinook ocean-type and stream-type are deliberately not minted: the bundle they name is not stable across the species range (Waples et al. 2004 report a deep interior-Columbia division alongside within-basin run-type divergence an order of magnitude smaller, and Moran et al. 2013 find the two-race model does not hold coast-wide), and Healey (1991, p. 319) found it difficult to decide whether the Sacramento winter run, which pairs stream-type adult behaviour with ocean-type juvenile behaviour, fits either race. The axis schemes exist so that such a group can be described exactly, one axis at a time, without forcing a named type that does not fit. Run timing is modelled separately as the OWL class smn:Run."
+        "@value": "An open vocabulary; the minted narrower concepts cover Sockeye Salmon only, and they are asserted as flat siblings pending a ruling on whether the sea-type and river-type forms should instead be grouped against lake-type. Chinook ocean-type and stream-type are deliberately not minted: the bundle they name is not stable across the species range (Waples et al. 2004 report a deep interior-Columbia division alongside within-basin run-type divergence an order of magnitude smaller, and Moran et al. 2013 find the two-race model does not hold coast-wide), and Healey (1991, p. 319) found it difficult to decide whether the Sacramento winter run, which pairs stream-type adult behaviour with ocean-type juvenile behaviour, fits either race. The axis schemes exist so that such a group can be described exactly, one axis at a time, without forcing a named type that does not fit. Kokanee, the non-anadromous form of Oncorhynchus nerka, is not minted, because both axes end at seaward migration and kokanee do not migrate to sea; Holtby and Ciruna (2007, footnote 19 and pages 61 to 62) name it as the third sockeye life-history type and leave it outside their Conservation Units. Adult run timing is outside this scheme."
       }
     ],
     "http://www.w3.org/2004/02/skos/core#topConceptOf": [
@@ -3059,7 +3059,7 @@
     "http://www.w3.org/2004/02/skos/core#scopeNote": [
       {
         "@language": "en",
-        "@value": "Every named type in this scheme is species-scoped, and a type from one species is never assumed to mean a type from another: sockeye river-type is not chinook stream-type despite the near-identical English. Species is carried on each concept as a dwc:scientificName literal plus a WoRMS dwc:scientificNameID, not as an smn: species concept, and no smn: species concept or class exists to point at (Brett Johnson, 2026-08-24). A flat cross-species enumeration of these names is the failure mode this scheme is shaped to prevent, because the strings are similar enough to merge automatically and wrong to merge. Assertion is at Conservation Unit, population, or stock level, never for an individual fish (Brett Johnson, 2026-08-17), using smn:hasLifeHistory."
+        "@value": "Every named type in this scheme is species-scoped, and a type from one species is never assumed to mean a type from another: sockeye river-type is not chinook stream-type despite the near-identical English. Species is carried on each concept as a dwc:scientificName literal plus an rdfs:seeAlso link to the WoRMS record, whose IRI holds the WoRMS ID, not as an smn: species concept, and no smn: species concept or class exists to point at (Brett Johnson, 2026-08-24). A flat cross-species enumeration of these names is the failure mode this scheme is shaped to prevent, because the strings are similar enough to merge automatically and wrong to merge. Assertion is at Conservation Unit, population, or stock level, never for an individual fish (Brett Johnson, 2026-08-17), using smn:hasLifeHistory."
       }
     ]
   },
@@ -4574,11 +4574,6 @@
         "@value": "Oncorhynchus nerka"
       }
     ],
-    "http://rs.tdwg.org/dwc/terms/scientificNameID": [
-      {
-        "@value": "urn:lsid:marinespecies.org:taxname:254569"
-      }
-    ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
       {
         "@id": "https://w3id.org/smn"
@@ -4592,7 +4587,7 @@
     "http://www.w3.org/2004/02/skos/core#altLabel": [
       {
         "@language": "en",
-        "@value": "Lake Type"
+        "@value": "Lake-type sockeye"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#broader": [
@@ -4620,7 +4615,7 @@
     "http://www.w3.org/2004/02/skos/core#scopeNote": [
       {
         "@language": "en",
-        "@value": "DFO's Conservation Unit code SEL pairs this concept with the species, but DFO assigns the code by a habitat test alone: a population was classed lake-type if sockeye were seen at, in or above a lake larger than about 50 ha, and river-type otherwise (Holtby and Ciruna 2007, p. 17), and no evidence about juvenile freshwater residence is consulted. Its sibling code SER does not correspond to any one named type — see smn:SockeyeRiverTypeLifeHistory. The altLabel is the bare string used in source data; outside the SEL context that string does not name a species, which is why the concept does."
+        "@value": "DFO's Conservation Unit code SEL pairs this concept with the species, but DFO assigns the code by a habitat test alone: a population was classed lake-type if sockeye were seen at, in or above a lake larger than about 50 ha, and river-type otherwise (Holtby and Ciruna 2007, p. 17), and no evidence about juvenile freshwater residence is consulted. Its sibling code SER does not correspond to any one named type — see smn:SockeyeRiverTypeLifeHistory. The bare string \"Lake Type\" in DFO's LIFE_HISTORY_TYPE column is not an altLabel here, because it names no species: the glossary of Holtby and Ciruna (2007) explains lake-type with coho. Map that string to this concept only on a Sockeye Salmon row."
       }
     ],
     "https://w3id.org/smn/hasJuvenileFreshwaterResidenceDuration": [
@@ -4655,11 +4650,6 @@
         "@value": "Oncorhynchus nerka"
       }
     ],
-    "http://rs.tdwg.org/dwc/terms/scientificNameID": [
-      {
-        "@value": "urn:lsid:marinespecies.org:taxname:254569"
-      }
-    ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
       {
         "@id": "https://w3id.org/smn"
@@ -4673,7 +4663,7 @@
     "http://www.w3.org/2004/02/skos/core#altLabel": [
       {
         "@language": "en",
-        "@value": "River Type"
+        "@value": "River-type sockeye"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#broader": [
@@ -4701,7 +4691,7 @@
     "http://www.w3.org/2004/02/skos/core#scopeNote": [
       {
         "@language": "en",
-        "@value": "This concept is NOT the whole of the DFO Conservation Unit species code SER, and mapping SER onto it alone is wrong. DFO's Conservation Unit data dictionary glosses SER as \"River or Ocean Type Sockeye Salmon\" (French: \"saumon rouge de type riviere ou ocean\"), so the code's non-species half is a disjunction of this concept and smn:SockeyeSeaTypeLifeHistory, which take opposite values on the freshwater residence duration axis. DFO's Conservation Unit lookup renders the same code with the shorter label RIVER TYPE SOCKEYE SALMON and files under it both WIDGEON (SER-02) and HARRISON RIVER (SER-03), which are the two populations the Sockeye literature identifies as sea-type; DFO CSAS Science Advisory Report 2022/003 states of designatable unit DU24, Widgeon-RT, that \"it is not a true river-type population; these fish migrate to sea in their first year and do not overwinter in freshwater stream habitat\", and calls it the only ocean-type population in that assessment. The breadth is deliberate and traceable rather than a slip: Holtby and Ciruna (2007), the framework DFO cites for its Conservation Units, names the second Sockeye life-history type the \"ocean-, stream- or river-type\", says its juveniles rear in flowing water and may smolt soon after emergence, and glosses it in the document glossary as juveniles adapted to rearing in flowing water instead of lakes. DFO's category is therefore cut on the rearing habitat axis, where this concept and smn:SockeyeSeaTypeLifeHistory agree, and not on the duration axis, where they differ. A SER row cannot be resolved to a life-history type without population-level knowledge; the honest mapping of the code is to the species plus smn:RiverineRearingHabitat, which is what SER actually asserts, and not to this concept. This concept is also not chinook stream-type: the English is near-identical, the species differs, and the chinook term additionally carries an adult behavioural syndrome that this concept does not assert."
+        "@value": "This concept is NOT the whole of the DFO Conservation Unit species code SER, and mapping SER onto it alone is wrong. DFO's Conservation Unit data dictionary glosses SER as \"River or Ocean Type Sockeye Salmon\" (French: \"saumon rouge de type riviere ou ocean\"), so the code's non-species half is a disjunction of this concept and smn:SockeyeSeaTypeLifeHistory, which take opposite values on the freshwater residence duration axis. DFO's Conservation Unit lookup renders the same code with the shorter label RIVER TYPE SOCKEYE SALMON and files under it both WIDGEON (SER-02) and HARRISON RIVER (SER-03), which are the two populations the Sockeye literature identifies as sea-type; DFO CSAS Science Advisory Report 2022/003 states of designatable unit DU24, Widgeon-RT, that \"it is not a true river-type population; these fish migrate to sea in their first year and do not overwinter in freshwater stream habitat\", and calls it the only ocean-type population in that assessment. The breadth is deliberate and traceable rather than a slip: Holtby and Ciruna (2007), the framework DFO cites for its Conservation Units, names the second Sockeye life-history type the \"ocean-, stream- or river-type\", says its juveniles rear in flowing water and may smolt soon after emergence, and glosses it in the document glossary as juveniles adapted to rearing in flowing water instead of lakes. DFO's category is therefore cut on the rearing habitat axis, where this concept and smn:SockeyeSeaTypeLifeHistory agree, and not on the duration axis, where they differ. The bare string \"River Type\" in DFO's LIFE_HISTORY_TYPE column is as broad as SER, so it is not an altLabel here. A SER row cannot be resolved to a life-history type without population-level knowledge; the honest mapping of the code is to the species plus smn:RiverineRearingHabitat, which is what SER actually asserts, and not to this concept. This concept is also not chinook stream-type: the English is near-identical, the species differs, and the chinook term additionally carries an adult behavioural syndrome that this concept does not assert."
       }
     ],
     "https://w3id.org/smn/hasJuvenileFreshwaterResidenceDuration": [
@@ -4736,11 +4726,6 @@
         "@value": "Oncorhynchus nerka"
       }
     ],
-    "http://rs.tdwg.org/dwc/terms/scientificNameID": [
-      {
-        "@value": "urn:lsid:marinespecies.org:taxname:254569"
-      }
-    ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
       {
         "@id": "https://w3id.org/smn"
@@ -4754,11 +4739,7 @@
     "http://www.w3.org/2004/02/skos/core#altLabel": [
       {
         "@language": "en",
-        "@value": "Ocean Type"
-      },
-      {
-        "@language": "en",
-        "@value": "Sea Type"
+        "@value": "Sea-type sockeye"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#broader": [
@@ -4786,7 +4767,7 @@
     "http://www.w3.org/2004/02/skos/core#scopeNote": [
       {
         "@language": "en",
-        "@value": "The discriminator is the freshwater annulus, not the label. Match on the definition, not on either string, because both strings are unsafe in different ways. \"Ocean Type\" is carried as an altLabel because DFO uses it for this concept, but it is AMBIGUOUS and must not be used as a matching key: DFO CSAS Res. Doc. 2017/074 declares river-type synonymous with ocean-type, which makes ocean-type the complement of lake-type and therefore broader than this concept, while DFO CSAS Res. Doc. 2023/003 uses ocean-type in exactly this concept's narrow sense and opposes it to river-type. Both are current. \"Sea-type\" is the older and more stable name: Gilbert (1913) coined sea type in his Sockeye Salmon section and applied it across five species, against a contrasting stream type, and the Sockeye sense has been continuous since. It was chinook that renamed — Healey (1991) designates the chinook form ocean-type, glossing it as Gilbert's sea-type — so a chinook ocean-type concept, if ever minted, must be a separate species-scoped IRI and is not a synonym of this one."
+        "@value": "The discriminator is the freshwater annulus, not the label, so match on the definition and not on a source string. \"Ocean Type\" is not an altLabel here, because DFO uses it in two senses: DFO CSAS Res. Doc. 2017/074 declares river-type synonymous with ocean-type, which makes ocean-type the complement of lake-type and therefore broader than this concept, while DFO CSAS Res. Doc. 2023/003 uses ocean-type in exactly this concept's narrow sense and opposes it to river-type. Both are current. \"Sea-type\" is the older and more stable name: Gilbert (1913) coined sea type in his Sockeye Salmon section and applied it across five species, against a contrasting stream type, and the Sockeye sense has been continuous since. It was chinook that renamed — Healey (1991) designates the chinook form ocean-type, glossing it as Gilbert's sea-type — so a chinook ocean-type concept, if ever minted, must be a separate species-scoped IRI and is not a synonym of this one."
       }
     ],
     "https://w3id.org/smn/hasJuvenileFreshwaterResidenceDuration": [
@@ -5026,6 +5007,10 @@
       {
         "@language": "en",
         "@value": "Subyearling migrant"
+      },
+      {
+        "@language": "en",
+        "@value": "Underyearling migrant"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#broader": [
@@ -5036,7 +5021,7 @@
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
         "@language": "en",
-        "@value": "Juvenile freshwater residence of less than one year: juveniles migrate seaward during their first year, without overwintering in fresh water, and therefore carry no freshwater annulus on the scale."
+        "@value": "Juvenile freshwater residence that ends before the first winter after emergence: juveniles migrate seaward during their first year, without overwintering in fresh water, and therefore carry no freshwater annulus on the scale."
       }
     ],
     "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -5501,7 +5486,7 @@
     "http://www.w3.org/2004/02/skos/core#altLabel": [
       {
         "@language": "en",
-        "@value": "Yearling migrant"
+        "@value": "Yearling-or-older migrant"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#broader": [
@@ -5512,7 +5497,7 @@
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
         "@language": "en",
-        "@value": "Juvenile freshwater residence of one year or more: juveniles overwinter at least once in fresh water before migrating seaward, and therefore carry at least one freshwater annulus on the scale."
+        "@value": "Juvenile freshwater residence that includes at least one winter after emergence, and usually lasts a year or more: juveniles overwinter at least once in fresh water before migrating seaward, and therefore carry at least one freshwater annulus on the scale."
       }
     ],
     "http://www.w3.org/2004/02/skos/core#inScheme": [
