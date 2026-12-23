@@ -195,7 +195,6 @@ sosa:usedProcedure rdf:type owl:ObjectProperty .
 ###  https://w3id.org/smn/observedTaxonFamily
 <https://w3id.org/smn/observedTaxonFamily> rdf:type owl:ObjectProperty ;
                                            rdfs:domain sosa:Observation ;
-                                           rdfs:range obo:NCBITaxon_8015 ;
                                            rdfs:isDefinedBy <https://w3id.org/smn> ;
                                            rdfs:label "observed taxon family"@en .
 
@@ -203,7 +202,6 @@ sosa:usedProcedure rdf:type owl:ObjectProperty .
 ###  https://w3id.org/smn/observedTaxonSpecies
 <https://w3id.org/smn/observedTaxonSpecies> rdf:type owl:ObjectProperty ;
                                             rdfs:domain sosa:Observation ;
-                                            rdfs:range obo:NCBITaxon_8018 ;
                                             rdfs:isDefinedBy <https://w3id.org/smn> ;
                                             rdfs:label "observed taxon species"@en .
 

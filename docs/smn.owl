@@ -287,7 +287,6 @@
 
     <owl:ObjectProperty rdf:about="https://w3id.org/smn/observedTaxonFamily">
         <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
-        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_8015"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">observed taxon family</rdfs:label>
     </owl:ObjectProperty>
@@ -298,7 +297,6 @@
 
     <owl:ObjectProperty rdf:about="https://w3id.org/smn/observedTaxonSpecies">
         <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
-        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_8018"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">observed taxon species</rdfs:label>
     </owl:ObjectProperty>

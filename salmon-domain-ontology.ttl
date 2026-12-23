@@ -520,14 +520,12 @@ sosa:ObservingProcedure rdfs:comment "Documentation-level bridge only: in salmon
 <https://w3id.org/smn/observedTaxonFamily> a owl:ObjectProperty ;
     rdfs:label "observed taxon family"@en ;
     rdfs:domain sosa:Observation ;
-    rdfs:isDefinedBy <https://w3id.org/smn> ;
-    rdfs:range obo:NCBITaxon_8015 .
+    rdfs:isDefinedBy <https://w3id.org/smn> .
 
 <https://w3id.org/smn/observedTaxonSpecies> a owl:ObjectProperty ;
     rdfs:label "observed taxon species"@en ;
     rdfs:domain sosa:Observation ;
-    rdfs:isDefinedBy <https://w3id.org/smn> ;
-    rdfs:range obo:NCBITaxon_8018 .
+    rdfs:isDefinedBy <https://w3id.org/smn> .
 
 <https://w3id.org/smn/orbitalLength> a owl:Class ;
     rdfs:label "Orbital length"@en ;
@@ -556,6 +554,11 @@ sosa:ObservingProcedure rdfs:comment "Documentation-level bridge only: in salmon
     rdfs:label "Total length"@en ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:subClassOf <https://w3id.org/smn/FishLength> .
+
+obo:NCBITaxon_8015 a owl:Class .
+
+obo:NCBITaxon_8018 a owl:Class ;
+    rdfs:subClassOf obo:NCBITaxon_8015 .
 
 sosa:Sample rdfs:seeAlso <http://rs.tdwg.org/dwc/terms/MaterialEntity>,
         <http://rs.tdwg.org/dwc/terms/MaterialSample> .
@@ -787,11 +790,6 @@ sosa:Sample rdfs:seeAlso <http://rs.tdwg.org/dwc/terms/MaterialEntity>,
         <https://w3id.org/smn/ReturnYearBasis> .
 
 obo:BFO_0000015 a owl:Class .
-
-obo:NCBITaxon_8015 a owl:Class .
-
-obo:NCBITaxon_8018 a owl:Class ;
-    rdfs:subClassOf obo:NCBITaxon_8015 .
 
 geo:Feature a owl:Class ;
     rdfs:subClassOf sosa:FeatureOfInterest .

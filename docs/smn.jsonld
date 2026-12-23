@@ -5045,11 +5045,6 @@
         "@language": "en",
         "@value": "observed taxon family"
       }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "http://purl.obolibrary.org/obo/NCBITaxon_8015"
-      }
     ]
   },
   {
@@ -5071,11 +5066,6 @@
       {
         "@language": "en",
         "@value": "observed taxon species"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#range": [
-      {
-        "@id": "http://purl.obolibrary.org/obo/NCBITaxon_8018"
       }
     ]
   },
