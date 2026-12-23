@@ -478,7 +478,7 @@ sosa:ObservingProcedure rdfs:comment "Documentation-level bridge only: in salmon
 
 <https://w3id.org/smn/characteristicFor> a owl:ObjectProperty ;
     rdfs:label "characteristic for"@en ;
-    rdfs:domain sosa:Property ;
+    rdfs:domain sosa:ObservableProperty ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:range sosa:FeatureOfInterest .
 
@@ -786,9 +786,15 @@ sosa:Sample rdfs:seeAlso <http://rs.tdwg.org/dwc/terms/MaterialEntity>,
     rdfs:seeAlso time:inXSDgYear,
         <https://w3id.org/smn/ReturnYearBasis> .
 
-obo:NCBITaxon_8018 rdfs:subClassOf obo:NCBITaxon_8015 .
+obo:BFO_0000015 a owl:Class .
 
-geo:Feature rdfs:subClassOf sosa:FeatureOfInterest .
+obo:NCBITaxon_8015 a owl:Class .
+
+obo:NCBITaxon_8018 a owl:Class ;
+    rdfs:subClassOf obo:NCBITaxon_8015 .
+
+geo:Feature a owl:Class ;
+    rdfs:subClassOf sosa:FeatureOfInterest .
 
 <https://w3id.org/smn/Abundance> a owl:Class ;
     rdfs:label "Abundance"@en ;
@@ -845,6 +851,8 @@ geo:Feature rdfs:subClassOf sosa:FeatureOfInterest .
     rdfs:label "Salmon group"@en ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:subClassOf <https://w3id.org/smn/Entity> .
+
+obo:IAO_0000109 a owl:Class .
 
 sosa:Observation rdfs:seeAlso <http://rs.tdwg.org/dwc/terms/Occurrence> .
 
@@ -1012,6 +1020,8 @@ sosa:Sampling rdfs:seeAlso <http://rs.tdwg.org/dwc/terms/Event> .
     skos:prefLabel "Year basis scheme"@en ;
     skos:scopeNote "Calendar representation is not itself a year basis. Use a separate datatype property with an xsd:gYear value for the coordinate."@en .
 
+obo:IAO_0000030 a owl:Class .
+
 <https://w3id.org/smn/FishLength> a owl:Class ;
     rdfs:label "Fish length"@en ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
@@ -1065,7 +1075,7 @@ sosa:Sampling rdfs:seeAlso <http://rs.tdwg.org/dwc/terms/Event> .
 <https://w3id.org/smn/Characteristic> a owl:Class ;
     rdfs:label "Characteristic"@en ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
-    rdfs:subClassOf sosa:Property .
+    rdfs:subClassOf sosa:ObservableProperty .
 
 <https://w3id.org/iadopt/ont/Constraint> a owl:Class .
 

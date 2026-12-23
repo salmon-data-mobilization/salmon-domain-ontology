@@ -1,9 +1,9 @@
 ---
 type: InformationObject
 title: Builds and import graph
-description: What each build variant buys, the exact import graph including its cycle and the views' relative imports, where generated output mixes with source, and the w3id dereference gaps.
+description: What each build variant buys, the exact import graph including its cycle and the views' relative imports, where generated output mixes with source, the w3id dereference gaps, and why the reasoner gate cannot see an undeclared superclass IRI.
 status: draft
-tags: [builds, imports, w3id, tooling]
+tags: [builds, imports, w3id, tooling, ci-gates]
 psc:
   id: smn:data:builds-and-import-graph
   contexts: [smn:context:ontology-alignment-pass-2026]
@@ -81,6 +81,9 @@ function only if the merge itself starts carrying the source bindings.
   foreign-subject statements, tier-mixing per-file and across the spine,
   dual typing), `verify_method_shapes.py` (pyshacl behavioural fixture),
   and an ELK reasoner-gate job over the catalog-resolved closure.
+- **`verify_superclass_declarations.py` (added 2026-09-15; full gate in
+  `make test` since 2026-12-22).**
+  See "What the reasoner gate does not cover" below for why it exists.
 - **Definition gate (2026-09-24):** `verify_term_definitions.py`, in
   `make test`, fails when a local `smn:` term in `ontology/modules/` has no
   definition in the property CONVENTIONS §10 names for its kind
@@ -90,6 +93,39 @@ function only if the merge itself starts carrying the source bindings.
   undefined on `d45f8f7`, each row naming the hub queue item that will retire
   it. `verify_year_age_semantic_contract.py` now takes the same per-kind rule
   from it rather than stating its own copy.
+
+## What the reasoner gate does not cover
+
+Verified 2026-09-15 against the working tree at commit `d45f8f7` (main).
+
+**A superclass IRI that nothing declares does not make the closure
+inconsistent, so the reasoner gate passes over it.** ELK reads an
+un-axiomatised IRI as a class about which nothing is known: nothing is
+entailed, nothing contradicts, no class is unsatisfiable. Measured by adding
+`smn:X rdfs:subClassOf <http://example.invalid/…/Undeclared>` to module 04 and
+running `make verify-reasoner` — "Reasoner gate passed: consistent, no
+unsatisfiable classes", exit 0. That is how `sosa:Property` sat under
+`smn:Characteristic` from 2026-08-10 to 2026-09-14, through every CI run, with
+the whole characteristic hierarchy hanging off an IRI SOSA does not publish.
+
+The lesson generalises past this one check: **a consistency gate answers
+"do these axioms contradict each other", never "does this name refer to
+anything"**, and the second question needs its own gate. Before reaching for
+the reasoner to cover a referential-integrity defect, check which of the two
+questions you are actually asking.
+
+`scripts/verify_superclass_declarations.py` asks the second one. Measured on
+the same commit: **9 of the 35 distinct named superclass IRIs asserted in
+`ontology/modules/` are undeclared** — 63 named `rdfs:subClassOf` objects
+across 12 modules, plus 9 anonymous class expressions the check skips by
+design, resolved against 109 class declarations in the modules and the 3
+vendored imports. One of the nine (`sosa:Property`) is a wrong term in a
+namespace that *is* vendored; the other eight are namespaces never vendored at
+all (`obo:`/BFO/IAO/NCBITaxon, `dwc:`, `geosparql:`).
+
+All nine are resolved as of 2026-12-22, and the full check runs in `make test`. `sosa:Property` was replaced (B-107), the six `obo:` and `geosparql:` IRIs have declaration stubs in module 06, and `dwc:Event` and `dwc:Organism` come from vendored Darwin Core (B-158).
+
+**What vendoring Darwin Core does and does not buy (measured 2026-12-22).** TDWG publishes no single RDF file that declares the Darwin Core classes. The whole-namespace list, `http://rs.tdwg.org/dwc/terms.ttl`, types no term at all, while the per-term documents (`http://rs.tdwg.org/dwc/terms/Event.ttl`) do type their term, as `rdfs:Class`. So `alignment-upper` imports the two term documents smn needs, by document URL, and the catalog resolves them to byte copies in `ontology/imports/`. They bring labels, definitions and version history but no subclass, domain or disjointness axiom, so a reasoner concludes no more from them than from a stub.
 
 ## w3id dereference gaps (live-checked 2026-08-12)
 

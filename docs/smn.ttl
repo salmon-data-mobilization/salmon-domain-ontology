@@ -135,7 +135,7 @@ sosa:usedProcedure rdf:type owl:ObjectProperty .
 
 ###  https://w3id.org/smn/characteristicFor
 <https://w3id.org/smn/characteristicFor> rdf:type owl:ObjectProperty ;
-                                         rdfs:domain sosa:Property ;
+                                         rdfs:domain sosa:ObservableProperty ;
                                          rdfs:range sosa:FeatureOfInterest ;
                                          rdfs:isDefinedBy <https://w3id.org/smn> ;
                                          rdfs:label "characteristic for"@en .
@@ -294,6 +294,10 @@ time:Instant rdf:type owl:Class .
 sosa:FeatureOfInterest rdf:type owl:Class .
 
 
+###  http://www.w3.org/ns/sosa/ObservableProperty
+sosa:ObservableProperty rdf:type owl:Class .
+
+
 ###  http://www.w3.org/ns/sosa/Observation
 sosa:Observation rdf:type owl:Class ;
                  rdfs:seeAlso <http://rs.tdwg.org/dwc/terms/Occurrence> .
@@ -302,10 +306,6 @@ sosa:Observation rdf:type owl:Class ;
 ###  http://www.w3.org/ns/sosa/Procedure
 sosa:Procedure rdf:type owl:Class ;
                rdfs:seeAlso <https://rs.tdwg.org/dwc/dp/terms/Protocol> .
-
-
-###  http://www.w3.org/ns/sosa/Property
-sosa:Property rdf:type owl:Class .
 
 
 ###  http://www.w3.org/ns/sosa/Sample
@@ -384,7 +384,7 @@ sosa:Sampling rdf:type owl:Class ;
 
 ###  https://w3id.org/smn/Characteristic
 <https://w3id.org/smn/Characteristic> rdf:type owl:Class ;
-                                      rdfs:subClassOf sosa:Property ;
+                                      rdfs:subClassOf sosa:ObservableProperty ;
                                       rdfs:isDefinedBy <https://w3id.org/smn> ;
                                       rdfs:label "Characteristic"@en .
 

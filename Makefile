@@ -12,7 +12,7 @@ PROFILE_QUESTIONS ?= ../smn-data-graph/competency/questions
 
 .PHONY: verify-profile-rules test-profile-rules
 
-.PHONY: help install-robot install-widoco check-robot check-widoco compose-case-study-modules compose-flat-ttl docs-widoco-input verify-ontology-parse verify-year-age-semantic-contract verify-term-definitions verify-flat-ttl verify-doc-term-anchors verify-doc-version-metadata test ci verify-generated-artifacts docs-widoco docs-serializations docs-postprocess docs-refresh snapshot-release release-snapshot release
+.PHONY: help install-robot install-widoco check-robot check-widoco compose-case-study-modules compose-flat-ttl docs-widoco-input verify-ontology-parse verify-year-age-semantic-contract verify-term-definitions verify-flat-ttl verify-doc-term-anchors verify-doc-version-metadata verify-superclass-declarations test ci verify-generated-artifacts docs-widoco docs-serializations docs-postprocess docs-refresh snapshot-release release-snapshot release
 
 help:
 	@echo "Salmon Domain Ontology build targets"
@@ -29,6 +29,7 @@ help:
 	@echo "  verify-flat-ttl  Verify committed flat TTL is in sync with source"
 	@echo "  verify-doc-term-anchors  Verify WIDOCO HTML exposes stable #/Term anchors"
 	@echo "  verify-doc-version-metadata  Verify WIDOCO HTML exposes ontology version metadata"
+	@echo "  verify-superclass-declarations  Fail on an asserted superclass IRI that nothing declares"
 	@echo "  test            Run the fast validation bundle"
 	@echo "  ci              Run the full local CI bundle (docs refresh + validation)"
 	@echo "  verify-generated-artifacts  Rebuild publication artifacts and fail if git shows drift"
@@ -147,7 +148,12 @@ verify-doc-term-anchors:
 verify-doc-version-metadata:
 	@python3 scripts/verify_widoco_version_metadata.py
 
-test: verify-ontology-parse verify-case-study-modules verify-year-age-semantic-contract verify-term-definitions verify-mapping-policy verify-method-shapes verify-flat-ttl verify-doc-term-anchors verify-doc-version-metadata
+# Fails on any superclass IRI asserted in ontology/modules/ that neither those
+# modules nor a vendored import declares. The reasoner gate does not cover this.
+verify-superclass-declarations:
+	@python3 scripts/verify_superclass_declarations.py
+
+test: verify-ontology-parse verify-case-study-modules verify-year-age-semantic-contract verify-term-definitions verify-mapping-policy verify-method-shapes verify-superclass-declarations verify-flat-ttl verify-doc-term-anchors verify-doc-version-metadata
 	@echo "Validation bundle completed."
 
 ci: docs-refresh test

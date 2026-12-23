@@ -801,7 +801,7 @@ This section provides details for each class and property defined by Salmon Doma
     has super-classes
    </dt>
    <dd>
-    <a href="http://www.w3.org/ns/sosa/Property" target="_blank" title="http://www.w3.org/ns/sosa/Property">Property</a> <sup class="type-c" title="class">c</sup>
+    <a href="http://www.w3.org/ns/sosa/ObservableProperty" target="_blank" title="http://www.w3.org/ns/sosa/ObservableProperty">Observable Property</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     has sub-classes
@@ -2435,7 +2435,7 @@ This section provides details for each class and property defined by Salmon Doma
      has domain
     </dt>
     <dd>
-     <a href="http://www.w3.org/ns/sosa/Property" target="_blank" title="http://www.w3.org/ns/sosa/Property">Property</a> <sup class="type-c" title="class">c</sup>
+     <a href="http://www.w3.org/ns/sosa/ObservableProperty" target="_blank" title="http://www.w3.org/ns/sosa/ObservableProperty">Observable Property</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
@@ -6141,6 +6141,14 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#closeMatch&gt; http://qudt.org/vocab/quantitykind/Population</li>
 </ul>
 </li>
+<li><a href="#/Characteristic">https://w3id.org/smn/Characteristic</a>
+<ul>
+<li>Added: SubClass of http://www.w3.org/ns/sosa/ObservableProperty</li>
+</ul>
+<ul>
+<li>Deleted: SubClass of http://www.w3.org/ns/sosa/Property</li>
+</ul>
+</li>
 <li><a href="#/EscapementEstimate">https://w3id.org/smn/EscapementEstimate</a>
 <ul>
 <li>Added: rdfs:seeAlso http://www.w3.org/ns/sosa/Result</li>
@@ -6194,7 +6202,24 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#closeMatch&gt; http://www.w3.org/ns/sosa/Sampling</li>
 </ul>
 </li>
-</ul></details></div>
+</ul></details><details><summary><u>Added classes</u></summary>
+<ul><li><a href="#http://www.w3.org/ns/sosa/ObservableProperty">http://www.w3.org/ns/sosa/ObservableProperty</a>
+</li>
+</ul></details><details><summary><u>Deleted classes</u></summary>
+<ul><li><a href="#http://www.w3.org/ns/sosa/Property">http://www.w3.org/ns/sosa/Property</a>
+</li>
+</ul></details><h3 id="changeProp" class="list">Object Properties</h3>
+<details><summary><u>Modified object properties</u></summary>
+<ul><li><a href="#/characteristicFor">https://w3id.org/smn/characteristicFor</a>
+<ul>
+<li>Added: domain http://www.w3.org/ns/sosa/ObservableProperty</li>
+</ul>
+<ul>
+<li>Deleted: domain http://www.w3.org/ns/sosa/Property</li>
+</ul>
+</li>
+</ul></details><h3 id="changeDataProp" class="list">Data Properties</h3>
+</div>
 </div>
 <div id="acknowledgments">
 <h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>

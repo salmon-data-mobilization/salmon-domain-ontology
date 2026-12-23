@@ -209,7 +209,7 @@
     <!-- https://w3id.org/smn/characteristicFor -->
 
     <owl:ObjectProperty rdf:about="https://w3id.org/smn/characteristicFor">
-        <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Property"/>
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
         <rdfs:range rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">characteristic for</rdfs:label>
@@ -445,6 +445,12 @@
 
 
 
+    <!-- http://www.w3.org/ns/sosa/ObservableProperty -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/sosa/ObservableProperty"/>
+
+
+
     <!-- http://www.w3.org/ns/sosa/Observation -->
 
     <owl:Class rdf:about="http://www.w3.org/ns/sosa/Observation">
@@ -458,12 +464,6 @@
     <owl:Class rdf:about="http://www.w3.org/ns/sosa/Procedure">
         <rdfs:seeAlso rdf:resource="https://rs.tdwg.org/dwc/dp/terms/Protocol"/>
     </owl:Class>
-
-
-
-    <!-- http://www.w3.org/ns/sosa/Property -->
-
-    <owl:Class rdf:about="http://www.w3.org/ns/sosa/Property"/>
 
 
 
@@ -574,7 +574,7 @@
     <!-- https://w3id.org/smn/Characteristic -->
 
     <owl:Class rdf:about="https://w3id.org/smn/Characteristic">
-        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Property"/>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">Characteristic</rdfs:label>
     </owl:Class>
