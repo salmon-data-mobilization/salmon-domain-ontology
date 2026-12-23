@@ -457,7 +457,7 @@ sosa:Sampling rdf:type owl:Class ;
 
 ###  https://w3id.org/smn/ExploitationRate
 <https://w3id.org/smn/ExploitationRate> rdf:type owl:Class ;
-                                        rdfs:subClassOf <https://w3id.org/smn/TargetOrLimitRateOrAbundance> ;
+                                        rdfs:subClassOf obo:IAO_0000109 ;
                                         obo:IAO_0000115 "The proportion of returning adult salmon removed by fishing activity over a defined period."@en ;
                                         obo:IAO_0000119 "Fisheries and Oceans Canada. Pacific Salmon - Glossary (Pacific Region). https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html."@en ;
                                         dcterms:source <https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html> ;

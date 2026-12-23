@@ -439,6 +439,14 @@ sosa:ObservingProcedure rdfs:comment "Documentation-level bridge only: in salmon
     skos:inScheme <https://w3id.org/smn/MeasurementContextScheme> ;
     skos:prefLabel "Survival or mortality context"@en .
 
+<https://w3id.org/smn/TargetOrLimitRateOrAbundance> a owl:Class ;
+    rdfs:label "Target or limit rate or abundance"@en ;
+    obo:IAO_0000115 "A value specification representing a policy- or model-defined target or limit, such as TAC, UMSY, or reference points."@en ;
+    obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.2, term gcdfo:TargetOrLimitRateOrAbundance."@en ;
+    dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl> ;
+    rdfs:isDefinedBy <https://w3id.org/smn> ;
+    rdfs:subClassOf obo:IAO_0000109 .
+
 <https://w3id.org/smn/TerminalPhase> a skos:Concept ;
     obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:TerminalPhase."@en ;
     dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
@@ -592,7 +600,7 @@ sosa:Sample rdfs:seeAlso <http://rs.tdwg.org/dwc/terms/MaterialEntity>,
     obo:IAO_0000119 "Fisheries and Oceans Canada. Pacific Salmon - Glossary (Pacific Region). https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html."@en ;
     dcterms:source <https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html> ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
-    rdfs:subClassOf <https://w3id.org/smn/TargetOrLimitRateOrAbundance> .
+    rdfs:subClassOf obo:IAO_0000109 .
 
 <https://w3id.org/smn/FishForkLengthMeasurementMethod> a skos:Concept,
         sosa:Procedure ;
@@ -703,14 +711,6 @@ sosa:Sample rdfs:seeAlso <http://rs.tdwg.org/dwc/terms/MaterialEntity>,
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:seeAlso sosa:Sampling ;
     rdfs:subClassOf <http://rs.tdwg.org/dwc/terms/Event> .
-
-<https://w3id.org/smn/TargetOrLimitRateOrAbundance> a owl:Class ;
-    rdfs:label "Target or limit rate or abundance"@en ;
-    obo:IAO_0000115 "A value specification representing a policy- or model-defined target or limit, such as TAC, UMSY, or reference points."@en ;
-    obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.2, term gcdfo:TargetOrLimitRateOrAbundance."@en ;
-    dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl> ;
-    rdfs:isDefinedBy <https://w3id.org/smn> ;
-    rdfs:subClassOf obo:IAO_0000109 .
 
 <https://w3id.org/smn/TotalStatisticalModifier> a skos:Concept,
         <https://w3id.org/iadopt/ont/StatisticalModifier> ;
@@ -852,8 +852,6 @@ geo:Feature a owl:Class ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:subClassOf <https://w3id.org/smn/Entity> .
 
-obo:IAO_0000109 a owl:Class .
-
 sosa:Observation rdfs:seeAlso <http://rs.tdwg.org/dwc/terms/Occurrence> .
 
 sosa:Sampling rdfs:seeAlso <http://rs.tdwg.org/dwc/terms/Event> .
@@ -947,6 +945,8 @@ sosa:Sampling rdfs:seeAlso <http://rs.tdwg.org/dwc/terms/Event> .
     skos:definition "Controlled vocabulary for describing the origin of individual salmon (e.g., natural-origin, hatchery-origin, mixed-origin)."@en ;
     skos:hasTopConcept <https://w3id.org/smn/SalmonOrigin> ;
     skos:prefLabel "Salmon origin scheme"@en .
+
+obo:IAO_0000109 a owl:Class .
 
 <https://w3id.org/smn/AgeBasis> a skos:Concept ;
     obo:IAO_0000119 "Migrated from GC DFO Salmon Ontology term gcdfo:AgeBasis."@en ;
