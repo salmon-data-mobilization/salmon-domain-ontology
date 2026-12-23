@@ -68,8 +68,9 @@ family.
 
 ## What PSC actually anchors on smn today (verified 2026-08-17)
 
-Verified against `psc-salmon-vocabularies` `v0.1.0-alpha.3` (4 schemes, 38
-concepts). Checked again on 2026-12-22 against `v0.1.0-alpha.8` (commit
+Verified against `psc-salmon-vocabularies` commit
+`87695971d48587aae99311c954b26e318495e8eb` (release directory `v0.1.0-alpha.3`,
+which has no git tag; 4 schemes, 38 concepts). Checked again on 2026-12-22 against `v0.1.0-alpha.8` (commit
 `f657d73e72a09aa3290588a589a1695bc32db229`, 6 schemes, 51 concepts):
 the nine psc→smn rows, the three permitted smn IRIs and the absence of any
 life-history, run-timing, cycle-line or rearing concept are unchanged;

@@ -1476,7 +1476,7 @@ This section provides details for each class and property defined by Salmon Doma
   <h3>Limit reference point<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/LimitReferencePoint</p>
   <div class="comment">
-   <span class="markdown">A lower threshold indicating stock status where stronger mitigation or rebuilding action is triggered.</span>
+   <span class="markdown">A reference point that marks the stock status below which serious harm is occurring to the stock.</span>
   </div>
   <dl class="definedBy">
    <dt>
@@ -2334,7 +2334,7 @@ This section provides details for each class and property defined by Salmon Doma
   <h3>Target or limit rate or abundance<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/TargetOrLimitRateOrAbundance</p>
   <div class="comment">
-   <span class="markdown">A value specification representing a policy- or model-defined target or limit, such as TAC, UMSY, or reference points.</span>
+   <span class="markdown">A value specification representing a policy- or model-defined target or limit, such as TAC or UMSY.</span>
   </div>
   <dl class="definedBy">
    <dt>
@@ -7457,6 +7457,14 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: rdfs:comment "A characteristic that can be observed, not a controlled value. Do not use this IRI as the vocabulary identifier for a coded life-history column: the values belong to module 07's smn:LifeHistoryTypeScheme and its two axis schemes, smn:JuvenileFreshwaterResidenceDurationScheme and smn:JuvenileRearingHabitatScheme, and a code list needs a skos:ConceptScheme, not an owl:Class (CONVENTIONS sections 3 and 4)."@en</li>
 </ul>
 </li>
+<li><a href="#/LimitReferencePoint">https://w3id.org/smn/LimitReferencePoint</a>
+<ul>
+<li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A reference point that marks the stock status below which serious harm is occurring to the stock."@en</li>
+</ul>
+<ul>
+<li>Deleted: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A lower threshold indicating stock status where stronger mitigation or rebuilding action is triggered."@en</li>
+</ul>
+</li>
 <li><a href="#/ReferencePoint">https://w3id.org/smn/ReferencePoint</a>
 <ul>
 <li>Added: rdfs:seeAlso https://w3id.org/iadopt/ont/Constraint</li>
@@ -7487,6 +7495,14 @@ This section provides details for each class and property defined by Salmon Doma
 </ul>
 <ul>
 <li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#closeMatch&gt; http://www.w3.org/ns/sosa/Sampling</li>
+</ul>
+</li>
+<li><a href="#/TargetOrLimitRateOrAbundance">https://w3id.org/smn/TargetOrLimitRateOrAbundance</a>
+<ul>
+<li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A value specification representing a policy- or model-defined target or limit, such as TAC or UMSY."@en</li>
+</ul>
+<ul>
+<li>Deleted: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A value specification representing a policy- or model-defined target or limit, such as TAC, UMSY, or reference points."@en</li>
 </ul>
 </li>
 </ul></details><details><summary><u>Added classes</u></summary>

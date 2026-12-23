@@ -599,7 +599,7 @@ smn:Life-HistoryCharacteristic rdf:type owl:Class ;
 ###  https://w3id.org/smn/LimitReferencePoint
 smn:LimitReferencePoint rdf:type owl:Class ;
                         rdfs:subClassOf smn:ReferencePoint ;
-                        obo:IAO_0000115 "A lower threshold indicating stock status where stronger mitigation or rebuilding action is triggered."@en ;
+                        obo:IAO_0000115 "A reference point that marks the stock status below which serious harm is occurring to the stock."@en ;
                         obo:IAO_0000119 "Fisheries and Oceans Canada. Introduction to Stock Assessment - Glossary. https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html."@en ;
                         dcterms:source <https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html> ;
                         rdfs:isDefinedBy <https://w3id.org/smn> ;
@@ -833,7 +833,7 @@ smn:SurveyEvent rdf:type owl:Class ;
 ###  https://w3id.org/smn/TargetOrLimitRateOrAbundance
 smn:TargetOrLimitRateOrAbundance rdf:type owl:Class ;
                                  rdfs:subClassOf obo:IAO_0000109 ;
-                                 obo:IAO_0000115 "A value specification representing a policy- or model-defined target or limit, such as TAC, UMSY, or reference points."@en ;
+                                 obo:IAO_0000115 "A value specification representing a policy- or model-defined target or limit, such as TAC or UMSY."@en ;
                                  obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.2, term gcdfo:TargetOrLimitRateOrAbundance."@en ;
                                  dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl> ;
                                  rdfs:isDefinedBy <https://w3id.org/smn> ;
