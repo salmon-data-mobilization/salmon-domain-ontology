@@ -4,41 +4,40 @@ This file tracks technical debt with rationale, impact, and remediation notes. K
 
 ## Active Technical Debt
 
-### 2026-09-15 — Nine asserted superclass IRIs are neither declared nor vendored
+### 2026-09-15 — Eight asserted superclass IRIs are neither declared nor vendored
 
 **Description**: `make verify-superclass-declarations` (hub item B-143) is red over
-`ontology/modules/` as it stands. Nine IRIs are asserted as superclasses while
+`ontology/modules/` as it stands. Eight IRIs are asserted as superclasses while
 nothing in `ontology/modules/` or `ontology/imports/` declares them as classes.
-Measured 2026-09-15 at `d45f8f7`; the script prints the live list, and the
-Makefile target is deliberately kept out of `make test` until the list is empty.
+The first run (2026-09-15 at `d45f8f7`) found nine; the ninth, `sosa:Property`,
+was a wrong term and was replaced on 2026-12-22 (hub item B-107). The script
+prints the live list, and the Makefile target is deliberately kept out of
+`make test` until the list is empty.
 
-Two distinct shapes, and they need different remedies:
+The remedy for each was ruled by Brett on 2026-09-16 and is hub item B-158:
 
-| IRI | Asserted at | Shape |
+| IRI | Asserted at | Remedy |
 |---|---|---|
-| `sosa:Property` | `02-observation-measurement.ttl:28` (`smn:Characteristic`) | **Wrong term.** `sosa:` *is* vendored and this IRI is absent from it; SOSA publishes `sosa:ObservableProperty`, which `ontology/imports/sosa.ttl` declares. Hub item B-107. |
-| `obo:BFO_0000015` | `02-…:216` (`smn:Escapement`), `03-…:53` (`smn:StockAssessment`) | Namespace not vendored |
-| `obo:IAO_0000030` | `01-…:69`, `03-…:65,82`, `05-…:13,19` (5 subjects) | Namespace not vendored |
-| `obo:IAO_0000109` | `02-…:241`, `03-…:18,45` (3 subjects) | Namespace not vendored |
-| `obo:NCBITaxon_8015` | `02-…:202` (MIREOT mirror) | Namespace not vendored |
-| `obo:NCBITaxon_8018` | `02-…:206` (`smn:NCBITaxon_8018`) | Namespace not vendored |
-| `dwc:Event` | `02-…:224` (`smn:SurveyEvent`) | Namespace not vendored |
-| `dwc:Organism` | `01-…:86,94` (`smn:Deme`, `smn:Population`) | Namespace not vendored |
-| `geosparql:Feature` | `01-…:59` (`smn:GeographicFeature`) | Namespace not vendored |
+| `obo:BFO_0000015` | `02-…:216` (`smn:Escapement`), `03-…:53` (`smn:StockAssessment`) | Declaration stub |
+| `obo:IAO_0000030` | `01-…:69`, `03-…:65,82`, `05-…:13,19` (5 subjects) | Declaration stub |
+| `obo:IAO_0000109` | `02-…:241`, `03-…:18,45` (3 subjects) | Declaration stub |
+| `obo:NCBITaxon_8015` | `02-…:202` (MIREOT mirror) | Declaration stub |
+| `obo:NCBITaxon_8018` | `02-…:206` (`smn:NCBITaxon_8018`) | Declaration stub |
+| `dwc:Event` | `02-…:224` (`smn:SurveyEvent`) | Vendor Darwin Core |
+| `dwc:Organism` | `01-…:86,94` (`smn:Deme`, `smn:Population`) | Vendor Darwin Core |
+| `geosparql:Feature` | `01-…:59` (`smn:GeographicFeature`) | Declaration stub |
 
-The split is measurable rather than a judgement call. This repository declares
-13 IRIs in the `sosa:` namespace (it is vendored) and **zero** in each of
-`http://purl.obolibrary.org/obo/`, `http://rs.tdwg.org/dwc/terms/` and
-`http://www.opengis.net/ont/geosparql#`. A typo needs a correct neighbour to be
-a typo of, and in those three namespaces there is no declared neighbour at all.
+These are vendoring omissions rather than typos: this repository declares **zero**
+IRIs in each of `http://purl.obolibrary.org/obo/`,
+`http://rs.tdwg.org/dwc/terms/` and `http://www.opengis.net/ont/geosparql#`, so
+none of the eight has a declared neighbour it could be a misspelling of.
 
-A further six undeclared IRIs sit in `rdfs:domain`/`rdfs:range` position rather
+A further five undeclared IRIs sit in `rdfs:domain`/`rdfs:range` position rather
 than superclass position and are **not** covered by the gate as scoped:
 `obo:IAO_0000104`, `obo:NCBITaxon_8015`, `obo:NCBITaxon_8018`,
-`dwc:MaterialEntity`, `xsd:gYear`, and `sosa:Property` again (at
-`02-observation-measurement.ttl:282`, `smn:characteristicFor rdfs:domain`, the
-second half of the B-107 defect). `xsd:gYear` is a datatype rather than a class
-and is correct there; the other five are the same debt in a different position.
+`dwc:MaterialEntity` and `xsd:gYear`. `xsd:gYear` is a datatype rather than a
+class and is correct there; the other four are the same debt in a different
+position.
 
 **Rationale**: The build never checked this. ELK treats an un-axiomatised IRI as
 a class about which nothing is known, so the closure stays consistent, no class
@@ -55,16 +54,16 @@ module and watching it pass green. `sosa:Property` therefore sat under
 
 **Remediation**:
 - **Effort Estimate**: Small per IRI; the decision is the work, not the edit
-- **Approach**: for `sosa:Property`, B-107's ruled replacement with `sosa:ObservableProperty`. For the other eight, either vendor the namespace under `ontology/imports/` or add a bare declaration stub, which CONVENTIONS 5b rule 2 permits anywhere. Which of the two is a modelling decision and was deliberately left open by B-143, which is structural and carries no term ruling.
-- **Prerequisites**: B-107 is blocked on smn pull request #27, which edits the same module and regenerates the docs artifacts
+- **Approach**: hub item B-158 — stubs for the six `obo:` and `geosparql:` IRIs, a vendored Darwin Core import for the two `dwc:` IRIs
+- **Prerequisites**: none
 - **Risk**: low; each remedy is additive
 
-**Status**: Active — gate landed and staged, backlog recorded, none of the nine resolved
+**Status**: Active — gate landed and staged; one of the nine resolved (B-107), eight ruled and waiting on B-158
 
 **Related Issues/PRs**:
 - `scripts/verify_superclass_declarations.py` (`KNOWN_UNDECLARED` is the machine-readable copy of this table)
 - `Makefile` (`verify-superclass-declarations`, `verify-superclass-declarations-staged`)
-- hub queue items B-143 (this gate) and B-107 (`sosa:Property`); smn PR #27
+- hub queue items B-143 (this gate), B-107 (`sosa:Property`) and B-158 (the other eight)
 
 ### 2026-03-15 — WIDOCO changelog rendering errors on complex restrictions
 

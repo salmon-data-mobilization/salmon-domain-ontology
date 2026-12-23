@@ -151,24 +151,23 @@ verify-doc-version-metadata:
 
 # The real gate: fails on any superclass IRI asserted in ontology/modules/ that
 # neither those modules nor a vendored import declares. It is RED over the
-# modules as they stand (9 IRIs, hub item B-143), so it is deliberately NOT a
+# modules as they stand (8 IRIs, hub item B-143), so it is deliberately NOT a
 # prerequisite of `test` yet -- a check that arrives red teaches its first
 # reader to weaken it.
 #
 # SWITCH-ON CONDITION (2026-09-15): when scripts/verify_superclass_declarations.py
 # has an empty KNOWN_UNDECLARED, replace `verify-superclass-declarations-staged`
 # in the `test` prerequisites below with `verify-superclass-declarations` and
-# delete the staged target. The last baseline entry to clear is sosa:Property,
-# which is hub item B-107, itself blocked on smn pull request #27. The script's
-# staged mode fails on a stale baseline entry, so that swap cannot be forgotten:
-# landing B-107 turns CI red until it is done.
+# delete the staged target. Hub item B-158 clears the entries that are left. The
+# script's staged mode fails on a stale baseline entry, so that swap cannot be
+# forgotten: resolving an entry turns CI red until its row is deleted.
 verify-superclass-declarations:
 	@python3 scripts/verify_superclass_declarations.py
 
 # The staged half, and the one `test` runs today. It is fatal on the
 # two-direction fixture, on any undeclared superclass IRI outside the recorded
 # B-143 backlog, and on any backlog entry that has since been declared. It is
-# silent-but-reporting only on the 9 already known. The fixture is enforced from
+# silent-but-reporting only on the 8 already known. The fixture is enforced from
 # day one on purpose: a staged check whose own demonstration is also staged rots
 # before it ever guards anything.
 verify-superclass-declarations-staged:

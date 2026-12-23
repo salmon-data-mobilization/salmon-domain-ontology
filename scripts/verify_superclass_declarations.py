@@ -56,9 +56,9 @@ three object kinds are handled explicitly rather than by falling through a
   fillers is a real check and a separate one; B-143 is scoped to superclasses.
 - **`rdfs:domain`, `rdfs:range`, `rdfs:subPropertyOf`.** Same reason. The
   first run of this script found six undeclared IRIs in domain/range position,
-  including the second half of the `sosa:Property` defect
-  (`smn:characteristicFor rdfs:domain sosa:Property`). They are recorded in
-  the B-143 hand-back rather than fixed or gated here.
+  including the second half of the `sosa:Property` defect, which B-107 fixed
+  with the first. The rest are recorded in `docs/tech-debt.md` rather than
+  gated here.
 - **Whether a declaration reaches the build that uses it.** This asks only
   whether the IRI is axiomatised anywhere in what smn ships or vendors. A
   per-closure variant — module 09's declaration does not reach module 02's
@@ -81,16 +81,17 @@ Staged mode is not a mute button. It is fatal on three things:
    fails immediately; that is the protection the staged state still buys.
 3. Any entry in `KNOWN_UNDECLARED` that is **no longer** undeclared. The
    baseline is required to shrink. This is what stops the staged state
-   becoming permanent: when B-107 replaces `sosa:Property`, this script goes
-   red until its entry is deleted, and the failure message says so and names
-   the switch-on condition.
+   becoming permanent: when an entry is resolved, this script goes red until
+   the entry is deleted, and the failure message says so and names the
+   switch-on condition. B-107 cleared the first one (`sosa:Property`) this way
+   on 2026-12-22.
 
 *Switch-on condition (dated 2026-09-15):* when `KNOWN_UNDECLARED` is empty,
 delete it, `REASONS`, `--staged` and `main()`'s staged branch, and change the
 `test` target in the Makefile from `verify-superclass-declarations-staged` to
 `verify-superclass-declarations`. Individual entries are retired by the
-conditions in `REASONS`, which every staged run prints. The last one to go will
-be `sosa:Property` — hub item B-107, itself held behind smn pull request #27.
+conditions in `REASONS`, which every staged run prints. Hub item B-158 clears
+the remaining eight.
 
 *Retirement of the whole script:* retires when an upstream gate run identically
 by smn, gcdfo and the PSC vocabularies checks referential integrity of asserted
@@ -134,45 +135,47 @@ BUILTIN_CLASSES = {
     RDFS.Datatype,
 }
 
-# The two shapes the first run found, each with the condition that retires it.
-# Neither is an exemption: both are reported on every staged run.
+# Why each baseline entry is still undeclared, with what retires it. Not an
+# exemption: every staged run reports these.
 REASONS = {
-    "not-vendored": (
-        "the namespace is not vendored under ontology/imports/ at all, and no "
-        "module declares a stub for it. CONVENTIONS 5b rule 2 permits a bare "
-        "declaration stub (`ex:Term a owl:Class .`) anywhere, so either a stub "
-        "or a vendored import resolves this; which one is a modelling decision "
-        "and is not B-143's to make, because B-143 is structural and carries "
-        "no term ruling. RETIRES WHEN that decision is taken and the "
-        "declaration lands."
+    "stub": (
+        "the namespace is not vendored under ontology/imports/ and no module "
+        "declares a stub. smn uses these as superclass hooks and does not rely "
+        "on their axioms, so Brett ruled a bare declaration stub (CONVENTIONS "
+        "5b rule 2) on 2026-09-16. RETIRES WHEN hub item B-158 adds the stubs."
     ),
-    "B-107": (
-        "hub item B-107, the defect B-143 was cut from. This is the one entry "
-        "whose namespace IS vendored (ontology/imports/sosa.ttl): the IRI is "
-        "simply absent from it, because SOSA publishes "
-        "sosa:ObservableProperty, which the vendored file does declare. A "
-        "wrong term, not a missing import, so vendoring would not fix it. "
-        "RETIRES WHEN B-107 lands the replacement; B-107 is itself held behind "
-        "smn pull request #27, which edits the same module and regenerates the "
-        "docs artifacts."
+    "vendor": (
+        "Darwin Core is not vendored under ontology/imports/. smn:Deme, "
+        "smn:Population and smn:SurveyEvent rely on what it says, so Brett "
+        "ruled a vendored import on 2026-09-16. RETIRES WHEN hub item B-158 "
+        "vendors it."
     ),
 }
 
-# Baseline: every undeclared superclass IRI in ontology/modules/ as measured on
-# 2026-09-15 at d45f8f7, mapped to its reason in REASONS. Staged mode reports
-# these without failing; it fails on anything not listed, and on any listed
-# entry that has since been declared.
+# Baseline: every undeclared superclass IRI in ontology/modules/ once B-107
+# landed, mapped to its reason in REASONS (first measured 2026-09-15 at d45f8f7,
+# when sosa:Property was the ninth). Staged mode reports these without failing;
+# it fails on anything not listed, and on any listed entry that is resolved.
 KNOWN_UNDECLARED = {
-    "http://purl.obolibrary.org/obo/BFO_0000015": "not-vendored",
-    "http://purl.obolibrary.org/obo/IAO_0000030": "not-vendored",
-    "http://purl.obolibrary.org/obo/IAO_0000109": "not-vendored",
-    "http://purl.obolibrary.org/obo/NCBITaxon_8015": "not-vendored",
-    "http://purl.obolibrary.org/obo/NCBITaxon_8018": "not-vendored",
-    "http://rs.tdwg.org/dwc/terms/Event": "not-vendored",
-    "http://rs.tdwg.org/dwc/terms/Organism": "not-vendored",
-    "http://www.opengis.net/ont/geosparql#Feature": "not-vendored",
-    "http://www.w3.org/ns/sosa/Property": "B-107",
+    "http://purl.obolibrary.org/obo/BFO_0000015": "stub",
+    "http://purl.obolibrary.org/obo/IAO_0000030": "stub",
+    "http://purl.obolibrary.org/obo/IAO_0000109": "stub",
+    "http://purl.obolibrary.org/obo/NCBITaxon_8015": "stub",
+    "http://purl.obolibrary.org/obo/NCBITaxon_8018": "stub",
+    "http://rs.tdwg.org/dwc/terms/Event": "vendor",
+    "http://rs.tdwg.org/dwc/terms/Organism": "vendor",
+    "http://www.opengis.net/ont/geosparql#Feature": "stub",
 }
+
+
+def _declared_in(graph: Graph) -> set[URIRef]:
+    """IRIs carrying a class-declaration axiom in one graph."""
+    return {
+        subject
+        for declaration_type in DECLARATION_TYPES
+        for subject in graph.subjects(RDF.type, declaration_type)
+        if isinstance(subject, URIRef)
+    }
 
 
 def collect_declared(paths: list[Path]) -> set[URIRef]:
@@ -181,11 +184,38 @@ def collect_declared(paths: list[Path]) -> set[URIRef]:
     for path in paths:
         graph = Graph()
         graph.parse(path, format="turtle")
-        for declaration_type in sorted(DECLARATION_TYPES, key=str):
-            for subject in graph.subjects(RDF.type, declaration_type):
-                if isinstance(subject, URIRef):
-                    declared.add(subject)
+        declared |= _declared_in(graph)
     return declared
+
+
+def _classify(graph: Graph, declared: set[URIRef]) -> tuple[dict, list, int]:
+    """Sort every asserted superclass in one graph into the three outcomes.
+
+    Returns (undeclared, malformed, anonymous_count), where `undeclared` maps an
+    IRI to the subjects asserting it. The module scan and the fixture both call
+    this, so the fixture tests the code the gate runs and not a copy of it.
+    """
+    undeclared = defaultdict(set)
+    malformed = []
+    anonymous = 0
+    for subject, _, obj in graph.triples((None, RDFS.subClassOf, None)):
+        if isinstance(obj, BNode):
+            # Anonymous class expression: restriction, intersection/union, or
+            # an rdf:List node under one. Names no IRI; nothing to resolve.
+            # Counted, not silently dropped.
+            anonymous += 1
+        elif isinstance(obj, Literal):
+            malformed.append(
+                f"literal in superclass position — {subject} rdfs:subClassOf {obj!r}"
+            )
+        elif not isinstance(obj, URIRef):
+            malformed.append(
+                f"unhandled superclass node kind {type(obj).__name__} — "
+                f"{subject} rdfs:subClassOf {obj}"
+            )
+        elif obj not in BUILTIN_CLASSES and obj not in declared:
+            undeclared[str(obj)].add(str(subject))
+    return undeclared, malformed, anonymous
 
 
 def _locate(path: Path, obj: URIRef) -> str:
@@ -221,35 +251,17 @@ def scan(module_paths: list[Path], declared: set[URIRef]) -> tuple[dict, list, i
     Returns (undeclared, malformed, anonymous_count) where `undeclared` maps an
     IRI to the sorted list of rendered places asserting it, one per file.
     """
-    by_iri = defaultdict(lambda: defaultdict(set))
+    by_iri = defaultdict(dict)
     malformed = []
     anonymous = 0
     for path in module_paths:
         graph = Graph()
         graph.parse(path, format="turtle")
-        where = path.relative_to(ROOT).as_posix()
-        for subject, _, obj in graph.triples((None, RDFS.subClassOf, None)):
-            if isinstance(obj, BNode):
-                # Anonymous class expression: restriction, intersection/union,
-                # or an rdf:List node under one. Names no IRI; nothing to
-                # resolve. Counted, not silently dropped.
-                anonymous += 1
-                continue
-            if isinstance(obj, Literal):
-                malformed.append(
-                    f"{where}: literal in superclass position — "
-                    f"{subject} rdfs:subClassOf {obj!r}"
-                )
-                continue
-            if not isinstance(obj, URIRef):
-                malformed.append(
-                    f"{where}: unhandled superclass node kind "
-                    f"{type(obj).__name__} — {subject} rdfs:subClassOf {obj}"
-                )
-                continue
-            if obj in BUILTIN_CLASSES or obj in declared:
-                continue
-            by_iri[str(obj)][path].add(str(subject))
+        found, bad, skipped = _classify(graph, declared)
+        for iri, subjects in found.items():
+            by_iri[iri][path] = subjects
+        malformed += [f"{path.relative_to(ROOT).as_posix()}: {item}" for item in bad]
+        anonymous += skipped
 
     undeclared = {}
     for iri, by_path in by_iri.items():
@@ -304,24 +316,11 @@ FIXTURE_OBJECT_ONLY_IRI = "http://example.org/fixture/ObjectOnly"
 
 
 def _scan_fixture(turtle: str) -> tuple[set, list, int]:
-    """Run the same scan logic over an in-memory fixture module."""
+    """Run the gate's own declaration and superclass logic over a fixture."""
     graph = Graph()
     graph.parse(data=turtle, format="turtle")
-    declared = {s for s in graph.subjects(RDF.type, OWL.Class) if isinstance(s, URIRef)}
-    undeclared = set()
-    malformed = []
-    anonymous = 0
-    for subject, _, obj in graph.triples((None, RDFS.subClassOf, None)):
-        if isinstance(obj, BNode):
-            anonymous += 1
-            continue
-        if isinstance(obj, Literal):
-            malformed.append(str(obj))
-            continue
-        if obj in BUILTIN_CLASSES or obj in declared:
-            continue
-        undeclared.add(str(obj))
-    return undeclared, malformed, anonymous
+    undeclared, malformed, anonymous = _classify(graph, _declared_in(graph))
+    return set(undeclared), malformed, anonymous
 
 
 def self_test() -> list[str]:
@@ -436,7 +435,8 @@ def main() -> None:
         stale = sorted(set(KNOWN_UNDECLARED) - set(undeclared))
         for iri in stale:
             failures.append(
-                f"stale baseline entry {iri}: it is declared now, so delete its "
+                f"stale baseline entry {iri}: it is declared now, or no module "
+                "asserts it as a superclass any more, so delete its "
                 "KNOWN_UNDECLARED entry in this file. When the baseline is "
                 "empty, delete it with --staged and switch the Makefile's test "
                 "target from verify-superclass-declarations-staged to "

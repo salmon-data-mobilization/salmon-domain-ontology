@@ -120,10 +120,10 @@ across 12 modules, plus 9 anonymous class expressions the check skips by
 design, resolved against 109 class declarations in the modules and the 3
 vendored imports. One of the nine (`sosa:Property`) is a wrong term in a
 namespace that *is* vendored; the other eight are namespaces never vendored at
-all (`obo:`/BFO/IAO/NCBITaxon, `dwc:`, `geosparql:`). The full table, with
+all (`obo:`/BFO/IAO/NCBITaxon, `dwc:`, `geosparql:`). The table, with
 lines and subjects, is in `docs/tech-debt.md`. The check is staged rather than
-enforcing until that list is empty; `sosa:Property` is hub item B-107, blocked
-on smn PR 27.
+enforcing until that list is empty. B-107 replaced `sosa:Property` on
+2026-12-22, which leaves the eight that hub item B-158 resolves.
 
 ## w3id dereference gaps (live-checked 2026-08-12)
 

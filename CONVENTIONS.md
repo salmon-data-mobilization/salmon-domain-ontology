@@ -188,7 +188,7 @@ These close the policy gaps the alignment pass found (findings F1/F2/F5/F7).
    whether a name refers to anything. Enforced by
    `scripts/verify_superclass_declarations.py`, which carries both its own
    retirement condition and the switch-on condition for its currently staged
-   state. *Currently staged:* nine IRIs predate the rule and are recorded in
+   state. *Currently staged:* eight IRIs predate the rule and are recorded in
    `docs/tech-debt.md`; new violations already fail.
 
 ## 6) Profile-to-domain bridge pattern
