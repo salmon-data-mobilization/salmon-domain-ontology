@@ -131,8 +131,8 @@ smn:hasPopulation rdfs:subPropertyOf ro:0002351 .
 
 # The four representation-level bridges that were duplicated here were
 # removed 2026-08-13: the research build imports the root ontology, which
-# already carries alignment-main's versions (including the demoted
-# sosa:Sampling broadMatch dwc:Event), and duplicating them here published
-# a conflicting closeMatch for the same pair (CONVENTIONS 5b rule 1).
+# already carries alignment-main's versions (rdfs:seeAlso cross-references
+# since B-147), and duplicating them here published a conflicting closeMatch
+# for the same pair (CONVENTIONS 5b rule 1).
 <http://www.w3.org/ns/sosa/FeatureOfInterest> skos:closeMatch <https://w3id.org/iadopt/ont/Entity> .
 <http://www.w3.org/ns/sosa/ObservableProperty> skos:closeMatch <https://w3id.org/iadopt/ont/Property> .

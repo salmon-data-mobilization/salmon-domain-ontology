@@ -101,10 +101,9 @@ instance-typed `iadopt:StatisticalModifier`).
 Choose a predicate by the kinds of resources it relates before comparing
 evidence strengths. The OWL predicates below express class, property, or
 identity-level commitments. SKOS semantic relations, including every SKOS
-mapping predicate,
-have `skos:Concept` at both ends by entailment (SKOS Reference S19–S22,
-S39–S42); a SKOS mapping on an `owl:Class` does not weaken an OWL claim, it
-adds class/concept punning. In the published shared ontology, use an OWL axiom
+mapping predicate, have `skos:Concept` at both ends by entailment (SKOS
+Reference S19–S22, S39–S42); a SKOS mapping on a class does not weaken an OWL
+claim, it adds class/concept punning. In the published shared ontology, use an OWL axiom
 only when its logical commitment is reviewed. Use `rdfs:seeAlso` for an
 advisory class cross-reference, and keep SKOS mappings for concepts.
 

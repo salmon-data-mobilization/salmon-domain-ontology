@@ -56,3 +56,4 @@
   `d45f8f7` (41 for B-232, `smn:Run` for B-237, `smn:NCBITaxon_8018` for
   B-108), and `docs/annotation-gap-ledger.md` now points at it instead of
   keeping its own list. Builds card and conventions card updated.
+- 2026-12-22 — SKOS mappings on classes (metasalmon hub item B-147): 16 of the 17 class rows in `alignment-main` become `rdfs:seeAlso`, the redundant `smn:IndicatorRiver` row is removed, and `make verify-mapping-policy` now fails on any SKOS semantic relation with a declared class at either end of the default build. `CONVENTIONS.md` sections 5 and 6 say to choose the predicate by resource kind first. Conventions card updated.

@@ -25,8 +25,8 @@ Six checks, all CI-fatal:
 5. Label unambiguity across each build closure: at most one rdfs:label and
    one skos:prefLabel per subject per language tag, and no rdfs:label that
    disagrees with its subject's skos:prefLabel by case or whitespace alone.
-6. No SKOS semantic relation in the published default closure may have an
-   owl:Class at either end. All twelve predicates below entail skos:Concept
+6. No SKOS semantic relation in the published default closure may have a
+   declared class (owl:Class or rdfs:Class) at either end. All twelve predicates below entail skos:Concept
    typing through skos:semanticRelation (SKOS Reference S19-S22, S39-S42).
    The research and case-study overlays are separate editorial surfaces.
 
@@ -55,6 +55,7 @@ import re
 import tempfile
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+from itertools import product
 from pathlib import Path
 
 from rdflib import Graph, RDF, RDFS, OWL, URIRef
@@ -228,10 +229,17 @@ def check_dual_typing() -> list:
 
 
 def _class_semantic_relation_failures(graph: Graph, source: str) -> list[str]:
-    """Find asserted SKOS relations that imply an OWL class is a concept."""
-    classes = set(graph.subjects(RDF.type, OWL.Class))
+    """Find asserted SKOS relations that imply a declared class is a concept.
+
+    rdfs:Class counts too: Darwin Core types its classes only that way.
+    """
+    classes = {
+        term
+        for class_type in (OWL.Class, RDFS.Class)
+        for term in graph.subjects(RDF.type, class_type)
+    }
     return [
-        f"{source}: SKOS semantic relation on owl:Class: "
+        f"{source}: SKOS semantic relation on a declared class: "
         f"{subject} {predicate} {obj}"
         for subject, predicate, obj in sorted(graph, key=lambda triple: tuple(map(str, triple)))
         if predicate in SKOS_SEMANTIC_RELATIONS
@@ -257,15 +265,15 @@ def self_test_class_semantic_relations() -> None:
         raise AssertionError("SKOS pun detector does not cover twelve relations")
     class_iri = URIRef("https://example.org/Class")
     concept_iri = URIRef("https://example.org/Concept")
-    for predicate in SKOS_SEMANTIC_RELATIONS:
+    for predicate, class_type in product(SKOS_SEMANTIC_RELATIONS, (OWL.Class, RDFS.Class)):
         graph = Graph()
-        graph.add((class_iri, RDF.type, OWL.Class))
+        graph.add((class_iri, RDF.type, class_type))
         graph.add((concept_iri, RDF.type, SKOS.Concept))
         graph.add((class_iri, predicate, concept_iri))
         graph.add((concept_iri, predicate, class_iri))
         failures = _class_semantic_relation_failures(graph, "self-test")
         if len(failures) != 2:
-            raise AssertionError(f"SKOS pun detector missed {predicate}")
+            raise AssertionError(f"SKOS pun detector missed {predicate} on {class_type}")
         graph.remove((class_iri, predicate, concept_iri))
         graph.remove((concept_iri, predicate, class_iri))
         graph.add((concept_iri, predicate, concept_iri))
@@ -420,8 +428,8 @@ def main() -> None:
     print("Mapping policy verified: no foreign-subject axioms outside alignment "
           "modules, no tier-mixed pairs in the default spine, no dual-typed IRIs, "
           "no labels on foreign-namespace subjects, one label per subject per "
-          "language in every build closure, no SKOS semantic relation on an "
-          "OWL class in the default closure.")
+          "language in every build closure, no SKOS semantic relation on a "
+          "declared class in the default closure.")
 
 
 if __name__ == "__main__":

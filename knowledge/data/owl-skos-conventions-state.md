@@ -217,3 +217,5 @@ default import closure. **Retire this limited scope** when the research and
 case-study alignments have their own row-level review and the detector can
 cover every published build without silently changing their intended
 semantics. This branch is authored evidence, not independent verification.
+
+> **Update 2026-12-22.** The counts still hold after merging `main` at `b1e13ff`: 17 before the change and none after, and the integration-harness build added since then has none. The detector now also counts terms typed only `rdfs:Class`, because the vendored Darwin Core declares `dwc:Event` and `dwc:Organism` that way and a SKOS mapping onto either would have passed unseen. A separate row review found one advisory row that reads as a true subclass, `smn:EscapementEstimate` to `sosa:Result`, which gcdfo already asserts. It stays `rdfs:seeAlso` here until it is ruled.
