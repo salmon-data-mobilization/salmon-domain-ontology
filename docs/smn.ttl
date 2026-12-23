@@ -14,12 +14,12 @@
 @base <https://w3id.org/smn> .
 
 <https://w3id.org/smn> rdf:type owl:Ontology ;
-                        owl:versionIRI <https://w3id.org/smn/0.0.3> ;
-                        dcterms:modified "2026-08-14"^^xsd:date ;
+                        owl:versionIRI <https://w3id.org/smn/0.0.4> ;
+                        dcterms:modified "2026-12-23"^^xsd:date ;
                         rdfs:comment "Primary modular import graph for reusable salmon-domain concepts and cross-ontology alignments. Phase-1/2/3 scaffold and migration baseline."@en ;
                         rdfs:label "Salmon Domain Ontology (modular build)"@en ;
                         owl:priorVersion <https://w3id.org/smn/0.0.3> ;
-                        owl:versionInfo "0.0.3" .
+                        owl:versionInfo "0.0.4" .
 
 #################################################################
 #    Annotation properties

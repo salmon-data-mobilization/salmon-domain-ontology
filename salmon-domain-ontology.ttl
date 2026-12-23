@@ -1123,9 +1123,9 @@ sosa:Procedure rdfs:seeAlso <https://rs.tdwg.org/dwc/dp/terms/Protocol> .
 
 <https://w3id.org/smn> a owl:Ontology ;
     rdfs:label "Salmon Domain Ontology (modular build)"@en ;
-    dcterms:modified "2026-08-14"^^xsd:date ;
+    dcterms:modified "2026-12-23"^^xsd:date ;
     rdfs:comment "Primary modular import graph for reusable salmon-domain concepts and cross-ontology alignments. Phase-1/2/3 scaffold and migration baseline."@en ;
     owl:priorVersion <https://w3id.org/smn/0.0.3> ;
-    owl:versionIRI <https://w3id.org/smn/0.0.3> ;
-    owl:versionInfo "0.0.3" .
+    owl:versionIRI <https://w3id.org/smn/0.0.4> ;
+    owl:versionInfo "0.0.4" .
 
