@@ -397,7 +397,7 @@ Three distinct problems, all now fixed:
 **`gcdfo`** — mint the composite CU species-code vocabulary as a `gcdfo:`
 scheme, each code carrying its `skos:notation` and a decomposition onto the
 shared terms, **per decision 8's corrected table**. `SER` is the one that needs
-care: it decomposes onto `smn:RiverineRearingHabitat` and the species
+care: it decomposes onto `smn:NonLakeRearingHabitat` and the species
 annotations only, and must not carry an `exactMatch` or `closeMatch` to
 `smn:SockeyeRiverTypeLifeHistory`. `gcdfo:Species` keeps its role as a WSP
 output *field* handle. Its scope note asking for taxonomic IRIs is

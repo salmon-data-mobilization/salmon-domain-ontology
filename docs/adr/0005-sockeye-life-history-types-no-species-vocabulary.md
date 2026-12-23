@@ -346,7 +346,7 @@ and each defined as a combination of axis values.
 | Scheme | Top concept | Narrower concepts |
 |---|---|---|
 | `smn:JuvenileFreshwaterResidenceDurationScheme` | `smn:JuvenileFreshwaterResidenceDuration` | `smn:SubyearlingFreshwaterResidence`, `smn:YearlingFreshwaterResidence` |
-| `smn:JuvenileRearingHabitatScheme` | `smn:JuvenileRearingHabitat` | `smn:LakeRearingHabitat`, `smn:RiverineRearingHabitat` |
+| `smn:JuvenileRearingHabitatScheme` | `smn:JuvenileRearingHabitat` | `smn:LakeRearingHabitat`, `smn:NonLakeRearingHabitat` |
 | `smn:LifeHistoryTypeScheme` | `smn:LifeHistoryType` | `smn:SockeyeLakeTypeLifeHistory`, `smn:SockeyeRiverTypeLifeHistory`, `smn:SockeyeSeaTypeLifeHistory` |
 | `smn:CycleLineScheme` | `smn:CycleLine` | `smn:OddYearCycleLine`, `smn:EvenYearCycleLine` |
 
@@ -360,8 +360,8 @@ The decomposition is machine-readable, not prose: each named type carries
 | Named type | Duration | Rearing habitat |
 |---|---|---|
 | `smn:SockeyeLakeTypeLifeHistory` | yearling or older | lake |
-| `smn:SockeyeRiverTypeLifeHistory` | yearling or older | riverine |
-| `smn:SockeyeSeaTypeLifeHistory` | subyearling | riverine |
+| `smn:SockeyeRiverTypeLifeHistory` | yearling or older | non-lake |
+| `smn:SockeyeSeaTypeLifeHistory` | subyearling | non-lake |
 
 <!-- commons-evidence E07 begin: salmon-domain evidence, not a decision (the duration and rearing-habitat axes cross-classify the three sockeye types); a candidate for salmon-knowledge-commons -->
 
@@ -499,7 +499,7 @@ codes decompose as "life-history type for `SEL`/`SER`, cycle line for
 | Code | Species half | Other half decomposes onto |
 |---|---|---|
 | `SEL` | *O. nerka* | `smn:SockeyeLakeTypeLifeHistory` |
-| `SER` | *O. nerka* | **`smn:RiverineRearingHabitat` only** — the axis value, not a named type |
+| `SER` | *O. nerka* | **`smn:NonLakeRearingHabitat` only** — the axis value, not a named type |
 | `PKO` | *O. gorbuscha* | `smn:OddYearCycleLine` |
 | `PKE` | *O. gorbuscha* | `smn:EvenYearCycleLine` |
 
@@ -511,7 +511,7 @@ type is a correct target for it; the one thing it does assert about every
 member is the rearing habitat. Decision 9 is the evidence. A `gcdfo:SER`
 concept must therefore **not** carry `skos:exactMatch` or `skos:closeMatch` to
 `smn:SockeyeRiverTypeLifeHistory` — the honest mapping is the species
-annotations plus `smn:RiverineRearingHabitat`, and anything narrower is a
+annotations plus `smn:NonLakeRearingHabitat`, and anything narrower is a
 claim DFO's own data contradicts for `SER-02` and `SER-03`.
 
 **This is what the axes were for.** A design that minted only named types
@@ -825,7 +825,7 @@ to a narrower fix. Details are in the Neutral consequences below and in
 **`gcdfo`** — mint the composite CU species-code vocabulary as a `gcdfo:`
 scheme, each code carrying its `skos:notation` and a decomposition onto the
 shared terms, **per decision 8's corrected table**. `SER` is the one that needs
-care: it decomposes onto `smn:RiverineRearingHabitat` and the species
+care: it decomposes onto `smn:NonLakeRearingHabitat` and the species
 annotations only, and must not carry an `exactMatch` or `closeMatch` to
 `smn:SockeyeRiverTypeLifeHistory`. `gcdfo:Species` keeps its role as a WSP
 output *field* handle. Its scope note asking for taxonomic IRIs is
@@ -928,7 +928,7 @@ escape.**
 regeneration. Delete the "pending a ruling" clause from
 `smn:LifeHistoryType`'s scope note and the scheme is done. Consumers wanting
 the sea/river grouping select on
-`smn:hasJuvenileRearingHabitat smn:RiverineRearingHabitat`, which is exact,
+`smn:hasJuvenileRearingHabitat smn:NonLakeRearingHabitat`, which is exact,
 already present, and one triple pattern. **The honest argument for (a) is that
 the grouping is already derivable and a named concept adds a level to every
 query that does not want it.** The honest argument against is that no source
@@ -940,7 +940,7 @@ concept, two edited triples.** Mint
 `smn:SockeyeSeaRiverTypeLifeHistory`, prefLabel "Sea/river-type Sockeye life
 history" — Wood et al.'s own term, with a citation behind it — give it
 `skos:broader smn:LifeHistoryType` and
-`smn:hasJuvenileRearingHabitat smn:RiverineRearingHabitat`, and re-point the
+`smn:hasJuvenileRearingHabitat smn:NonLakeRearingHabitat`, and re-point the
 `skos:broader` on `smn:SockeyeRiverTypeLifeHistory` and
 `smn:SockeyeSeaTypeLifeHistory` from `smn:LifeHistoryType` to it. Regenerate.
 Module 07 goes 14 schemes / 62 concepts to 14 / 63. Consequences:

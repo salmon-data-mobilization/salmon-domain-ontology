@@ -202,7 +202,7 @@ The schemes and concepts were renamed to match, so the axis is legible from
 the property: `smn:JuvenileFreshwaterResidenceDurationScheme` /
 `smn:JuvenileFreshwaterResidenceDuration`, and
 `smn:JuvenileRearingHabitatScheme` / `smn:JuvenileRearingHabitat` with
-`smn:LakeRearingHabitat` and `smn:RiverineRearingHabitat`. The two duration
+`smn:LakeRearingHabitat` and `smn:NonLakeRearingHabitat`. The two duration
 values keep their IRIs — `smn:SubyearlingFreshwaterResidence` and
 `smn:YearlingFreshwaterResidence` — because they name classes of migrant,
 which is how the literature says it, and a value of a duration axis does not
@@ -255,12 +255,14 @@ and each defined as a combination of axis values.
 | Scheme | Top concept | Narrower concepts |
 |---|---|---|
 | `smn:JuvenileFreshwaterResidenceDurationScheme` | `smn:JuvenileFreshwaterResidenceDuration` | `smn:SubyearlingFreshwaterResidence`, `smn:YearlingFreshwaterResidence` |
-| `smn:JuvenileRearingHabitatScheme` | `smn:JuvenileRearingHabitat` | `smn:LakeRearingHabitat`, `smn:RiverineRearingHabitat` |
+| `smn:JuvenileRearingHabitatScheme` | `smn:JuvenileRearingHabitat` | `smn:LakeRearingHabitat`, `smn:NonLakeRearingHabitat` |
 | `smn:LifeHistoryTypeScheme` | `smn:LifeHistoryType` | `smn:SockeyeLakeTypeLifeHistory`, `smn:SockeyeRiverTypeLifeHistory`, `smn:SockeyeSeaTypeLifeHistory` |
 | `smn:CycleLineScheme` | `smn:CycleLine` | `smn:OddYearCycleLine`, `smn:EvenYearCycleLine` |
 
 > **Split note.** Of this table, this part mints the first two rows. The third
 > row is ADR-0005's and the fourth is ADR-0006's.
+
+> **Proposed answer to question 2 (2026-12-22), not part of the original text.** The second value of the rearing-habitat axis was `smn:RiverineRearingHabitat`. It is now `smn:NonLakeRearingHabitat`, "Rearing habitat other than a lake: a river or stream, a side channel, a slough or an estuary", and the IRI is renamed throughout ADR-0004, ADR-0005 and ADR-0006. The value always included the estuary, which is not riverine, and the sources draw the line at the lake: Wood et al. (2008) group river-type and sea-type sockeye because neither rears in lakes, and Holtby and Ciruna (2007, glossary) write "instead of lakes". Narrower riverine and estuarine values are added when a dataset needs them. No released IRI changes. Merging the pull request that carries this ADR accepts the answer.
 
 <!-- commons-evidence E10 begin: salmon-domain evidence, not a decision (the bull trout resident / fluvial / adfluvial (lacustrine) vocabulary is a potamodromous classification with no anadromous category); a candidate for salmon-knowledge-commons -->
 
