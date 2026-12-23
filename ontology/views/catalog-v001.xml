@@ -20,6 +20,8 @@
   <uri name="http://www.w3.org/ns/prov-o#" uri="../imports/prov-o.ttl"/>
   <uri name="http://www.w3.org/ns/prov-o" uri="../imports/prov-o.ttl"/>
   <uri name="http://www.w3.org/ns/sosa/" uri="../imports/sosa.ttl"/>
+  <uri name="http://rs.tdwg.org/dwc/terms/Event.ttl" uri="../imports/dwc-event.ttl"/>
+  <uri name="http://rs.tdwg.org/dwc/terms/Organism.ttl" uri="../imports/dwc-organism.ttl"/>
   <uri name="https://w3id.org/smn/views/salmon-data-metamodel" uri="salmon-data-metamodel.ttl"/>
   <uri name="https://w3id.org/smn/views/salmon-data-metamodel/entity" uri="salmon-data-metamodel-entity.ttl"/>
   <uri name="https://w3id.org/smn/views/salmon-data-metamodel/property" uri="salmon-data-metamodel-property.ttl"/>

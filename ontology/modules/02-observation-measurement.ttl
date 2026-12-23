@@ -26,7 +26,7 @@ smn:Observation a owl:Class ;
 
 smn:Characteristic a owl:Class ;
   rdfs:label "Characteristic"@en ;
-  rdfs:subClassOf sosa:Property ;
+  rdfs:subClassOf sosa:ObservableProperty ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
 smn:Abundance a owl:Class ;
@@ -281,7 +281,7 @@ smn:basedOn a owl:ObjectProperty ;
 
 smn:characteristicFor a owl:ObjectProperty ;
   rdfs:label "characteristic for"@en ;
-  rdfs:domain sosa:Property ;
+  rdfs:domain sosa:ObservableProperty ;
   rdfs:range sosa:FeatureOfInterest ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 

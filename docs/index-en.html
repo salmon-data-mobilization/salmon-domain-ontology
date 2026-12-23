@@ -875,7 +875,7 @@ This section provides details for each class and property defined by Salmon Doma
     has super-classes
    </dt>
    <dd>
-    <a href="http://www.w3.org/ns/sosa/Property" target="_blank" title="http://www.w3.org/ns/sosa/Property">Property</a> <sup class="type-c" title="class">c</sup>
+    <a href="http://www.w3.org/ns/sosa/ObservableProperty" target="_blank" title="http://www.w3.org/ns/sosa/ObservableProperty">Observable Property</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     has sub-classes
@@ -2517,7 +2517,7 @@ This section provides details for each class and property defined by Salmon Doma
      has domain
     </dt>
     <dd>
-     <a href="http://www.w3.org/ns/sosa/Property" target="_blank" title="http://www.w3.org/ns/sosa/Property">Property</a> <sup class="type-c" title="class">c</sup>
+     <a href="http://www.w3.org/ns/sosa/ObservableProperty" target="_blank" title="http://www.w3.org/ns/sosa/ObservableProperty">Observable Property</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
@@ -7339,13 +7339,149 @@ This section provides details for each class and property defined by Salmon Doma
 <h2 id="changes" class="list">Changes from last version</h2>
 <h3 id="changeClass" class="list">Classes</h3>
 <details><summary><u>Modified classes</u></summary>
-<ul><li><a href="#/Life-HistoryCharacteristic">https://w3id.org/smn/Life-HistoryCharacteristic</a>
+<ul><li><a href="#http://www.w3.org/ns/sosa/Observation">http://www.w3.org/ns/sosa/Observation</a>
+<ul>
+<li>Added: rdfs:seeAlso http://rs.tdwg.org/dwc/terms/Occurrence</li>
+</ul>
+<ul>
+<li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#closeMatch&gt; http://rs.tdwg.org/dwc/terms/Occurrence</li>
+</ul>
+</li>
+<li><a href="#http://www.w3.org/ns/sosa/Procedure">http://www.w3.org/ns/sosa/Procedure</a>
+<ul>
+<li>Added: rdfs:seeAlso https://rs.tdwg.org/dwc/dp/terms/Protocol</li>
+</ul>
+<ul>
+<li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#closeMatch&gt; https://rs.tdwg.org/dwc/dp/terms/Protocol</li>
+</ul>
+</li>
+<li><a href="#http://www.w3.org/ns/sosa/Sample">http://www.w3.org/ns/sosa/Sample</a>
+<ul>
+<li>Added: rdfs:seeAlso http://rs.tdwg.org/dwc/terms/MaterialEntity</li>
+<li>Added: rdfs:seeAlso http://rs.tdwg.org/dwc/terms/MaterialSample</li>
+</ul>
+<ul>
+<li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#closeMatch&gt; http://rs.tdwg.org/dwc/terms/MaterialEntity</li>
+<li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#closeMatch&gt; http://rs.tdwg.org/dwc/terms/MaterialSample</li>
+</ul>
+</li>
+<li><a href="#http://www.w3.org/ns/sosa/Sampling">http://www.w3.org/ns/sosa/Sampling</a>
+<ul>
+<li>Added: rdfs:seeAlso http://rs.tdwg.org/dwc/terms/Event</li>
+</ul>
+<ul>
+<li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#broadMatch&gt; http://rs.tdwg.org/dwc/terms/Event</li>
+</ul>
+</li>
+<li><a href="#https://w3id.org/iadopt/ont/Entity">https://w3id.org/iadopt/ont/Entity</a>
+<ul>
+<li>Added: rdfs:seeAlso http://www.w3.org/ns/sosa/FeatureOfInterest</li>
+</ul>
+<ul>
+<li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#closeMatch&gt; http://www.w3.org/ns/sosa/FeatureOfInterest</li>
+</ul>
+</li>
+<li><a href="#https://w3id.org/iadopt/ont/Variable">https://w3id.org/iadopt/ont/Variable</a>
+<ul>
+<li>Added: rdfs:seeAlso http://www.w3.org/ns/sosa/ObservableProperty</li>
+</ul>
+<ul>
+<li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#closeMatch&gt; http://www.w3.org/ns/sosa/ObservableProperty</li>
+</ul>
+</li>
+<li><a href="#/Abundance">https://w3id.org/smn/Abundance</a>
+<ul>
+<li>Added: rdfs:seeAlso http://qudt.org/vocab/quantitykind/Count</li>
+<li>Added: rdfs:seeAlso http://qudt.org/vocab/quantitykind/Population</li>
+</ul>
+<ul>
+<li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#broadMatch&gt; http://qudt.org/vocab/quantitykind/Count</li>
+<li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#closeMatch&gt; http://qudt.org/vocab/quantitykind/Population</li>
+</ul>
+</li>
+<li><a href="#/Characteristic">https://w3id.org/smn/Characteristic</a>
+<ul>
+<li>Added: SubClass of http://www.w3.org/ns/sosa/ObservableProperty</li>
+</ul>
+<ul>
+<li>Deleted: SubClass of http://www.w3.org/ns/sosa/Property</li>
+</ul>
+</li>
+<li><a href="#/EscapementEstimate">https://w3id.org/smn/EscapementEstimate</a>
+<ul>
+<li>Added: rdfs:seeAlso http://www.w3.org/ns/sosa/Result</li>
+</ul>
+<ul>
+<li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#closeMatch&gt; http://www.w3.org/ns/sosa/Result</li>
+</ul>
+</li>
+<li><a href="#/EscapementSurveyEvent">https://w3id.org/smn/EscapementSurveyEvent</a>
+<ul>
+<li>Added: rdfs:seeAlso http://www.w3.org/ns/sosa/Sampling</li>
+</ul>
+<ul>
+<li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#closeMatch&gt; http://www.w3.org/ns/sosa/Sampling</li>
+</ul>
+</li>
+<li><a href="#/IndicatorRiver">https://w3id.org/smn/IndicatorRiver</a>
+<ul>
+<li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#closeMatch&gt; http://www.w3.org/ns/sosa/FeatureOfInterest</li>
+</ul>
+</li>
+<li><a href="#/Life-HistoryCharacteristic">https://w3id.org/smn/Life-HistoryCharacteristic</a>
 <ul>
 <li>Added: rdfs:comment "A characteristic that can be observed, not a controlled value. Do not use this IRI as the vocabulary identifier for a coded life-history column: the values belong to module 07's smn:LifeHistoryTypeScheme and its two axis schemes, smn:JuvenileFreshwaterResidenceDurationScheme and smn:JuvenileRearingHabitatScheme, and a code list needs a skos:ConceptScheme, not an owl:Class (CONVENTIONS sections 3 and 4)."@en</li>
 </ul>
 </li>
+<li><a href="#/ReferencePoint">https://w3id.org/smn/ReferencePoint</a>
+<ul>
+<li>Added: rdfs:seeAlso https://w3id.org/iadopt/ont/Constraint</li>
+</ul>
+<ul>
+<li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#closeMatch&gt; https://w3id.org/iadopt/ont/Constraint</li>
+</ul>
+</li>
+<li><a href="#/ReportingOrManagementStratum">https://w3id.org/smn/ReportingOrManagementStratum</a>
+<ul>
+<li>Added: rdfs:seeAlso http://www.w3.org/ns/sosa/FeatureOfInterest</li>
+</ul>
+<ul>
+<li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#closeMatch&gt; http://www.w3.org/ns/sosa/FeatureOfInterest</li>
+</ul>
+</li>
+<li><a href="#/Stock">https://w3id.org/smn/Stock</a>
+<ul>
+<li>Added: rdfs:seeAlso http://www.w3.org/ns/sosa/FeatureOfInterest</li>
+</ul>
+<ul>
+<li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#closeMatch&gt; http://www.w3.org/ns/sosa/FeatureOfInterest</li>
+</ul>
+</li>
+<li><a href="#/SurveyEvent">https://w3id.org/smn/SurveyEvent</a>
+<ul>
+<li>Added: rdfs:seeAlso http://www.w3.org/ns/sosa/Sampling</li>
+</ul>
+<ul>
+<li>Deleted: &lt;http://www.w3.org/2004/02/skos/core#closeMatch&gt; http://www.w3.org/ns/sosa/Sampling</li>
+</ul>
+</li>
+</ul></details><details><summary><u>Added classes</u></summary>
+<ul><li><a href="#http://www.w3.org/ns/sosa/ObservableProperty">http://www.w3.org/ns/sosa/ObservableProperty</a>
+</li>
+</ul></details><details><summary><u>Deleted classes</u></summary>
+<ul><li><a href="#http://www.w3.org/ns/sosa/Property">http://www.w3.org/ns/sosa/Property</a>
+</li>
 </ul></details><h3 id="changeProp" class="list">Object Properties</h3>
-<details><summary><u>Added object properties</u></summary>
+<details><summary><u>Modified object properties</u></summary>
+<ul><li><a href="#/characteristicFor">https://w3id.org/smn/characteristicFor</a>
+<ul>
+<li>Added: domain http://www.w3.org/ns/sosa/ObservableProperty</li>
+</ul>
+<ul>
+<li>Deleted: domain http://www.w3.org/ns/sosa/Property</li>
+</ul>
+</li>
+</ul></details><details><summary><u>Added object properties</u></summary>
 <ul><li><a href="#/hasCycleLine">https://w3id.org/smn/hasCycleLine</a>
 <ul>
 <li>Added: Range http://www.w3.org/2004/02/skos/core#Concept</li>
@@ -7371,7 +7507,8 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: Range http://www.w3.org/2004/02/skos/core#Concept</li>
 </ul>
 </li>
-</ul></details></div>
+</ul></details><h3 id="changeDataProp" class="list">Data Properties</h3>
+</div>
 </div>
 <div id="acknowledgments">
 <h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>

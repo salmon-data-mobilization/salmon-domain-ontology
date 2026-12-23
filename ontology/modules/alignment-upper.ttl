@@ -4,7 +4,12 @@
 
 <https://w3id.org/smn/modules/alignment-upper> a owl:Ontology ;
   rdfs:label "Salmon Domain Ontology upper alignment (imported W3C alignments)"@en ;
-  rdfs:comment "Normative-core upper alignment. Imports the W3C-published SOSA-to-PROV-O alignment instead of re-asserting its axioms on foreign-namespace terms — the convention this module exists to enforce: smn never states axioms whose subjects it does not own outside a reviewed alignment module, and where an upstream body already publishes the alignment, smn imports it. The SOSA-PROV alignment is non-normative in the SSN Recommendation (2017, section 6.5); smn adopts it as the provenance backbone for the deterministic-reasoning consumption target. Offline and CI loading resolves the import to the vendored snapshot ontology/imports/sosa-prov.ttl via catalog-v001.xml; the snapshot is a byte copy of the W3C file and must not be hand-edited."@en ;
-  owl:imports <http://www.w3.org/ns/sosa/prov> ;
+  rdfs:comment "Normative-core upper alignment. Imports the W3C-published SOSA-to-PROV-O alignment instead of re-asserting its axioms on foreign-namespace terms — the convention this module exists to enforce: smn never states axioms whose subjects it does not own outside a reviewed alignment module, and where an upstream body already publishes the alignment, smn imports it. The SOSA-PROV alignment is non-normative in the SSN Recommendation (2017, section 6.5); smn adopts it as the provenance backbone for the deterministic-reasoning consumption target. Offline and CI loading resolves the import to the vendored snapshot ontology/imports/sosa-prov.ttl via catalog-v001.xml; the snapshot is a byte copy of the W3C file and must not be hand-edited."@en ,
+    "Also imports the two Darwin Core term documents that declare dwc:Event and dwc:Organism, which smn uses as superclasses. Darwin Core is a ratified standard of Biodiversity Information Standards (TDWG), licensed CC BY 4.0. ontology/imports/dwc-event.ttl and ontology/imports/dwc-organism.ttl are byte copies of the TDWG files, retrieved 2026-12-22 (both terms at version 2026-05-26), and must not be hand-edited. TDWG publishes one RDF document per term, and its whole-namespace list (http://rs.tdwg.org/dwc/terms.ttl) declares no classes, so the term documents are what is imported."@en ;
+  owl:imports <http://www.w3.org/ns/sosa/prov> ,
+    <http://rs.tdwg.org/dwc/terms/Event.ttl> ,
+    <http://rs.tdwg.org/dwc/terms/Organism.ttl> ;
   rdfs:seeAlso <https://www.w3.org/TR/vocab-ssn/#PROV> ;
-  dcterms:source <http://www.w3.org/ns/sosa/prov> .
+  dcterms:source <http://www.w3.org/ns/sosa/prov> ,
+    <http://rs.tdwg.org/dwc/terms/Event.ttl> ,
+    <http://rs.tdwg.org/dwc/terms/Organism.ttl> .

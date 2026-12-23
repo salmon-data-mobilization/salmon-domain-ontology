@@ -5,6 +5,8 @@
 @prefix dwcdp: <https://rs.tdwg.org/dwc/dp/terms/> .
 @prefix qb: <http://purl.org/linked-data/cube#> .
 @prefix time: <http://www.w3.org/2006/time#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
@@ -33,6 +35,16 @@ sosa:ObservingProcedure rdfs:comment "Documentation-level bridge only: in salmon
 iadopt:Variable a owl:Class .
 iadopt:Constraint a owl:Class .
 iadopt:StatisticalModifier a owl:Class .
+
+# The same for the OBO and GeoSPARQL terms that modules 01, 02, 03 and 05 name
+# as superclasses. Stubbed rather than vendored because smn does not rely on
+# their axioms (ruled 2026-09-16). No labels here: CONVENTIONS 5b rule 6.
+obo:BFO_0000015 a owl:Class .    # process
+obo:IAO_0000030 a owl:Class .    # information content entity
+obo:IAO_0000109 a owl:Class .    # measurement datum
+obo:NCBITaxon_8015 a owl:Class . # Salmonidae
+obo:NCBITaxon_8018 a owl:Class . # Oncorhynchus keta
+geosparql:Feature a owl:Class .
 
 #################################################################
 # Data Cube and qualifier bridges

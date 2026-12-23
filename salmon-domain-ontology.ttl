@@ -20,12 +20,12 @@ sosa:ObservingProcedure rdfs:comment "Documentation-level bridge only: in salmon
     rdfs:seeAlso dwc:protocol,
         <https://rs.tdwg.org/dwc/dp/terms/Protocol> .
 
-<https://w3id.org/gcdfo/salmon#FisheriesReferencePointLower> skos:closeMatch <https://w3id.org/iadopt/ont/Constraint> .
+<https://w3id.org/gcdfo/salmon#FisheriesReferencePointLower> rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> .
 
-<https://w3id.org/iadopt/ont/Property> skos:closeMatch sosa:Property .
+<https://w3id.org/iadopt/ont/Property> rdfs:seeAlso sosa:Property .
 
 <https://w3id.org/iadopt/ont/Variable> a owl:Class ;
-    skos:closeMatch sosa:ObservableProperty .
+    rdfs:seeAlso sosa:ObservableProperty .
 
 smn:AgeAtMaturityBasis a skos:Concept ;
     obo:IAO_0000119 "Adapted from GC DFO Salmon Ontology term gcdfo:AgeAtMaturityBasis."@en ;
@@ -176,8 +176,8 @@ smn:EscapementEstimate a owl:Class ;
     dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl> ;
     rdfs:comment "A datum (IAO measurement datum), not an activity: the corresponding survey activity is smn:EscapementSurveyEvent. Renamed from smn:EscapementMeasurement on 2026-08-13 (alignment pass, finding F6) because every other *Measurement class in this module is a subclass of the activity smn:Measurement, and this one is not — the name was the defect, inherited verbatim from gcdfo:EscapementMeasurement, whose hyponym family should be coordinated in the boundary pass."@en ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
-    rdfs:subClassOf obo:IAO_0000109 ;
-    skos:closeMatch sosa:Result .
+    rdfs:seeAlso sosa:Result ;
+    rdfs:subClassOf obo:IAO_0000109 .
 
 smn:EscapementSurveyEvent a owl:Class ;
     rdfs:label "Escapement survey event"@en ;
@@ -185,8 +185,8 @@ smn:EscapementSurveyEvent a owl:Class ;
     obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.2, term gcdfo:EscapementSurveyEvent."@en ;
     dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl> ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
-    rdfs:subClassOf smn:SurveyEvent ;
-    skos:closeMatch sosa:Sampling .
+    rdfs:seeAlso sosa:Sampling ;
+    rdfs:subClassOf smn:SurveyEvent .
 
 smn:EuropeanAgeNotation a skos:Concept ;
     obo:IAO_0000119 "Adapted from GC DFO Salmon Ontology term gcdfo:EuropeanAgeNotation."@en ;
@@ -291,8 +291,7 @@ smn:IndicatorRiver a owl:Class ;
     dcterms:source <https://www.salmonexplorer.ca/methods/glossary.html> ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:subClassOf smn:GeographicFeature ;
-    skos:altLabel "Indicator stream"@en ;
-    skos:closeMatch sosa:FeatureOfInterest .
+    skos:altLabel "Indicator stream"@en .
 
 smn:IndividualMeasurement a owl:Class ;
     rdfs:label "Individual measurement"@en ;
@@ -490,9 +489,9 @@ smn:Stock a owl:Class ;
     obo:IAO_0000119 "Fisheries and Oceans Canada. Introduction to Stock Assessment - Glossary. https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html."@en ;
     dcterms:source <https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html> ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
+    rdfs:seeAlso sosa:FeatureOfInterest ;
     rdfs:subClassOf smn:ReportingOrManagementStratum ;
-    skos:altLabel "Fish stock"@en ;
-    skos:closeMatch sosa:FeatureOfInterest .
+    skos:altLabel "Fish stock"@en .
 
 smn:StockAssessment a owl:Class ;
     rdfs:label "Stock assessment"@en ;
@@ -550,7 +549,7 @@ smn:alevin a owl:Class ;
 
 smn:characteristicFor a owl:ObjectProperty ;
     rdfs:label "characteristic for"@en ;
-    rdfs:domain sosa:Property ;
+    rdfs:domain sosa:ObservableProperty ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:range sosa:FeatureOfInterest .
 
@@ -662,10 +661,10 @@ smn:totalLength a owl:Class ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:subClassOf smn:FishLength .
 
-sosa:Sample skos:closeMatch dwc:MaterialEntity,
+sosa:Sample rdfs:seeAlso dwc:MaterialEntity,
         dwc:MaterialSample .
 
-<https://w3id.org/iadopt/ont/Entity> skos:closeMatch sosa:FeatureOfInterest .
+<https://w3id.org/iadopt/ont/Entity> rdfs:seeAlso sosa:FeatureOfInterest .
 
 smn:AggregatedMeasurement a owl:Class ;
     rdfs:label "Aggregated measurement"@en ;
@@ -794,8 +793,8 @@ smn:ReferencePoint a owl:Class ;
     obo:IAO_0000119 "Fisheries and Oceans Canada. Introduction to Stock Assessment - Glossary. https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html."@en ;
     dcterms:source <https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html> ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
-    rdfs:subClassOf obo:IAO_0000030 ;
-    skos:closeMatch <https://w3id.org/iadopt/ont/Constraint> .
+    rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> ;
+    rdfs:subClassOf obo:IAO_0000030 .
 
 smn:SalmonLifeStage a owl:Class ;
     rdfs:label "Salmon life stage"@en ;
@@ -836,8 +835,8 @@ smn:SurveyEvent a owl:Class ;
     obo:IAO_0000119 "Fisheries and Oceans Canada. About the Sustainability Survey for Fisheries. https://www.dfo-mpo.gc.ca/reports-rapports/regs/sff-cpd/survey-sondage/about-propos-en.html."@en ;
     dcterms:source <https://www.dfo-mpo.gc.ca/reports-rapports/regs/sff-cpd/survey-sondage/about-propos-en.html> ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
-    rdfs:subClassOf dwc:Event ;
-    skos:closeMatch sosa:Sampling .
+    rdfs:seeAlso sosa:Sampling ;
+    rdfs:subClassOf dwc:Event .
 
 smn:TargetOrLimitRateOrAbundance a owl:Class ;
     rdfs:label "Target or limit rate or abundance"@en ;
@@ -921,9 +920,15 @@ smn:returnYear a qb:DimensionProperty,
     rdfs:seeAlso time:inXSDgYear,
         smn:ReturnYearBasis .
 
-obo:NCBITaxon_8018 rdfs:subClassOf obo:NCBITaxon_8015 .
+obo:BFO_0000015 a owl:Class .
 
-geo:Feature rdfs:subClassOf sosa:FeatureOfInterest .
+obo:NCBITaxon_8015 a owl:Class .
+
+obo:NCBITaxon_8018 a owl:Class ;
+    rdfs:subClassOf obo:NCBITaxon_8015 .
+
+geo:Feature a owl:Class ;
+    rdfs:subClassOf sosa:FeatureOfInterest .
 
 smn:Abundance a owl:Class ;
     rdfs:label "Abundance"@en ;
@@ -931,10 +936,10 @@ smn:Abundance a owl:Class ;
     dcterms:source <http://qudt.org/vocab/quantitykind/Population> ;
     rdfs:comment "Use units, statistical modifiers, measurement context, and procedures to distinguish absolute counts, relative indices, estimates, expansions, and other representations. Those qualifiers do not change the reusable characteristic into a compound OWL class."@en ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
-    rdfs:seeAlso dwc:individualCount ;
-    rdfs:subClassOf smn:Characteristic ;
-    skos:broadMatch <http://qudt.org/vocab/quantitykind/Count> ;
-    skos:closeMatch <http://qudt.org/vocab/quantitykind/Population> .
+    rdfs:seeAlso <http://qudt.org/vocab/quantitykind/Count>,
+        <http://qudt.org/vocab/quantitykind/Population>,
+        dwc:individualCount ;
+    rdfs:subClassOf smn:Characteristic .
 
 smn:Deme a owl:Class ;
     rdfs:label "Deme"@en ;
@@ -1001,9 +1006,11 @@ smn:YearlingFreshwaterResidence a skos:Concept ;
     skos:inScheme smn:JuvenileFreshwaterResidenceDurationScheme ;
     skos:prefLabel "Yearling or older freshwater residence"@en .
 
-sosa:Observation skos:closeMatch dwc:Occurrence .
+obo:IAO_0000109 a owl:Class .
 
-sosa:Sampling skos:broadMatch dwc:Event .
+sosa:Observation rdfs:seeAlso dwc:Occurrence .
+
+sosa:Sampling rdfs:seeAlso dwc:Event .
 
 smn:AgeNotation a skos:Concept ;
     obo:IAO_0000119 "Migrated from GC DFO Salmon Ontology term gcdfo:AgeNotation."@en ;
@@ -1093,8 +1100,8 @@ smn:ReportingOrManagementStratum a owl:Class ;
     obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.2, term gcdfo:ReportingOrManagementStratum."@en ;
     dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl> ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
-    rdfs:subClassOf obo:IAO_0000030 ;
-    skos:closeMatch sosa:FeatureOfInterest .
+    rdfs:seeAlso sosa:FeatureOfInterest ;
+    rdfs:subClassOf obo:IAO_0000030 .
 
 smn:SalmonOrigin a skos:Concept ;
     obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:SalmonOrigin."@en ;
@@ -1205,6 +1212,8 @@ smn:YearBasisScheme a skos:ConceptScheme ;
     skos:prefLabel "Year basis scheme"@en ;
     skos:scopeNote "Calendar representation is not itself a year basis. Use a separate datatype property with an xsd:gYear value for the coordinate."@en .
 
+obo:IAO_0000030 a owl:Class .
+
 smn:FishLength a owl:Class ;
     rdfs:label "Fish length"@en ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
@@ -1276,7 +1285,7 @@ smn:MeasurementContextScheme a skos:ConceptScheme ;
 smn:Characteristic a owl:Class ;
     rdfs:label "Characteristic"@en ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
-    rdfs:subClassOf sosa:Property .
+    rdfs:subClassOf sosa:ObservableProperty .
 
 smn:CycleLineScheme a skos:ConceptScheme ;
     obo:IAO_0000119 "The construct, and the invariance condition it depends on, are the broodline of Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Canadian Science Advisory Secretariat Research Document 2007/070, glossary: in a semelparous species, if the age of reproduction is fixed or nearly so, the fish spawning in sequential generations are called broodlines, and in Pink Salmon there are even-year and odd-year broodlines in most rivers. That document treats the two as separate races for establishing Conservation Units. That document says broodline. The name cycle line is the usual one for the year series: it is used for Fraser Sockeye Salmon by DFO 1998, DFO Science Stock Status Report D6-01, page 1, and by the Pacific Salmon Commission 2017, Report of the Fraser River Panel on the 2016 Fraser River Sockeye Salmon fishing season, and for Fraser River Pink Salmon by Glaser, D.M., Connors, B.M., Dionne, K. and Huang, A.M. 2025, DFO Can. Sci. Advis. Sec. Res. Doc. 2024/063, page 1."@en ;
@@ -1328,7 +1337,7 @@ smn:MethodScheme a skos:ConceptScheme ;
         smn:FishLengthMeasurementMethod ;
     skos:prefLabel "Method scheme"@en .
 
-sosa:Procedure skos:closeMatch <https://rs.tdwg.org/dwc/dp/terms/Protocol> .
+sosa:Procedure rdfs:seeAlso <https://rs.tdwg.org/dwc/dp/terms/Protocol> .
 
 smn:StatisticalModifierScheme a skos:ConceptScheme ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;

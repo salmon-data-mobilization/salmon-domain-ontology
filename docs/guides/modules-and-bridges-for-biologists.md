@@ -107,6 +107,8 @@ In a bridge file, map local term -> shared term using the right strength:
 - `skos:exactMatch` when conceptually equivalent
 - `skos:closeMatch`/related mappings when similar but not fully identical
 
+SKOS mappings join two concepts. If the shared term is an OWL class, such as `smn:SurveyEvent`, use `rdfs:seeAlso` until a class-level axiom has been reviewed (`CONVENTIONS.md` section 6).
+
 ### Step 5 — Record provenance
 
 For each mapping, include source docs and rationale.
@@ -156,21 +158,22 @@ A useful exception for early pilots: orgs may use a shared `https://w3id.org/smn
 ```turtle
 @prefix smn: <https://w3id.org/smn/> .
 @prefix myorg:  <https://example.org/myorg/salmon/> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
 @prefix prov:   <http://www.w3.org/ns/prov#> .
 
-myorg:SpawnerSurveyEvent
-  skos:exactMatch smn:SurveyEvent ;
+myorg:EnumerationMethod
+  skos:exactMatch smn:EnumerationMethod ;
   prov:wasDerivedFrom <https://example.org/myorg/sop/survey-protocol-v3> .
 
 myorg:RapidStatusConfidenceBand
-  skos:closeMatch smn:MetricBenchmark .
+  rdfs:seeAlso smn:MetricBenchmark .
 ```
 
 Interpretation:
 
-- first mapping is strong and likely safe
-- second mapping is advisory and needs review before canonical production transforms
+- first mapping joins two concepts, is strong and likely safe
+- second line only points at a shared OWL class; it is advisory and needs review before canonical production transforms
 
 ---
 

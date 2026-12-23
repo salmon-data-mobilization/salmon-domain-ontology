@@ -4,6 +4,23 @@ This file tracks technical debt with rationale, impact, and remediation notes. K
 
 ## Active Technical Debt
 
+### 2026-12-22 — Four undeclared foreign class IRIs the superclass check does not see
+
+**Description**: `make verify-superclass-declarations` checks `rdfs:subClassOf` objects only, and it reads all modules together rather than one build at a time. Four IRIs get past it:
+
+| IRI | Where | Why the check misses it |
+|---|---|---|
+| `iadopt:Entity` | superclass of `smn:Entity`, module 01 | declared only in `alignment-research.ttl`, which the default build does not import |
+| `time:Instant` | restriction filler in `smn:SamplingEvent`, module 02 | not in superclass position |
+| `obo:IAO_0000104` | `rdfs:range` in `alignment-research.ttl` | not in superclass position |
+| `dwc:MaterialEntity` | `rdfs:domain` in `alignment-research.ttl` | not in superclass position |
+
+**Impact**: Low. A consumer resolving one of the four gets no declaration back.
+
+**Remediation**: one declaration stub each, or a check per build and per position.
+
+**Status**: Active
+
 ### 2026-03-15 — WIDOCO changelog rendering errors on complex restrictions
 
 **Description**: `docs-widoco` can emit `OntologyDifferencesRenderer` errors for several `SubClassOf` restrictions whose fillers are property restrictions rather than OWL classes in import chain assertions.
@@ -29,6 +46,12 @@ This file tracks technical debt with rationale, impact, and remediation notes. K
 - `docs/context/widoco.md`
 
 ## Resolved Technical Debt
+
+### 2026-09-15 — Nine asserted superclass IRIs were neither declared nor vendored
+
+**Resolved Date**: 2026-12-22
+**Resolution**: B-107 replaced `sosa:Property`, a wrong term, with `sosa:ObservableProperty`. B-158 resolved the other eight as ruled on 2026-09-16: declaration stubs in module 06 for the six `obo:` and `geosparql:` IRIs, and the TDWG term documents for `dwc:Event` and `dwc:Organism` vendored under `ontology/imports/`. `make test` now runs the full `verify-superclass-declarations` check.
+**Lessons Learned**: the reasoner stays green over an undeclared superclass, so a name that refers to nothing needs its own check.
 
 ### 2026-03-15 — External SOSA/DWC protocol bridge no longer emits docs-refresh serialization noise
 
