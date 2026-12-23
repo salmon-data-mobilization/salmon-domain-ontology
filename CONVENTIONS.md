@@ -268,6 +268,8 @@ happens to contain. A concept documented by the source vocabulary is minted
 whether or not the dataset in hand exercises it. Cite this section rather than
 re-deriving the argument.
 
+Taking the enumeration means accounting for every value in it. Mint the value, or say in a scope note why it is not minted: it is a composite code to split, it belongs to another layer, or it is outside the scheme's scope.
+
 The reasoning, kept because it is what makes the rule hold rather than an
 appeal to the ruling:
 

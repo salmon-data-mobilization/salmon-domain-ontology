@@ -46,6 +46,8 @@
 
 > **Source review (2026-12-22), not part of the original text.** An independent review checked this ADR against its sources and against the rulings. It changed the status line only. The number 0003 stays, because no other ADR on `main` uses it.
 
+> **Proposed answer to question 5 (2026-12-22), not part of the original text.** `CONVENTIONS.md` section 8b gains a paragraph: taking the enumeration means accounting for every value in it, so a value is minted, or a scope note says why it is not. The rule as first written says that every documented value is minted. That would require a concept for the composite code `SER` and for kokanee, which ADR-0005 rightly does not mint, and both already have the scope note that this paragraph asks for. Merging the pull request that carries this ADR accepts the answer.
+
 ## Status
 
 Accepted when the pull request that carries this ADR merges (decision-maker: Brett Johnson); a proposal until then. The next paragraph describes the state before that merge.
