@@ -1,0 +1,2595 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="https://w3id.org/smn#"
+     xml:base="https://w3id.org/smn"
+     xmlns:qb="http://purl.org/linked-data/cube#"
+     xmlns:dwc="http://rs.tdwg.org/dwc/terms/"
+     xmlns:geo="http://www.opengis.net/ont/geosparql#"
+     xmlns:obo="http://purl.obolibrary.org/obo/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:smn="https://w3id.org/smn/"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+     xmlns:sosa="http://www.w3.org/ns/sosa/"
+     xmlns:time="http://www.w3.org/2006/time#"
+     xmlns:dcterms="http://purl.org/dc/terms/">
+    <owl:Ontology rdf:about="https://w3id.org/smn">
+        <owl:versionIRI rdf:resource="https://w3id.org/smn/0.0.5"/>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-24</dcterms:modified>
+        <rdfs:comment xml:lang="en">Primary modular import graph for reusable salmon-domain concepts and cross-ontology alignments. Phase-1/2/3 scaffold and migration baseline.</rdfs:comment>
+        <rdfs:label xml:lang="en">Salmon Domain Ontology (modular build)</rdfs:label>
+        <owl:priorVersion rdf:resource="https://w3id.org/smn/0.0.4"/>
+        <owl:versionInfo>0.0.5</owl:versionInfo>
+    </owl:Ontology>
+
+
+
+    <!--
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+
+
+    <!-- http://purl.obolibrary.org/obo/IAO_0000115 -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/IAO_0000115"/>
+
+
+
+    <!-- http://purl.obolibrary.org/obo/IAO_0000119 -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.obolibrary.org/obo/IAO_0000119"/>
+
+
+
+    <!-- http://purl.org/dc/terms/modified -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/modified"/>
+
+
+
+    <!-- http://purl.org/dc/terms/source -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/source"/>
+
+
+
+    <!-- http://purl.org/linked-data/cube#concept -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/linked-data/cube#concept"/>
+
+
+
+    <!-- http://rs.tdwg.org/dwc/terms/scientificName -->
+
+    <owl:AnnotationProperty rdf:about="http://rs.tdwg.org/dwc/terms/scientificName"/>
+
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#altLabel -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#altLabel"/>
+
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#broader -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#broader"/>
+
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#closeMatch -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#closeMatch"/>
+
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#definition -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#definition"/>
+
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#hasTopConcept -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#hasTopConcept"/>
+
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#inScheme -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#inScheme"/>
+
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#notation -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#notation"/>
+
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#prefLabel -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#prefLabel"/>
+
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#scopeNote -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#scopeNote"/>
+
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#topConceptOf -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#topConceptOf"/>
+
+
+
+    <!--
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#gYear -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#gYear"/>
+
+
+
+    <!--
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+
+
+    <!-- http://purl.obolibrary.org/obo/RO_0002351 -->
+
+    <owl:ObjectProperty rdf:about="http://purl.obolibrary.org/obo/RO_0002351"/>
+
+
+
+    <!-- http://www.w3.org/ns/sosa/hasFeatureOfInterest -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/sosa/hasFeatureOfInterest"/>
+
+
+
+    <!-- http://www.w3.org/ns/sosa/hasResult -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/sosa/hasResult"/>
+
+
+
+    <!-- http://www.w3.org/ns/sosa/observedProperty -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/sosa/observedProperty"/>
+
+
+
+    <!-- http://www.w3.org/ns/sosa/resultTime -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/sosa/resultTime"/>
+
+
+
+    <!-- http://www.w3.org/ns/sosa/usedProcedure -->
+
+    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/sosa/usedProcedure"/>
+
+
+
+    <!-- https://w3id.org/smn/basedOn -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/smn/basedOn">
+        <rdfs:domain rdf:resource="https://w3id.org/smn/AggregatedMeasurement"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">based on</rdfs:label>
+    </owl:ObjectProperty>
+
+
+
+    <!-- https://w3id.org/smn/characteristicFor -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/smn/characteristicFor">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
+        <rdfs:range rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">characteristic for</rdfs:label>
+    </owl:ObjectProperty>
+
+
+
+    <!-- https://w3id.org/smn/demeOf -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/smn/demeOf">
+        <owl:inverseOf rdf:resource="https://w3id.org/smn/hasDeme"/>
+        <rdfs:domain rdf:resource="https://w3id.org/smn/Deme"/>
+        <rdfs:range rdf:resource="https://w3id.org/smn/Population"/>
+        <obo:IAO_0000115 xml:lang="en">Relates a deme to the population it belongs to.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.8, term smn:demeOf.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">deme of</rdfs:label>
+    </owl:ObjectProperty>
+
+
+
+    <!-- https://w3id.org/smn/hasCycleLine -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/smn/hasCycleLine">
+        <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000115 xml:lang="en">Relates a Conservation Unit, population or stock to the one cycle line on which all, or nearly all, of its adults return, where age at return is fixed or nearly fixed.</obo:IAO_0000115>
+        <rdfs:comment xml:lang="en">Use it only for a unit that one line identifies, such as a DFO odd-year or even-year pink Conservation Unit. A unit that spans both lines takes no value. Rare age-1 and age-3 pink adults do not prevent use. Fraser Sockeye units take no value: their age at return varies, and their lines are named by a year.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">has cycle line</rdfs:label>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/CycleLineScheme"/>
+    </owl:ObjectProperty>
+
+
+
+    <!-- https://w3id.org/smn/hasDeme -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/smn/hasDeme">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/RO_0002351"/>
+        <rdfs:domain rdf:resource="https://w3id.org/smn/Population"/>
+        <rdfs:range rdf:resource="https://w3id.org/smn/Deme"/>
+        <obo:IAO_0000115 xml:lang="en">Relates a population to one of its constituent demes.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.8, term smn:hasDeme.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">has deme</rdfs:label>
+    </owl:ObjectProperty>
+
+
+
+    <!-- https://w3id.org/smn/hasEventType -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/smn/hasEventType">
+        <rdfs:domain rdf:resource="https://w3id.org/smn/SamplingEvent"/>
+        <rdfs:range rdf:resource="https://w3id.org/smn/EventType"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">has event type</rdfs:label>
+    </owl:ObjectProperty>
+
+
+
+    <!-- https://w3id.org/smn/hasJuvenileFreshwaterResidenceDuration -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/smn/hasJuvenileFreshwaterResidenceDuration">
+        <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000115 xml:lang="en">Relates a named life-history type, or a Conservation Unit, population or stock, to its value on the juvenile freshwater residence duration axis: how long juveniles remain in fresh water between emergence and seaward migration.</obo:IAO_0000115>
+        <rdfs:comment xml:lang="en">On a concept in smn:LifeHistoryTypeScheme, the value is part of what defines that named type. On a group, the value describes its juveniles as a group, never one fish. A group with both kinds of juvenile carries both values. An agency code does not take this property. Domain is omitted because a concept and a group of salmon have no common superclass. The name carries &quot;duration&quot; because without it the property reads as whether the group has a freshwater residence at all, which is true of every anadromous salmon and therefore says nothing; it carries &quot;juvenile&quot; because adults also reside in fresh water, on a migration this axis does not measure.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">has juvenile freshwater residence duration</rdfs:label>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/JuvenileFreshwaterResidenceDurationScheme"/>
+    </owl:ObjectProperty>
+
+
+
+    <!-- https://w3id.org/smn/hasJuvenileRearingHabitat -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/smn/hasJuvenileRearingHabitat">
+        <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000115 xml:lang="en">Relates a named life-history type, or a Conservation Unit, population or stock, to its value on the juvenile rearing habitat axis: the kind of rearing environment in which juveniles grow before migrating to sea.</obo:IAO_0000115>
+        <rdfs:comment xml:lang="en">Takes the same subjects as smn:hasJuvenileFreshwaterResidenceDuration, with domain omitted for the same reason. On a group, the value describes its juveniles as a group, never one fish. A group with both kinds of juvenile carries both values. An agency code does not take this property. The value is a kind of water, never a named water body: this property says lake or not lake, and the unqualified name a future property relating a population to an actual lake or river would want is deliberately left free. &quot;Rearing&quot; rather than &quot;nursery&quot; because the salmon literature applies &quot;nursery&quot; to freshwater lakes and to estuaries alike, so the word does not say which kind of water is meant.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">has juvenile rearing habitat</rdfs:label>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/JuvenileRearingHabitatScheme"/>
+    </owl:ObjectProperty>
+
+
+
+    <!-- https://w3id.org/smn/hasLifeHistory -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/smn/hasLifeHistory">
+        <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000115 xml:lang="en">Relates a Conservation Unit, population, or stock to a named life-history type from smn:LifeHistoryTypeScheme.</obo:IAO_0000115>
+        <rdfs:comment xml:lang="en">One of the three life-history properties (Brett Johnson, 2026-08-24): this one assigns a named type, and smn:hasJuvenileFreshwaterResidenceDuration and smn:hasJuvenileRearingHabitat give the value on one axis, for a named type or directly for a group that no named type fits. No generic axis-value property is minted. Assertion is at Conservation Unit, population, or stock level, not for an individual fish (Brett Johnson, 2026-08-17). The range is skos:Concept because the values are SKOS concepts; take them from smn:LifeHistoryTypeScheme, whose members are species-scoped.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">has life history</rdfs:label>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/LifeHistoryTypeScheme"/>
+    </owl:ObjectProperty>
+
+
+
+    <!-- https://w3id.org/smn/hasMeasurement -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/smn/hasMeasurement">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+        <rdfs:range rdf:resource="https://w3id.org/smn/Measurement"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">has measurement</rdfs:label>
+    </owl:ObjectProperty>
+
+
+
+    <!-- https://w3id.org/smn/hasPopulation -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/smn/hasPopulation">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/RO_0002351"/>
+        <owl:inverseOf rdf:resource="https://w3id.org/smn/populationOf"/>
+        <rdfs:domain rdf:resource="https://w3id.org/smn/ReportingOrManagementStratum"/>
+        <rdfs:range rdf:resource="https://w3id.org/smn/Population"/>
+        <obo:IAO_0000115 xml:lang="en">Relates a reporting or management stratum to one of its constituent populations.</obo:IAO_0000115>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">has population</rdfs:label>
+    </owl:ObjectProperty>
+
+
+
+    <!-- https://w3id.org/smn/observedTaxonFamily -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/smn/observedTaxonFamily">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">observed taxon family</rdfs:label>
+    </owl:ObjectProperty>
+
+
+
+    <!-- https://w3id.org/smn/observedTaxonSpecies -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/smn/observedTaxonSpecies">
+        <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">observed taxon species</rdfs:label>
+    </owl:ObjectProperty>
+
+
+
+    <!-- https://w3id.org/smn/populationOf -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/smn/populationOf">
+        <rdfs:domain rdf:resource="https://w3id.org/smn/Population"/>
+        <rdfs:range rdf:resource="https://w3id.org/smn/ReportingOrManagementStratum"/>
+        <obo:IAO_0000115 xml:lang="en">Relates a population to the reporting or management stratum it belongs to.</obo:IAO_0000115>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">population of</rdfs:label>
+    </owl:ObjectProperty>
+
+
+
+    <!--
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+
+
+    <!-- https://w3id.org/smn/broodYear -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/smn/broodYear">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#gYear"/>
+    </owl:DatatypeProperty>
+
+
+
+    <!-- https://w3id.org/smn/catchYear -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/smn/catchYear">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#gYear"/>
+    </owl:DatatypeProperty>
+
+
+
+    <!-- https://w3id.org/smn/returnYear -->
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/smn/returnYear">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#gYear"/>
+    </owl:DatatypeProperty>
+
+
+
+    <!--
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+
+
+    <!-- http://purl.obolibrary.org/obo/BFO_0000015 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/BFO_0000015"/>
+
+
+
+    <!-- http://purl.obolibrary.org/obo/IAO_0000030 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/IAO_0000030"/>
+
+
+
+    <!-- http://purl.obolibrary.org/obo/IAO_0000109 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/IAO_0000109"/>
+
+
+
+    <!-- http://purl.obolibrary.org/obo/NCBITaxon_8015 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCBITaxon_8015"/>
+
+
+
+    <!-- http://purl.obolibrary.org/obo/NCBITaxon_8018 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/NCBITaxon_8018">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_8015"/>
+    </owl:Class>
+
+
+
+    <!-- http://purl.org/linked-data/cube#DimensionProperty -->
+
+    <owl:Class rdf:about="http://purl.org/linked-data/cube#DimensionProperty"/>
+
+
+
+    <!-- http://rs.tdwg.org/dwc/terms/Event -->
+
+    <owl:Class rdf:about="http://rs.tdwg.org/dwc/terms/Event"/>
+
+
+
+    <!-- http://rs.tdwg.org/dwc/terms/Organism -->
+
+    <owl:Class rdf:about="http://rs.tdwg.org/dwc/terms/Organism"/>
+
+
+
+    <!-- http://www.opengis.net/ont/geosparql#Feature -->
+
+    <owl:Class rdf:about="http://www.opengis.net/ont/geosparql#Feature">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+    </owl:Class>
+
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#Concept -->
+
+    <owl:Class rdf:about="http://www.w3.org/2004/02/skos/core#Concept"/>
+
+
+
+    <!-- http://www.w3.org/2004/02/skos/core#ConceptScheme -->
+
+    <owl:Class rdf:about="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+
+
+
+    <!-- http://www.w3.org/2006/time#Instant -->
+
+    <owl:Class rdf:about="http://www.w3.org/2006/time#Instant"/>
+
+
+
+    <!-- http://www.w3.org/ns/sosa/FeatureOfInterest -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+
+
+
+    <!-- http://www.w3.org/ns/sosa/ObservableProperty -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/sosa/ObservableProperty"/>
+
+
+
+    <!-- http://www.w3.org/ns/sosa/Observation -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/sosa/Observation">
+        <rdfs:seeAlso rdf:resource="http://rs.tdwg.org/dwc/terms/Occurrence"/>
+    </owl:Class>
+
+
+
+    <!-- http://www.w3.org/ns/sosa/Procedure -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/sosa/Procedure">
+        <rdfs:seeAlso rdf:resource="https://rs.tdwg.org/dwc/dp/terms/Protocol"/>
+    </owl:Class>
+
+
+
+    <!-- http://www.w3.org/ns/sosa/Sample -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/sosa/Sample">
+        <rdfs:seeAlso rdf:resource="http://rs.tdwg.org/dwc/terms/MaterialEntity"/>
+        <rdfs:seeAlso rdf:resource="http://rs.tdwg.org/dwc/terms/MaterialSample"/>
+    </owl:Class>
+
+
+
+    <!-- http://www.w3.org/ns/sosa/Sampling -->
+
+    <owl:Class rdf:about="http://www.w3.org/ns/sosa/Sampling">
+        <rdfs:seeAlso rdf:resource="http://rs.tdwg.org/dwc/terms/Event"/>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/iadopt/ont/Constraint -->
+
+    <owl:Class rdf:about="https://w3id.org/iadopt/ont/Constraint"/>
+
+
+
+    <!-- https://w3id.org/iadopt/ont/Entity -->
+
+    <owl:Class rdf:about="https://w3id.org/iadopt/ont/Entity">
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/iadopt/ont/StatisticalModifier -->
+
+    <owl:Class rdf:about="https://w3id.org/iadopt/ont/StatisticalModifier"/>
+
+
+
+    <!-- https://w3id.org/iadopt/ont/Variable -->
+
+    <owl:Class rdf:about="https://w3id.org/iadopt/ont/Variable">
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/Abundance -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/Abundance">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Characteristic"/>
+        <obo:IAO_0000115 xml:lang="en">A characteristic representing the quantity of salmon or other organisms associated with a defined entity, place, and time.</obo:IAO_0000115>
+        <dcterms:source rdf:resource="http://qudt.org/vocab/quantitykind/Population"/>
+        <rdfs:comment xml:lang="en">Use units, statistical modifiers, measurement context, and procedures to distinguish absolute counts, relative indices, estimates, expansions, and other representations. Those qualifiers do not change the reusable characteristic into a compound OWL class.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Abundance</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://qudt.org/vocab/quantitykind/Count"/>
+        <rdfs:seeAlso rdf:resource="http://qudt.org/vocab/quantitykind/Population"/>
+        <rdfs:seeAlso rdf:resource="http://rs.tdwg.org/dwc/terms/individualCount"/>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/AggregatedMeasurement -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/AggregatedMeasurement">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Measurement"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/smn/basedOn"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">The based-on restriction targets sosa:Procedure since the 2026-08-13 methods-as-SKOS migration. The specific constraint — values must be method concepts at or below smn:EnumerationMethod in smn:MethodScheme — is normative and lives in ontology/shapes/method-shapes.ttl (smn:AggregatedMeasurementShape), expressed as a skos:broader* path, since someValuesFrom cannot range over concept individuals.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Aggregated measurement</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/BodyShape -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/BodyShape">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Characteristic"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Body shape</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/CatchAbundance -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/CatchAbundance">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/ObservedRateOrAbundance"/>
+        <obo:IAO_0000115 xml:lang="en">A measurement datum recording the number of salmon represented in fishery catch for a defined fishery, place, time, or stock context.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. Pacific Salmon - Glossary (Pacific Region). https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Catch abundance</rdfs:label>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/Abundance"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/CatchYearBasis"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/catchYear"/>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/Characteristic -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/Characteristic">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Characteristic</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/DataQualityAssessment -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/DataQualityAssessment">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000030"/>
+        <obo:IAO_0000115 xml:lang="en">An assessment artifact describing confidence, uncertainty, and quality constraints for a salmon data product or metric.</obo:IAO_0000115>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Data quality assessment</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/Deme -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/Deme">
+        <rdfs:subClassOf rdf:resource="http://rs.tdwg.org/dwc/terms/Organism"/>
+        <obo:IAO_0000115 xml:lang="en">A local interbreeding group of organisms within a species. In salmon, a deme typically corresponds to a spawning population at a specific site. Demes are the finest biological unit and make up populations.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.8, term smn:Deme.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Deme</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/Entity -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/Entity">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/iadopt/ont/Entity"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Entity</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/Escapement -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/Escapement">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000015"/>
+        <obo:IAO_0000115 xml:lang="en">The number of mature salmon that pass through (or escape) fisheries and return to fresh water to spawn.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. 2005. Canada&apos;s Policy for Conservation of Wild Pacific Salmon. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/315577.pdf.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/315577.pdf"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Escapement</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/EscapementEstimate -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/EscapementEstimate">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000109"/>
+        <obo:IAO_0000115 xml:lang="en">A measurement or estimate of escapement tied to a stock and a survey event.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.2, term gcdfo:EscapementMeasurement.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl"/>
+        <rdfs:comment xml:lang="en">A datum (IAO measurement datum), not an activity: the corresponding survey activity is smn:EscapementSurveyEvent. Renamed from smn:EscapementMeasurement on 2026-08-13 (alignment pass, finding F6) because every other *Measurement class in this module is a subclass of the activity smn:Measurement, and this one is not — the name was the defect, inherited verbatim from gcdfo:EscapementMeasurement, whose hyponym family should be coordinated in the boundary pass.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Escapement estimate</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/sosa/Result"/>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/EscapementSurveyEvent -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/EscapementSurveyEvent">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/SurveyEvent"/>
+        <obo:IAO_0000115 xml:lang="en">A survey event specifically for estimating escapement.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.2, term gcdfo:EscapementSurveyEvent.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Escapement survey event</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/sosa/Sampling"/>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/EventType -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/EventType">
+        <obo:IAO_0000115 xml:lang="en">A class used to categorize fisheries or survey event instances by operational type.</obo:IAO_0000115>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Event type</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/ExploitationRate -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/ExploitationRate">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000109"/>
+        <obo:IAO_0000115 xml:lang="en">The proportion of returning adult salmon removed by fishing activity over a defined period.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. Pacific Salmon - Glossary (Pacific Region). https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Exploitation rate</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/FishLength -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/FishLength">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/MorphologicalCharacteristic"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Fish length</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/FishLengthMeasurementType -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/FishLengthMeasurementType">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Measurement"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.w3.org/ns/sosa/observedProperty"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/smn/FishLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.w3.org/ns/sosa/usedProcedure"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">The used-procedure restriction targets sosa:Procedure since the 2026-08-13 methods-as-SKOS migration: the specific length-method concepts are individuals in module 07&apos;s smn:MethodScheme, and someValuesFrom needs a class.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Fish length measurement type</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/FishWeight -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/FishWeight">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/MorphologicalCharacteristic"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Fish weight</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/FishingType -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/FishingType">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/EventType"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Fishing type</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/ForkLengthMeasurement -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/ForkLengthMeasurement">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/FishLengthMeasurementType"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.w3.org/ns/sosa/observedProperty"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/smn/forkLength"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Fork-length measurement</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/GeographicFeature -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/GeographicFeature">
+        <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Geographic feature</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/HabitatUnit -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/HabitatUnit">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Entity"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Habitat unit</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/IndicatorRiver -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/IndicatorRiver">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/GeographicFeature"/>
+        <obo:IAO_0000115 xml:lang="en">A river or stream used as a relatively reliable abundance index for nearby salmon returns due to survey intensity and method quality.</obo:IAO_0000115>
+        <dcterms:source rdf:resource="https://www.salmonexplorer.ca/methods/glossary.html"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Indicator river</rdfs:label>
+        <skos:altLabel xml:lang="en">Indicator stream</skos:altLabel>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/IndividualMeasurement -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/IndividualMeasurement">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Measurement"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Individual measurement</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/Life-HistoryCharacteristic -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/Life-HistoryCharacteristic">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Characteristic"/>
+        <rdfs:comment xml:lang="en">A characteristic that can be observed, not a controlled value. Do not use this IRI as the vocabulary identifier for a coded life-history column: the values belong to module 07&apos;s smn:LifeHistoryTypeScheme and its two axis schemes, smn:JuvenileFreshwaterResidenceDurationScheme and smn:JuvenileRearingHabitatScheme, and a code list needs a skos:ConceptScheme, not an owl:Class (CONVENTIONS sections 3 and 4).</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Life-history characteristic</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/LimitReferencePoint -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/LimitReferencePoint">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/ReferencePoint"/>
+        <obo:IAO_0000115 xml:lang="en">A reference point that marks the stock status below which serious harm is occurring to the stock.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. Introduction to Stock Assessment - Glossary. https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Limit reference point</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/Measurement -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/Measurement">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Observation"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.w3.org/ns/sosa/hasFeatureOfInterest"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/smn/Entity"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.w3.org/ns/sosa/observedProperty"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/smn/Characteristic"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115 xml:lang="en">A salmon-domain observation focused on one feature of interest and one characteristic.</obo:IAO_0000115>
+        <rdfs:comment xml:lang="en">A salmon-domain observation focused on one feature of interest and one characteristic.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Measurement</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/MethodDocumentation -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/MethodDocumentation">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000030"/>
+        <obo:IAO_0000115 xml:lang="en">A documented method description linked to how a salmon metric or estimate was produced.</obo:IAO_0000115>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Method documentation</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/MetricBenchmark -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/MetricBenchmark">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000030"/>
+        <obo:IAO_0000115 xml:lang="en">Benchmark value for a metric used to delineate status categories.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Pestal, G., MacDonald, B.L., Grant, S.C.H., and Holt, C.A. 2023. State of the salmon: rapid status assessment approach for Pacific salmon under Canada&apos;s Wild Salmon Policy. Canadian Technical Report of Fisheries and Aquatic Sciences 3570.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://publications.gc.ca/site/eng/9.928944/publication.html"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Metric benchmark</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/ModelMeasurement -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/ModelMeasurement">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Measurement"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Model measurement</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/MorphologicalCharacteristic -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/MorphologicalCharacteristic">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Characteristic"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Morphological characteristic</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/NCBITaxon_8018 -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/NCBITaxon_8018">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/NCBITaxon_8018"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Oncorhynchus keta proxy class</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/Observation -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/Observation">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Observation</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/ObservedRateOrAbundance -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/ObservedRateOrAbundance">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000109"/>
+        <obo:IAO_0000115 xml:lang="en">A measurement datum representing an empirically observed rate, count, or abundance derived from monitoring or survey data.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.2, term gcdfo:ObservedRateOrAbundance.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Observed rate or abundance</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/Population -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/Population">
+        <rdfs:subClassOf rdf:resource="http://rs.tdwg.org/dwc/terms/Organism"/>
+        <obo:IAO_0000115 xml:lang="en">A group of organisms of the same species occupying a defined area that interbreed and share a gene pool. In salmon, populations are composed of one or more demes and form the biological basis for Conservation Units.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.8, term smn:Population.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Population</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/RecruitAbundance -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/RecruitAbundance">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/ObservedRateOrAbundance"/>
+        <obo:IAO_0000115 xml:lang="en">A measurement datum recording the abundance of recruits contributing to a salmon stock, population, or indicator return series.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. Pacific Salmon - Glossary (Pacific Region). https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html"/>
+        <rdfs:comment xml:lang="en">Represent the measured characteristic with smn:Abundance. Use smn:broodYear and smn:returnYear for row-varying xsd:gYear coordinates, and use the separate SKOS basis concepts when a standalone variable description needs the corresponding fixed semantic qualifier.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Recruit abundance</rdfs:label>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/Abundance"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/BroodYearBasis"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/ReturnYearBasis"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/broodYear"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/returnYear"/>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/ReferencePoint -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/ReferencePoint">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000030"/>
+        <obo:IAO_0000115 xml:lang="en">A target or limit used to guide management actions.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. Introduction to Stock Assessment - Glossary. https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Reference point</rdfs:label>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/iadopt/ont/Constraint"/>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/ReportingOrManagementStratum -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/ReportingOrManagementStratum">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000030"/>
+        <obo:IAO_0000115 xml:lang="en">An information-defined grouping of fish populations used for reporting, conservation assessment, or management purposes. Examples include Conservation Units (CUs), Stock Management Units (MUs), and Designatable Units (DUs).</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.2, term gcdfo:ReportingOrManagementStratum.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Reporting or management stratum</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/Run -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/Run">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Life-HistoryCharacteristic"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Run</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/SalmonGroup -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/SalmonGroup">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Entity"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Salmon group</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/SalmonIndividual -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/SalmonIndividual">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Entity"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Salmon individual</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/SalmonLifeStage -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/SalmonLifeStage">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Characteristic"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Salmon life stage</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/SalmonPopulationGroup -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/SalmonPopulationGroup">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/SalmonGroup"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Salmon population group</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/SalmonStockUnit -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/SalmonStockUnit">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/SalmonGroup"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Salmon stock unit</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/SamplingEvent -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/SamplingEvent">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Sampling"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.w3.org/ns/sosa/hasFeatureOfInterest"/>
+                <owl:someValuesFrom rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.w3.org/ns/sosa/hasResult"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/ns/sosa/Sample"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.w3.org/ns/sosa/resultTime"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/2006/time#Instant"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115 xml:lang="en">A sampling activity that targets a geographic feature, yields a sample, and records a time.</obo:IAO_0000115>
+        <rdfs:comment xml:lang="en">A sampling activity that targets a geographic feature, yields a sample, and records a time.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Sampling event</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/StandardLengthMeasurement -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/StandardLengthMeasurement">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/FishLengthMeasurementType"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Standard length measurement</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/Stock -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/Stock">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/ReportingOrManagementStratum"/>
+        <obo:IAO_0000115 xml:lang="en">An operationally defined grouping of salmon used for assessment and management purposes.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. Introduction to Stock Assessment - Glossary. https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Stock</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+        <skos:altLabel xml:lang="en">Fish stock</skos:altLabel>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/StockAssessment -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/StockAssessment">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000015"/>
+        <obo:IAO_0000115 xml:lang="en">The scientific process of analyzing data to estimate abundance and productivity across time.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. Introduction to Stock Assessment. https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/module-1/09-eng.html.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/module-1/09-eng.html"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Stock assessment</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/SurveyEvent -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/SurveyEvent">
+        <rdfs:subClassOf rdf:resource="http://rs.tdwg.org/dwc/terms/Event"/>
+        <obo:IAO_0000115 xml:lang="en">A field event that collects information about fish populations to evaluate status and support management decisions.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. About the Sustainability Survey for Fisheries. https://www.dfo-mpo.gc.ca/reports-rapports/regs/sff-cpd/survey-sondage/about-propos-en.html.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.dfo-mpo.gc.ca/reports-rapports/regs/sff-cpd/survey-sondage/about-propos-en.html"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Survey event</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/sosa/Sampling"/>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/TargetOrLimitRateOrAbundance -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/TargetOrLimitRateOrAbundance">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000109"/>
+        <obo:IAO_0000115 xml:lang="en">A value specification representing a policy- or model-defined target or limit, such as TAC or UMSY.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.2, term gcdfo:TargetOrLimitRateOrAbundance.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Target or limit rate or abundance</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/TotalExploitationRate -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/TotalExploitationRate">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/ExploitationRate"/>
+        <obo:IAO_0000115 xml:lang="en">The overall proportion of the total return of adult salmon removed by all fisheries over a defined period, aggregating across gear or fishery components.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.2, term gcdfo:TotalExploitationRate.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Total exploitation rate</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/TotalLengthMeasurement -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/TotalLengthMeasurement">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/FishLengthMeasurementType"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Total length measurement</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/alevin -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/alevin">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/SalmonLifeStage"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Alevin</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/forkLength -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/forkLength">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/FishLength"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Fork length</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/fusiform -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/fusiform">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/BodyShape"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Fusiform</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/orbitalLength -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/orbitalLength">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/FishLength"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Orbital length</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/seiningEvent -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/seiningEvent">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/FishingType"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Seining event</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/standardLength -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/standardLength">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/FishLength"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Standard length</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/smn/totalLength -->
+
+    <owl:Class rdf:about="https://w3id.org/smn/totalLength">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/FishLength"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">Total length</rdfs:label>
+    </owl:Class>
+
+
+
+    <!--
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+
+
+    <!-- https://w3id.org/smn/AgeAtMaturityBasis -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/AgeAtMaturityBasis">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Adapted from GC DFO Salmon Ontology term gcdfo:AgeAtMaturityBasis.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/AgeBasis"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#AgeAtMaturityBasis"/>
+        <skos:definition xml:lang="en">Age evaluated at biological maturity.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeBasisScheme"/>
+        <skos:prefLabel xml:lang="en">Age-at-maturity basis</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/AgeAtReturnBasis -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/AgeAtReturnBasis">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Adapted from GC DFO Salmon Ontology term gcdfo:AgeAtReturnBasis.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/AgeBasis"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#AgeAtReturnBasis"/>
+        <skos:definition xml:lang="en">Age evaluated at the adult return event relevant to the dataset.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeBasisScheme"/>
+        <skos:prefLabel xml:lang="en">Age-at-return basis</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">Document the return location or event separately when it affects interpretation.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/AgeAtSamplingBasis -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/AgeAtSamplingBasis">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Adapted from GC DFO Salmon Ontology term gcdfo:AgeAtSamplingBasis.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/AgeBasis"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#AgeAtSamplingBasis"/>
+        <skos:definition xml:lang="en">Age evaluated at the time of sampling or observation.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeBasisScheme"/>
+        <skos:prefLabel xml:lang="en">Age-at-sampling basis</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/AgeBasis -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/AgeBasis">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Migrated from GC DFO Salmon Ontology term gcdfo:AgeBasis.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/iadopt/ont/Constraint"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#AgeBasis"/>
+        <skos:definition xml:lang="en">The reference event or life-history point at which a salmon age value applies.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeBasisScheme"/>
+        <skos:prefLabel xml:lang="en">Age basis</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/AgeBasisScheme -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/AgeBasisScheme">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+        <obo:IAO_0000119 xml:lang="en">Migrated from GC DFO Salmon Ontology term gcdfo:AgeBasisScheme.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/gcdfo/salmon#AgeBasisScheme"/>
+        <skos:definition xml:lang="en">Controlled vocabulary for the reference event or life-history point at which a salmon age applies.</skos:definition>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/AgeBasis"/>
+        <skos:prefLabel xml:lang="en">Age basis scheme</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/AgeClassValue -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/AgeClassValue">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Adapted and relabeled from GC DFO Salmon Ontology term gcdfo:AgeClassValue.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/iadopt/ont/Constraint"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValue"/>
+        <skos:definition xml:lang="en">An integer-like coordinate used to represent one declared component of salmon age.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeClassValueScheme"/>
+        <skos:prefLabel xml:lang="en">Age-class value</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">This concept and its narrower values do not identify a brood cohort or year class.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/AgeClassValue1 -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/AgeClassValue1">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Migrated and relabeled from GC DFO Salmon Ontology term gcdfo:Age1YearClass.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/AgeClassValue"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#Age1YearClass"/>
+        <skos:definition xml:lang="en">Age-component value of 1 year.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeClassValueScheme"/>
+        <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</skos:notation>
+        <skos:prefLabel xml:lang="en">Age-class value 1 year</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/AgeClassValue2 -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/AgeClassValue2">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Migrated and relabeled from GC DFO Salmon Ontology term gcdfo:Age2YearClass.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/AgeClassValue"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#Age2YearClass"/>
+        <skos:definition xml:lang="en">Age-component value of 2 years.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeClassValueScheme"/>
+        <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</skos:notation>
+        <skos:prefLabel xml:lang="en">Age-class value 2 years</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/AgeClassValue3 -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/AgeClassValue3">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Migrated and relabeled from GC DFO Salmon Ontology term gcdfo:Age3YearClass.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/AgeClassValue"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#Age3YearClass"/>
+        <skos:definition xml:lang="en">Age-component value of 3 years.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeClassValueScheme"/>
+        <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</skos:notation>
+        <skos:prefLabel xml:lang="en">Age-class value 3 years</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/AgeClassValue4 -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/AgeClassValue4">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Migrated and relabeled from GC DFO Salmon Ontology term gcdfo:Age4YearClass.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/AgeClassValue"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#Age4YearClass"/>
+        <skos:definition xml:lang="en">Age-component value of 4 years.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeClassValueScheme"/>
+        <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</skos:notation>
+        <skos:prefLabel xml:lang="en">Age-class value 4 years</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/AgeClassValue5 -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/AgeClassValue5">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Migrated and relabeled from GC DFO Salmon Ontology term gcdfo:Age5YearClass.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/AgeClassValue"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#Age5YearClass"/>
+        <skos:definition xml:lang="en">Age-component value of 5 years.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeClassValueScheme"/>
+        <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</skos:notation>
+        <skos:prefLabel xml:lang="en">Age-class value 5 years</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/AgeClassValue6 -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/AgeClassValue6">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Migrated and relabeled from GC DFO Salmon Ontology term gcdfo:Age6YearClass.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/AgeClassValue"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#Age6YearClass"/>
+        <skos:definition xml:lang="en">Age-component value of 6 years.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeClassValueScheme"/>
+        <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</skos:notation>
+        <skos:prefLabel xml:lang="en">Age-class value 6 years</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/AgeClassValue7 -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/AgeClassValue7">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Migrated and relabeled from GC DFO Salmon Ontology term gcdfo:Age7YearClass.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/AgeClassValue"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#Age7YearClass"/>
+        <skos:definition xml:lang="en">Age-component value of 7 years.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeClassValueScheme"/>
+        <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</skos:notation>
+        <skos:prefLabel xml:lang="en">Age-class value 7 years</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/AgeClassValueScheme -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/AgeClassValueScheme">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+        <obo:IAO_0000119 xml:lang="en">Migrated and relabeled from GC DFO Salmon Ontology term gcdfo:AgeClassValueScheme.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValueScheme"/>
+        <skos:definition xml:lang="en">Open controlled vocabulary for evidenced integer-like salmon age-component values.</skos:definition>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/AgeClassValue"/>
+        <skos:prefLabel xml:lang="en">Age-class value scheme</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">An age-class value is an age coordinate, not a cohort or year class. Mint additional values only when supported by a use case.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/AgeDimension -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/AgeDimension">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Migrated from GC DFO Salmon Ontology term gcdfo:AgeDimension.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/iadopt/ont/Constraint"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#AgeDimension"/>
+        <skos:definition xml:lang="en">The component of salmon age represented by a value.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeDimensionScheme"/>
+        <skos:prefLabel xml:lang="en">Age dimension</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/AgeDimensionScheme -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/AgeDimensionScheme">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+        <obo:IAO_0000119 xml:lang="en">Migrated from GC DFO Salmon Ontology term gcdfo:AgeDimensionScheme.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/gcdfo/salmon#AgeDimensionScheme"/>
+        <skos:definition xml:lang="en">Controlled vocabulary for the component of salmon age represented by a value.</skos:definition>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/AgeDimension"/>
+        <skos:prefLabel xml:lang="en">Age dimension scheme</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/AgeNotation -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/AgeNotation">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Migrated from GC DFO Salmon Ontology term gcdfo:AgeNotation.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/iadopt/ont/Constraint"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#AgeNotation"/>
+        <skos:definition xml:lang="en">A notation system used to encode salmon age values in stock-assessment data.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeNotationScheme"/>
+        <skos:prefLabel xml:lang="en">Age notation</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/AgeNotationScheme -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/AgeNotationScheme">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+        <obo:IAO_0000119 xml:lang="en">Migrated from GC DFO Salmon Ontology term gcdfo:AgeNotationScheme.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/gcdfo/salmon#AgeNotationScheme"/>
+        <skos:definition xml:lang="en">Controlled vocabulary for notation systems used to encode salmon age values.</skos:definition>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/AgeNotation"/>
+        <skos:prefLabel xml:lang="en">Age notation scheme</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/BroodYearBasis -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/BroodYearBasis">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Adapted from the Government of Canada Pacific Salmon Glossary definition of brood year.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/YearBasis"/>
+        <skos:closeMatch rdf:resource="http://purl.dataone.org/odo/SALMON_00000520"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#BroodYear"/>
+        <skos:definition xml:lang="en">A year-reference basis in which a calendar year identifies a salmon cohort by the spawning year of its parents.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/YearBasisScheme"/>
+        <skos:prefLabel xml:lang="en">Brood-year basis</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">Use smn:broodYear for the xsd:gYear coordinate. The basis concept is not the coordinate value.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/CatchContext -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/CatchContext">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.8, term smn:CatchContext.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/MeasurementContext"/>
+        <skos:definition xml:lang="en">Measurement context indicating values refer to fishery catch.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/MeasurementContextScheme"/>
+        <skos:prefLabel xml:lang="en">Catch context</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/CatchYearBasis -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/CatchYearBasis">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Adapted from GC DFO Salmon Ontology release 0.0.8 term gcdfo:CatchYear, modeled there as a SKOS concept.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/YearBasis"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#CatchYear"/>
+        <skos:definition xml:lang="en">A year-reference basis in which a calendar year identifies when the represented fishery catch occurred.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/YearBasisScheme"/>
+        <skos:prefLabel xml:lang="en">Catch-year basis</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">Use smn:catchYear for the xsd:gYear coordinate. A catch year is not interchangeable with the return year of the fish.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/CountStatisticalModifier -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/CountStatisticalModifier">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="https://w3id.org/iadopt/ont/StatisticalModifier"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">The reported value is the number of summarized observations or individuals, as counted rather than estimated.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/StatisticalModifierScheme"/>
+        <skos:prefLabel xml:lang="en">Count</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/smn/StatisticalModifierScheme"/>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/CycleLine -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/CycleLine">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">The construct, and the condition on age at reproduction that it depends on, are the broodline of Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Canadian Science Advisory Secretariat Research Document 2007/070, glossary: in a semelparous species, if the age of reproduction is fixed or nearly so, the fish spawning in sequential generations are called broodlines, and in Pink Salmon there are even-year and odd-year broodlines in most rivers. That document treats the two as separate races for establishing Conservation Units. That document says broodline. The name cycle line is the usual one for the year series: it is used for Fraser Sockeye Salmon by DFO 1998, DFO Science Stock Status Report D6-01, page 1, and by the Pacific Salmon Commission 2017, Report of the Fraser River Panel on the 2016 Fraser River Sockeye Salmon fishing season, and for Fraser River Pink Salmon by Glaser, D.M., Connors, B.M., Dionne, K. and Huang, A.M. 2025, DFO Can. Sci. Advis. Sec. Res. Doc. 2024/063, page 1.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2007/2007_070-eng.htm"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">One year series of a salmon population&apos;s returns, comprising the years congruent to one another modulo the population&apos;s cycle period under a declared year basis.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/CycleLineScheme"/>
+        <skos:prefLabel xml:lang="en">Cycle line</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">The term names the years, not their abundance and not the fish. DFO (1998, Stock Status Report D6-01) writes that the 1997 cycle or cycle line refers to the sequence of years 1997, 1993, 1989 and so on, and uses a separate term, dominant-year cycle line, for dominance. Broodline is not a synonym at this level: Holtby and Ciruna (2007, glossary) use it for the fish that spawn in sequential generations when age at reproduction is fixed or nearly so. It is an altLabel of the odd-year and even-year lines, where the fish and the years coincide. Cyclic dominance is a separate, deferred model and is not represented here: whether a line is dominant, subdominant, or off-cycle is a time-scoped status a line holds in one system, not the identity of the line. Its successor is named rather than left open — DFO&apos;s three Conservation Unit fields Cyclic (a boolean of the CU), Cyc_Dom, and Cyc_Dom_Year (which line, for that CU, in that period), whose values are dominant, subdominant, and off-cycle. Modelling those retires this deferral.</skos:scopeNote>
+        <skos:topConceptOf rdf:resource="https://w3id.org/smn/CycleLineScheme"/>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/CycleLineScheme -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/CycleLineScheme">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+        <obo:IAO_0000119 xml:lang="en">The construct, and the condition on age at reproduction that it depends on, are the broodline of Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Canadian Science Advisory Secretariat Research Document 2007/070, glossary: in a semelparous species, if the age of reproduction is fixed or nearly so, the fish spawning in sequential generations are called broodlines, and in Pink Salmon there are even-year and odd-year broodlines in most rivers. That document treats the two as separate races for establishing Conservation Units. That document says broodline. The name cycle line is the usual one for the year series: it is used for Fraser Sockeye Salmon by DFO 1998, DFO Science Stock Status Report D6-01, page 1, and by the Pacific Salmon Commission 2017, Report of the Fraser River Panel on the 2016 Fraser River Sockeye Salmon fishing season, and for Fraser River Pink Salmon by Glaser, D.M., Connors, B.M., Dionne, K. and Huang, A.M. 2025, DFO Can. Sci. Advis. Sec. Res. Doc. 2024/063, page 1, which also gives the timing of the juvenile sea migration. That closure is nearly complete and not absolute is from Holtby and Ciruna 2007, page 23, and from Hard, J.J., Kope, R.G., Grant, W.S., Waknitz, F.W., Parker, L.T. and Waples, R.S. 1996, Status review of pink salmon from Washington, Oregon, and California, NOAA Tech. Memo. NMFS-NWFSC-25, page 18, which records 1- and 3-year-old adults.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2007/2007_070-eng.htm"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">Controlled vocabulary for cycle lines: the year series a population&apos;s returns fall into when the years are partitioned modulo the population&apos;s cycle period, under a declared year basis.</skos:definition>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/CycleLine"/>
+        <skos:prefLabel xml:lang="en">Cycle line scheme</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">The construct is a year series, not a lineage. Reproductive independence is an additional claim that holds only where age at return is fixed or nearly fixed, and it is asserted with smn:hasCycleLine rather than built into these definitions. Pink Salmon almost always return at age 2, so the brood-year and return-year partitions nearly coincide and each line is nearly closed under reproduction; rare age-1 and age-3 adults show that closure is not absolute. Fraser Sockeye are the counter-case: most return at age 4 (about 80 percent in DFO Science Advisory Report 2022/003, more than 92 percent in Peterman and Dorner 2011) but real age-3 and age-5 components exist, so a fish spawned on one line can return on another, the class is not closed, and the brood-year and return-year partitions of the same fish are not equivalent. Declaring a year basis from smn:YearBasisScheme therefore selects which assertion is being made; it does not reconcile the two. The parity of a juvenile&apos;s sample year does not identify its line either: Pink Salmon fry go to sea in spring and return to spawn in the next calendar year, so use the return year.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/EnumerationMethod -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/EnumerationMethod">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.2, term gcdfo:EnumerationMethod.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">A method used to enumerate or count salmon in the field.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/MethodScheme"/>
+        <skos:prefLabel xml:lang="en">Enumeration method</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/smn/MethodScheme"/>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/EuropeanAgeNotation -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/EuropeanAgeNotation">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Adapted from GC DFO Salmon Ontology term gcdfo:EuropeanAgeNotation.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.pac.dfo-mpo.gc.ca/fm-gp/fraser/docs/archiv-reports-rapports/indigenous-autochtone/2010FrasRvrChkInformDoc.htm"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/AgeNotation"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#EuropeanAgeNotation"/>
+        <skos:definition xml:lang="en">Salmon age notation that records the freshwater-age component followed by the ocean-age component, commonly separated by a period.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeNotationScheme"/>
+        <skos:notation>European</skos:notation>
+        <skos:prefLabel xml:lang="en">European age notation</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">For example, 1.2 represents freshwater-age value 1 and ocean-age value 2 when the source declares European notation.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/EvenYearCycleLine -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/EvenYearCycleLine">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">The construct, and the condition on age at reproduction that it depends on, are the broodline of Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Canadian Science Advisory Secretariat Research Document 2007/070, glossary: in a semelparous species, if the age of reproduction is fixed or nearly so, the fish spawning in sequential generations are called broodlines, and in Pink Salmon there are even-year and odd-year broodlines in most rivers. That document treats the two as separate races for establishing Conservation Units. That document says broodline. The name cycle line is the usual one for the year series: it is used for Fraser Sockeye Salmon by DFO 1998, DFO Science Stock Status Report D6-01, page 1, and by the Pacific Salmon Commission 2017, Report of the Fraser River Panel on the 2016 Fraser River Sockeye Salmon fishing season, and for Fraser River Pink Salmon by Glaser, D.M., Connors, B.M., Dionne, K. and Huang, A.M. 2025, DFO Can. Sci. Advis. Sec. Res. Doc. 2024/063, page 1. The defining year is the year of maturity, as in the United States status finding on pink salmon, 60 FR 51928 (4 October 1995), pages 51928 to 51929, which names the broodlines that mature in even-numbered and odd-numbered years even-year and odd-year pink salmon.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2007/2007_070-eng.htm"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:altLabel xml:lang="en">Even Year</skos:altLabel>
+        <skos:altLabel xml:lang="en">Even-year broodline</skos:altLabel>
+        <skos:broader rdf:resource="https://w3id.org/smn/CycleLine"/>
+        <skos:definition xml:lang="en">The cycle line of a two-year-cycle population whose adults return and spawn in even-numbered years.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/CycleLineScheme"/>
+        <skos:prefLabel xml:lang="en">Even-year cycle line</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">One half of the composite DFO Conservation Unit species code PKE, Pink-Even. Minted from the source code list rather than from observed data: DFO maintains even-year Pink Conservation Units, and a dataset holding only odd-year rows is a property of that dataset, not of the vocabulary.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/FishForkLengthMeasurementMethod -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/FishForkLengthMeasurementMethod">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/FishLengthMeasurementMethod"/>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/MethodScheme"/>
+        <skos:prefLabel xml:lang="en">Fish fork-length measurement method</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/FishLengthMeasurementMethod -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/FishLengthMeasurementMethod">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/MethodScheme"/>
+        <skos:prefLabel xml:lang="en">Fish length measurement method</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/smn/MethodScheme"/>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/ForkLengthMeasurementFieldMethod -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/ForkLengthMeasurementFieldMethod">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/ForkLengthMeasurementMethod"/>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/MethodScheme"/>
+        <skos:prefLabel xml:lang="en">Fork-length field method</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/ForkLengthMeasurementLabMethod -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/ForkLengthMeasurementLabMethod">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/ForkLengthMeasurementMethod"/>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/MethodScheme"/>
+        <skos:prefLabel xml:lang="en">Fork-length lab method</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/ForkLengthMeasurementMethod -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/ForkLengthMeasurementMethod">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/FishForkLengthMeasurementMethod"/>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/MethodScheme"/>
+        <skos:prefLabel xml:lang="en">Fork-length measurement method</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/FreshwaterAgeDimension -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/FreshwaterAgeDimension">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Adapted from GC DFO Salmon Ontology term gcdfo:FreshwaterAgeDimension.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/AgeDimension"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#FreshwaterAgeDimension"/>
+        <skos:definition xml:lang="en">Age dimension whose value represents the freshwater component of salmon age under the declared age convention.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeDimensionScheme"/>
+        <skos:prefLabel xml:lang="en">Freshwater-age dimension</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/GilbertRichAgeNotation -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/GilbertRichAgeNotation">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Adapted from GC DFO Salmon Ontology term gcdfo:GilbertRichAgeNotation.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.pac.dfo-mpo.gc.ca/fm-gp/fraser/docs/archiv-reports-rapports/indigenous-autochtone/2010FrasRvrChkInformDoc.htm"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:altLabel xml:lang="en">GR age notation</skos:altLabel>
+        <skos:broader rdf:resource="https://w3id.org/smn/AgeNotation"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#GilbertRichAgeNotation"/>
+        <skos:definition xml:lang="en">Salmon age notation in which total age is annotated with the freshwater-age component as a subscript-like suffix.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeNotationScheme"/>
+        <skos:notation>Gilbert-Rich</skos:notation>
+        <skos:prefLabel xml:lang="en">Gilbert-Rich age notation</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">For example, an encoded value 42 may decompose to total-age value 4 and freshwater-age value 2 only when the source declares Gilbert-Rich notation. Do not infer that decomposition from a two-digit string alone.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/HatcheryOrigin -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/HatcheryOrigin">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. 2018. Review of genetically based targets for enhanced contributions to Canadian Pacific Chinook Salmon populations. DFO Canadian Science Advisory Secretariat Science Advisory Report 2018/001 (Erratum: October 2023).</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.dfo-mpo.gc.ca/csas-sccs/Publications/SAR-AS/2018/2018_001-eng.html"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/SalmonOrigin"/>
+        <skos:definition xml:lang="en">Individuals that were born or reared in a hatchery facility.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/SalmonOriginScheme"/>
+        <skos:prefLabel xml:lang="en">Hatchery-origin</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/InRiverPhase -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/InRiverPhase">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.8, term smn:InRiverPhase.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/LifePhase"/>
+        <skos:definition xml:lang="en">Freshwater in-river phase (migration and/or residence) outside the marine environment.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/LifePhaseScheme"/>
+        <skos:prefLabel xml:lang="en">In-river phase</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/JuvenileFreshwaterResidenceDuration -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/JuvenileFreshwaterResidenceDuration">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">The duration axis is the original scale-reading distinction of Gilbert, C.H. 1913, Age at maturity of the Pacific coast salmon of the genus Oncorhynchus, Bulletin of the United States Bureau of Fisheries 32:1-22. Its modern statement for Sockeye Salmon, in freshwater-annulus terms, is Beacham, T.D. and Withler, R.E. 2017, PLOS ONE 12(9):e0183713.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://doi.org/10.1371/journal.pone.0183713"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">The length of time juveniles of a salmon group remain in fresh water between emergence and seaward migration, expressed as a controlled value.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/JuvenileFreshwaterResidenceDurationScheme"/>
+        <skos:prefLabel xml:lang="en">Juvenile freshwater residence duration</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/smn/JuvenileFreshwaterResidenceDurationScheme"/>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/JuvenileFreshwaterResidenceDurationScheme -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/JuvenileFreshwaterResidenceDurationScheme">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+        <obo:IAO_0000119 xml:lang="en">The duration axis is the original scale-reading distinction of Gilbert, C.H. 1913, Age at maturity of the Pacific coast salmon of the genus Oncorhynchus, Bulletin of the United States Bureau of Fisheries 32:1-22, whose sea type and stream type separate fish by whether the scale nucleus records a freshwater winter. Its modern statement for Sockeye Salmon, in freshwater-annulus terms, is Beacham, T.D. and Withler, R.E. 2017, Population structure of sea-type and lake-type sockeye salmon and kokanee in the Fraser River and Columbia River drainages, PLOS ONE 12(9):e0183713.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://doi.org/10.1371/journal.pone.0183713"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">Controlled vocabulary for the duration axis of juvenile salmon life history: how long juveniles remain in fresh water between emergence and seaward migration.</skos:definition>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/JuvenileFreshwaterResidenceDuration"/>
+        <skos:prefLabel xml:lang="en">Juvenile freshwater residence duration scheme</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">Species-neutral by construction. This is an axis a named life-history type is defined from, not a life-history type itself: a value here carries no claim about where juveniles reared, how adults behave, or what genetic structure the group has. It is also not age at maturity, which Healey (1991) treats as tactical variation within a race rather than as race-defining. The scheme is deliberately coarse — a two-valued cut at the first freshwater winter — because that cut is what a scale reader can actually determine: a fish that overwinters in fresh water lays down a freshwater annulus and one that does not, does not. Where a duration in months and the freshwater winter disagree, the winter governs. A value describes the juvenile residence of a group. It is not a hatchery release stage: release_stage in the coded wire tag exchange format (Pacific Salmon Commission 2026, PSC Format version 5.0, release field 20) codes the stage of a release group at the point of release, so a value set from it is an inference about later residence, not an observation of it.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/JuvenileRearingHabitat -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/JuvenileRearingHabitat">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">The lake-versus-non-lake rearing distinction in Sockeye Salmon is stated by Beacham, T.D. and Withler, R.E. 2017, PLOS ONE 12(9):e0183713.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://doi.org/10.1371/journal.pone.0183713"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">The kind of rearing environment in which juveniles of a salmon group grow before migrating to sea, expressed as a controlled value.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/JuvenileRearingHabitatScheme"/>
+        <skos:prefLabel xml:lang="en">Juvenile rearing habitat</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/smn/JuvenileRearingHabitatScheme"/>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/JuvenileRearingHabitatScheme -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/JuvenileRearingHabitatScheme">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+        <obo:IAO_0000119 xml:lang="en">The lake-versus-non-lake rearing distinction in Sockeye Salmon is drawn by Wood, C.C., Bickham, J.W., Nelson, R.J., Foote, C.J. and Patton, J.C. 2008, Recurrent evolution of life history ecotypes in sockeye salmon, Evolutionary Applications 1:207-221, who group the river-type and sea-type forms together because, by definition, neither rears in lakes; Beacham, T.D. and Withler, R.E. 2017, PLOS ONE 12(9):e0183713, page 2, report that grouping. It is also the cut DFO itself makes: the glossary of Holtby, L.B. and Ciruna, K.A. 2007, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070, defines the river/ocean-types of sockeye as juveniles adapted to rearing in flowing water instead of lakes.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://doi.org/10.1371/journal.pone.0183713"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">Controlled vocabulary for the habitat axis of juvenile salmon life history: the kind of rearing environment juveniles occupy between emergence and seaward migration.</skos:definition>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/JuvenileRearingHabitat"/>
+        <skos:prefLabel xml:lang="en">Juvenile rearing habitat scheme</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">Species-neutral by construction, and independent of the duration axis: the same kind of rearing habitat is used by groups that leave in their first year and by groups that stay a year or more, which is why the two axes cross-classify rather than nest. Values are kinds of water, never named water bodies; a property relating a population to an actual lake or river is a different property and is not minted here. Do not populate this scheme with the potamodromous vocabulary of Rieman and McIntyre (1993), who divide migratory bull trout into fluvial and adfluvial (or lacustrine) forms beside the resident form, despite lacustrine resembling lake and fluvial resembling river. That vocabulary classifies migration completed within fresh water and has no anadromous category, because anadromy had not been demonstrated in bull trout, so calling an anadromous Sockeye population adfluvial is a category error. Applying it to non-anadromous Oncorhynchus nerka (kokanee) is defensible and would be a different scheme.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/LakeRearingHabitat -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/LakeRearingHabitat">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Beacham, T.D. and Withler, R.E. 2017, PLOS ONE 12(9):e0183713, page 1, whose lake-type Sockeye Salmon rear in nursery lakes. Stalberg, H.C., Lauzier, R.B., MacIsaac, E.A., Porter, M. and Murray, C. 2009, Canada&apos;s Policy for Conservation of Wild Pacific Salmon: Stream, Lake, and Estuarine Habitat Indicators, Can. Manuscr. Rep. Fish. Aquat. Sci. 2859, section 3.1.2, page 17, for lakes as rearing habitat of Chinook, coho and sockeye salmon.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://doi.org/10.1371/journal.pone.0183713"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/JuvenileRearingHabitat"/>
+        <skos:definition xml:lang="en">Rearing habitat in which juveniles grow in a lake, such as the nursery lake of lake-type Sockeye Salmon or a lake used for rearing by juvenile Chinook or coho salmon.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/JuvenileRearingHabitatScheme"/>
+        <skos:prefLabel xml:lang="en">Lake rearing habitat</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/LifeHistoryType -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/LifeHistoryType">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Life history is one of the three primary characteristics used to delimit Pacific salmon Conservation Units, alongside ecotypology and genetics. Holtby, L.B. and Ciruna, K.A. 2007. Conservation Units for Pacific Salmon under the Wild Salmon Policy. DFO Canadian Science Advisory Secretariat Research Document 2007/070.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2007/2007_070-eng.htm"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">A named, recurring pattern of habitat use and life-cycle timing that distinguishes one group of salmon from another within a single species.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/LifeHistoryTypeScheme"/>
+        <skos:prefLabel xml:lang="en">Life-history type</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">An open vocabulary; the minted narrower concepts cover Sockeye Salmon only, and smn:SockeyeSeaRiverTypeLifeHistory groups the river-type and sea-type forms against lake-type. Chinook ocean-type and stream-type are deliberately not minted: the bundle they name is not stable across the species range (Waples et al. 2004 report a deep interior-Columbia division alongside within-basin run-type divergence an order of magnitude smaller, and Moran et al. 2013 find the two-race model does not hold coast-wide), and Healey (1991, p. 319) found it difficult to decide whether the Sacramento winter run, which pairs stream-type adult behaviour with ocean-type juvenile behaviour, fits either race. The axis schemes exist so that such a group can be described exactly, one axis at a time, without forcing a named type that does not fit. Kokanee, the non-anadromous form of Oncorhynchus nerka, is not minted, because both axes end at seaward migration and kokanee do not migrate to sea; Holtby and Ciruna (2007, footnote 19 and pages 61 to 62) name it as the third sockeye life-history type and leave it outside their Conservation Units. Adult run timing is outside this scheme.</skos:scopeNote>
+        <skos:topConceptOf rdf:resource="https://w3id.org/smn/LifeHistoryTypeScheme"/>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/LifeHistoryTypeScheme -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/LifeHistoryTypeScheme">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+        <obo:IAO_0000119 xml:lang="en">Life history is one of the three primary characteristics used to delimit Pacific salmon Conservation Units, alongside ecotypology and genetics. Holtby, L.B. and Ciruna, K.A. 2007. Conservation Units for Pacific Salmon under the Wild Salmon Policy. DFO Canadian Science Advisory Secretariat Research Document 2007/070.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2007/2007_070-eng.htm"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">Controlled vocabulary of named salmon life-history types. Each concept is scoped to a single species and is defined by one or more values from the life-history axis schemes rather than as a primitive.</skos:definition>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/LifeHistoryType"/>
+        <skos:prefLabel xml:lang="en">Life-history type scheme</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">Every named type in this scheme is species-scoped, and a type from one species is never assumed to mean a type from another: sockeye river-type is not chinook stream-type despite the near-identical English. Species is carried on each concept as a dwc:scientificName literal plus an rdfs:seeAlso link to the WoRMS record, whose IRI holds the WoRMS ID, not as an smn: species concept, and no smn: species concept or class exists to point at (Brett Johnson, 2026-08-24). A flat cross-species enumeration of these names is the failure mode this scheme is shaped to prevent, because the strings are similar enough to merge automatically and wrong to merge. Assertion is at Conservation Unit, population, or stock level, never for an individual fish (Brett Johnson, 2026-08-17), using smn:hasLifeHistory. Cycle line has its own vocabulary, smn:CycleLineScheme; do not add cycle-line values here.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/LifePhase -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/LifePhase">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.8, term smn:LifePhase.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">A phase or segment used to stratify salmon measurements by where or when they apply (e.g., ocean phase, terminal phase).</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/LifePhaseScheme"/>
+        <skos:prefLabel xml:lang="en">Life phase</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/LifePhaseScheme -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/LifePhaseScheme">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.8, term smn:LifePhaseScheme.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">Controlled vocabulary for life-phase or fishery/migration segment qualifiers used to stratify measurements (e.g., ocean, terminal, mainstem).</skos:definition>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/LifePhase"/>
+        <skos:prefLabel xml:lang="en">Life phase scheme</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/MainstemPhase -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/MainstemPhase">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.8, term smn:MainstemPhase.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/LifePhase"/>
+        <skos:definition xml:lang="en">Freshwater mainstem migration phase in a river system (often corresponding to mainstem in-river fisheries or monitoring segments).</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/LifePhaseScheme"/>
+        <skos:prefLabel xml:lang="en">Mainstem phase</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/MaximumStatisticalModifier -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/MaximumStatisticalModifier">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="https://w3id.org/iadopt/ont/StatisticalModifier"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:closeMatch rdf:resource="http://vocabulary.odm2.org/aggregationstatistic/maximum"/>
+        <skos:definition xml:lang="en">The reported value is the maximum of the summarized observations.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/StatisticalModifierScheme"/>
+        <skos:prefLabel xml:lang="en">Maximum</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/smn/StatisticalModifierScheme"/>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/MeanStatisticalModifier -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/MeanStatisticalModifier">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="https://w3id.org/iadopt/ont/StatisticalModifier"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:closeMatch rdf:resource="http://vocabulary.odm2.org/aggregationstatistic/average"/>
+        <skos:definition xml:lang="en">The reported value is the arithmetic mean of the summarized observations.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/StatisticalModifierScheme"/>
+        <skos:prefLabel xml:lang="en">Mean</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/smn/StatisticalModifierScheme"/>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/MeasurementContext -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/MeasurementContext">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.8, term smn:MeasurementContext.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">A context qualifier used to disambiguate the interpretation of a measurement column.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/MeasurementContextScheme"/>
+        <skos:prefLabel xml:lang="en">Measurement context</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/MeasurementContextScheme -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/MeasurementContextScheme">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.8, term smn:MeasurementContextScheme.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">Controlled vocabulary for compositional measurement context qualifiers (for example, catch context, run context).</skos:definition>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/MeasurementContext"/>
+        <skos:prefLabel xml:lang="en">Measurement context scheme</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/MedianStatisticalModifier -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/MedianStatisticalModifier">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="https://w3id.org/iadopt/ont/StatisticalModifier"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:closeMatch rdf:resource="http://vocabulary.odm2.org/aggregationstatistic/median"/>
+        <skos:definition xml:lang="en">The reported value is the median of the summarized observations.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/StatisticalModifierScheme"/>
+        <skos:prefLabel xml:lang="en">Median</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/smn/StatisticalModifierScheme"/>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/MethodScheme -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/MethodScheme">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">Controlled vocabulary of shared, policy-neutral salmon observation and measurement methods. Organization- or program-specific method taxonomies remain profile-scoped (CONVENTIONS section 11).</skos:definition>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/EnumerationMethod"/>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/FishLengthMeasurementMethod"/>
+        <skos:prefLabel xml:lang="en">Method scheme</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/MinimumStatisticalModifier -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/MinimumStatisticalModifier">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="https://w3id.org/iadopt/ont/StatisticalModifier"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:closeMatch rdf:resource="http://vocabulary.odm2.org/aggregationstatistic/minimum"/>
+        <skos:definition xml:lang="en">The reported value is the minimum of the summarized observations.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/StatisticalModifierScheme"/>
+        <skos:prefLabel xml:lang="en">Minimum</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/smn/StatisticalModifierScheme"/>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/NaturalOrigin -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/NaturalOrigin">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. 2018. Review of genetically based targets for enhanced contributions to Canadian Pacific Chinook Salmon populations. DFO Canadian Science Advisory Secretariat Science Advisory Report 2018/001 (Erratum: October 2023).</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.dfo-mpo.gc.ca/csas-sccs/Publications/SAR-AS/2018/2018_001-eng.html"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/SalmonOrigin"/>
+        <skos:definition xml:lang="en">Individuals that are born and reared in the wild (natural environment).</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/SalmonOriginScheme"/>
+        <skos:prefLabel xml:lang="en">Natural-origin</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/NonLakeRearingHabitat -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/NonLakeRearingHabitat">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Beacham, T.D. and Withler, R.E. 2017, PLOS ONE 12(9):e0183713, whose sea-type and river-type Sockeye Salmon both rear in river habitats, with sea-type juveniles rearing for several months in estuarine waters. The cut itself, lake or not lake, is that of Wood, C.C., Bickham, J.W., Nelson, R.J., Foote, C.J. and Patton, J.C. 2008, Recurrent evolution of life history ecotypes in sockeye salmon, Evolutionary Applications 1:207-221, who group the two forms because, by definition, neither rears in lakes.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://doi.org/10.1371/journal.pone.0183713"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/JuvenileRearingHabitat"/>
+        <skos:definition xml:lang="en">Rearing habitat other than a lake: a river or stream, a side channel, a slough or an estuary.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/JuvenileRearingHabitatScheme"/>
+        <skos:prefLabel xml:lang="en">Non-lake rearing habitat</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">Narrower riverine and estuarine values are added when a dataset needs them.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/OceanAgeDimension -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/OceanAgeDimension">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Adapted from GC DFO Salmon Ontology term gcdfo:OceanAgeDimension.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:altLabel xml:lang="en">Marine-age dimension</skos:altLabel>
+        <skos:broader rdf:resource="https://w3id.org/smn/AgeDimension"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#OceanAgeDimension"/>
+        <skos:definition xml:lang="en">Age dimension whose value represents the marine component of salmon age under the declared age convention.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeDimensionScheme"/>
+        <skos:prefLabel xml:lang="en">Ocean-age dimension</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/OceanPhase -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/OceanPhase">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.8, term smn:OceanPhase.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:altLabel xml:lang="en">Marine phase</skos:altLabel>
+        <skos:broader rdf:resource="https://w3id.org/smn/LifePhase"/>
+        <skos:definition xml:lang="en">Phase of the salmon life cycle or assessment period occurring in the marine environment.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/LifePhaseScheme"/>
+        <skos:prefLabel xml:lang="en">Ocean phase</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/OddYearCycleLine -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/OddYearCycleLine">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">The construct, and the condition on age at reproduction that it depends on, are the broodline of Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Canadian Science Advisory Secretariat Research Document 2007/070, glossary: in a semelparous species, if the age of reproduction is fixed or nearly so, the fish spawning in sequential generations are called broodlines, and in Pink Salmon there are even-year and odd-year broodlines in most rivers. That document treats the two as separate races for establishing Conservation Units. That document says broodline. The name cycle line is the usual one for the year series: it is used for Fraser Sockeye Salmon by DFO 1998, DFO Science Stock Status Report D6-01, page 1, and by the Pacific Salmon Commission 2017, Report of the Fraser River Panel on the 2016 Fraser River Sockeye Salmon fishing season, and for Fraser River Pink Salmon by Glaser, D.M., Connors, B.M., Dionne, K. and Huang, A.M. 2025, DFO Can. Sci. Advis. Sec. Res. Doc. 2024/063, page 1. The defining year is the year of maturity, as in the United States status finding on pink salmon, 60 FR 51928 (4 October 1995), pages 51928 to 51929, which names the broodlines that mature in even-numbered and odd-numbered years even-year and odd-year pink salmon.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2007/2007_070-eng.htm"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:altLabel xml:lang="en">Odd Year</skos:altLabel>
+        <skos:altLabel xml:lang="en">Odd-year broodline</skos:altLabel>
+        <skos:broader rdf:resource="https://w3id.org/smn/CycleLine"/>
+        <skos:definition xml:lang="en">The cycle line of a two-year-cycle population whose adults return and spawn in odd-numbered years.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/CycleLineScheme"/>
+        <skos:prefLabel xml:lang="en">Odd-year cycle line</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">One half of the composite DFO Conservation Unit species code PKO, Pink-Odd, whose other half is the species. Scoped to two-year-cycle populations because that is the case in which the odd-year series is also nearly closed under reproduction; for a longer or variable cycle period the parity of a year is not a lineage.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/PeakStatisticalModifier -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/PeakStatisticalModifier">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="https://w3id.org/iadopt/ont/StatisticalModifier"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">The reported value is the peak (highest single observation event) across the summarized series, such as a peak live count in a spawner survey.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/StatisticalModifierScheme"/>
+        <skos:prefLabel xml:lang="en">Peak</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/smn/StatisticalModifierScheme"/>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/ReturnYearBasis -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/ReturnYearBasis">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Pacific Salmon Commission Fraser River Sockeye Salmon Stock-Recruitment Data.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.psc.org/publications/data/fraser-sockeye-stock-recruit-dataset/"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/YearBasis"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#ReturnYear"/>
+        <skos:definition xml:lang="en">A year-reference basis in which a calendar year identifies when members of a salmon cohort make the adult return relevant to the dataset&apos;s declared location or event.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/YearBasisScheme"/>
+        <skos:prefLabel xml:lang="en">Return-year basis</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">Return year and catch year are distinct. Document the location or event at which return is defined separately; use smn:returnYear for the xsd:gYear coordinate.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/RunContext -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/RunContext">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.8, term smn:RunContext.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/MeasurementContext"/>
+        <skos:definition xml:lang="en">Measurement context indicating values refer to run size or returning run composition.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/MeasurementContextScheme"/>
+        <skos:prefLabel xml:lang="en">Run context</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/SalmonOrigin -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/SalmonOrigin">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.8, term smn:SalmonOrigin.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">Origin category describing whether salmon are naturally produced, hatchery produced, or mixed-origin.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/SalmonOriginScheme"/>
+        <skos:prefLabel xml:lang="en">Salmon origin</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/SalmonOriginScheme -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/SalmonOriginScheme">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.2, term gcdfo:SalmonOriginScheme.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">Controlled vocabulary for describing the origin of individual salmon (e.g., natural-origin, hatchery-origin, mixed-origin).</skos:definition>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/SalmonOrigin"/>
+        <skos:prefLabel xml:lang="en">Salmon origin scheme</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/SockeyeLakeTypeLifeHistory -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/SockeyeLakeTypeLifeHistory">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <smn:hasJuvenileFreshwaterResidenceDuration rdf:resource="https://w3id.org/smn/YearlingFreshwaterResidence"/>
+        <smn:hasJuvenileRearingHabitat rdf:resource="https://w3id.org/smn/LakeRearingHabitat"/>
+        <obo:IAO_0000119 xml:lang="en">Beacham, T.D. and Withler, R.E. 2017, Population structure of sea-type and lake-type sockeye salmon and kokanee in the Fraser River and Columbia River drainages, PLOS ONE 12(9):e0183713. Used as a Conservation Unit delimiting axis by Holtby, L.B. and Ciruna, K.A. 2007, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070. Burgner, R.L. 1991, Life history of sockeye salmon (Oncorhynchus nerka), in Groot, C. and Margolis, L. (eds.), Pacific Salmon Life Histories, UBC Press, pages 3-117, is the customary citation for the lake-type form specifically; it is recorded here rather than relied on, because the chapter could not be read.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://doi.org/10.1371/journal.pone.0183713"/>
+        <dwc:scientificName>Oncorhynchus nerka</dwc:scientificName>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:seeAlso rdf:resource="https://www.marinespecies.org/aphia.php?p=taxdetails&amp;id=254569"/>
+        <skos:altLabel xml:lang="en">Lake-type sockeye</skos:altLabel>
+        <skos:broader rdf:resource="https://w3id.org/smn/LifeHistoryType"/>
+        <skos:definition xml:lang="en">Life-history type of Sockeye Salmon in which juveniles rear in a nursery lake for at least one year before migrating to sea: yearling-or-older freshwater residence combined with lake rearing habitat.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/LifeHistoryTypeScheme"/>
+        <skos:prefLabel xml:lang="en">Lake-type Sockeye life history</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">DFO&apos;s Conservation Unit code SEL pairs this concept with the species, but DFO assigns the code by a habitat test alone: a population was classed lake-type if sockeye were seen at, in or above a lake larger than about 50 ha, and river-type otherwise (Holtby and Ciruna 2007, p. 17), and no evidence about juvenile freshwater residence is consulted. Its sibling code SER pairs smn:SockeyeSeaRiverTypeLifeHistory with the species. The bare string &quot;Lake Type&quot; in DFO&apos;s LIFE_HISTORY_TYPE column is not an altLabel here, because it names no species: the glossary of Holtby and Ciruna (2007) explains lake-type with coho. Map that string to this concept only on a Sockeye Salmon row.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/SockeyeRiverTypeLifeHistory -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/SockeyeRiverTypeLifeHistory">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <smn:hasJuvenileFreshwaterResidenceDuration rdf:resource="https://w3id.org/smn/YearlingFreshwaterResidence"/>
+        <smn:hasJuvenileRearingHabitat rdf:resource="https://w3id.org/smn/NonLakeRearingHabitat"/>
+        <obo:IAO_0000119 xml:lang="en">The label river-type sockeye traces to Semko 1954, per Wood, C.C., Riddell, B.E., and Rutherford, D.T. 1987, Can. Spec. Publ. Fish. Aquat. Sci. 96:12-24, and Wood, C.C., Bickham, J.W., Nelson, R.J., Foote, C.J., and Patton, J.C. 2008, Recurrent evolution of life history ecotypes in sockeye salmon, Evolutionary Applications 1:207-221. The riverine rearing sense, at least one year and usually one or two: Wood, Riddell and Rutherford 1987, page 12 (at least one year); Gustafson, R.G. et al. 1997, Status review of sockeye salmon from Washington and Oregon, NOAA Tech. Memo. NMFS-NWFSC-33, pages 20 and 23 (one or two years); and DFO Can. Sci. Advis. Sec. Res. Doc. 2023/003, page 5 (one to two years). The breadth of DFO&apos;s SER code is from the Conservation Unit data dictionary published with the Pacific salmon Conservation Unit datasets, verified 2026-08-25. Attribution caution: Pavey et al. 2010 inverts the Semko and Gilbert credits between river-type and sea-type; Wood et al. 1987 is earlier and is followed here.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://doi.org/10.1111/j.1752-4571.2008.00028.x"/>
+        <dwc:scientificName>Oncorhynchus nerka</dwc:scientificName>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:seeAlso rdf:resource="https://www.marinespecies.org/aphia.php?p=taxdetails&amp;id=254569"/>
+        <skos:altLabel xml:lang="en">River-type sockeye</skos:altLabel>
+        <skos:broader rdf:resource="https://w3id.org/smn/SockeyeSeaRiverTypeLifeHistory"/>
+        <skos:definition xml:lang="en">Life-history type of Sockeye Salmon in which juveniles rear in flowing water, or an associated slough, rather than in a lake, for at least one year and usually one or two, and so carry at least one freshwater annulus: yearling-or-older freshwater residence combined with non-lake rearing habitat.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/LifeHistoryTypeScheme"/>
+        <skos:prefLabel xml:lang="en">River-type Sockeye life history</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">This concept is NOT the whole of the DFO Conservation Unit species code SER, and mapping SER onto it alone is wrong. DFO&apos;s Conservation Unit data dictionary glosses SER as &quot;River or Ocean Type Sockeye Salmon&quot; (French: &quot;saumon rouge de type riviere ou ocean&quot;), so the code&apos;s non-species half is a disjunction of this concept and smn:SockeyeSeaTypeLifeHistory, which take opposite values on the freshwater residence duration axis; smn:SockeyeSeaRiverTypeLifeHistory names that disjunction. DFO&apos;s Conservation Unit lookup renders the same code with the shorter label RIVER TYPE SOCKEYE SALMON and files under it both WIDGEON (SER-02) and HARRISON RIVER (SER-03), which are the two populations the Sockeye literature identifies as sea-type; DFO CSAS Science Advisory Report 2022/003 states of designatable unit DU24, Widgeon-RT, that &quot;it is not a true river-type population; these fish migrate to sea in their first year and do not overwinter in freshwater stream habitat&quot;, and calls it the only ocean-type population in that assessment. The breadth is deliberate and traceable rather than a slip: Holtby and Ciruna (2007), the framework DFO cites for its Conservation Units, names the second Sockeye life-history type the &quot;ocean-, stream- or river-type&quot;, says its juveniles rear in flowing water and may smolt soon after emergence, and glosses it in the document glossary as juveniles adapted to rearing in flowing water instead of lakes. DFO&apos;s category is therefore cut on the rearing habitat axis, where this concept and smn:SockeyeSeaTypeLifeHistory agree, and not on the duration axis, where they differ. The bare string &quot;River Type&quot; in DFO&apos;s LIFE_HISTORY_TYPE column is as broad as SER, so it is not an altLabel here. A SER row cannot be resolved to river-type or sea-type without population-level knowledge, so map the code to the species plus smn:SockeyeSeaRiverTypeLifeHistory, and not to this concept. This concept is also not chinook stream-type: the English is near-identical, the species differs, and the chinook term additionally carries an adult behavioural syndrome that this concept does not assert.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/SockeyeSeaRiverTypeLifeHistory -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/SockeyeSeaRiverTypeLifeHistory">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <smn:hasJuvenileRearingHabitat rdf:resource="https://w3id.org/smn/NonLakeRearingHabitat"/>
+        <obo:IAO_0000119 xml:lang="en">Wood, C.C., Bickham, J.W., Nelson, R.J., Foote, C.J. and Patton, J.C. 2008, Recurrent evolution of life history ecotypes in sockeye salmon, Evolutionary Applications 1:207-221, who refer to the river-type and sea-type forms collectively as the sea/river ecotype because, by definition, neither rears in lakes. The same group is the river/ocean-types of sockeye in the glossary of Holtby, L.B. and Ciruna, K.A. 2007, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070, and the code SER in the Conservation Unit data dictionary published with the Pacific salmon Conservation Unit datasets, which explains it as River or Ocean Type Sockeye Salmon.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://doi.org/10.1111/j.1752-4571.2008.00028.x"/>
+        <dwc:scientificName>Oncorhynchus nerka</dwc:scientificName>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:seeAlso rdf:resource="https://www.marinespecies.org/aphia.php?p=taxdetails&amp;id=254569"/>
+        <skos:altLabel xml:lang="en">Sea/river-type sockeye</skos:altLabel>
+        <skos:broader rdf:resource="https://w3id.org/smn/LifeHistoryType"/>
+        <skos:definition xml:lang="en">Life-history type of Sockeye Salmon in which juveniles rear in flowing water, a slough or an estuary, and not in a lake, for any length of time before they migrate to sea. It covers the river-type and sea-type forms.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/LifeHistoryTypeScheme"/>
+        <skos:prefLabel xml:lang="en">Sea/river-type Sockeye life history</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">DFO&apos;s Conservation Unit code SER pairs this concept with the species. Use this concept when the source does not say whether juveniles spend a winter in fresh water, and use smn:SockeyeRiverTypeLifeHistory or smn:SockeyeSeaTypeLifeHistory when it does. This concept has a rearing-habitat value and no residence-duration value, because its two narrower types take opposite values on that axis. River-type is not narrower than sea-type here: Wood et al. (2008) call river-type a special case of sea-type, but they use sea-type there in the broad sense that this concept names.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/SockeyeSeaTypeLifeHistory -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/SockeyeSeaTypeLifeHistory">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <smn:hasJuvenileFreshwaterResidenceDuration rdf:resource="https://w3id.org/smn/SubyearlingFreshwaterResidence"/>
+        <smn:hasJuvenileRearingHabitat rdf:resource="https://w3id.org/smn/NonLakeRearingHabitat"/>
+        <obo:IAO_0000119 xml:lang="en">The ecotype label sea-type sockeye salmon: Wood, C.C., Riddell, B.E., and Rutherford, D.T. 1987, Can. Spec. Publ. Fish. Aquat. Sci. 96:12-24. The underlying scale-reading term sea type, and the phrase itself: Gilbert, C.H. 1913, Age at maturity of the Pacific coast salmon of the genus Oncorhynchus, Bulletin of the United States Bureau of Fisheries 32:1-22, page 8, in the Sockeye section. The freshwater-annulus discriminator, and the identification of Harrison River and Widgeon Slough as the sea-type populations: Beacham, T.D. and Withler, R.E. 2017, PLOS ONE 12(9):e0183713. The chinook rename that created the ocean-type ambiguity: Healey, M.C. 1991, Life history of chinook salmon (Oncorhynchus tshawytscha), in Groot, C. and Margolis, L. (eds.), Pacific Salmon Life Histories, UBC Press, page 314. Not Burgner 1991, which the 2026-08-17 draft cited here and which the citation record attaches to lake-type rather than to this concept.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://doi.org/10.1371/journal.pone.0183713"/>
+        <dwc:scientificName>Oncorhynchus nerka</dwc:scientificName>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:seeAlso rdf:resource="https://www.marinespecies.org/aphia.php?p=taxdetails&amp;id=254569"/>
+        <skos:altLabel xml:lang="en">Sea-type sockeye</skos:altLabel>
+        <skos:broader rdf:resource="https://w3id.org/smn/SockeyeSeaRiverTypeLifeHistory"/>
+        <skos:definition xml:lang="en">Life-history type of Sockeye Salmon in which juveniles migrate seaward during their first year, rearing for weeks to months in flowing water, sloughs, or the estuary without overwintering in fresh water, and so carry no freshwater annulus: subyearling freshwater residence combined with non-lake rearing habitat.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/LifeHistoryTypeScheme"/>
+        <skos:prefLabel xml:lang="en">Sea-type Sockeye life history</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">The discriminator is the freshwater annulus, not the label, so match on the definition and not on a source string. &quot;Ocean Type&quot; is not an altLabel here, because DFO uses it in two senses: DFO CSAS Res. Doc. 2017/074 declares river-type synonymous with ocean-type, which makes ocean-type the complement of lake-type and therefore broader than this concept, while DFO CSAS Res. Doc. 2023/003 uses ocean-type in exactly this concept&apos;s narrow sense and opposes it to river-type. Both are current. &quot;Sea-type&quot; is the older and more stable name: Gilbert (1913) coined sea type in his Sockeye Salmon section and applied it across five species, against a contrasting stream type, and the Sockeye sense has been continuous since. It was chinook that renamed — Healey (1991) designates the chinook form ocean-type, glossing it as Gilbert&apos;s sea-type — so a chinook ocean-type concept, if ever minted, must be a separate species-scoped IRI and is not a synonym of this one.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/SpawnerStageContext -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/SpawnerStageContext">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.8, term smn:SpawnerStageContext.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/MeasurementContext"/>
+        <skos:definition xml:lang="en">Measurement context indicating values refer to spawners or spawning-stage fish.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/MeasurementContextScheme"/>
+        <skos:prefLabel xml:lang="en">Spawner stage context</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/StatisticalModifierScheme -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/StatisticalModifierScheme">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">Controlled vocabulary of statistical modifiers stating what a reported value represents across the observations it summarizes (mean, median, minimum, maximum, total, count, peak). A statistical modifier is part of variable identity — daily mean and daily maximum temperature are different variables — unlike a method, which describes the act of measuring.</skos:definition>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/CountStatisticalModifier"/>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/MaximumStatisticalModifier"/>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/MeanStatisticalModifier"/>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/MedianStatisticalModifier"/>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/MinimumStatisticalModifier"/>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/PeakStatisticalModifier"/>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/TotalStatisticalModifier"/>
+        <skos:prefLabel xml:lang="en">Statistical modifier scheme</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/SubyearlingFreshwaterResidence -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/SubyearlingFreshwaterResidence">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Beacham, T.D. and Withler, R.E. 2017, Population structure of sea-type and lake-type sockeye salmon and kokanee in the Fraser River and Columbia River drainages, PLOS ONE 12(9):e0183713, which states that sea-type juveniles do not spend a winter in fresh water and thus lack a freshwater annulus.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://doi.org/10.1371/journal.pone.0183713"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:altLabel xml:lang="en">Subyearling migrant</skos:altLabel>
+        <skos:altLabel xml:lang="en">Underyearling migrant</skos:altLabel>
+        <skos:broader rdf:resource="https://w3id.org/smn/JuvenileFreshwaterResidenceDuration"/>
+        <skos:definition xml:lang="en">Juvenile freshwater residence that ends before the first winter after emergence: juveniles migrate seaward during their first year, without overwintering in fresh water, and therefore carry no freshwater annulus on the scale.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/JuvenileFreshwaterResidenceDurationScheme"/>
+        <skos:prefLabel xml:lang="en">Subyearling freshwater residence</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">The freshwater annulus is the operational test, and it is the reason this axis is cut here rather than at some other duration. Two boundaries are easy to get wrong. The incubation winter spent in the gravel as egg and alevin lays down no annulus and does not count against this value. And this value means no freshwater WINTER, not no freshwater rearing: a subyearling migrant may spend weeks or months in flowing water, sloughs, or the estuary first, which is why it can and does carry a value on the rearing habitat axis. A dataset that keys its equivalent category on residency duration rather than on the annulus is therefore measuring something adjacent, not the same thing, and the two usually but not always agree.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/SurvivalOrMortalityContext -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/SurvivalOrMortalityContext">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.8, term smn:SurvivalOrMortalityContext.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/MeasurementContext"/>
+        <skos:definition xml:lang="en">Measurement context indicating values represent survival, mortality, or related rates.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/MeasurementContextScheme"/>
+        <skos:prefLabel xml:lang="en">Survival or mortality context</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/TerminalPhase -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/TerminalPhase">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.8, term smn:TerminalPhase.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/LifePhase"/>
+        <skos:definition xml:lang="en">Phase occurring in terminal areas near river mouths or spawning areas (often including terminal fisheries and local migration to spawning sites).</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/LifePhaseScheme"/>
+        <skos:prefLabel xml:lang="en">Terminal phase</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/TotalAgeDimension -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/TotalAgeDimension">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Adapted from GC DFO Salmon Ontology term gcdfo:TotalAgeDimension.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:broader rdf:resource="https://w3id.org/smn/AgeDimension"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#TotalAgeDimension"/>
+        <skos:definition xml:lang="en">Age dimension whose value represents total salmon age under the declared age convention.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/AgeDimensionScheme"/>
+        <skos:prefLabel xml:lang="en">Total-age dimension</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/TotalStatisticalModifier -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/TotalStatisticalModifier">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdf:type rdf:resource="https://w3id.org/iadopt/ont/StatisticalModifier"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:closeMatch rdf:resource="http://vocabulary.odm2.org/aggregationstatistic/cumulative"/>
+        <skos:definition xml:lang="en">The reported value is the sum or cumulative total of the summarized observations, such as an annual total catch or cumulative escapement.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/StatisticalModifierScheme"/>
+        <skos:prefLabel xml:lang="en">Total</skos:prefLabel>
+        <skos:topConceptOf rdf:resource="https://w3id.org/smn/StatisticalModifierScheme"/>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/YearBasis -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/YearBasis">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Adapted from GC DFO Salmon Ontology release 0.0.8 term gcdfo:YearBasis, modeled there as a SKOS concept.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:comment xml:lang="en">A fixed year basis may qualify a standalone I-ADOPT variable, while row-varying year coordinates remain Data Cube dimensions.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/iadopt/ont/Constraint"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#YearBasis"/>
+        <skos:definition xml:lang="en">The biological, assessment, or fishery reference role used to interpret a calendar-year coordinate.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/YearBasisScheme"/>
+        <skos:prefLabel xml:lang="en">Year basis</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/YearBasisScheme -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/YearBasisScheme">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+        <obo:IAO_0000119 xml:lang="en">Adapted from the GC DFO Salmon Ontology release 0.0.8 SKOS year-basis vocabulary.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:definition xml:lang="en">Controlled vocabulary for the biological, assessment, or fishery role that gives meaning to a calendar-year coordinate.</skos:definition>
+        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/YearBasis"/>
+        <skos:prefLabel xml:lang="en">Year basis scheme</skos:prefLabel>
+        <skos:scopeNote xml:lang="en">Calendar representation is not itself a year basis. Use a separate datatype property with an xsd:gYear value for the coordinate.</skos:scopeNote>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/YearlingFreshwaterResidence -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/YearlingFreshwaterResidence">
+        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Beacham, T.D. and Withler, R.E. 2017, PLOS ONE 12(9):e0183713, pages 1 and 2, whose lake-type juveniles rear in nursery lakes for at least one year and whose river-type juveniles rear in the river environment for at least one year. The figure of one to two years for river-type rearing is from Gustafson, R.G., Wainwright, T.C., Winans, G.A., Waknitz, F.W., Parker, L.T. and Waples, R.S. 1997, Status review of sockeye salmon from Washington and Oregon, NOAA Tech. Memo. NMFS-NWFSC-33, page 20.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://doi.org/10.1371/journal.pone.0183713"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <skos:altLabel xml:lang="en">Yearling-or-older migrant</skos:altLabel>
+        <skos:broader rdf:resource="https://w3id.org/smn/JuvenileFreshwaterResidenceDuration"/>
+        <skos:definition xml:lang="en">Juvenile freshwater residence that includes at least one winter after emergence, and usually lasts a year or more: juveniles overwinter at least once in fresh water before migrating seaward, and therefore carry at least one freshwater annulus on the scale.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/JuvenileFreshwaterResidenceDurationScheme"/>
+        <skos:prefLabel xml:lang="en">Yearling or older freshwater residence</skos:prefLabel>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/broodYear -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/broodYear">
+        <rdf:type rdf:resource="http://purl.org/linked-data/cube#DimensionProperty"/>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/catchYear -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/catchYear">
+        <rdf:type rdf:resource="http://purl.org/linked-data/cube#DimensionProperty"/>
+    </owl:NamedIndividual>
+
+
+
+    <!-- https://w3id.org/smn/returnYear -->
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/smn/returnYear">
+        <rdf:type rdf:resource="http://purl.org/linked-data/cube#DimensionProperty"/>
+    </owl:NamedIndividual>
+
+
+
+    <!--
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotations
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description rdf:about="http://www.w3.org/ns/sosa/ObservingProcedure">
+        <rdfs:comment xml:lang="en">Documentation-level bridge only: in salmon data exchange this usually points to a Darwin Core protocol value or a DwC-DP Protocol record, not to an OWL-equivalent class.</rdfs:comment>
+        <rdfs:seeAlso rdf:resource="http://rs.tdwg.org/dwc/terms/protocol"/>
+        <rdfs:seeAlso rdf:resource="https://rs.tdwg.org/dwc/dp/terms/Protocol"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/gcdfo/salmon#FisheriesReferencePointLower">
+        <rdfs:seeAlso rdf:resource="https://w3id.org/iadopt/ont/Constraint"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/iadopt/ont/Property">
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/sosa/Property"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/smn/broodYear">
+        <obo:IAO_0000115 xml:lang="en">Relates a data record or observation to the calendar year that identifies a salmon cohort by the spawning year of its parents.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Adapted from the Government of Canada Pacific Salmon Glossary definition of brood year.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html"/>
+        <qb:concept rdf:resource="https://w3id.org/smn/BroodYearBasis"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">brood year</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/2006/time#inXSDgYear"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/BroodYearBasis"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/smn/catchYear">
+        <obo:IAO_0000115 xml:lang="en">Relates a data record or observation to the calendar year in which the represented fishery catch occurred.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Adapted from GC DFO Salmon Ontology term gcdfo:CatchYear.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
+        <qb:concept rdf:resource="https://w3id.org/smn/CatchYearBasis"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">catch year</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/2006/time#inXSDgYear"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/CatchYearBasis"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="https://w3id.org/smn/returnYear">
+        <obo:IAO_0000115 xml:lang="en">Relates a data record or observation to the calendar year in which members of a salmon cohort make the adult return relevant to the dataset&apos;s declared location or event.</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Pacific Salmon Commission Fraser River Sockeye Salmon Stock-Recruitment Data.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://www.psc.org/publications/data/fraser-sockeye-stock-recruit-dataset/"/>
+        <qb:concept rdf:resource="https://w3id.org/smn/ReturnYearBasis"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:label xml:lang="en">return year</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/2006/time#inXSDgYear"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/ReturnYearBasis"/>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29) https://github.com/owlcs/owlapi -->
