@@ -4,6 +4,9 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/smn> a owl:Ontology ;
+  dcterms:title "Salmon Domain Ontology"@en ;
+  dcterms:creator <https://orcid.org/0000-0001-9317-0364> ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
   rdfs:label "Salmon Domain Ontology (modular build)"@en ;
   rdfs:comment "Primary modular import graph for reusable salmon-domain concepts and cross-ontology alignments. Phase-1/2/3 scaffold and migration baseline."@en ;
   dcterms:modified "2026-12-24"^^xsd:date ;
