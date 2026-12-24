@@ -20,12 +20,19 @@ The columns of the file are:
   change       "removed", or the old and new kind, such as "class to concept"
   release      the first release with the change; for a change that no release
                has yet, the version of the release that will carry it
-  replacement  for a removed term, an smn: term that the default build
-               declares, an http(s) IRI outside smn, or "none"; for a change of
-               kind, the term itself, because its IRI stays
+  replacement  for a removed term, an smn: term that this release or a later
+               build declares, the full http(s) IRI of a profile term
+               (https://w3id.org/smn/profile/...) or of a term outside smn, or
+               "none"; for a change of kind, the term itself, because its IRI
+               stays
 
 A row that is malformed, or that matches no change, is an error. Rows are
-history, so a correct row stays for good.
+history, so a correct row stays for good, also when its replacement is removed
+later, because that removal needs a row of its own.
+
+While a release is being made, owl:versionInfo names a version that
+docs/releases/ does not have yet. A row for an unreleased change must then name
+that version, so that a wrong one is found before the release file is written.
 
 Before it reads the ontology, the check runs against a built-in fixture in which
 a term vanishes, a term changes kind and several rows are wrong, and it must
@@ -60,6 +67,8 @@ KINDS = {
     SKOS.ConceptScheme: "scheme",
     SKOS.Collection: "collection",
 }
+ONTOLOGY = URIRef("https://w3id.org/smn")
+PROFILES = SMN + "profile/"
 VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
 # Stands for the release that will publish the default build as it is now.
 NEXT = "next"
@@ -106,9 +115,13 @@ def find_changes(releases: dict[str, Terms], current: Terms) -> Changes:
 
 
 def check_rows(
-    lines: list[str], changes: Changes, releases: dict[str, Terms], current: Terms
+    lines: list[str], changes: Changes, releases: dict[str, Terms], current: Terms,
+    coming: str | None,
 ) -> tuple[set[tuple[URIRef, str]], list[str]]:
-    """Return the changes that a row records, and a problem for each row that is wrong."""
+    """Return the changes that a row records, and a problem for each row that is wrong.
+
+    coming is the version of the release that is being made, or None when none is.
+    """
     recorded: set[tuple[URIRef, str]] = set()
     problems: list[str] = []
     reader = csv.DictReader(lines)
@@ -130,6 +143,9 @@ def check_rows(
         if release not in releases and version_key(release) <= latest:
             problems.append(f"{where}: {name} names release {release}, which docs/releases/ does not have")
             continue
+        if release not in releases and coming not in (None, release):
+            problems.append(f"{where}: {name} names release {release}, but the release being made is {coming}")
+            continue
         term = URIRef(SMN + name[len("smn:"):])
         key = (term, release if release in releases else NEXT)
         if key not in changes:
@@ -146,14 +162,17 @@ def check_rows(
             if replacement != name:
                 problems.append(f"{where}: {name} kept its IRI, so its replacement is {name} itself")
         elif replacement.startswith("smn:"):
-            if URIRef(SMN + replacement[len("smn:"):]) not in current:
-                problems.append(f"{where}: {name} names {replacement} as its replacement, "
-                                "which the default build does not declare")
+            builds = [current, *(terms for version, terms in releases.items()
+                                 if version_key(version) >= version_key(release))]
+            if not any(URIRef(SMN + replacement[len("smn:"):]) in terms for terms in builds):
+                problems.append(f"{where}: {name} names {replacement} as its replacement, which neither "
+                                f"the default build nor any release from {release} on declares")
         elif replacement != "none" and (
-            not re.match(r"https?://[^\s/]", replacement) or replacement.startswith(SMN)
+            not re.match(r"https?://[^\s/]", replacement)
+            or (replacement.startswith(SMN) and not replacement.startswith(PROFILES))
         ):
-            problems.append(f"{where}: {name} needs a replacement: an smn: term, "
-                            f"an http(s) IRI outside smn, or none, not {replacement!r}")
+            problems.append(f"{where}: {name} needs a replacement: an smn: term, the full IRI of a "
+                            f"profile term or of a term outside smn, or none, not {replacement!r}")
     return recorded, problems
 
 
@@ -174,8 +193,9 @@ FIXTURE_RELEASES = {
 FIXTURE_CURRENT = """
     smn:Kept a owl:Class . smn:Retired a owl:Class ; owl:deprecated true .
     smn:Retyped a skos:Concept . smn:RecordedRetype a skos:Concept . smn:New a skos:Concept ."""
+# The replacement in the first row is itself gone from the current build.
 FIXTURE_ROWS = """term,change,release,replacement
-smn:RecordedRemoval,removed,0.10.0,smn:Kept
+smn:RecordedRemoval,removed,0.10.0,smn:Vanished
 smn:RecordedRetype,class to concept,0.10.0,smn:RecordedRetype"""
 # Each bad row with the words its problem must contain.
 FIXTURE_BAD_ROWS = {
@@ -183,14 +203,20 @@ FIXTURE_BAD_ROWS = {
     "smn:Vanished,removed,0.10.0,none": "stale row",
     "smn:Vanished,removed,0.9.5,none": "does not have",
     "smn:Vanished,removed,soon,none": "not a release version",
-    "smn:Vanished,removed,0.11.0,smn:Missing": "does not declare",
+    "smn:Vanished,removed,0.12.0,none": "the release being made is 0.11.0",
+    "smn:Vanished,removed,0.11.0,smn:Missing": "neither the default build nor",
+    "smn:Vanished,removed,0.11.0,smn:RecordedRemoval": "neither the default build nor",
     "smn:Vanished,removed,0.11.0,": "needs a replacement",
+    "smn:Vanished,removed,0.11.0,https://w3id.org/smn/Kept": "needs a replacement",
     "smn:Retyped,removed,0.11.0,smn:Retyped": "what happened is",
     "smn:Retyped,class to concept,0.11.0,smn:Kept": "kept its IRI",
     "smn:RecordedRemoval,removed,0.10.0,none": "already has a row",
     "Vanished,removed,0.11.0,none": "not an smn: term",
     "smn:Vanished,removed,0.11.0": "exactly four fields",
 }
+FIXTURE_GOOD_REPLACEMENTS = (
+    "smn:New", "https://w3id.org/smn/profile/program/New", "http://example.org/New", "none"
+)
 
 
 def self_test() -> list[str]:
@@ -204,7 +230,7 @@ def self_test() -> list[str]:
     rows = FIXTURE_ROWS.splitlines()
     errors = []
 
-    recorded, problems = check_rows(rows, changes, releases, current)
+    recorded, problems = check_rows(rows, changes, releases, current, "0.11.0")
     unrecorded = {(curie(term), version) for term, version in changes.keys() - recorded}
     if unrecorded != {("smn:Vanished", NEXT), ("smn:Retyped", NEXT)}:
         errors.append(f"reported {sorted(unrecorded)} as changed with no row, "
@@ -213,15 +239,18 @@ def self_test() -> list[str]:
         errors.append(f"reported correct rows: {problems}")
 
     for bad_row, expected in FIXTURE_BAD_ROWS.items():
-        _, problems = check_rows([*rows, bad_row], changes, releases, current)
+        _, problems = check_rows([*rows, bad_row], changes, releases, current, "0.11.0")
         if len(problems) != 1 or expected not in problems[0]:
             errors.append(f"the row {bad_row!r} gave {problems}, expected one problem with {expected!r}")
 
-    good = [*rows, "smn:Vanished,removed,0.11.0,http://example.org/New",
-            "smn:Retyped,class to concept,0.11.0,smn:Retyped"]
-    recorded, problems = check_rows(good, changes, releases, current)
-    if recorded != changes.keys() or problems:
-        errors.append(f"still reported problems after every change had a correct row: {problems}")
+    for replacement in FIXTURE_GOOD_REPLACEMENTS:
+        for coming in (None, "0.11.0"):
+            good = [*rows, f"smn:Vanished,removed,0.11.0,{replacement}",
+                    "smn:Retyped,class to concept,0.11.0,smn:Retyped"]
+            recorded, problems = check_rows(good, changes, releases, current, coming)
+            if recorded != changes.keys() or problems:
+                errors.append(f"with the replacement {replacement}, still reported problems after "
+                              f"every change had a correct row: {problems}")
     return errors
 
 
@@ -242,7 +271,10 @@ def main() -> int:
                   "such as 0.0.5 and an smn.ttl file.")
             return 1
         releases[folder.name] = published_terms(Graph().parse(path, format="turtle"))
-    current = published_terms(collect_import_closure(SOURCE, discover_local_ontology_index())[0])
+    build = collect_import_closure(SOURCE, discover_local_ontology_index())[0]
+    current = published_terms(build)
+    version = str(build.value(ONTOLOGY, OWL.versionInfo))
+    coming = None if version in releases else version
 
     published = {term for terms in releases.values() for term in terms}
     if not published or not current:
@@ -253,7 +285,7 @@ def main() -> int:
     changes = find_changes(releases, current)
     recorded_path = RECORDED.relative_to(ROOT).as_posix()
     lines = RECORDED.read_text(encoding="utf-8").splitlines() if RECORDED.exists() else []
-    recorded, problems = check_rows(lines, changes, releases, current)
+    recorded, problems = check_rows(lines, changes, releases, current, coming)
     unrecorded = sorted(changes.keys() - recorded, key=lambda key: (str(key[0]), key[1]))
 
     if unrecorded or problems:

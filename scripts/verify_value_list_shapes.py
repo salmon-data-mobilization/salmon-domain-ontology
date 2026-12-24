@@ -2,9 +2,10 @@
 """Check that a property which names one concept scheme gets its values from it.
 
 A property such as smn:hasCycleLine has the OWL range skos:Concept, which any
-concept satisfies, and names its scheme in rdfs:seeAlso and in its text. The
-test of the scheme is a SHACL shape in ontology/shapes/value-list-shapes.ttl,
-which data publishers can use too. This check:
+concept satisfies, and names its scheme in rdfs:seeAlso, an annotation that OWL
+does not test. The test of the scheme is a SHACL shape in
+ontology/shapes/value-list-shapes.ttl, which data publishers can use too. This
+check:
 
 1. finds every smn: object property in ontology/modules/ that names one scheme,
    and fails when one has no shape, or when a shape is for any other property;
@@ -14,13 +15,15 @@ which data publishers can use too. This check:
 3. runs the shapes over the ontology's own statements that use the properties,
    in ontology/modules/ and ontology/examples/, and says how many it looked at.
 
-A property names a scheme when its rdfs:seeAlso or its definition points to one.
-Its rdfs:comment does not count, because a comment can also name the scheme that
-the subjects come from, as the one on smn:hasJuvenileFreshwaterResidenceDuration
-does. A property that seems to take a value from a list but does not name exactly
-one scheme is left out, and the output lists it.
+The scheme of a property is the one in its rdfs:seeAlso. Its definition is read
+only when rdfs:seeAlso names no scheme, because a definition can also name
+another scheme for contrast. Its rdfs:comment does not count, because a comment
+can also name the scheme that the subjects come from, as the one on
+smn:hasJuvenileFreshwaterResidenceDuration does. A property that seems to take a
+value from a list but does not name exactly one scheme is left out, and the
+output lists it.
 
-SHACL runs with inference off, because an inferred type can hide an error.
+SHACL runs with inference off: the shapes need only the statements as written.
 Requires pyshacl.
 """
 
@@ -55,7 +58,7 @@ def list_properties(graph: Graph) -> tuple[dict[URIRef, URIRef], list[URIRef]]:
     for prop in sorted(set(graph.subjects(RDF.type, OWL.ObjectProperty)), key=str):
         if not str(prop).startswith(SMN):
             continue
-        named = schemes & set(graph.objects(prop, RDFS.seeAlso)) | named_in(prop, IAO_DEFINITION)
+        named = schemes & set(graph.objects(prop, RDFS.seeAlso)) or named_in(prop, IAO_DEFINITION)
         if len(named) == 1:
             clear[prop] = named.pop()
         elif named or named_in(prop, RDFS.comment) or (prop, RDFS.range, SKOS.Concept) in graph:
@@ -133,6 +136,7 @@ smn:AScheme a skos:ConceptScheme . smn:BScheme a skos:ConceptScheme .
 smn:a skos:inScheme smn:AScheme . smn:b skos:inScheme smn:BScheme .
 
 smn:hasA a owl:ObjectProperty ; rdfs:range skos:Concept ; rdfs:seeAlso smn:AScheme ;
+  obo:IAO_0000115 "Takes a value from smn:AScheme, not from smn:BScheme." ;
   rdfs:comment "Its subjects can come from smn:BScheme." .
 smn:hasB a owl:ObjectProperty ; rdfs:range skos:Concept ; rdfs:seeAlso smn:BScheme .
 smn:hasUnshaped a owl:ObjectProperty ; obo:IAO_0000115 "Takes a value from smn:AScheme." .

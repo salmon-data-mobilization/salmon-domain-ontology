@@ -6,7 +6,7 @@
 
 <https://w3id.org/smn/shapes/value-list-shapes> a owl:Ontology ;
   rdfs:label "Salmon Domain Ontology value list shapes"@en ;
-  rdfs:comment "SHACL shapes for the smn: properties that take their values from one named SKOS concept scheme. In OWL each of these properties has the range skos:Concept, which any concept satisfies, and names its scheme only in rdfs:seeAlso and its text; these shapes test the scheme. To check your own data, validate it together with the Salmon Domain Ontology, because the shapes read each value's skos:inScheme statement, and leave inference off, because an inferred type can hide an error. scripts/verify_value_list_shapes.py tests every shape here and fails when a property of this kind has none."@en .
+  rdfs:comment "SHACL shapes for the smn: properties that take their values from one named SKOS concept scheme. In OWL each of these properties has the range skos:Concept, which any concept satisfies, and names its scheme in rdfs:seeAlso, an annotation that OWL does not test; these shapes test the scheme. To check your own data, validate it together with the Salmon Domain Ontology, because the shapes read each value's skos:inScheme statement, and leave inference off; the shapes need only the statements as written. scripts/verify_value_list_shapes.py tests every shape here and fails when a property of this kind has none."@en .
 
 smn:LifeHistoryValueShape a sh:NodeShape ;
   rdfs:label "Life history value shape"@en ;
