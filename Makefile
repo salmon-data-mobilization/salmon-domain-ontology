@@ -12,7 +12,7 @@ PROFILE_QUESTIONS ?= ../smn-data-graph/competency/questions
 
 .PHONY: verify-profile-rules test-profile-rules
 
-.PHONY: help install-robot install-widoco check-robot check-widoco compose-case-study-modules compose-flat-ttl docs-widoco-input verify-ontology-parse verify-year-age-semantic-contract verify-term-definitions verify-flat-ttl verify-doc-term-anchors verify-doc-version-metadata verify-superclass-declarations test ci verify-generated-artifacts docs-widoco docs-serializations docs-postprocess docs-refresh snapshot-release release-snapshot release
+.PHONY: help install-robot install-widoco check-robot check-widoco compose-case-study-modules compose-flat-ttl docs-widoco-input verify-ontology-parse verify-year-age-semantic-contract verify-term-definitions verify-released-terms verify-value-list-shapes verify-flat-ttl verify-doc-term-anchors verify-doc-version-metadata verify-superclass-declarations test ci verify-generated-artifacts docs-widoco docs-serializations docs-postprocess docs-refresh snapshot-release release-snapshot release
 
 help:
 	@echo "Salmon Domain Ontology build targets"
@@ -26,6 +26,8 @@ help:
 	@echo "  test-profile-rules  Exercise the profile verifier's invented fixtures"
 	@echo "  verify-year-age-semantic-contract  Verify year, age, abundance, and example semantics"
 	@echo "  verify-term-definitions  Fail on a local term with no definition and no exemption row"
+	@echo "  verify-released-terms  Fail on a released term that is gone or changed kind and has no recorded change"
+	@echo "  verify-value-list-shapes  Fail on a value from outside the concept scheme that its property names"
 	@echo "  verify-flat-ttl  Verify committed flat TTL is in sync with source"
 	@echo "  verify-doc-term-anchors  Verify WIDOCO HTML exposes stable #/Term anchors"
 	@echo "  verify-doc-version-metadata  Verify WIDOCO HTML exposes ontology version metadata"
@@ -115,6 +117,9 @@ verify-year-age-semantic-contract:
 verify-term-definitions:
 	@python3 scripts/verify_term_definitions.py
 
+verify-released-terms:
+	@python3 scripts/verify_released_terms.py
+
 verify-case-study-modules:
 	@python3 scripts/build_rda_case_study_modules.py --check
 
@@ -123,6 +128,9 @@ verify-mapping-policy:
 
 verify-method-shapes:
 	@python3 scripts/verify_method_shapes.py
+
+verify-value-list-shapes:
+	@python3 scripts/verify_value_list_shapes.py
 
 verify-reasoner: check-robot
 	@echo "Running ELK reasoner over the modular build (catalog-resolved imports)..."
@@ -153,7 +161,7 @@ verify-doc-version-metadata:
 verify-superclass-declarations:
 	@python3 scripts/verify_superclass_declarations.py
 
-test: verify-ontology-parse verify-case-study-modules verify-year-age-semantic-contract verify-term-definitions verify-mapping-policy verify-method-shapes verify-superclass-declarations verify-flat-ttl verify-doc-term-anchors verify-doc-version-metadata
+test: verify-ontology-parse verify-case-study-modules verify-year-age-semantic-contract verify-term-definitions verify-released-terms verify-mapping-policy verify-method-shapes verify-value-list-shapes verify-superclass-declarations verify-flat-ttl verify-doc-term-anchors verify-doc-version-metadata
 	@echo "Validation bundle completed."
 
 ci: docs-refresh test

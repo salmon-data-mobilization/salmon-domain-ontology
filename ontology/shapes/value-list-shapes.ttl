@@ -1,0 +1,45 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix smn:  <https://w3id.org/smn/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+<https://w3id.org/smn/shapes/value-list-shapes> a owl:Ontology ;
+  rdfs:label "Salmon Domain Ontology value list shapes"@en ;
+  rdfs:comment "SHACL shapes for the smn: properties that take their values from one named SKOS concept scheme. In OWL each of these properties has the range skos:Concept, which any concept satisfies, and names its scheme only in rdfs:seeAlso and its text; these shapes test the scheme. To check your own data, validate it together with the Salmon Domain Ontology, because the shapes read each value's skos:inScheme statement, and leave inference off, because an inferred type can hide an error. scripts/verify_value_list_shapes.py tests every shape here and fails when a property of this kind has none."@en .
+
+smn:LifeHistoryValueShape a sh:NodeShape ;
+  rdfs:label "Life history value shape"@en ;
+  sh:targetSubjectsOf smn:hasLifeHistory ;
+  sh:property [
+    sh:path smn:hasLifeHistory ;
+    sh:node [ sh:property [ sh:path skos:inScheme ; sh:hasValue smn:LifeHistoryTypeScheme ] ] ;
+    sh:message "smn:hasLifeHistory values must be concepts in smn:LifeHistoryTypeScheme."@en ;
+  ] .
+
+smn:JuvenileFreshwaterResidenceDurationValueShape a sh:NodeShape ;
+  rdfs:label "Juvenile freshwater residence duration value shape"@en ;
+  sh:targetSubjectsOf smn:hasJuvenileFreshwaterResidenceDuration ;
+  sh:property [
+    sh:path smn:hasJuvenileFreshwaterResidenceDuration ;
+    sh:node [ sh:property [ sh:path skos:inScheme ; sh:hasValue smn:JuvenileFreshwaterResidenceDurationScheme ] ] ;
+    sh:message "smn:hasJuvenileFreshwaterResidenceDuration values must be concepts in smn:JuvenileFreshwaterResidenceDurationScheme."@en ;
+  ] .
+
+smn:JuvenileRearingHabitatValueShape a sh:NodeShape ;
+  rdfs:label "Juvenile rearing habitat value shape"@en ;
+  sh:targetSubjectsOf smn:hasJuvenileRearingHabitat ;
+  sh:property [
+    sh:path smn:hasJuvenileRearingHabitat ;
+    sh:node [ sh:property [ sh:path skos:inScheme ; sh:hasValue smn:JuvenileRearingHabitatScheme ] ] ;
+    sh:message "smn:hasJuvenileRearingHabitat values must be concepts in smn:JuvenileRearingHabitatScheme."@en ;
+  ] .
+
+smn:CycleLineValueShape a sh:NodeShape ;
+  rdfs:label "Cycle line value shape"@en ;
+  sh:targetSubjectsOf smn:hasCycleLine ;
+  sh:property [
+    sh:path smn:hasCycleLine ;
+    sh:node [ sh:property [ sh:path skos:inScheme ; sh:hasValue smn:CycleLineScheme ] ] ;
+    sh:message "smn:hasCycleLine values must be concepts in smn:CycleLineScheme."@en ;
+  ] .

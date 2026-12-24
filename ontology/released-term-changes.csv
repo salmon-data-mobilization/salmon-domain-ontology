@@ -1,0 +1,8 @@
+term,change,release,replacement
+smn:EnumerationMethod,class to concept,0.0.3,smn:EnumerationMethod
+smn:EscapementMeasurement,removed,0.0.3,smn:EscapementEstimate
+smn:FishForkLengthMeasurementMethod,class to concept,0.0.3,smn:FishForkLengthMeasurementMethod
+smn:FishLengthMeasurementMethod,class to concept,0.0.3,smn:FishLengthMeasurementMethod
+smn:ForkLengthMeasurementFieldMethod,class to concept,0.0.3,smn:ForkLengthMeasurementFieldMethod
+smn:ForkLengthMeasurementLabMethod,class to concept,0.0.3,smn:ForkLengthMeasurementLabMethod
+smn:ForkLengthMeasurementMethod,class to concept,0.0.3,smn:ForkLengthMeasurementMethod

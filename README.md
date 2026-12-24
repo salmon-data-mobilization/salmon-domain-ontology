@@ -68,6 +68,8 @@ Core commands:
 - `make verify-ontology-parse`
 - `make verify-year-age-semantic-contract`
 - `make verify-term-definitions`
+- `make verify-released-terms`
+- `make verify-value-list-shapes`
 - `make verify-flat-ttl`
 - `make verify-doc-term-anchors`
 - `make verify-doc-version-metadata`
