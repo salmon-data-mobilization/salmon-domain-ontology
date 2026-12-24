@@ -296,7 +296,7 @@
     "http://purl.org/dc/terms/modified": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
-        "@value": "2026-12-23"
+        "@value": "2026-12-24"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
@@ -313,17 +313,17 @@
     ],
     "http://www.w3.org/2002/07/owl#priorVersion": [
       {
-        "@id": "https://w3id.org/smn/0.0.3"
+        "@id": "https://w3id.org/smn/0.0.4"
       }
     ],
     "http://www.w3.org/2002/07/owl#versionIRI": [
       {
-        "@id": "https://w3id.org/smn/0.0.4"
+        "@id": "https://w3id.org/smn/0.0.5"
       }
     ],
     "http://www.w3.org/2002/07/owl#versionInfo": [
       {
-        "@value": "0.0.4"
+        "@value": "0.0.5"
       }
     ]
   },

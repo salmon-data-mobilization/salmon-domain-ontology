@@ -1356,9 +1356,9 @@ smn:StatisticalModifierScheme a skos:ConceptScheme ;
 
 <https://w3id.org/smn> a owl:Ontology ;
     rdfs:label "Salmon Domain Ontology (modular build)"@en ;
-    dcterms:modified "2026-12-23"^^xsd:date ;
+    dcterms:modified "2026-12-24"^^xsd:date ;
     rdfs:comment "Primary modular import graph for reusable salmon-domain concepts and cross-ontology alignments. Phase-1/2/3 scaffold and migration baseline."@en ;
-    owl:priorVersion smn:0.0.3 ;
-    owl:versionIRI smn:0.0.4 ;
-    owl:versionInfo "0.0.4" .
+    owl:priorVersion smn:0.0.4 ;
+    owl:versionIRI smn:0.0.5 ;
+    owl:versionInfo "0.0.5" .
 
