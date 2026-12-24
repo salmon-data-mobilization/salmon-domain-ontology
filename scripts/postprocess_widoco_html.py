@@ -9,11 +9,13 @@ Current policy for this repo:
 - keep WIDOCO's raw bracketed predicate IRIs visible in HTML changelog items
 - restore stable `#/Term` anchors for `smn:` terms
 - inject the version IRI into the rendered metadata block
+- show each creator's name from CITATION.cff instead of the bare ORCID IRI
 - strip trailing whitespace from generated publication artifacts
 """
 
 from __future__ import annotations
 
+import json
 import re
 from html import escape as html_escape
 from html.parser import HTMLParser
@@ -25,6 +27,7 @@ from rdflib.namespace import DCTERMS, OWL, RDF
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "ontology" / "salmon-domain-ontology.ttl"
+CITATION = ROOT / "CITATION.cff"
 SMN_ENTITY_PATTERN = re.compile(
     r'(?P<indent>\s*)<div class="entity" id="https://w3id\.org/smn/(?P<term>[A-Za-z0-9._-]+)">'
 )
@@ -136,6 +139,32 @@ def _normalize_schema_org_dates(content: str, modified: str | None) -> str:
     return re.sub(r'"dateReleased":"[^"]+"', f'"dateReleased":"{modified}"', content, count=1)
 
 
+def _load_author_names() -> dict[str, str]:
+    """Map each ORCID IRI in CITATION.cff to that author's name."""
+    # Line-based because CI installs no YAML parser; the author list is flat.
+    names: dict[str, str] = {}
+    for entry in re.split(r"^\s*- ", CITATION.read_text(encoding="utf-8"), flags=re.M):
+        fields = dict(re.findall(r"^\s*(given-names|family-names|orcid):\s*(.+?)\s*$", entry, flags=re.M))
+        if len(fields) == 3:
+            names[fields["orcid"]] = f"{fields['given-names']} {fields['family-names']}"
+    return names
+
+
+def _name_creators(content: str, names: dict[str, str]) -> str:
+    """Replace the displayed ORCID IRI with the name; the links keep the IRI."""
+    for iri, name in names.items():
+        html_name = html_escape(name, quote=False)
+        content = content.replace(f'"name":"{iri}"', f'"name":{json.dumps(name)}')
+        content = content.replace(f'<a href="{iri}">{iri}</a>', f'<a href="{iri}">{html_name}</a>')
+        content = re.sub(
+            r"<dt>Cite as:</dt>\s*<dd>.*?</dd>",
+            lambda cite: cite.group(0).replace(iri, html_name),
+            content,
+            flags=re.S,
+        )
+    return content
+
+
 def _strip_trailing_whitespace(path: Path) -> None:
     content = path.read_text(encoding="utf-8")
     stripped = "\n".join(line.rstrip() for line in content.splitlines()).rstrip("\n") + "\n"
@@ -155,6 +184,7 @@ def patch_html(path: Path) -> None:
     content = _canonicalize_change_lists(content)
     content = _restore_smn_term_anchors(content)
     content = _inject_version_iri(content, version_iri)
+    content = _name_creators(content, _load_author_names())
 
     if content != original:
         path.write_text(content, encoding="utf-8")
