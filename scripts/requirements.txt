@@ -1,0 +1,10 @@
+# The Python packages of the checks and the docs build. CI installs this file with Python 3.12.
+rdflib==7.6.0
+pyshacl==0.40.2
+# These come with the two above, and are fixed too, so that no new version reaches CI by itself.
+html5rdf==1.2.1
+owlrl==7.6.2
+packaging==26.4
+prettytable==3.19.0
+pyparsing==3.3.4
+wcwidth==0.9.6
