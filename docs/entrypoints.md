@@ -24,7 +24,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Verify no released term is gone or changed kind without a row in `ontology/released-term-changes.csv`: `make verify-released-terms`
 - Verify each release folder has a `MANIFEST.sha256` that agrees with its files: `make verify-release-checksums`
 - Released files stay as they are: a step in `.github/workflows/ci.yml` rejects a pull request that changes, renames or deletes an `smn.*` file or `MANIFEST.sha256` in a release folder that the base commit has. It has no make target. A new folder passes, and so does a change of `index.html`.
-- Verify the mapping rules in `CONVENTIONS.md` section 5b: where statements about outside terms are, one mapping strength for each pair, one kind for each term, one label for each term, and no SKOS link on a class: `make verify-mapping-policy`
+- Verify the mapping rules in `CONVENTIONS.md` section 5b: where statements about outside terms are, one mapping strength for each pair, no term that is both a class or property and a SKOS concept, one label for each term, no label that two shared `smn:` terms have, and no SKOS link on a class: `make verify-mapping-policy`
 - Verify each property that names one concept scheme takes its values from it, with the SHACL shapes in `ontology/shapes/value-list-shapes.ttl`: `make verify-value-list-shapes`
 - Verify no class that is defined as a quantity (a number, a rate, a proportion) sits under a process: `make verify-quantity-parents`
 - Verify WIDOCO term anchors stay stable, and that both pages have the unknown-term message: `make verify-doc-term-anchors`

@@ -14,10 +14,10 @@ Six checks, all CI-fatal:
    never apply within one file), and across the default build with all that
    it imports (which excludes alignment-research, the documented staging
    exception). A new module counts as soon as the default build imports it.
-3. One kind per term: no IRI may be typed both as a class or property and as
-   a SKOS concept or concept scheme (the dual-representation rule). The check
-   reads every Turtle file under ontology/ as one graph, because one file can
-   declare the class and another the concept.
+3. No IRI may be typed both as a class or property and as a SKOS concept or
+   concept scheme (the dual-representation rule). The check reads every Turtle
+   file under ontology/ as one graph, because one file can declare the class
+   and another the concept. An IRI that is both a class and a property passes.
 4. No lexical labels on foreign-namespace subjects, anywhere in smn's
    sources — alignment modules included. Upstream owns its own labels
    (CONVENTIONS 5b rule 3, "import upstream alignments; do not restate
@@ -27,9 +27,11 @@ Six checks, all CI-fatal:
 5. Label unambiguity across each build closure: at most one rdfs:label and
    one skos:prefLabel per subject per language tag, no rdfs:label that
    disagrees with its subject's skos:prefLabel by case or whitespace alone,
-   and no two smn terms with the same label. Case and spaces do not make two
-   labels different. A retired term may keep the label of its replacement.
-   The check reads each build file in ontology/ with its imports.
+   and no two shared smn terms with the same label. Case and spaces do not
+   make two labels different. A retired term may keep the label of its
+   replacement. A profile term may have the label of any other term, because
+   it keeps the words of its agency. The check reads each build file in
+   ontology/ with its imports.
 6. No SKOS semantic relation may have a declared class (owl:Class or
    rdfs:Class) at either end. All twelve predicates below entail skos:Concept
    typing through skos:semanticRelation (SKOS Reference S19-S22, S39-S42).
@@ -81,6 +83,8 @@ from rdflib.namespace import SKOS
 
 ROOT = Path(__file__).resolve().parents[1]
 SMN = "https://w3id.org/smn"
+# A shared term, and not a profile, a module or a name below one of them.
+SHARED_TERM = re.compile(r"https://w3id\.org/smn/[^/#]+")
 CATALOG_NS = "{urn:oasis:names:tc:entity:xmlns:xml:catalog}"
 DEFAULT_BUILD_ROOT = Path("ontology") / "salmon-domain-ontology.ttl"
 MODULES = Path("ontology") / "modules"
@@ -105,10 +109,15 @@ SCHEMA_KINDS = frozenset({
     OWL.Class,
     RDFS.Class,
     OWL.DeprecatedClass,
+    RDFS.Datatype,
     OWL.ObjectProperty,
     OWL.DatatypeProperty,
     OWL.AnnotationProperty,
     OWL.DeprecatedProperty,
+    OWL.FunctionalProperty,
+    OWL.InverseFunctionalProperty,
+    OWL.SymmetricProperty,
+    OWL.TransitiveProperty,
     RDF.Property,
 })
 CONCEPT_KINDS = frozenset({SKOS.Concept, SKOS.ConceptScheme})
@@ -354,11 +363,15 @@ def self_test_class_semantic_relations() -> None:
 
 
 # A small ontology that every check accepts. The default build imports a module that no list
-# names, and the pair of alignment-research is the documented staging exception.
+# names, and the pair of alignment-research is the documented staging exception. Terms of two
+# profiles have the label of the shared term.
 EXAMPLE_PREFIXES = """
 @prefix ex: <https://example.org/> .
 @prefix smn: <https://w3id.org/smn/> .
+@prefix a: <https://w3id.org/smn/profile/a/> .
+@prefix b: <https://w3id.org/smn/profile/b/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 """
@@ -372,6 +385,8 @@ EXAMPLE = {
     MODULE: 'smn:Stock a owl:Class ; rdfs:label "Stock"@en . '
             'smn:OldStock a owl:Class ; owl:deprecated true ; rdfs:label "Stock"@en . '
             'smn:Basis a skos:Concept ; skos:prefLabel "Basis"@en . '
+            'a:Basis a skos:Concept ; skos:prefLabel "Basis"@en ; skos:exactMatch smn:Basis . '
+            'b:basis a skos:Concept ; skos:prefLabel "Basis"@en . '
             'ex:Stub a owl:Class ; rdfs:comment "A declaration stub."@en .',
     MODULES / "alignment-main.ttl": "smn:Basis skos:exactMatch ex:Basis . ex:Stub rdfs:subClassOf ex:Main .",
     MODULES / "alignment-research.ttl": "smn:Basis skos:closeMatch ex:Basis .",
@@ -406,6 +421,12 @@ def _failures_on(check, files: dict[Path, str]) -> list[str]:
 def self_test_checks() -> None:
     """Each check must accept EXAMPLE, report each single error in it once, and fail when it reads nothing."""
     stock_and_concept = "IRI typed both as a class or property and as a SKOS concept: https://w3id.org/smn/Stock in"
+    # Written out, and not read from SCHEMA_KINDS, so that a kind that is lost there is seen.
+    schema_kinds = (
+        "owl:Class rdfs:Class owl:DeprecatedClass rdfs:Datatype owl:ObjectProperty owl:DatatypeProperty "
+        "owl:AnnotationProperty owl:DeprecatedProperty owl:FunctionalProperty owl:InverseFunctionalProperty "
+        "owl:SymmetricProperty owl:TransitiveProperty rdf:Property"
+    ).split()
     # (the file that gets the error, the error, words that the report must have)
     wrong = {
         check_foreign_subjects: [
@@ -425,14 +446,15 @@ def self_test_checks() -> None:
         check_dual_typing: [
             (MODULE, "smn:Stock a skos:Concept .", f"{stock_and_concept} {MODULE}"),
             (VIEW, "smn:Stock a skos:Concept .", f"{stock_and_concept} {MODULE}, {VIEW}"),
-            (VIEW, "smn:Basis a owl:ObjectProperty .", f"smn/Basis in {MODULE}, {VIEW}"),
+            *((VIEW, f"smn:Basis a {kind} .", f"smn/Basis in {MODULE}, {VIEW}") for kind in schema_kinds),
             (Path("ontology") / "examples" / "row.ttl", "smn:Stock a skos:ConceptScheme .", stock_and_concept),
         ],
         check_label_unambiguity: [
             (MODULE, 'smn:Stock rdfs:label "Stock unit"@en .', "smn/Stock has 2 rdfs:label values"),
             (MODULE, 'smn:Basis rdfs:label "basis"@en .', "differs from skos:prefLabel 'Basis' by case"),
-            (MODULE, 'smn:Deme rdfs:label "Stock"@en .', "2 terms have the label 'stock'@en"),
-            (OVERLAY, 'smn:Deme rdfs:label "Deme"@en . smn:Run skos:prefLabel " deme"@en .', f"{OVERLAY}: 2 terms"),
+            (MODULE, 'a:Basis skos:prefLabel "Basis of a"@en .', "profile/a/Basis has 2 skos:prefLabel values"),
+            (MODULE, 'smn:Deme rdfs:label "Stock"@en .', "2 shared terms have the label 'stock'@en"),
+            (OVERLAY, 'smn:Deme rdfs:label "Deme"@en . smn:Run skos:prefLabel " deme"@en .', f"{OVERLAY}: 2 shared terms"),
         ],
         # Each file has a class of its own, and no build or view imports another. The check
         # reports a link in one file to the class of another only if it tests all links
@@ -559,11 +581,13 @@ def _collapse(text: str) -> str:
 
 
 def check_label_unambiguity(base: Path = ROOT) -> tuple[list[str], str]:
-    """One name per subject per language, and one smn term per name, in every build closure.
+    """One name per subject per language, and one shared smn term per name, in every build closure.
 
     Two equally-valid labels for one subject leave a renderer to choose, and
-    nothing makes it choose the same way twice. Two terms with one label leave
-    the reader to choose.
+    nothing makes it choose the same way twice. Two shared terms with one label
+    leave the reader to choose. A profile term is not compared: its label is the
+    name that its agency uses, and CONVENTIONS section 6 keeps it beside the
+    shared term that it maps to.
     """
     builds = defaultdict(list)  # a problem -> the build files that have it
     roots = sorted((base / DEFAULT_BUILD_ROOT).parent.glob("*.ttl"))
@@ -579,7 +603,7 @@ def check_label_unambiguity(base: Path = ROOT) -> tuple[list[str], str]:
                 language = getattr(obj, "language", None)
                 by_subject_language[(subject, language)].add(str(obj))
                 retired = (subject, OWL.deprecated, Literal(True)) in graph
-                if str(subject).startswith(SMN) and not retired:
+                if SHARED_TERM.fullmatch(str(subject)) and not retired:
                     by_name[(_collapse(str(obj)), language)].add(str(subject))
             for (subject, language), values in by_subject_language.items():
                 if len(values) > 1:
@@ -592,7 +616,7 @@ def check_label_unambiguity(base: Path = ROOT) -> tuple[list[str], str]:
         for (name, language), subjects in by_name.items():
             if len(subjects) > 1:
                 problems.append(
-                    f"{len(subjects)} terms have the label {name!r}@{language}: {', '.join(sorted(subjects))}"
+                    f"{len(subjects)} shared terms have the label {name!r}@{language}: {', '.join(sorted(subjects))}"
                 )
         names |= by_name.keys()
         for subject in set(graph.subjects(RDFS.label, None)) & set(graph.subjects(SKOS.prefLabel, None)):
@@ -607,7 +631,7 @@ def check_label_unambiguity(base: Path = ROOT) -> tuple[list[str], str]:
         for problem in problems:
             builds[problem].append(str(root.relative_to(base)))
     failures = [f"{', '.join(files)}: {problem}" for problem, files in sorted(builds.items())]
-    return _result(5, failures, {"build files with their imports": len(roots), "smn labels": len(names)})
+    return _result(5, failures, {"build files with their imports": len(roots), "labels of shared smn terms": len(names)})
 
 
 def main() -> None:
@@ -630,9 +654,10 @@ def main() -> None:
             print(failure)
         raise SystemExit(1)
     print("Mapping policy verified: no foreign-subject axioms outside alignment "
-          "modules, no tier-mixed pairs in the default build, no dual-typed IRIs, "
+          "modules, no tier-mixed pairs in the default build, no IRI that is both a "
+          "class or property and a SKOS concept, "
           "no labels on foreign-namespace subjects, one label per subject per "
-          "language and one smn term per label in every build closure, no SKOS "
+          "language and one shared smn term per label in every build closure, no SKOS "
           "semantic relation on a declared class in any build file or view.")
 
 

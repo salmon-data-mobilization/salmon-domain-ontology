@@ -29,7 +29,7 @@ help:
 	@echo "  verify-term-definitions  Fail on a local term with no definition, unless it is retired with a notice or has an exemption row, and on a retired term that has no dcterms:isReplacedBy or rdfs:seeAlso, or has one that ends on a retired smn term"
 	@echo "  verify-released-terms  Fail on a released term that is gone or changed kind and has no recorded change"
 	@echo "  verify-release-checksums  Fail on a release folder whose MANIFEST.sha256 is missing or disagrees with its files"
-	@echo "  verify-mapping-policy  Fail on a misplaced or double mapping, a term of two kinds, a label on an outside term, or a label that two terms share"
+	@echo "  verify-mapping-policy  Fail on a misplaced or double mapping, a class or property that is also a SKOS concept, a SKOS link on a class, a label on an outside term, a second label on a term, or a label that two shared smn terms have"
 	@echo "  verify-value-list-shapes  Fail on a value from outside the concept scheme that its property names"
 	@echo "  verify-quantity-parents  Fail on a class that is defined as a quantity and sits under a process"
 	@echo "  verify-flat-ttl  Verify committed flat TTL is in sync with source"
