@@ -572,15 +572,15 @@
         "@id": "https://w3id.org/iadopt/ont/Constraint"
       }
     ],
-    "http://www.w3.org/2004/02/skos/core#closeMatch": [
-      {
-        "@id": "https://w3id.org/gcdfo/salmon#AgeBasis"
-      }
-    ],
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
         "@language": "en",
         "@value": "The reference event or life-history point at which a salmon age value applies."
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#exactMatch": [
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#AgeBasis"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -1155,15 +1155,15 @@
         "@id": "https://w3id.org/iadopt/ont/Constraint"
       }
     ],
-    "http://www.w3.org/2004/02/skos/core#closeMatch": [
-      {
-        "@id": "https://w3id.org/gcdfo/salmon#AgeDimension"
-      }
-    ],
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
         "@language": "en",
         "@value": "The component of salmon age represented by a value."
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#exactMatch": [
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#AgeDimension"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -1248,15 +1248,15 @@
         "@id": "https://w3id.org/iadopt/ont/Constraint"
       }
     ],
-    "http://www.w3.org/2004/02/skos/core#closeMatch": [
-      {
-        "@id": "https://w3id.org/gcdfo/salmon#AgeNotation"
-      }
-    ],
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
         "@language": "en",
         "@value": "A notation system used to encode salmon age values in stock-assessment data."
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#exactMatch": [
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#AgeNotation"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#inScheme": [

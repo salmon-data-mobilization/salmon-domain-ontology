@@ -44,6 +44,12 @@ Any earlier claim that the smn/gcdfo boundary is "prose-only" is stale.
   both sides version-pinned. The 2026-08-13 recon found **zero**
   same-name-different-semantics collisions — the old "~55 collisions" figure
   counted MIREOT mirrors and migrated-identical pairs.
+- **Match strength, 2026-12-24:** the two sides gave ten shared pairs different
+  strengths. Brett accepted one answer for each: `AgeBasis`, `AgeDimension` and
+  `AgeNotation` are `skos:exactMatch` (the definitions mean the same), and
+  `AgeClassValue1` to `AgeClassValue7` stay `skos:closeMatch` (gcdfo says "year
+  class", and smn says that its values do not identify one). smn changed its three
+  rows in `alignment-main.ttl`; gcdfo changes its seven rows in its mapping file.
 - ~~Zero-delta duplicates~~ **Resolved 2026-08-13 (step 3, gcdfo PR #78):**
   the four duplicate object properties are removed; consumers use the smn
   twins directly.
