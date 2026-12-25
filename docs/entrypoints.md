@@ -22,6 +22,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Verify every local term has a definition, is retired with a notice, or has a row in `ontology/definition-exemptions.csv` (a file that exists only while it has rows) naming the item that will define or retire it: `make verify-term-definitions`
 - Verify no released term is gone or changed kind without a row in `ontology/released-term-changes.csv`: `make verify-released-terms`
 - Verify each property that names one concept scheme takes its values from it, with the SHACL shapes in `ontology/shapes/value-list-shapes.ttl`: `make verify-value-list-shapes`
+- Verify no class that is defined as a quantity (a number, a rate, a proportion) sits under a process: `make verify-quantity-parents`
 - Verify WIDOCO term anchors stay stable: `make verify-doc-term-anchors`
 - Verify every term has at most one definition per language, one domain and one range, and that no parent link makes a loop or leaves its scheme: `make verify-term-structure`
 - Verify WIDOCO version metadata renders from source: `make verify-doc-version-metadata`
@@ -76,6 +77,10 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
   - Verify the value list shapes report every value from the wrong scheme, and run them over the ontology's own statements:
     ```bash
     make verify-value-list-shapes
+    ```
+  - Verify no class that is defined as a quantity sits under a process:
+    ```bash
+    make verify-quantity-parents
     ```
   - Verify documented `smn:` terms still expose stable WIDOCO `#/Term` anchors:
     ```bash
