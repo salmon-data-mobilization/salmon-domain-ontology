@@ -206,6 +206,12 @@
     ]
   },
   {
+    "@id": "http://purl.obolibrary.org/obo/RO_0002351",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty"
+    ]
+  },
+  {
     "@id": "http://www.opengis.net/ont/geosparql#Feature",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"

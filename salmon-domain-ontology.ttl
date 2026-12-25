@@ -1136,6 +1136,8 @@ smn:totalLength a owl:Class ;
 
 obo:NCBITaxon_8018 a owl:Class .
 
+obo:RO_0002351 a owl:ObjectProperty .
+
 geo:Feature a owl:Class ;
     rdfs:subClassOf sosa:FeatureOfInterest .
 
