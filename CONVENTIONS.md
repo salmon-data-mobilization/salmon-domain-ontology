@@ -302,11 +302,17 @@ gcdfo (its ADR-009), rather than only the subareas a given catch extract touches
 ## 9) Versioning and transition
 
 Current posture:
-1. migration mode can use direct replacement for alpha transitions when risk is low
+1. migration mode can use direct replacement for alpha transitions when risk is low, but never to give an address a new meaning
 2. publish machine-readable old→new mapping for each migration wave
-3. maintain explicit migration notes per release
+3. maintain explicit migration notes per release, and list in them each corrected parent, domain or range
 4. endpoint cutover timing may be deferred until profile/shared boundary stabilizes
 5. to retire a released term, follow the pattern below and do not delete it. If it must be removed or change kind instead, record that in a row of `ontology/released-term-changes.csv`, under the version of the next release; `make verify-released-terms`, in `make test`, fails until one of the two is done
+
+### When a meaning changes
+
+An address keeps its meaning. A new meaning gets a new address, and the old term stays, marked as replaced. If a definition described the intended meaning wrongly, correct it at the same address and say in the pull request and in `knowledge/log.md` what was wrong. A corrected parent, domain or range for the same meaning keeps the address and is listed in the release.
+
+Mark the old term as the pattern below says. Its pointer to the new term is `rdfs:seeAlso`, because the meaning is not the same. No check sees that a meaning changed: `make verify-released-terms` compares only presence and kind.
 
 ### Pattern for a retired term (ruled by Brett Johnson, 2026-12-24)
 
