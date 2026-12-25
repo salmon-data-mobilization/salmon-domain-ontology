@@ -19,6 +19,8 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Verify ontology Turtle parses cleanly: `make verify-ontology-parse`
 - Verify year/age/abundance semantic contracts and the mixed-grain example: `make verify-year-age-semantic-contract`
 - Verify every local term has a definition, or a row in `ontology/definition-exemptions.csv` naming the item that will define or delete it: `make verify-term-definitions`
+- Verify no released term is gone or changed kind without a row in `ontology/released-term-changes.csv`: `make verify-released-terms`
+- Verify each property that names one concept scheme takes its values from it, with the SHACL shapes in `ontology/shapes/value-list-shapes.ttl`: `make verify-value-list-shapes`
 - Verify WIDOCO term anchors stay stable: `make verify-doc-term-anchors`
 - Verify WIDOCO version metadata renders from source: `make verify-doc-version-metadata`
 - Verify every asserted superclass IRI is declared or vendored: `make verify-superclass-declarations`
@@ -59,6 +61,14 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
   - Verify every local `smn:` term has a definition, or an exemption row that is not stale:
     ```bash
     make verify-term-definitions
+    ```
+  - Verify every `smn:` term in `docs/releases/` is still in the default build with the same kind, or has a recorded change:
+    ```bash
+    make verify-released-terms
+    ```
+  - Verify the value list shapes report every value from the wrong scheme, and run them over the ontology's own statements:
+    ```bash
+    make verify-value-list-shapes
     ```
   - Verify documented `smn:` terms still expose stable WIDOCO `#/Term` anchors:
     ```bash

@@ -93,6 +93,8 @@ function only if the merge itself starts carrying the source bindings.
   undefined on `d45f8f7`, each row naming the hub queue item that will retire
   it. `verify_year_age_semantic_contract.py` now takes the same per-kind rule
   from it rather than stating its own copy.
+- **Released term gate (2026-12-24):** `verify_released_terms.py`, in `make test`, compares every `docs/releases/<version>/smn.ttl` in order, and then the default build, and fails when a published `smn:` term is gone or has another kind with no row in `ontology/released-term-changes.csv`. Before it, deleting `smn:Stock` passed. The file starts with the seven changes of release 0.0.3: `smn:EscapementMeasurement` removed, and six methods changed from class to concept.
+- **Value list gate (2026-12-24):** `verify_value_list_shapes.py`, in `make test`, runs `ontology/shapes/value-list-shapes.ttl` with inference off. It covers the four properties that name one scheme (`smn:hasLifeHistory`, `smn:hasJuvenileFreshwaterResidenceDuration`, `smn:hasJuvenileRearingHabitat`, `smn:hasCycleLine`) and fails when a new property of that kind has no shape. The top concept of a scheme passes, because it is in the scheme.
 
 ## What the reasoner gate does not cover
 
