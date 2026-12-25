@@ -745,6 +745,12 @@ This section provides details for each class and property defined by Salmon Doma
    <dd>
     <a href="http://www.w3.org/ns/sosa/ObservableProperty" target="_blank" title="http://www.w3.org/ns/sosa/ObservableProperty">Observable Property</a> <sup class="type-c" title="class">c</sup>
    </dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#/Escapement" title="https://w3id.org/smn/Escapement">Escapement</a> <sup class="type-c" title="class">c</sup>
+   </dd>
   </dl>
  </div>
  <div class="entity" id="/AggregatedMeasurement">
@@ -1057,6 +1063,9 @@ This section provides details for each class and property defined by Salmon Doma
   <div class="comment">
    <span class="markdown">The number of mature salmon that pass through (or escape) fisheries and return to fresh water to spawn.</span>
   </div>
+  <div class="comment">
+   <span class="markdown">The quantity itself. It is not an activity: the field activity is smn:EscapementSurveyEvent. It is not a recorded value: a measured or estimated value of escapement is smn:EscapementEstimate.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
@@ -1081,7 +1090,7 @@ This section provides details for each class and property defined by Salmon Doma
     has super-classes
    </dt>
    <dd>
-    <a href="http://purl.obolibrary.org/obo/BFO_0000015" target="_blank" title="http://purl.obolibrary.org/obo/BFO_0000015">B F O 0000015</a> <sup class="type-c" title="class">c</sup>
+    <a href="#/Abundance" title="https://w3id.org/smn/Abundance">Abundance</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -8455,6 +8464,15 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://docs.ogc.org/as/20-082r4/20-082r4.html</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/entity-individual-and-group.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</li>
+</ul>
+</li>
+<li><a href="#/Escapement">https://w3id.org/smn/Escapement</a>
+<ul>
+<li>Added: SubClass of https://w3id.org/smn/Abundance</li>
+<li>Added: rdfs:comment "The quantity itself. It is not an activity: the field activity is smn:EscapementSurveyEvent. It is not a recorded value: a measured or estimated value of escapement is smn:EscapementEstimate."@en</li>
+</ul>
+<ul>
+<li>Deleted: SubClass of http://purl.obolibrary.org/obo/BFO_0000015</li>
 </ul>
 </li>
 <li><a href="#/FishLength">https://w3id.org/smn/FishLength</a>

@@ -302,7 +302,8 @@ smn:NCBITaxon_8018 a owl:Class ;
 smn:Escapement a owl:Class ;
   rdfs:label "Escapement"@en ;
   iao:0000115 "The number of mature salmon that pass through (or escape) fisheries and return to fresh water to spawn."@en ;
-  rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000015> ;
+  rdfs:comment "The quantity itself. It is not an activity: the field activity is smn:EscapementSurveyEvent. It is not a recorded value: a measured or estimated value of escapement is smn:EscapementEstimate."@en ;
+  rdfs:subClassOf smn:Abundance ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Fisheries and Oceans Canada. 2005. Canada's Policy for Conservation of Wild Pacific Salmon. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/315577.pdf."@en ;
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/315577.pdf> .
