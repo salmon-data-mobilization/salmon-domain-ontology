@@ -7,6 +7,6 @@
 
 <https://w3id.org/smn/views/salmon-data-metamodel/entity> a owl:Ontology ;
   rdfs:label "Salmon data metamodel view — entity slice"@en ;
-  rdfs:comment "Simple entity slice: what the data is about. Statements here have smn-owned subjects only; the iadopt/sosa bridge (iadopt:Entity closeMatch sosa:FeatureOfInterest) lives in alignment-main."@en .
+  rdfs:comment "Simple entity slice: what the data is about. Statements here have smn-owned subjects only; the iadopt/sosa bridge (iadopt:Entity rdfs:seeAlso sosa:FeatureOfInterest) lives in alignment-main."@en .
 
 smn:Entity rdfs:comment "Plain-language anchor for the thing a salmon dataset is about: a fish, group, habitat unit, stock, river, or similar feature."@en .

@@ -38,7 +38,7 @@ These are not part of the permanent shared baseline by default. They are the **R
     - `09-rda-neville-constraints.ttl` (constraints/statistical modifiers)
   - Built via `make compose-case-study-modules`.
 
-Importantly, both modules stay in profile-space and map to `smn:` with conservative SKOS predicates unless there is explicit promotion criteria.
+Importantly, both modules stay in profile-space unless there is explicit promotion criteria. They map to a shared concept with a conservative SKOS predicate, and they point to a shared class with `rdfs:seeAlso`, because a SKOS mapping joins two concepts (`../../CONVENTIONS.md` section 5).
 
 ## Integration harness project profile (10)
 

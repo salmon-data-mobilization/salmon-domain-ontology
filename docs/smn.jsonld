@@ -211,6 +211,12 @@
     ]
   },
   {
+    "@id": "http://www.w3.org/2006/time#Instant",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ]
+  },
+  {
     "@id": "http://www.w3.org/ns/sosa/Observation",
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
       {
@@ -270,6 +276,9 @@
   },
   {
     "@id": "https://w3id.org/iadopt/ont/Entity",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
       {
         "@id": "http://www.w3.org/ns/sosa/FeatureOfInterest"
@@ -309,6 +318,12 @@
     "http://purl.org/dc/terms/creator": [
       {
         "@id": "https://orcid.org/0000-0001-9317-0364"
+      }
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@language": "en",
+        "@value": "The Salmon Domain Ontology (prefix smn, https://w3id.org/smn) is a shared layer of salmon concepts for data integration across organizations. It combines an ontology, which describes concepts and their relationships, with controlled vocabularies, which give terms agreed definitions. Organizations and programs connect their own ontologies and vocabularies to this shared layer through reviewed mappings, and they keep the meanings and responsibilities that belong to them."
       }
     ],
     "http://purl.org/dc/terms/license": [
@@ -1546,7 +1561,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "GC DFO Salmon Ontology release 0.0.8, term smn:CatchContext."
+        "@value": "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -1867,7 +1882,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "GC DFO Salmon Ontology release 0.0.8, term smn:Deme."
+        "@value": "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -2080,6 +2095,62 @@
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
         "@id": "http://purl.obolibrary.org/obo/IAO_0000109"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/smn/EscapementMeasurement",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://purl.obolibrary.org/obo/IAO_0000115": [
+      {
+        "@language": "en",
+        "@value": "A measurement or estimate of escapement tied to a stock and a survey event."
+      }
+    ],
+    "http://purl.obolibrary.org/obo/IAO_0000119": [
+      {
+        "@language": "en",
+        "@value": "GC DFO Salmon Ontology release 0.0.2, term gcdfo:EscapementMeasurement."
+      }
+    ],
+    "http://purl.org/dc/terms/isReplacedBy": [
+      {
+        "@id": "https://w3id.org/smn/EscapementEstimate"
+      }
+    ],
+    "http://purl.org/dc/terms/source": [
+      {
+        "@id": "https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Deprecated. Use smn:EscapementEstimate."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
+      {
+        "@id": "https://w3id.org/smn"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Escapement measurement"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://purl.obolibrary.org/obo/IAO_0000109"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#deprecated": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
       }
     ]
   },
@@ -3099,7 +3170,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "GC DFO Salmon Ontology release 0.0.8, term smn:InRiverPhase."
+        "@value": "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -3602,7 +3673,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "GC DFO Salmon Ontology release 0.0.8, term smn:LifePhase."
+        "@value": "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -3641,7 +3712,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "GC DFO Salmon Ontology release 0.0.8, term smn:LifePhaseScheme."
+        "@value": "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -3719,7 +3790,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "GC DFO Salmon Ontology release 0.0.8, term smn:MainstemPhase."
+        "@value": "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -3881,7 +3952,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "GC DFO Salmon Ontology release 0.0.8, term smn:MeasurementContext."
+        "@value": "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -3920,7 +3991,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "GC DFO Salmon Ontology release 0.0.8, term smn:MeasurementContextScheme."
+        "@value": "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -4506,7 +4577,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "GC DFO Salmon Ontology release 0.0.8, term smn:OceanPhase."
+        "@value": "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -4656,7 +4727,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "GC DFO Salmon Ontology release 0.0.8, term smn:Population."
+        "@value": "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -4949,7 +5020,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "GC DFO Salmon Ontology release 0.0.8, term smn:RunContext."
+        "@value": "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -5153,7 +5224,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "GC DFO Salmon Ontology release 0.0.8, term smn:SalmonOrigin."
+        "@value": "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -5663,7 +5734,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "GC DFO Salmon Ontology release 0.0.8, term smn:SpawnerStageContext."
+        "@value": "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -5983,7 +6054,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "GC DFO Salmon Ontology release 0.0.8, term smn:SurvivalOrMortalityContext."
+        "@value": "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -6066,7 +6137,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "GC DFO Salmon Ontology release 0.0.8, term smn:TerminalPhase."
+        "@value": "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -6717,7 +6788,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "GC DFO Salmon Ontology release 0.0.8, term smn:demeOf."
+        "@value": "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -6870,6 +6941,12 @@
         "@value": "Relates a Conservation Unit, population or stock to the one cycle line on which all, or nearly all, of its adults return, where age at return is fixed or nearly fixed."
       }
     ],
+    "http://purl.obolibrary.org/obo/IAO_0000119": [
+      {
+        "@language": "en",
+        "@value": "Definition written for the Salmon Domain Ontology; see docs/adr/0006."
+      }
+    ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
@@ -6912,7 +6989,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "GC DFO Salmon Ontology release 0.0.8, term smn:hasDeme."
+        "@value": "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -7005,6 +7082,12 @@
         "@value": "Relates a named life-history type, or a Conservation Unit, population or stock, to its value on the juvenile freshwater residence duration axis: how long juveniles remain in fresh water between emergence and seaward migration."
       }
     ],
+    "http://purl.obolibrary.org/obo/IAO_0000119": [
+      {
+        "@language": "en",
+        "@value": "Definition written for the Salmon Domain Ontology; see docs/adr/0004."
+      }
+    ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
@@ -7044,6 +7127,12 @@
         "@value": "Relates a named life-history type, or a Conservation Unit, population or stock, to its value on the juvenile rearing habitat axis: the kind of rearing environment in which juveniles grow before migrating to sea."
       }
     ],
+    "http://purl.obolibrary.org/obo/IAO_0000119": [
+      {
+        "@language": "en",
+        "@value": "Definition written for the Salmon Domain Ontology; see docs/adr/0004."
+      }
+    ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
@@ -7081,6 +7170,12 @@
       {
         "@language": "en",
         "@value": "Relates a Conservation Unit, population, or stock to a named life-history type from smn:LifeHistoryTypeScheme."
+      }
+    ],
+    "http://purl.obolibrary.org/obo/IAO_0000119": [
+      {
+        "@language": "en",
+        "@value": "Definition written for the Salmon Domain Ontology; see docs/adr/0005."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [

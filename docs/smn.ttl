@@ -19,6 +19,7 @@
 <https://w3id.org/smn> rdf:type owl:Ontology ;
                         owl:versionIRI <https://w3id.org/smn/0.0.5> ;
                         dcterms:creator <https://orcid.org/0000-0001-9317-0364> ;
+                        dcterms:description "The Salmon Domain Ontology (prefix smn, https://w3id.org/smn) is a shared layer of salmon concepts for data integration across organizations. It combines an ontology, which describes concepts and their relationships, with controlled vocabularies, which give terms agreed definitions. Organizations and programs connect their own ontologies and vocabularies to this shared layer through reviewed mappings, and they keep the meanings and responsibilities that belong to them."@en ;
                         dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
                         dcterms:modified "2026-12-24"^^xsd:date ;
                         dcterms:title "Salmon Domain Ontology"@en ;
@@ -41,6 +42,10 @@ obo:IAO_0000119 rdf:type owl:AnnotationProperty .
 
 ###  http://purl.org/dc/terms/creator
 dcterms:creator rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/description
+dcterms:description rdf:type owl:AnnotationProperty .
 
 
 ###  http://purl.org/dc/terms/isReplacedBy
@@ -199,7 +204,7 @@ smn:demeOf rdf:type owl:ObjectProperty ;
            rdfs:domain smn:Deme ;
            rdfs:range smn:Population ;
            obo:IAO_0000115 "Relates a deme to the population it belongs to."@en ;
-           obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:demeOf."@en ;
+           obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
            dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
            rdfs:isDefinedBy <https://w3id.org/smn> ;
            rdfs:label "deme of"@en .
@@ -209,6 +214,7 @@ smn:demeOf rdf:type owl:ObjectProperty ;
 smn:hasCycleLine rdf:type owl:ObjectProperty ;
                  rdfs:range skos:Concept ;
                  obo:IAO_0000115 "Relates a Conservation Unit, population or stock to the one cycle line on which all, or nearly all, of its adults return, where age at return is fixed or nearly fixed."@en ;
+                 obo:IAO_0000119 "Definition written for the Salmon Domain Ontology; see docs/adr/0006."@en ;
                  rdfs:comment "Use it only for a unit that one line identifies, such as a DFO odd-year or even-year pink Conservation Unit. A unit that spans both lines takes no value. Rare age-1 and age-3 pink adults do not prevent use. Fraser Sockeye units take no value: their age at return varies, and their lines are named by a year."@en ;
                  rdfs:isDefinedBy <https://w3id.org/smn> ;
                  rdfs:label "has cycle line"@en ;
@@ -221,7 +227,7 @@ smn:hasDeme rdf:type owl:ObjectProperty ;
             rdfs:domain smn:Population ;
             rdfs:range smn:Deme ;
             obo:IAO_0000115 "Relates a population to one of its constituent demes."@en ;
-            obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:hasDeme."@en ;
+            obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
             dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
             rdfs:isDefinedBy <https://w3id.org/smn> ;
             rdfs:label "has deme"@en .
@@ -243,6 +249,7 @@ smn:hasEventType rdf:type owl:ObjectProperty ;
 smn:hasJuvenileFreshwaterResidenceDuration rdf:type owl:ObjectProperty ;
                                            rdfs:range skos:Concept ;
                                            obo:IAO_0000115 "Relates a named life-history type, or a Conservation Unit, population or stock, to its value on the juvenile freshwater residence duration axis: how long juveniles remain in fresh water between emergence and seaward migration."@en ;
+                                           obo:IAO_0000119 "Definition written for the Salmon Domain Ontology; see docs/adr/0004."@en ;
                                            rdfs:comment "On a concept in smn:LifeHistoryTypeScheme, the value is part of what defines that named type. On a group, the value describes its juveniles as a group, never one fish. A group with both kinds of juvenile carries both values. An agency code does not take this property. Domain is omitted because a concept and a group of salmon have no common superclass. The name carries \"duration\" because without it the property reads as whether the group has a freshwater residence at all, which is true of every anadromous salmon and therefore says nothing; it carries \"juvenile\" because adults also reside in fresh water, on a migration this axis does not measure."@en ;
                                            rdfs:isDefinedBy <https://w3id.org/smn> ;
                                            rdfs:label "has juvenile freshwater residence duration"@en ;
@@ -253,6 +260,7 @@ smn:hasJuvenileFreshwaterResidenceDuration rdf:type owl:ObjectProperty ;
 smn:hasJuvenileRearingHabitat rdf:type owl:ObjectProperty ;
                               rdfs:range skos:Concept ;
                               obo:IAO_0000115 "Relates a named life-history type, or a Conservation Unit, population or stock, to its value on the juvenile rearing habitat axis: the kind of rearing environment in which juveniles grow before migrating to sea."@en ;
+                              obo:IAO_0000119 "Definition written for the Salmon Domain Ontology; see docs/adr/0004."@en ;
                               rdfs:comment "Takes the same subjects as smn:hasJuvenileFreshwaterResidenceDuration, with domain omitted for the same reason. On a group, the value describes its juveniles as a group, never one fish. A group with both kinds of juvenile carries both values. An agency code does not take this property. The value is a kind of water, never a named water body: this property says lake or not lake, and the unqualified name a future property relating a population to an actual lake or river would want is deliberately left free. \"Rearing\" rather than \"nursery\" because the salmon literature applies \"nursery\" to freshwater lakes and to estuaries alike, so the word does not say which kind of water is meant."@en ;
                               rdfs:isDefinedBy <https://w3id.org/smn> ;
                               rdfs:label "has juvenile rearing habitat"@en ;
@@ -263,6 +271,7 @@ smn:hasJuvenileRearingHabitat rdf:type owl:ObjectProperty ;
 smn:hasLifeHistory rdf:type owl:ObjectProperty ;
                    rdfs:range skos:Concept ;
                    obo:IAO_0000115 "Relates a Conservation Unit, population, or stock to a named life-history type from smn:LifeHistoryTypeScheme."@en ;
+                   obo:IAO_0000119 "Definition written for the Salmon Domain Ontology; see docs/adr/0005."@en ;
                    rdfs:comment "One of the three life-history properties (Brett Johnson, 2026-08-24): this one assigns a named type, and smn:hasJuvenileFreshwaterResidenceDuration and smn:hasJuvenileRearingHabitat give the value on one axis, for a named type or directly for a group that no named type fits. No generic axis-value property is minted. Assertion is at Conservation Unit, population, or stock level, not for an individual fish (Brett Johnson, 2026-08-17). The range is skos:Concept because the values are SKOS concepts; take them from smn:LifeHistoryTypeScheme, whose members are species-scoped."@en ;
                    rdfs:isDefinedBy <https://w3id.org/smn> ;
                    rdfs:label "has life history"@en ;
@@ -532,7 +541,7 @@ smn:Deme rdf:type owl:Class ;
          rdfs:subClassOf dwc:Organism ,
                          smn:Entity ;
          obo:IAO_0000115 "A local interbreeding group of organisms within a species. In salmon, a deme typically corresponds to a spawning population at a specific site. Demes are the finest biological unit and make up populations."@en ;
-         obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:Deme."@en ;
+         obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
          dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
          rdfs:isDefinedBy <https://w3id.org/smn> ;
          rdfs:label "Deme"@en .
@@ -572,6 +581,19 @@ smn:EscapementEstimate rdf:type owl:Class ;
                        rdfs:isDefinedBy <https://w3id.org/smn> ;
                        rdfs:label "Escapement estimate"@en ;
                        rdfs:seeAlso sosa:Result .
+
+
+###  https://w3id.org/smn/EscapementMeasurement
+smn:EscapementMeasurement rdf:type owl:Class ;
+                          rdfs:subClassOf obo:IAO_0000109 ;
+                          obo:IAO_0000115 "A measurement or estimate of escapement tied to a stock and a survey event."@en ;
+                          obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.2, term gcdfo:EscapementMeasurement."@en ;
+                          dcterms:isReplacedBy smn:EscapementEstimate ;
+                          dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl> ;
+                          rdfs:comment "Deprecated. Use smn:EscapementEstimate."@en ;
+                          rdfs:isDefinedBy <https://w3id.org/smn> ;
+                          rdfs:label "Escapement measurement"@en ;
+                          owl:deprecated "true"^^xsd:boolean .
 
 
 ###  https://w3id.org/smn/EscapementSurveyEvent
@@ -847,7 +869,7 @@ smn:Population rdf:type owl:Class ;
                rdfs:subClassOf dwc:Organism ,
                                smn:Entity ;
                obo:IAO_0000115 "A group of organisms of the same species occupying a defined area that interbreed and share a gene pool. In salmon, populations are composed of one or more demes and form the biological basis for Conservation Units."@en ;
-               obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:Population."@en ;
+               obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
                dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
                rdfs:isDefinedBy <https://w3id.org/smn> ;
                rdfs:label "Population"@en .
@@ -1398,7 +1420,7 @@ smn:BroodYearBasis rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/smn/CatchContext
 smn:CatchContext rdf:type owl:NamedIndividual ,
                           skos:Concept ;
-                 obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:CatchContext."@en ;
+                 obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
                  dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
                  rdfs:isDefinedBy <https://w3id.org/smn> ;
                  skos:broader smn:MeasurementContext ;
@@ -1621,7 +1643,7 @@ smn:HatcheryOrigin rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/smn/InRiverPhase
 smn:InRiverPhase rdf:type owl:NamedIndividual ,
                           skos:Concept ;
-                 obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:InRiverPhase."@en ;
+                 obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
                  dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
                  rdfs:isDefinedBy <https://w3id.org/smn> ;
                  skos:broader smn:LifePhase ;
@@ -1718,7 +1740,7 @@ smn:LifeHistoryTypeScheme rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/smn/LifePhase
 smn:LifePhase rdf:type owl:NamedIndividual ,
                        skos:Concept ;
-              obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:LifePhase."@en ;
+              obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
               dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
               rdfs:isDefinedBy <https://w3id.org/smn> ;
               skos:definition "A phase or segment used to stratify salmon measurements by where or when they apply (e.g., ocean phase, terminal phase)."@en ;
@@ -1729,7 +1751,7 @@ smn:LifePhase rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/smn/LifePhaseScheme
 smn:LifePhaseScheme rdf:type owl:NamedIndividual ,
                              skos:ConceptScheme ;
-                    obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:LifePhaseScheme."@en ;
+                    obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
                     dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
                     rdfs:isDefinedBy <https://w3id.org/smn> ;
                     skos:definition "Controlled vocabulary for life-phase or fishery/migration segment qualifiers used to stratify measurements (e.g., ocean, terminal, mainstem)."@en ;
@@ -1740,7 +1762,7 @@ smn:LifePhaseScheme rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/smn/MainstemPhase
 smn:MainstemPhase rdf:type owl:NamedIndividual ,
                            skos:Concept ;
-                  obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:MainstemPhase."@en ;
+                  obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
                   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
                   rdfs:isDefinedBy <https://w3id.org/smn> ;
                   skos:broader smn:LifePhase ;
@@ -1776,7 +1798,7 @@ smn:MeanStatisticalModifier rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/smn/MeasurementContext
 smn:MeasurementContext rdf:type owl:NamedIndividual ,
                                 skos:Concept ;
-                       obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:MeasurementContext."@en ;
+                       obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
                        dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
                        rdfs:isDefinedBy <https://w3id.org/smn> ;
                        skos:definition "A context qualifier used to disambiguate the interpretation of a measurement column."@en ;
@@ -1787,7 +1809,7 @@ smn:MeasurementContext rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/smn/MeasurementContextScheme
 smn:MeasurementContextScheme rdf:type owl:NamedIndividual ,
                                       skos:ConceptScheme ;
-                             obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:MeasurementContextScheme."@en ;
+                             obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
                              dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
                              rdfs:isDefinedBy <https://w3id.org/smn> ;
                              skos:definition "Controlled vocabulary for compositional measurement context qualifiers (for example, catch context, run context)."@en ;
@@ -1871,7 +1893,7 @@ smn:OceanAgeDimension rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/smn/OceanPhase
 smn:OceanPhase rdf:type owl:NamedIndividual ,
                         skos:Concept ;
-               obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:OceanPhase."@en ;
+               obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
                dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
                rdfs:isDefinedBy <https://w3id.org/smn> ;
                skos:altLabel "Marine phase"@en ;
@@ -1924,7 +1946,7 @@ smn:ReturnYearBasis rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/smn/RunContext
 smn:RunContext rdf:type owl:NamedIndividual ,
                         skos:Concept ;
-               obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:RunContext."@en ;
+               obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
                dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
                rdfs:isDefinedBy <https://w3id.org/smn> ;
                skos:broader smn:MeasurementContext ;
@@ -1936,7 +1958,7 @@ smn:RunContext rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/smn/SalmonOrigin
 smn:SalmonOrigin rdf:type owl:NamedIndividual ,
                           skos:Concept ;
-                 obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:SalmonOrigin."@en ;
+                 obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
                  dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
                  rdfs:isDefinedBy <https://w3id.org/smn> ;
                  skos:definition "Origin category describing whether salmon are naturally produced, hatchery produced, or mixed-origin."@en ;
@@ -2029,7 +2051,7 @@ smn:SockeyeSeaTypeLifeHistory rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/smn/SpawnerStageContext
 smn:SpawnerStageContext rdf:type owl:NamedIndividual ,
                                  skos:Concept ;
-                        obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:SpawnerStageContext."@en ;
+                        obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
                         dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
                         rdfs:isDefinedBy <https://w3id.org/smn> ;
                         skos:broader smn:MeasurementContext ;
@@ -2071,7 +2093,7 @@ smn:SubyearlingFreshwaterResidence rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/smn/SurvivalOrMortalityContext
 smn:SurvivalOrMortalityContext rdf:type owl:NamedIndividual ,
                                         skos:Concept ;
-                               obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:SurvivalOrMortalityContext."@en ;
+                               obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
                                dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
                                rdfs:isDefinedBy <https://w3id.org/smn> ;
                                skos:broader smn:MeasurementContext ;
@@ -2083,7 +2105,7 @@ smn:SurvivalOrMortalityContext rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/smn/TerminalPhase
 smn:TerminalPhase rdf:type owl:NamedIndividual ,
                            skos:Concept ;
-                  obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.8, term smn:TerminalPhase."@en ;
+                  obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
                   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
                   rdfs:isDefinedBy <https://w3id.org/smn> ;
                   skos:broader smn:LifePhase ;

@@ -13,7 +13,7 @@ Conservative default: **if uncertain, keep terms in profile scope and bridge to 
 ### In shared `smn:` scope
 
 - Policy-neutral domain classes/properties reused across organizations
-- Shared event and measurement semantics (`SurveyEvent`, `EscapementMeasurement`, etc.)
+- Shared event and measurement semantics (`SurveyEvent`, `EscapementEstimate`, etc.)
 - Shared benchmark abstractions (`ReferencePoint`, `MetricBenchmark` family)
 - Small curated cross-agency SKOS concepts/schemes only
 

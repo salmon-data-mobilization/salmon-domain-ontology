@@ -71,7 +71,7 @@ rda:JuvenileForkLengthVariable a skos:Concept, iadopt:Variable, sosa:ObservableP
   smnv:variableRepresentsProperty smn:forkLength ;
   smnv:variableUsesConstraint neville:Age, neville:Area, neville:SampleType, neville:StandardSurvey ;
   skos:relatedMatch neville:Length_mm, hakai:Fork_Length_Field_Measurement, hakai:Fork_Length_Lab_Measurement ;
-  skos:relatedMatch smnv:SalmonDataVariable ;
+  rdfs:seeAlso smnv:SalmonDataVariable ;
   rdfs:isDefinedBy <https://w3id.org/smn/profile/rda-case-study> .
 
 rda:JuvenileWeightVariable a skos:Concept, iadopt:Variable, sosa:ObservableProperty ;
@@ -83,7 +83,7 @@ rda:JuvenileWeightVariable a skos:Concept, iadopt:Variable, sosa:ObservablePrope
   smnv:variableRepresentsProperty smn:FishWeight ;
   smnv:variableUsesConstraint neville:Age, neville:Area, neville:SampleType, neville:StandardSurvey ;
   skos:relatedMatch neville:Weight_g ;
-  skos:relatedMatch smnv:SalmonDataVariable ;
+  rdfs:seeAlso smnv:SalmonDataVariable ;
   rdfs:isDefinedBy <https://w3id.org/smn/profile/rda-case-study> .
 
 rda:AverageJuvenileWeightVariable a skos:Concept, iadopt:Variable, sosa:ObservableProperty ;
@@ -96,7 +96,7 @@ rda:AverageJuvenileWeightVariable a skos:Concept, iadopt:Variable, sosa:Observab
   smnv:variableUsesConstraint neville:SpatialAndTemporalExtent, neville:Area ;
   smnv:variableUsesStatisticalModifier rdac:AverageStatisticalModifier ;
   skos:relatedMatch neville:AverageWeight_g ;
-  skos:relatedMatch smnv:SalmonDataVariable ;
+  rdfs:seeAlso smnv:SalmonDataVariable ;
   rdfs:isDefinedBy <https://w3id.org/smn/profile/rda-case-study> .
 
 rda:AverageJuvenileConditionFactorVariable a skos:Concept, iadopt:Variable, sosa:ObservableProperty ;
@@ -109,7 +109,7 @@ rda:AverageJuvenileConditionFactorVariable a skos:Concept, iadopt:Variable, sosa
   smnv:variableUsesConstraint neville:SpatialAndTemporalExtent, neville:Area, neville:Age ;
   smnv:variableUsesStatisticalModifier rdac:AverageStatisticalModifier ;
   skos:relatedMatch neville:AverageConditionFactor ;
-  skos:relatedMatch smnv:SalmonDataVariable ;
+  rdfs:seeAlso smnv:SalmonDataVariable ;
   rdfs:isDefinedBy <https://w3id.org/smn/profile/rda-case-study> .
 
 rda:JuvenileSampleCountVariable a skos:Concept, iadopt:Variable, sosa:ObservableProperty ;
@@ -121,7 +121,7 @@ rda:JuvenileSampleCountVariable a skos:Concept, iadopt:Variable, sosa:Observable
   smnv:variableRepresentsProperty rdac:SampleCount ;
   smnv:variableUsesConstraint neville:SpatialAndTemporalExtent, neville:Area, neville:SampleType, neville:StandardSurvey ;
   skos:relatedMatch neville:NumberSampled ;
-  skos:relatedMatch smnv:SalmonDataVariable ;
+  rdfs:seeAlso smnv:SalmonDataVariable ;
   rdfs:isDefinedBy <https://w3id.org/smn/profile/rda-case-study> .
 
 #################################################################
@@ -133,8 +133,8 @@ rda:ForkLengthObservationPattern a skos:Concept ;
   rdfs:label "Fork length observation pattern"@en ;
   skos:definition "Pattern concept linking integrated fork-length variable framing to observation, procedure, and result slots."@en ;
   skos:inScheme rda:IntegratedCaseStudyPatternScheme ;
-  skos:relatedMatch smnv:SalmonDataObservation ;
-  skos:relatedMatch rda:JuvenileForkLengthVariable, smn:ForkLengthMeasurement ;
+  rdfs:seeAlso smnv:SalmonDataObservation, smn:ForkLengthMeasurement ;
+  skos:relatedMatch rda:JuvenileForkLengthVariable ;
   skos:relatedMatch hakai:fork_length_measurement_field_method, hakai:fork_length_measurement_lab_method ;
   rdfs:seeAlso smnv:observationUsedProcedure, smnv:observationGeneratedResult ;
   rdfs:isDefinedBy <https://w3id.org/smn/profile/rda-case-study> .
@@ -144,7 +144,7 @@ rda:IntegratedSurveySamplingPattern a skos:Concept ;
   rdfs:label "Integrated survey sampling pattern"@en ;
   skos:definition "Pattern concept linking integrated variables to survey/sampling context terms, including standard versus non-standard survey framing."@en ;
   skos:inScheme rda:IntegratedCaseStudyPatternScheme ;
-  skos:relatedMatch smnv:SalmonDataSampling ;
+  rdfs:seeAlso smnv:SalmonDataSampling ;
   skos:relatedMatch neville:StandardSurvey, neville:NonStandardSurvey, neville:SampleType, neville:SpatialAndTemporalExtent ;
   rdfs:seeAlso smnv:samplingUsedProcedure, smnv:samplingGeneratedSample ;
   rdfs:isDefinedBy <https://w3id.org/smn/profile/rda-case-study> .
@@ -158,7 +158,8 @@ rdac:ConditionFactor a skos:Concept ;
   rdfs:label "Condition factor"@en ;
   skos:definition "Candidate shared property abstraction for fish condition metrics derived from length and weight relationships."@en ;
   skos:inScheme rdac:SharedTermCandidateScheme ;
-  skos:relatedMatch neville:AverageConditionFactor, smn:FishWeight, smn:forkLength ;
+  skos:relatedMatch neville:AverageConditionFactor ;
+  rdfs:seeAlso smn:FishWeight, smn:forkLength ;
   rdfs:seeAlso smnv:variableRepresentsProperty ;
   skos:scopeNote "Candidate only: no canonical shared smn: term currently captures this abstraction directly."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn/profile/rda-case-study/candidate> .
@@ -168,7 +169,8 @@ rdac:SampleCount a skos:Concept ;
   rdfs:label "Sample count"@en ;
   skos:definition "Candidate shared property abstraction for the count of individuals included in a sampling subset."@en ;
   skos:inScheme rdac:SharedTermCandidateScheme ;
-  skos:relatedMatch neville:NumberSampled, smn:AggregatedMeasurement ;
+  skos:relatedMatch neville:NumberSampled ;
+  rdfs:seeAlso smn:AggregatedMeasurement ;
   rdfs:seeAlso smnv:variableRepresentsProperty ;
   skos:scopeNote "Candidate only: no canonical shared smn: term currently captures this abstraction directly."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn/profile/rda-case-study/candidate> .
@@ -198,7 +200,8 @@ rdac:SpatialTemporalExtentConstraint a skos:Concept ;
   rdfs:label "Spatial-temporal extent constraint"@en ;
   skos:definition "Candidate shared constraint abstraction for coupled spatial and temporal extent qualifiers on integrated variables."@en ;
   skos:inScheme rdac:SharedTermCandidateScheme ;
-  skos:relatedMatch neville:SpatialAndTemporalExtent, smn:GeographicFeature, time:Instant ;
+  skos:relatedMatch neville:SpatialAndTemporalExtent ;
+  rdfs:seeAlso smn:GeographicFeature, time:Instant ;
   rdfs:seeAlso smnv:variableUsesConstraint ;
   skos:scopeNote "Candidate only: no canonical shared smn: term currently captures this abstraction directly."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn/profile/rda-case-study/candidate> .
@@ -208,7 +211,8 @@ rdac:OceanAgeClass a skos:Concept ;
   rdfs:label "Ocean age class"@en ;
   skos:definition "Candidate shared constraint abstraction for ocean-age qualifiers used in juvenile decomposition workflows."@en ;
   skos:inScheme rdac:SharedTermCandidateScheme ;
-  skos:relatedMatch neville:Age, smn:SalmonLifeStage ;
+  skos:relatedMatch neville:Age ;
+  rdfs:seeAlso smn:SalmonLifeStage ;
   rdfs:seeAlso smnv:variableUsesConstraint ;
   skos:scopeNote "Candidate only: no canonical shared smn: term currently captures this abstraction directly."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn/profile/rda-case-study/candidate> .

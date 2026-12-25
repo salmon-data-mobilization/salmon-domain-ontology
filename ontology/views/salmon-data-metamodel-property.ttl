@@ -15,8 +15,10 @@
 # Its closeMatch rows, to a sosa name that the 2017 Recommendation does not have
 # and to iadopt:Property, are gone, because a
 # retired term is no mapping anchor. alignment-main points iadopt:Property to
-# sosa:ObservableProperty, and alignment-research maps sosa:ObservableProperty to
-# iadopt:Property.
+# sosa:ObservableProperty, and alignment-research points the other way.
+#
+# The links below are rdfs:seeAlso because both ends are classes: a SKOS mapping
+# joins two concepts (CONVENTIONS section 5).
 
-smn:FishLength skos:closeMatch iadopt:Property .
-smn:FishWeight skos:closeMatch iadopt:Property .
+smn:FishLength rdfs:seeAlso iadopt:Property .
+smn:FishWeight rdfs:seeAlso iadopt:Property .
