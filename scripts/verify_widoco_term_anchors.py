@@ -58,7 +58,7 @@ def self_test() -> bool:
         and has_unknown_term_message(new + message, "2.0")
         and not any(has_unknown_term_message(html, "2.0") for html in wrong_pages)
         and has_safe_hash_lookup(SAFE_HASH_LINE)
-        and not any(map(has_safe_hash_lookup, ("", WIDOCO_HASH_LINE, SAFE_HASH_LINE + WIDOCO_HASH_LINE, SAFE_HASH_LINE * 2, "//" + SAFE_HASH_LINE)))
+        and not any(map(has_safe_hash_lookup, ("", WIDOCO_HASH_LINE, SAFE_HASH_LINE + WIDOCO_HASH_LINE, SAFE_HASH_LINE + "\t" + WIDOCO_HASH_LINE, SAFE_HASH_LINE * 2, "//" + SAFE_HASH_LINE)))
     )
 
 
