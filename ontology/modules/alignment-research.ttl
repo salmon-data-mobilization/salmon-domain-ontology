@@ -1,4 +1,3 @@
-@prefix gcdfo:   <https://w3id.org/gcdfo/salmon#> .
 @prefix smn:  <https://w3id.org/smn/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
@@ -76,11 +75,6 @@ smn:Stock rdfs:seeAlso <http://www.w3.org/ns/sosa/FeatureOfInterest> .
 smn:IndicatorRiver rdfs:seeAlso <http://www.w3.org/ns/sosa/FeatureOfInterest> .
 
 smn:ReferencePoint rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> .
-# Foreign-subject row (CONVENTIONS 5b rationale, stated here because this
-# module is reviewable independently of alignment-main): the term is
-# gcdfo-owned since its 2026-08-13 re-namespacing — it was minted as smn:
-# in the gcdfo file but never declared in smn, and it is DFO-policy-scoped.
-gcdfo:FisheriesReferencePointLower rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> .
 
 #################################################################
 # Candidate bridge properties
