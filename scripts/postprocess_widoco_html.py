@@ -235,7 +235,7 @@ def _inject_unknown_term_message(content: str) -> str:
 def has_safe_hash_lookup(content: str) -> bool:
     """Whether the page finds the element of its address by id, one time, and never by a selector."""
     lines = content.splitlines(keepends=True)
-    return lines.count(SAFE_HASH_LINE) == 1 and WIDOCO_HASH_LINE not in lines
+    return lines.count(SAFE_HASH_LINE) == 1 and WIDOCO_HASH_LINE.strip() not in content
 
 
 def _find_hash_target_by_id(content: str) -> str:
