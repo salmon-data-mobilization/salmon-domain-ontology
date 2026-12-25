@@ -351,11 +351,12 @@ Concepts should include `skos:inScheme :SchemeName`.
 
 ### Source of a definition
 
-A new term has one of these two, or both:
+A new term has at least one of these three:
 - `dcterms:source <https://example.org/source>`, with an address that contains the meaning. `iao:0000119 "Citation text here."@en` can give the citation beside it.
 - `iao:0000119` that says that the definition was written here and names the decision record, for example `iao:0000119 "Definition written for the Salmon Domain Ontology; see docs/adr/0005."@en`.
+- `iao:0000119` with the full citation of a printed work that has no web address: the authors, the year, the title, the publisher and the page of the definition, for example `iao:0000119 "Author, A. 1991. Title of the book. Publisher, City, p. 12."@en`.
 
-A copy of the term in smn or gcdfo is not a source. If neither form is possible, for example for a book with no address or for a definition that only gcdfo has, do not add the term yet and ask in the pull request. A term that was here before this rule gets a source when one is found.
+A copy of the term in smn or gcdfo is not a source. If none of the forms is possible, for example for a definition that only gcdfo has, do not add the term yet and ask in the pull request. A term that was here before this rule gets a source when one is found.
 
 A retired term is the one exception to the lists above: with its notice it may have no definition (section 9).
 
