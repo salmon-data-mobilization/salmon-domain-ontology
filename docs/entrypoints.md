@@ -23,6 +23,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Verify every local term has a definition, is retired with a notice, or has a row in `ontology/definition-exemptions.csv` (a file that exists only while it has rows) naming the item that will define or retire it, and that each retired term points to a term to use now: `make verify-term-definitions`
 - Verify no released term is gone or changed kind without a row in `ontology/released-term-changes.csv`: `make verify-released-terms`
 - Verify each release folder has a `MANIFEST.sha256` that agrees with its files: `make verify-release-checksums`
+- Released files stay as they are: a step in `.github/workflows/ci.yml` rejects a pull request that changes, renames or deletes an `smn.*` file or `MANIFEST.sha256` in a release folder that the base commit has. It has no make target. A new folder passes, and so does a change of `index.html`.
 - Verify each property that names one concept scheme takes its values from it, with the SHACL shapes in `ontology/shapes/value-list-shapes.ttl`: `make verify-value-list-shapes`
 - Verify no class that is defined as a quantity (a number, a rate, a proportion) sits under a process: `make verify-quantity-parents`
 - Verify WIDOCO term anchors stay stable, and that both pages have the unknown-term message: `make verify-doc-term-anchors`
