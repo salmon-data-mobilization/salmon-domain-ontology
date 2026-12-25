@@ -26,8 +26,11 @@
 
 smn:Observation a owl:Class ;
   rdfs:label "Observation"@en ;
+  iao:0000115 "An act of carrying out a procedure to estimate or calculate the value of a property of a feature of interest, performed in salmon monitoring, assessment or research."@en ;
   rdfs:subClassOf sosa:Observation ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Adapted from Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.3.2.2, and from OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 3.13."@en ;
+  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://docs.ogc.org/as/20-082r4/20-082r4.html> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observation-in-the-salmon-domain-ontology.md> .
 
 smn:Characteristic a owl:Class ;
   rdfs:label "Characteristic"@en ;
@@ -207,22 +210,32 @@ smn:TotalLengthMeasurement a owl:Class ;
 
 smn:IndividualMeasurement a owl:Class ;
   rdfs:label "Individual measurement"@en ;
+  iao:0000115 "A measurement whose feature of interest is one individual organism, such as a sampled fish, or another single object that is not a group, stratum or sample of individuals, such as one habitat unit."@en ;
   rdfs:subClassOf smn:Measurement ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Composed. It uses the contrast between one entity and many in the individual characteristic of OBOE, the Extensible Observation Ontology, version 1.1, and between smn:SalmonIndividual and smn:SalmonGroup."@en ;
+  dcterms:source <http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md> .
 
 smn:ModelMeasurement a owl:Class ;
   rdfs:label "Model measurement"@en ;
+  iao:0000115 "A measurement whose result is inferred through a statistical or mechanistic model with assumptions or parameters beyond the arithmetic combination or summarization of its input observations, such as a regression prediction, a forecast or a simulation."@en ;
+  rdfs:comment "A count raised by a supplied expansion factor is not a model measurement. If the factor or the total is itself estimated by fitting a model, as in mark-recapture or trap-efficiency analysis, it is. One measurement can be both aggregated and modelled."@en ;
   rdfs:subClassOf smn:Measurement ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Composed. OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), sections 3.15 and 8.2.2, allows an algorithm as the observer and counts a forecast or simulation as an observation, and it draws no line between them and other observations (Annex D.2.4), so the line is a choice made here. The comment is composed from the DFO Salmon Ontology definitions of gcdfo:ExpansionMathematicalOperations and gcdfo:CalibratedTimeSeries."@en ;
+  dcterms:source <https://docs.ogc.org/as/20-082r4/20-082r4.html> , <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/4501fe2f5df62b07afcc5db5f5074f8d9bb1305c/ontology/dfo-salmon.ttl> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md> .
 
 smn:AggregatedMeasurement a owl:Class ;
   rdfs:label "Aggregated measurement"@en ;
+  iao:0000115 "A measurement whose feature of interest is a group, stratum or sample of individuals, such as a release group, a catch stratum or a population, so that its result, such as a count, total, mean or proportion, summarizes that group."@en ;
   rdfs:comment "The restriction says only that some procedure was used, because someValuesFrom cannot range over the method concepts. ontology/shapes/method-shapes.ttl tests which values are methods: any value typed sosa:Procedure, or below one that is by skos:broader, in any agency's list. It need not be a counting method (Brett Johnson, 2026-12-24)."@en ;
   rdfs:subClassOf smn:Measurement ,
     [ a owl:Restriction ;
       owl:onProperty sosa:usedProcedure ;
       owl:someValuesFrom sosa:Procedure ] ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Composed. The usage is that of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026), chapter 2, release fields 25 and 26, where one value gives the average weight or length of a release group."@en ;
+  dcterms:source <https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md> .
 
 smn:SamplingEvent a owl:Class ;
   rdfs:label "Sampling event"@en ;
@@ -298,9 +311,14 @@ smn:EscapementEstimate a owl:Class ;
 
 smn:hasMeasurement a owl:ObjectProperty ;
   rdfs:label "has measurement"@en ;
+  iao:0000115 "Relates an entity that is a feature of interest, such as a fish, a group of fish or a habitat unit, to a measurement made of one of its characteristics."@en ;
+  rdfs:comment "OBOE, the Extensible Observation Ontology, has a different property of the same name. Its hasMeasurement starts from an observation; this one starts from the entity that was measured."@en ;
+  rdfs:subPropertyOf sosa:isFeatureOfInterestOf ;
   rdfs:domain sosa:FeatureOfInterest ;
   rdfs:range smn:Measurement ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Adapted from sosa:isFeatureOfInterestOf in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.3, narrowed to measurements. The comment is about OBOE, the Extensible Observation Ontology, version 1.1."@en ;
+  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observation-in-the-salmon-domain-ontology.md> .
 
 smn:observedTaxonFamily a owl:ObjectProperty ;
   rdfs:label "observed taxon family"@en ;

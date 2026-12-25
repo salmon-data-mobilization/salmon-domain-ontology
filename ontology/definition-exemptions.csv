@@ -1,5 +1,4 @@
 term,retired_by
-smn:AggregatedMeasurement,B-232
 smn:BodyShape,B-232
 smn:Entity,B-232
 smn:FishLength,B-232
@@ -7,11 +6,8 @@ smn:FishWeight,B-232
 smn:FishingType,B-232
 smn:GeographicFeature,B-232
 smn:HabitatUnit,B-232
-smn:IndividualMeasurement,B-232
 smn:Life-HistoryCharacteristic,B-232
-smn:ModelMeasurement,B-232
 smn:MorphologicalCharacteristic,B-232
-smn:Observation,B-232
 smn:Run,B-237
 smn:SalmonGroup,B-232
 smn:SalmonIndividual,B-232
@@ -19,7 +15,6 @@ smn:SalmonLifeStage,B-232
 smn:SalmonPopulationGroup,B-232
 smn:alevin,B-232
 smn:hasEventType,B-232
-smn:hasMeasurement,B-232
 smn:observedTaxonFamily,B-232
 smn:observedTaxonSpecies,B-232
 smn:seiningEvent,B-232
