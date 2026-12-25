@@ -2,8 +2,8 @@
 """Verify WIDOCO HTML has a stable #/Term anchor for every smn: term.
 
 The terms come from the generated one-file ontology, and not from the page. The
-earlier check took them from the page, so an empty page passed with "0 documented
-smn terms". A term that a page names and the ontology does not have needs an anchor
+earlier check took them from the page, so a page with no terms passed with "0
+documented smn terms". A term that a page names and the ontology does not have needs an anchor
 too, because a link on the page points at it.
 
 Before it reads the pages, the check runs on an empty page and on a page with one
