@@ -30,7 +30,7 @@ smn:Observation a owl:Class ;
   rdfs:subClassOf sosa:Observation ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Adapted from Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.3.2.2, and from OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 3.13."@en ;
-  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://docs.ogc.org/as/20-082r4/20-082r4.html> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observation-in-the-salmon-domain-ontology.md> .
+  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://docs.ogc.org/as/20-082r4/20-082r4.html> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observation-in-the-salmon-domain-ontology.md> .
 
 smn:Characteristic a owl:Class ;
   rdfs:label "Characteristic"@en ;
@@ -41,7 +41,7 @@ smn:Characteristic a owl:Class ;
   rdfs:subClassOf sosa:ObservableProperty ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.3.2.1, exact wording."@en ;
-  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/characteristic-the-observed-property.md> .
+  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/characteristic-the-observed-property.md> .
 
 smn:Abundance a owl:Class ;
   rdfs:label "Abundance"@en ;
@@ -58,7 +58,7 @@ smn:MorphologicalCharacteristic a owl:Class ;
   rdfs:subClassOf sosa:ObservableProperty ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Adapted, with the wording changed, from PATO:0000051 (morphology) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)."@en ;
-  dcterms:source obo:PATO_0000051 , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-weight-and-morphological-characteristics.md> .
+  dcterms:source obo:PATO_0000051 , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-weight-and-morphological-characteristics.md> .
 
 smn:FishLength a owl:Class ;
   rdfs:label "Fish length"@en ;
@@ -67,7 +67,7 @@ smn:FishLength a owl:Class ;
   rdfs:subClassOf smn:MorphologicalCharacteristic ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Composed from PATO:0000122 (length) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), from VT:0001256 (body length) in the Vertebrate Trait Ontology, release 2026-09-09, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, and from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, pages 62 to 65."@en ;
-  dcterms:source obo:PATO_0000122 , obo:VT_0001256 , <https://www.fao.org/4/F0752E/F0752E03.htm> , <https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md> .
+  dcterms:source obo:PATO_0000122 , obo:VT_0001256 , <https://www.fao.org/4/F0752E/F0752E03.htm> , <https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md> .
 
 smn:forkLength a owl:Class ;
   rdfs:label "Fork length"@en ;
@@ -75,7 +75,7 @@ smn:forkLength a owl:Class ;
   rdfs:subClassOf smn:FishLength ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, and from SALMON_00000128 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0)."@en ;
-  dcterms:source <https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf> , <https://www.fao.org/4/F0752E/F0752E03.htm> , <https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md> .
+  dcterms:source <https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf> , <https://www.fao.org/4/F0752E/F0752E03.htm> , <https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md> .
 
 smn:standardLength a owl:Class ;
   rdfs:label "Standard length"@en ;
@@ -83,7 +83,7 @@ smn:standardLength a owl:Class ;
   rdfs:subClassOf smn:FishLength ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, with the hypural plate as UBERON:2000364 describes it."@en ;
-  dcterms:source <https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf> , <https://www.fao.org/4/F0752E/F0752E03.htm> , obo:UBERON_2000364 , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md> .
+  dcterms:source <https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf> , <https://www.fao.org/4/F0752E/F0752E03.htm> , obo:UBERON_2000364 , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md> .
 
 smn:totalLength a owl:Class ;
   rdfs:label "Total length"@en ;
@@ -92,7 +92,7 @@ smn:totalLength a owl:Class ;
   rdfs:subClassOf smn:FishLength ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, from SALMON_00000134 and SALMON_00000638 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0), and from Pahlke, K.A. 1989, Length conversion equations for sockeye, chinook, chum, and coho salmon in Southeast Alaska, ADF&G Fishery Research Bulletin 89-02."@en ;
-  dcterms:source <https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf> , <https://www.fao.org/4/F0752E/F0752E03.htm> , <https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl> , <https://www.adfg.alaska.gov/fedaidpdfs/frb.1989.02.pdf> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md> .
+  dcterms:source <https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf> , <https://www.fao.org/4/F0752E/F0752E03.htm> , <https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl> , <https://www.adfg.alaska.gov/fedaidpdfs/frb.1989.02.pdf> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md> .
 
 smn:orbitalLength a owl:Class ;
   rdfs:label "Orbital length"@en ;
@@ -109,7 +109,7 @@ smn:FishWeight a owl:Class ;
   rdfs:subClassOf sosa:ObservableProperty ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Composed. The characteristic is mass: PATO:0000125 (mass) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), and VT:0001259 (body mass) in the Vertebrate Trait Ontology, release 2026-09-09. That a mass is reported as a weight in everyday use is from the NIST Guide to the SI (NIST Special Publication 811), section 8.3."@en ;
-  dcterms:source obo:PATO_0000125 , obo:VT_0001259 , <https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-weight-and-morphological-characteristics.md> .
+  dcterms:source obo:PATO_0000125 , obo:VT_0001259 , <https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-weight-and-morphological-characteristics.md> .
 
 smn:BodyShape a owl:Class ;
   rdfs:label "Body shape"@en ;
@@ -118,7 +118,7 @@ smn:BodyShape a owl:Class ;
   rdfs:subClassOf smn:MorphologicalCharacteristic ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Adapted, with the wording changed, from PATO:0000052 (shape) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), and from Claverie, T. and Wainwright, P.C. 2014, A morphospace for reef fishes: elongation is the dominant axis of body shape evolution, PLoS ONE 9(11):e112732 (CC BY 4.0)."@en ;
-  dcterms:source obo:PATO_0000052 , <https://doi.org/10.1371/journal.pone.0112732> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/body-shape-and-fusiform.md> .
+  dcterms:source obo:PATO_0000052 , <https://doi.org/10.1371/journal.pone.0112732> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/body-shape-and-fusiform.md> .
 
 smn:SalmonLifeStage a owl:Class ;
   rdfs:label "Salmon life stage"@en ;
@@ -127,7 +127,7 @@ smn:SalmonLifeStage a owl:Class ;
   rdfs:subClassOf sosa:ObservableProperty ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Adapted from Stalberg, H.C., Lauzier, R.B., MacIsaac, E.A., Porter, M. and Murray, C. 2009, Canada's Policy for Conservation of Wild Pacific Salmon: Stream, Lake, and Estuarine Habitat Indicators, Can. Manuscr. Rep. Fish. Aquat. Sci. 2859, page xi, and from dwc:lifeStage in the Darwin Core List of Terms (TDWG)."@en ;
-  dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/338996.pdf> , <https://dwc.tdwg.org/list/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/salmon-life-stage.md> .
+  dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/338996.pdf> , <https://dwc.tdwg.org/list/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/salmon-life-stage.md> .
 
 smn:Life-HistoryCharacteristic a owl:Class ;
   rdfs:label "Life-history characteristic"@en ;
@@ -137,7 +137,7 @@ smn:Life-HistoryCharacteristic a owl:Class ;
   rdfs:subClassOf sosa:ObservableProperty ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Composed from ECOCORE:00000018 (life history), from the Medical Subject Heading D000071421 (Life History Traits), from Healey, M.C. 1991, Life history of chinook salmon (Oncorhynchus tshawytscha), in Groot, C. and Margolis, L. (eds.), Pacific Salmon Life Histories, UBC Press, pages 311-393, Figure 1, and from Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070, section 4.2.4."@en ;
-  dcterms:source obo:ECOCORE_00000018 , <http://id.nlm.nih.gov/mesh/D000071421> , <https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/deltaflow/docs/exhibits/nmfs/spprt_docs/nmfs_exh4_healey_1991.pdf> , <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/334860.pdf> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/life-history-characteristic.md> .
+  dcterms:source obo:ECOCORE_00000018 , <http://id.nlm.nih.gov/mesh/D000071421> , <https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/deltaflow/docs/exhibits/nmfs/spprt_docs/nmfs_exh4_healey_1991.pdf> , <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/334860.pdf> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/life-history-characteristic.md> .
 
 smn:fusiform a owl:Class ;
   rdfs:label "Fusiform"@en ;
@@ -148,7 +148,7 @@ smn:fusiform a owl:Class ;
   rdfs:subClassOf smn:BodyShape ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Adapted, with the wording changed, from PATO:0002400 (fusiform) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)."@en ;
-  dcterms:source obo:PATO_0002400 , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/body-shape-and-fusiform.md> .
+  dcterms:source obo:PATO_0002400 , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/body-shape-and-fusiform.md> .
 
 # smn:alevin was an owl:Class under smn:SalmonLifeStage. It is a value of
 # that characteristic, not a kind of it, so on 2026-12-24 it became a SKOS
@@ -161,7 +161,7 @@ smn:Run a owl:Class ;
   rdfs:subClassOf smn:Life-HistoryCharacteristic ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Adapted from Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070, section 8.7, page 50, from the field Run in the enhancement data dictionary of Fisheries and Oceans Canada (Salmonid Enhancement Program, IFMP Post Season Report 2024, field definitions), and from National Marine Fisheries Service 1996, Federal Register 61:41541-41561, page 41542."@en ;
-  dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/334860.pdf> , <https://www.pac.dfo-mpo.gc.ca/sep-pmvs/data-donnees/SCNC-IFMP-PSR-2024-eng_files/sheet001.htm> , <https://www.govinfo.gov/content/pkg/FR-1996-08-09/html/96-20030.htm> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/run.md> .
+  dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/334860.pdf> , <https://www.pac.dfo-mpo.gc.ca/sep-pmvs/data-donnees/SCNC-IFMP-PSR-2024-eng_files/sheet001.htm> , <https://www.govinfo.gov/content/pkg/FR-1996-08-09/html/96-20030.htm> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/run.md> .
 
 # The six method OWL classes that lived here (smn:EnumerationMethod and
 # the fish-length measurement-method family) migrated to SKOS concepts in
@@ -200,7 +200,7 @@ smn:FishLengthMeasurementType a owl:Class ;
       owl:someValuesFrom sosa:Procedure ] ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Composed from the parent class and the observed-property restriction of this class. The act, its procedure and the property that it observes are as in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, sections 4.3.2.2 and 4.3.2.3."@en ;
-  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md> .
+  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md> .
 
 smn:ForkLengthMeasurement a owl:Class ;
   rdfs:label "Fork-length measurement"@en ;
@@ -211,7 +211,7 @@ smn:ForkLengthMeasurement a owl:Class ;
       owl:someValuesFrom smn:forkLength ] ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:forkLength."@en ;
-  dcterms:source <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md> .
+  dcterms:source <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md> .
 
 smn:StandardLengthMeasurement a owl:Class ;
   rdfs:label "Standard length measurement"@en ;
@@ -222,7 +222,7 @@ smn:StandardLengthMeasurement a owl:Class ;
       owl:someValuesFrom smn:standardLength ] ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:standardLength."@en ;
-  dcterms:source <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md> .
+  dcterms:source <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md> .
 
 smn:TotalLengthMeasurement a owl:Class ;
   rdfs:label "Total length measurement"@en ;
@@ -233,7 +233,7 @@ smn:TotalLengthMeasurement a owl:Class ;
       owl:someValuesFrom smn:totalLength ] ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:totalLength."@en ;
-  dcterms:source <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md> .
+  dcterms:source <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md> .
 
 smn:IndividualMeasurement a owl:Class ;
   rdfs:label "Individual measurement"@en ;
@@ -241,7 +241,7 @@ smn:IndividualMeasurement a owl:Class ;
   rdfs:subClassOf smn:Measurement ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Composed. It uses the contrast between one entity and many in the individual characteristic of OBOE, the Extensible Observation Ontology, version 1.1, and between smn:SalmonIndividual and smn:SalmonGroup."@en ;
-  dcterms:source <http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md> .
+  dcterms:source <http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md> .
 
 smn:ModelMeasurement a owl:Class ;
   rdfs:label "Model measurement"@en ;
@@ -250,7 +250,7 @@ smn:ModelMeasurement a owl:Class ;
   rdfs:subClassOf smn:Measurement ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Composed. OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), sections 3.15 and 8.2.2, allows an algorithm as the observer and counts a forecast or simulation as an observation, and it draws no line between them and other observations (Annex D.2.4), so the line is a choice made here. The comment is composed from the DFO Salmon Ontology definitions of gcdfo:ExpansionMathematicalOperations and gcdfo:CalibratedTimeSeries."@en ;
-  dcterms:source <https://docs.ogc.org/as/20-082r4/20-082r4.html> , <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/4501fe2f5df62b07afcc5db5f5074f8d9bb1305c/ontology/dfo-salmon.ttl> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md> .
+  dcterms:source <https://docs.ogc.org/as/20-082r4/20-082r4.html> , <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/4501fe2f5df62b07afcc5db5f5074f8d9bb1305c/ontology/dfo-salmon.ttl> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md> .
 
 smn:AggregatedMeasurement a owl:Class ;
   rdfs:label "Aggregated measurement"@en ;
@@ -262,7 +262,7 @@ smn:AggregatedMeasurement a owl:Class ;
       owl:someValuesFrom sosa:Procedure ] ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Composed. The usage is that of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026), chapter 2, release fields 25 and 26, where one value gives the average weight or length of a release group."@en ;
-  dcterms:source <https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md> .
+  dcterms:source <https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md> .
 
 smn:SamplingEvent a owl:Class ;
   rdfs:label "Sampling event"@en ;
@@ -346,7 +346,7 @@ smn:hasMeasurement a owl:ObjectProperty ;
   rdfs:range smn:Measurement ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Adapted from sosa:isFeatureOfInterestOf in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.3, narrowed to measurements. The comment is about OBOE, the Extensible Observation Ontology, version 1.1."@en ;
-  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observation-in-the-salmon-domain-ontology.md> .
+  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observation-in-the-salmon-domain-ontology.md> .
 
 smn:observedTaxonFamily a owl:ObjectProperty ;
   rdfs:label "observed taxon family"@en ;
@@ -354,7 +354,7 @@ smn:observedTaxonFamily a owl:ObjectProperty ;
   rdfs:domain sosa:Observation ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Composed from the Darwin Core List of Terms (TDWG), the Darwin Core RDF guide and the Darwin Core Conceptual Model, and from the observation of Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017."@en ;
-  dcterms:source <https://dwc.tdwg.org/list/> , <https://dwc.tdwg.org/rdf/> , <https://dwc.tdwg.org/cm/> , <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observed-taxon-family-and-species.md> .
+  dcterms:source <https://dwc.tdwg.org/list/> , <https://dwc.tdwg.org/rdf/> , <https://dwc.tdwg.org/cm/> , <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observed-taxon-family-and-species.md> .
 
 smn:observedTaxonSpecies a owl:ObjectProperty ;
   rdfs:label "observed taxon species"@en ;
@@ -363,7 +363,7 @@ smn:observedTaxonSpecies a owl:ObjectProperty ;
   rdfs:domain sosa:Observation ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Composed from the Darwin Core List of Terms (TDWG), the Darwin Core RDF guide and the Darwin Core Conceptual Model, and from the observation of Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017."@en ;
-  dcterms:source <https://dwc.tdwg.org/list/> , <https://dwc.tdwg.org/rdf/> , <https://dwc.tdwg.org/cm/> , <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observed-taxon-family-and-species.md> .
+  dcterms:source <https://dwc.tdwg.org/list/> , <https://dwc.tdwg.org/rdf/> , <https://dwc.tdwg.org/cm/> , <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observed-taxon-family-and-species.md> .
 
 smn:hasEventType a owl:ObjectProperty ;
   rdfs:label "has event type"@en ;
@@ -372,7 +372,7 @@ smn:hasEventType a owl:ObjectProperty ;
   rdfs:range smn:EventType ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Composed from the definition of smn:EventType. The pattern is that of dwciri:eventType in the Darwin Core List of Terms (TDWG)."@en ;
-  dcterms:source <https://dwc.tdwg.org/list/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/sampling-event-has-event-type.md> .
+  dcterms:source <https://dwc.tdwg.org/list/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/sampling-event-has-event-type.md> .
 
 smn:basedOn a owl:ObjectProperty ;
   rdfs:label "based on"@en ;
@@ -384,7 +384,7 @@ smn:basedOn a owl:ObjectProperty ;
   rdfs:range sosa:Procedure ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Composed. It is modelled on sosa:usedProcedure in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.8.2.2, and repeats the definition of smn:EnumerationMethod, which is from GC DFO Salmon Ontology release 0.0.2, term gcdfo:EnumerationMethod."@en ;
-  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md> .
+  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md> .
 
 smn:characteristicFor a owl:ObjectProperty ;
   rdfs:label "characteristic for"@en ;
@@ -396,7 +396,7 @@ smn:characteristicFor a owl:ObjectProperty ;
   rdfs:range sosa:FeatureOfInterest ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.6, exact wording."@en ;
-  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/characteristic-the-observed-property.md> .
+  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/characteristic-the-observed-property.md> .
 
 #################################################################
 # Typed temporal coordinate properties
