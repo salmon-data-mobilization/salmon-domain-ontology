@@ -28,6 +28,7 @@ help:
 	@echo "  verify-year-age-semantic-contract  Verify year, age, abundance, and example semantics"
 	@echo "  verify-term-definitions  Fail on a local term with no definition and no exemption row"
 	@echo "  verify-released-terms  Fail on a released term that is gone or changed kind and has no recorded change"
+	@echo "  verify-release-checksums  Fail on a release folder whose MANIFEST.sha256 is missing or disagrees with its files"
 	@echo "  verify-value-list-shapes  Fail on a value from outside the concept scheme that its property names"
 	@echo "  verify-flat-ttl  Verify committed flat TTL is in sync with source"
 	@echo "  verify-term-structure  Fail on a second definition, domain or range, a loop, or a broader link into another scheme"
@@ -127,6 +128,12 @@ verify-term-definitions:
 
 verify-released-terms:
 	@python3 scripts/verify_released_terms.py
+
+.PHONY: verify-release-checksums
+verify-release-checksums:
+	@python3 scripts/verify_release_checksums.py
+
+test: verify-release-checksums
 
 verify-case-study-modules:
 	@python3 scripts/build_rda_case_study_modules.py --check

@@ -21,6 +21,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Verify year/age/abundance semantic contracts and the mixed-grain example: `make verify-year-age-semantic-contract`
 - Verify every local term has a definition, or a row in `ontology/definition-exemptions.csv` naming the item that will define or delete it: `make verify-term-definitions`
 - Verify no released term is gone or changed kind without a row in `ontology/released-term-changes.csv`: `make verify-released-terms`
+- Verify each release folder has a `MANIFEST.sha256` that agrees with its files: `make verify-release-checksums`
 - Verify each property that names one concept scheme takes its values from it, with the SHACL shapes in `ontology/shapes/value-list-shapes.ttl`: `make verify-value-list-shapes`
 - Verify WIDOCO term anchors stay stable: `make verify-doc-term-anchors`
 - Verify every term has at most one definition per language, one domain and one range, and that no parent link makes a loop or leaves its scheme: `make verify-term-structure`
@@ -41,7 +42,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
   - `salmon-domain-ontology.ttl` - generated flattened, import-free master TTL artifact for one-file consumers
   - `docs/index.html` - latest generated HTML docs
   - `docs/smn.ttl` / `docs/smn.owl` / `docs/smn.jsonld` - latest downloadable serializations
-  - `docs/releases/<version>/` - immutable release snapshot surface
+  - `docs/releases/<version>/` - immutable release snapshot surface, with the checksums of its files in `MANIFEST.sha256`
   - `ontology/views/salmon-data-metamodel.ttl` - optional non-normative metamodel view (not part of default imports)
   - `ontology/examples/fraser-stock-recruit-year-age.ttl` - non-normative Data Cube/SOSA competency example (not part of default imports)
 
@@ -71,6 +72,10 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
   - Verify every `smn:` term in `docs/releases/` is still in the default build with the same kind, or has a recorded change:
     ```bash
     make verify-released-terms
+    ```
+  - Verify each folder in `docs/releases/` has a `MANIFEST.sha256` that lists its files with their checksums:
+    ```bash
+    make verify-release-checksums
     ```
   - Verify the value list shapes report every value from the wrong scheme, and run them over the ontology's own statements:
     ```bash
