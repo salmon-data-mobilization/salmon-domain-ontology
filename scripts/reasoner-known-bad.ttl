@@ -1,0 +1,25 @@
+@prefix bad: <https://example.org/reasoner-known-bad#> .
+@prefix smn: <https://w3id.org/smn/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Three classes that must not be possible. `make verify-reasoner` first adds this file
+# to the ontology, and stops if the reasoner does not name all three. No build imports it.
+#
+# There is one class for each of the three statements that two classes cannot share a
+# member. Each class breaks only its own statement, so the loss of any one of the three
+# statements is seen.
+
+<https://example.org/reasoner-known-bad> a owl:Ontology .
+
+# Breaks the first owl:AllDisjointClasses list in module 01.
+bad:PopulationAndPlace a owl:Class ;
+  rdfs:subClassOf smn:Population , smn:GeographicFeature .
+
+# Breaks the second list in module 01.
+bad:PopulationAndStratum a owl:Class ;
+  rdfs:subClassOf smn:Population , smn:ReportingOrManagementStratum .
+
+# Breaks the owl:disjointWith statement in module 03.
+bad:ObservedAndTarget a owl:Class ;
+  rdfs:subClassOf smn:ObservedRateOrAbundance , smn:TargetOrLimitRateOrAbundance .

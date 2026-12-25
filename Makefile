@@ -35,6 +35,7 @@ help:
 	@echo "  verify-doc-version-metadata  Verify WIDOCO HTML exposes ontology version metadata"
 	@echo "  verify-superclass-declarations  Fail on an asserted superclass IRI that nothing declares"
 	@echo "  verify-source-commits  Fail on a source link that still has the all-zero placeholder commit"
+	@echo "  verify-reasoner  Fail on a contradiction in the default build (first proves that the reasoner reports three known-bad classes)"
 	@echo "  test            Run the fast validation bundle"
 	@echo "  ci              Run the full local CI bundle (docs refresh + validation)"
 	@echo "  verify-generated-artifacts  Rebuild publication artifacts and fail if git shows drift"
@@ -147,7 +148,32 @@ verify-method-shapes:
 verify-value-list-shapes:
 	@python3 scripts/verify_value_list_shapes.py
 
+# The reasoner first gets a file of classes that must not be possible, and it must name
+# each of them. The names are tested and not only the exit code, because a missing file
+# or a Java error also gives a failure. Without this step the gate stays green when the
+# statements that let it fail are deleted.
+KNOWN_BAD_CLASSES := PopulationAndPlace PopulationAndStratum ObservedAndTarget
+
+.PHONY: verify-reasoner
 verify-reasoner: check-robot
+	@echo "Running ELK reasoner over the modular build with three known-bad classes added..."
+	@out=$$(java -jar $(ROBOT_JAR) merge --catalog ontology/catalog-v001.xml --input $(ONTOLOGY_TTL) \
+	  --input scripts/reasoner-known-bad.ttl reason --reasoner ELK 2>&1); \
+	found=0; \
+	for name in $(KNOWN_BAD_CLASSES); do \
+	  if echo "$$out" | grep -qx ".*unsatisfiable: https://example.org/reasoner-known-bad#$$name"; then \
+	    found=$$((found + 1)); \
+	  else \
+	    missed="$$missed $$name"; \
+	  fi; \
+	done; \
+	if [ "$$found" -ne 3 ]; then \
+	  echo "$$out"; \
+	  echo "The reasoner reported $$found of the 3 known-bad classes. Not reported:$$missed."; \
+	  echo "The output of ROBOT is above. If ROBOT did run, a statement in module 01 or 03 that two classes cannot share a member is gone."; \
+	  exit 1; \
+	fi; \
+	echo "The reasoner reported all $$found known-bad classes."
 	@echo "Running ELK reasoner over the modular build (catalog-resolved imports)..."
 	@tmp=$$(mktemp -u).ttl; \
 	java -jar $(ROBOT_JAR) merge --catalog ontology/catalog-v001.xml --input $(ONTOLOGY_TTL) \

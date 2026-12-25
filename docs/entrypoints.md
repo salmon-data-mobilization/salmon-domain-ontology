@@ -27,6 +27,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Verify WIDOCO version metadata renders from source: `make verify-doc-version-metadata`
 - Verify every asserted superclass IRI is declared or vendored: `make verify-superclass-declarations`
 - Verify no source link still has the all-zero placeholder commit (its own step in CI, and needed by both release targets, but not in `make test`): `make verify-source-commits`
+- Verify the default build has no contradiction, after ROBOT reports the three known-bad classes in `scripts/reasoner-known-bad.ttl` (a CI job of its own, not in `make test`; needs Java and `make install-robot`): `make verify-reasoner`
 - Run the fast validation bundle: `make test`
 - Run the full local CI bundle: `make ci`
 - CI drift gate for generated artifacts: `make verify-generated-artifacts`
