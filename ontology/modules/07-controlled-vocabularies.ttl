@@ -11,7 +11,7 @@
 
 <https://w3id.org/smn/modules/07-controlled-vocabularies> a owl:Ontology ;
   rdfs:label "Salmon Domain Ontology Module 07: Controlled vocabularies"@en ;
-  rdfs:comment "Curated shared SKOS layer for reusable year basis, age, context, life-phase, origin, method, statistical-modifier, juvenile-freshwater-residence-duration, juvenile-rearing-habitat, life-history-type, and cycle-line concepts. Named life-history types are species-scoped and defined by one or more values from the axis schemes; species is carried as a Darwin Core literal plus a link to the WoRMS record, never as a concept or class. Policy/program-specific schemes, including agency code lists that compose several of these axes into one code, remain profile-scoped by default."@en .
+  rdfs:comment "Curated shared SKOS layer for reusable year basis, age, context, life-phase, origin, method, statistical-modifier, juvenile-freshwater-residence-duration, juvenile-rearing-habitat, life-history-type, and cycle-line concepts, and for the first life-stage and fishing-type values. Named life-history types are species-scoped and defined by one or more values from the axis schemes; species is carried as a Darwin Core literal plus a link to the WoRMS record, never as a concept or class. Policy/program-specific schemes, including agency code lists that compose several of these axes into one code, remain profile-scoped by default."@en .
 
 #################################################################
 # Shared concept schemes
@@ -507,6 +507,39 @@ smn:ForkLengthMeasurementLabMethod a skos:Concept, sosa:Procedure ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Composed. No source read defines a laboratory method for fish length as a term. The practice, fish taken away and measured later, is in Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2, and in the data dictionary of the Hakai Institute Juvenile Salmon Program."@en ;
   dcterms:source <https://www.fao.org/4/F0752E/F0752E03.htm> , <https://raw.githubusercontent.com/HakaiInstitute/jsp-data/master/data_dictionary.csv> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md> .
+
+#################################################################
+# Life-stage and fishing-type values
+# (migrated from OWL classes in modules 02 and 04, 2026-12-24)
+#
+# Ruled by Brett: these are pick-list values, not classes. The IRIs are
+# unchanged. A fishing type is what smn:hasEventType points at, so
+# smn:seiningEvent is also an instance of the thin class smn:FishingType
+# (CONVENTIONS section 3, instance-typing rule). A life stage is not an
+# instance of the characteristic that it is a value of, so smn:alevin
+# only points to smn:SalmonLifeStage.
+#
+# Neither concept is in a scheme yet. The shared lists of life stages and
+# of fishing types need the normal shared-term review: each follows a
+# published list and accounts for every value that it leaves out
+# (CONVENTIONS sections 8 and 8b; docs/annotation-gap-ledger.md).
+#################################################################
+
+smn:alevin a skos:Concept ;
+  skos:prefLabel "Alevin"@en ;
+  skos:definition "The stage of the salmon life cycle from hatching until yolk absorption is complete or the young fish emerges from the gravel as a fry, during which it lives in the redd and depends on its yolk sac for nourishment."@en ;
+  rdfs:seeAlso smn:SalmonLifeStage ;
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Adapted from the Northwest Power and Conservation Council, Fish and Wildlife Glossary and Acronyms (paraphrased; its licence was not established), from National Marine Fisheries Service 1996, Federal Register 61:41541-41561, page 41542, and from Fisheries and Oceans Canada, Pacific salmonid life cycle."@en ;
+  dcterms:source <https://www.nwcouncil.org/fish-and-wildlife/previous-programs/fish-and-wildlife-glossary-and-acronyms-0/> , <https://www.govinfo.gov/content/pkg/FR-1996-08-09/html/96-20030.htm> , <https://www.pac.dfo-mpo.gc.ca/education/docs/salmonid-cycle-salmonide-eng.html> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/alevin.md> .
+
+smn:seiningEvent a skos:Concept, smn:FishingType ;
+  skos:prefLabel "Seining"@en ;
+  skos:altLabel "Seining event"@en ;
+  skos:definition "A fishing type used to categorize events in which a seine, such as a purse seine or a drag seine, is set around fish to catch them or attempt to catch them, the net then being closed at the bottom or drawn ashore or aboard."@en ;
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Adapted from the definitions of seine, purse seine and drag seine in the Pacific Fishery Regulations, 1993 (SOR/93-54), section 2(1), from the entry for seine in Fisheries and Oceans Canada, Pacific Salmon Glossary, from fishing in the Fisheries Act (R.S.C. 1985, c. F-14), section 2(1), and from He, P., Chopin, F., Suuronen, P., Ferro, R.S.T. and Lansley, J. 2021, Classification and illustrated definition of fishing gears, FAO Fisheries and Aquaculture Technical Paper 672 (paraphrased)."@en ;
+  dcterms:source <https://laws-lois.justice.gc.ca/eng/regulations/SOR-93-54/page-1.html> , <https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html> , <https://laws-lois.justice.gc.ca/eng/acts/f-14/page-1.html> , <https://doi.org/10.4060/cb4966en> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fishing-type-and-seining-event.md> .
 
 #################################################################
 # Statistical modifier scheme (new, 2026-08-13)

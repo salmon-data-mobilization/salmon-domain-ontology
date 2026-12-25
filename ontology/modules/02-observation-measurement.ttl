@@ -106,8 +106,12 @@ smn:BodyShape a owl:Class ;
 
 smn:SalmonLifeStage a owl:Class ;
   rdfs:label "Salmon life stage"@en ;
+  iao:0000115 "A characteristic of a salmon or group of salmon, as observed at a given time, that assigns it to one of the conventional categories into which the salmon life cycle is divided by body form, development, reproductive potential or age, such as egg, alevin, fry, yearling or adult."@en ;
+  rdfs:comment "Life stage does not include maturity classes based on years at sea, such as jack. The values are SKOS concepts, such as smn:alevin, and not subclasses of this class."@en ;
   rdfs:subClassOf sosa:ObservableProperty ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Adapted from Stalberg, H.C., Lauzier, R.B., MacIsaac, E.A., Porter, M. and Murray, C. 2009, Canada's Policy for Conservation of Wild Pacific Salmon: Stream, Lake, and Estuarine Habitat Indicators, Can. Manuscr. Rep. Fish. Aquat. Sci. 2859, page xi, and from dwc:lifeStage in the Darwin Core List of Terms (TDWG)."@en ;
+  dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/338996.pdf> , <https://dwc.tdwg.org/list/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/salmon-life-stage.md> .
 
 smn:Life-HistoryCharacteristic a owl:Class ;
   rdfs:label "Life-history characteristic"@en ;
@@ -126,10 +130,9 @@ smn:fusiform a owl:Class ;
   iao:0000119 "Adapted, with the wording changed, from PATO:0002400 (fusiform) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)."@en ;
   dcterms:source obo:PATO_0002400 , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/body-shape-and-fusiform.md> .
 
-smn:alevin a owl:Class ;
-  rdfs:label "Alevin"@en ;
-  rdfs:subClassOf smn:SalmonLifeStage ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+# smn:alevin was an owl:Class under smn:SalmonLifeStage. It is a value of
+# that characteristic, not a kind of it, so on 2026-12-24 it became a SKOS
+# concept in module 07 at the same IRI (ruled by Brett).
 
 smn:Run a owl:Class ;
   rdfs:label "Run"@en ;
@@ -332,9 +335,12 @@ smn:observedTaxonSpecies a owl:ObjectProperty ;
 
 smn:hasEventType a owl:ObjectProperty ;
   rdfs:label "has event type"@en ;
-  rdfs:domain smn:SamplingEvent ;
+  iao:0000115 "Relates an event, such as a sampling, survey or fishery event, to the event type that categorizes it by operational type, for example seining."@en ;
+  rdfs:domain dwc:Event ;
   rdfs:range smn:EventType ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Composed from the definition of smn:EventType. The pattern is that of dwciri:eventType in the Darwin Core List of Terms (TDWG)."@en ;
+  dcterms:source <https://dwc.tdwg.org/list/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/sampling-event-has-event-type.md> .
 
 smn:basedOn a owl:ObjectProperty ;
   rdfs:label "based on"@en ;

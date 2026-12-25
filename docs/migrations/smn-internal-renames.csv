@@ -14,3 +14,5 @@ https://w3id.org/smn/ForkLengthMeasurementMethod,https://w3id.org/smn/FishForkLe
 https://w3id.org/smn/NCBITaxon_8018,http://purl.obolibrary.org/obo/NCBITaxon_8018,02-observation-measurement.ttl,deprecated 2026-12-24,copy of the NCBI chum salmon record; smn mints no species classes
 https://w3id.org/smn/orbitalLength,,02-observation-measurement.ttl,deprecated 2026-12-24,"no recorded meaning and no replacement: use the length that was measured, or smn:FishLength if no specific term exists"
 https://w3id.org/smn/fusiform,http://purl.obolibrary.org/obo/PATO_0002400,02-observation-measurement.ttl,deprecated 2026-12-24,"same shape in PATO, the Phenotype And Trait Ontology"
+https://w3id.org/smn/alevin,https://w3id.org/smn/alevin,07-controlled-vocabularies.ttl,retyped 2026-12-24,"owl:Class subClassOf smn:SalmonLifeStage -> skos:Concept, a value of that characteristic; IRI unchanged; module 02 before"
+https://w3id.org/smn/seiningEvent,https://w3id.org/smn/seiningEvent,07-controlled-vocabularies.ttl,retyped 2026-12-24,"owl:Class subClassOf smn:FishingType -> skos:Concept instance-typed smn:FishingType; IRI unchanged, label now Seining; module 04 before"
