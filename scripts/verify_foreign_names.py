@@ -167,7 +167,7 @@ def main() -> None:
         raise SystemExit("Found no SOSA, PROV-O or Darwin Core name, so there is nothing to check.")
     print(
         f"Foreign names verified: {len(used)} SOSA, PROV-O and Darwin Core names in use are in the owners' files; "
-        f"{len(known)} known exception."
+        f"known exceptions: {len(known)}."
     )
     for file, name in sorted(KNOWN - known):
         print(f"  Remove the entry for {file} from KNOWN: the file no longer names {name}.")
