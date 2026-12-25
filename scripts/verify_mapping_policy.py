@@ -11,10 +11,13 @@ Six checks, all CI-fatal:
 2. One strongest mapping per subject-object pair, checked two ways: within
    every single module/view file (covers 08/09, alignment-research, views —
    the promotion-staging exception is cross-module by definition and can
-   never apply within one file), and across the default build spine (which
-   excludes alignment-research, the documented staging exception).
-3. Reasoner-clean typing invariant: no IRI in the flattened build may be
-   typed both owl:Class and skos:Concept (the dual-representation rule).
+   never apply within one file), and across the default build with all that
+   it imports (which excludes alignment-research, the documented staging
+   exception). A new module counts as soon as the default build imports it.
+3. No IRI may be typed both as a class or property and as a SKOS concept or
+   concept scheme (the dual-representation rule). The check reads every Turtle
+   file under ontology/ as one graph, because one file can declare the class
+   and another the concept. An IRI that is both a class and a property passes.
 4. No lexical labels on foreign-namespace subjects, anywhere in smn's
    sources — alignment modules included. Upstream owns its own labels
    (CONVENTIONS 5b rule 3, "import upstream alignments; do not restate
@@ -22,12 +25,26 @@ Six checks, all CI-fatal:
    restating its name is how a mirror drifts out of agreement with the
    thing it mirrors.
 5. Label unambiguity across each build closure: at most one rdfs:label and
-   one skos:prefLabel per subject per language tag, and no rdfs:label that
-   disagrees with its subject's skos:prefLabel by case or whitespace alone.
-6. No SKOS semantic relation in the published default closure may have a
-   declared class (owl:Class or rdfs:Class) at either end. All twelve predicates below entail skos:Concept
+   one skos:prefLabel per subject per language tag, no rdfs:label that
+   disagrees with its subject's skos:prefLabel by case or whitespace alone,
+   and no two shared smn terms with the same label. Case and spaces do not
+   make two labels different. A retired term may keep the label of its
+   replacement. A profile term may have the label of any other term, because
+   it keeps the words of its agency. The check reads each build file in
+   ontology/ with its imports.
+6. No SKOS semantic relation may have a declared class (owl:Class or
+   rdfs:Class) at either end. All twelve predicates below entail skos:Concept
    typing through skos:semanticRelation (SKOS Reference S19-S22, S39-S42).
-   The research and case-study overlays are separate editorial surfaces.
+   The check reads the default build, each other build file in ontology/ (the
+   research, case-study and integration-harness builds) and every file in
+   ontology/views/, with all that they import. It reads them all as one graph,
+   because a link in one file can end on a class that only another file
+   declares: the views do not import the default build, and a build can declare
+   a class that no other build has. No build imports the case-study walkthrough
+   (10-rda-integrated-metamodel-walkthrough.ttl) or the files in
+   ontology/examples/, so the check does not read them. It knows a class only
+   from a declaration in the files that it reads, so a link to an outside class
+   that none of them declares still passes.
 
 Checks 4 and 5 were added 2026-08-16. A label-consuming renderer given two
 equally-valid English labels for one subject picks one arbitrarily, so its
@@ -44,10 +61,14 @@ this repo-local restatement is redundant rather than load-bearing. Until then
 they stay: this repo publishes terms other repos re-serialize, and it is the
 only place the invariant is checked at the source.
 
-Retirement condition for check 6's default-only scope: expand it once the
-research and case-study rows have been reviewed and repaired. Retire the local
-check itself only when a shared ecosystem gate enforces the same invariant on
-all published ontology builds and verifies their import closure.
+Before they read the ontology, the six checks run on a small built-in ontology
+that they must accept, and on copies of it with one error each, which they must
+report. Each check says how much it read, and fails when that is
+nothing.
+
+Retirement condition for check 6: retire it only when a shared ecosystem gate
+enforces the same invariant on all published ontology builds and verifies their
+import closure.
 """
 
 import re
@@ -57,39 +78,23 @@ from collections import defaultdict
 from itertools import product
 from pathlib import Path
 
-from rdflib import Graph, RDF, RDFS, OWL, URIRef
+from rdflib import Graph, Literal, RDF, RDFS, OWL, URIRef
 from rdflib.namespace import SKOS
 
 ROOT = Path(__file__).resolve().parents[1]
 SMN = "https://w3id.org/smn"
-CATALOG = ROOT / "ontology" / "catalog-v001.xml"
+# A shared term, and not a profile, a module or a name below one of them.
+SHARED_TERM = re.compile(r"https://w3id\.org/smn/[^/#]+")
 CATALOG_NS = "{urn:oasis:names:tc:entity:xmlns:xml:catalog}"
-# The two published build entrypoints. Both are checked: alignment-research
-# is not in the default build, so a defect confined to it is invisible in the
-# flat artifact — which is exactly where the 2026-08-16 SOSA label duplicates
-# had been hiding since the 46a4a51 bootstrap.
 DEFAULT_BUILD_ROOT = Path("ontology") / "salmon-domain-ontology.ttl"
-BUILD_ROOTS = [
-    DEFAULT_BUILD_ROOT,
-    Path("ontology") / "salmon-domain-ontology-research.ttl",
-]
+MODULES = Path("ontology") / "modules"
+VIEWS = Path("ontology") / "views"
 LEXICAL_LABEL_PREDICATES = (RDFS.label, SKOS.prefLabel, SKOS.altLabel)
 ALIGNMENT_MODULES = {
     "alignment-main.ttl",
     "alignment-upper.ttl",
     "alignment-research.ttl",
 }
-SPINE = [
-    "01-entity-systematics.ttl",
-    "02-observation-measurement.ttl",
-    "03-assessment-benchmarks.ttl",
-    "04-management-governance.ttl",
-    "05-provenance-quality.ttl",
-    "06-data-interoperability.ttl",
-    "07-controlled-vocabularies.ttl",
-    "alignment-main.ttl",
-    "alignment-upper.ttl",
-]
 TIER1 = {
     RDFS.subClassOf,
     RDFS.subPropertyOf,
@@ -99,6 +104,23 @@ TIER1 = {
 }
 TIER2 = {SKOS.exactMatch}
 TIER3 = {SKOS.closeMatch, SKOS.broadMatch, SKOS.narrowMatch, SKOS.relatedMatch}
+# The two sides of the dual-representation rule, for check 3.
+SCHEMA_KINDS = frozenset({
+    OWL.Class,
+    RDFS.Class,
+    OWL.DeprecatedClass,
+    RDFS.Datatype,
+    OWL.ObjectProperty,
+    OWL.DatatypeProperty,
+    OWL.AnnotationProperty,
+    OWL.DeprecatedProperty,
+    OWL.FunctionalProperty,
+    OWL.InverseFunctionalProperty,
+    OWL.SymmetricProperty,
+    OWL.TransitiveProperty,
+    RDF.Property,
+})
+CONCEPT_KINDS = frozenset({SKOS.Concept, SKOS.ConceptScheme})
 # The transitive sub-property closure of skos:semanticRelation, including the
 # root property itself. This set is about SKOS typing, not mapping strength:
 # skos:broader on an owl:Class is the same kind of pun as skos:closeMatch.
@@ -138,19 +160,30 @@ FOREIGN_ALLOWED_TYPE_OBJECTS = {
 }
 
 
-def check_foreign_subjects() -> list:
+def _result(number: int, failures: list[str], counts: dict[str, int]) -> tuple[list[str], str]:
+    """The failures of a check, with one more if it read nothing, and a sentence that says what it read."""
+    if missing := [what for what, count in counts.items() if not count]:
+        failures.append(f"check {number} found no {' and no '.join(missing)}, so it tested nothing")
+    return failures, f"Check {number} read " + ", ".join(f"{count} {what}" for what, count in counts.items()) + "."
+
+
+def _foreign(graph: Graph) -> list[tuple]:
+    """The statements whose subject is an IRI that smn does not own."""
+    return [
+        triple for triple in sorted(graph, key=lambda triple: tuple(map(str, triple)))
+        if isinstance(triple[0], URIRef) and not str(triple[0]).startswith(SMN)
+    ]
+
+
+def check_foreign_subjects(base: Path = ROOT) -> tuple[list[str], str]:
     failures = []
-    paths = sorted((ROOT / "ontology" / "modules").glob("*.ttl")) + sorted(
-        (ROOT / "ontology" / "views").glob("*.ttl")
-    )
-    for path in paths:
-        if path.name in ALIGNMENT_MODULES:
-            continue
-        graph = Graph()
-        graph.parse(path, format="turtle")
-        for subject, predicate, obj in graph:
-            if not isinstance(subject, URIRef) or str(subject).startswith(SMN):
-                continue
+    modules = [path for path in sorted((base / MODULES).glob("*.ttl")) if path.name not in ALIGNMENT_MODULES]
+    views = sorted((base / VIEWS).glob("*.ttl"))
+    count = 0
+    for path in modules + views:
+        graph = Graph().parse(path, format="turtle")
+        for subject, predicate, obj in _foreign(graph):
+            count += 1
             if predicate in FOREIGN_ALLOWED_PREDICATES:
                 continue
             if predicate in LEXICAL_LABEL_PREDICATES:
@@ -160,12 +193,14 @@ def check_foreign_subjects() -> list:
             if predicate == RDF.type and obj in FOREIGN_ALLOWED_TYPE_OBJECTS:
                 continue  # bare declaration stub
             failures.append(
-                f"{path.relative_to(ROOT)}: foreign-subject statement "
+                f"{path.relative_to(base)}: foreign-subject statement "
                 f"{subject.n3(graph.namespace_manager)} "
                 f"{predicate.n3(graph.namespace_manager)} "
                 f"{obj.n3(graph.namespace_manager)}"
             )
-    return failures
+    return _result(1, failures, {
+        "module files": len(modules), "view files": len(views), "statements about outside terms": count,
+    })
 
 
 def _pair_tiers(graph: Graph) -> dict:
@@ -182,78 +217,113 @@ def _pair_tiers(graph: Graph) -> dict:
     return tiers_by_pair
 
 
-def check_tier_mixing() -> list:
+def check_tier_mixing(base: Path = ROOT) -> tuple[list[str], str]:
     failures = []
     # (a) No pair mixes tiers WITHIN any single module or view file — this
     # covers 08/09, alignment-research, and the views, where the
     # promotion-staging exception (a cross-module pattern by definition)
     # can never apply.
-    all_paths = sorted((ROOT / "ontology" / "modules").glob("*.ttl")) + sorted(
-        (ROOT / "ontology" / "views").glob("*.ttl")
-    )
-    for path in all_paths:
-        graph = Graph()
-        graph.parse(path, format="turtle")
-        for (subject, obj), tiers in sorted(_pair_tiers(graph).items()):
+    modules = sorted((base / MODULES).glob("*.ttl"))
+    views = sorted((base / VIEWS).glob("*.ttl"))
+    for path in modules + views:
+        pairs = _pair_tiers(Graph().parse(path, format="turtle"))
+        for (subject, obj), tiers in sorted(pairs.items()):
             if len(tiers) > 1:
                 failures.append(
-                    f"{path.relative_to(ROOT)}: tier-mixed pair within one "
+                    f"{path.relative_to(base)}: tier-mixed pair within one "
                     f"module (tiers {'/'.join(sorted(tiers))}): {subject} -> {obj}"
                 )
-    # (b) No pair mixes tiers across the default build spine (which excludes
-    # alignment-research — the documented promotion-staging exception).
-    graph = Graph()
-    for name in SPINE:
-        graph.parse(ROOT / "ontology" / "modules" / name, format="turtle")
-    for (subject, obj), tiers in sorted(_pair_tiers(graph).items()):
+    # (b) No pair mixes tiers across the default build and all that it imports
+    # (which excludes alignment-research — the documented promotion-staging
+    # exception).
+    pairs = _pair_tiers(_import_closure(base / DEFAULT_BUILD_ROOT, base=base, require_resolved_imports=True))
+    for (subject, obj), tiers in sorted(pairs.items()):
         if len(tiers) > 1:
             failures.append(
-                f"tier-mixed pair across the default spine "
+                f"tier-mixed pair across the default build "
                 f"(tiers {'/'.join(sorted(tiers))}): {subject} -> {obj}"
             )
-    return failures
+    return _result(2, failures, {
+        "module files": len(modules), "view files": len(views), "mapped pairs in the default build": len(pairs),
+    })
 
 
-def check_dual_typing() -> list:
-    graph = Graph()
-    graph.parse(ROOT / "salmon-domain-ontology.ttl", format="turtle")
-    classes = set(graph.subjects(RDF.type, OWL.Class))
-    concepts = set(graph.subjects(RDF.type, SKOS.Concept))
-    return [
-        f"IRI typed both owl:Class and skos:Concept: {iri}"
-        for iri in sorted(str(x) for x in classes & concepts if isinstance(x, URIRef))
+def check_dual_typing(base: Path = ROOT) -> tuple[list[str], str]:
+    files = sorted((base / "ontology").rglob("*.ttl"))
+    schema_terms, concepts, places = set(), set(), defaultdict(set)
+    for path in files:
+        for term, _, kind in Graph().parse(path, format="turtle").triples((None, RDF.type, None)):
+            if isinstance(term, URIRef) and kind in SCHEMA_KINDS | CONCEPT_KINDS:
+                (schema_terms if kind in SCHEMA_KINDS else concepts).add(term)
+                places[term].add(str(path.relative_to(base)))
+    failures = [
+        f"IRI typed both as a class or property and as a SKOS concept: {term} in {', '.join(sorted(places[term]))}"
+        for term in sorted(schema_terms & concepts)
     ]
+    return _result(3, failures, {
+        "files": len(files), "classes and properties": len(schema_terms), "SKOS concepts and schemes": len(concepts),
+    })
 
 
-def _class_semantic_relation_failures(graph: Graph, source: str) -> list[str]:
-    """Find asserted SKOS relations that imply a declared class is a concept.
-
-    rdfs:Class counts too: Darwin Core types its classes only that way.
-    """
-    classes = {
+def _declared_classes(graph: Graph) -> set:
+    """rdfs:Class counts too: Darwin Core types its classes only that way."""
+    return {
         term
         for class_type in (OWL.Class, RDFS.Class)
         for term in graph.subjects(RDF.type, class_type)
     }
+
+
+def _class_semantic_relations(graph: Graph) -> list[tuple]:
+    """Find asserted SKOS relations that imply a declared class is a concept."""
+    classes = _declared_classes(graph)
     return [
-        f"{source}: SKOS semantic relation on a declared class: "
-        f"{subject} {predicate} {obj}"
+        (subject, predicate, obj)
         for subject, predicate, obj in sorted(graph, key=lambda triple: tuple(map(str, triple)))
         if predicate in SKOS_SEMANTIC_RELATIONS
         and (subject in classes or obj in classes)
     ]
 
 
-def check_class_semantic_relations() -> list[str]:
-    # Only the default root is the published shared ontology. The research
-    # and case-study overlays carry additional unresolved mappings and are
-    # outside this B-147 guard until their separate alignment review.
-    root = DEFAULT_BUILD_ROOT
+def check_class_semantic_relations(base: Path = ROOT) -> tuple[list[str], str]:
+    """Return the failures of check 6, and a sentence that says what it read."""
+    default = base / DEFAULT_BUILD_ROOT
+    overlays = sorted(set(default.parent.glob("*.ttl")) - {default})
+    views = sorted((default.parent / "views").glob("*.ttl"))
+    failures = []
+    if not overlays:
+        failures.append(f"check 6 found no build file beside {DEFAULT_BUILD_ROOT}")
+    if not views:
+        failures.append(f"check 6 found no view in {DEFAULT_BUILD_ROOT.parent / 'views'}")
+    parsed = {}
+    graph = Graph()
     try:
-        graph = _import_closure(ROOT / root, require_resolved_imports=True)
+        graph = _import_closure(
+            default, *overlays, *views, base=base, require_resolved_imports=True, parsed=parsed
+        )
     except (FileNotFoundError, ValueError) as error:
-        return [f"{root}: {error}"]
-    return _class_semantic_relation_failures(graph, str(root))
+        failures.append(f"check 6 cannot read all the files: {error}")
+    links = [triple for triple in graph if triple[1] in SKOS_SEMANTIC_RELATIONS]
+    classes = [term for term in _declared_classes(graph) if isinstance(term, URIRef)]
+    for triple in _class_semantic_relations(graph):
+        subject, predicate, obj = triple
+        files = ", ".join(
+            str(path.relative_to(base)) for path, local in parsed.items() if triple in local
+        )
+        failures.append(
+            f"{files}: SKOS semantic relation on a declared class: "
+            f"{subject} {predicate} {obj}"
+        )
+    if not links or not classes:
+        failures.append(
+            f"check 6 found {len(links)} SKOS links and {len(classes)} declared "
+            "classes, so it tested nothing"
+        )
+    return failures, (
+        f"Check 6 tested {len(links)} SKOS links against {len(classes)} declared classes, "
+        f"in {len(overlays) + 1} build files and {len(views)} view files "
+        f"({len(parsed)} files with their imports)."
+    )
 
 
 def self_test_class_semantic_relations() -> None:
@@ -268,13 +338,12 @@ def self_test_class_semantic_relations() -> None:
         graph.add((concept_iri, RDF.type, SKOS.Concept))
         graph.add((class_iri, predicate, concept_iri))
         graph.add((concept_iri, predicate, class_iri))
-        failures = _class_semantic_relation_failures(graph, "self-test")
-        if len(failures) != 2:
+        if len(_class_semantic_relations(graph)) != 2:
             raise AssertionError(f"SKOS pun detector missed {predicate} on {class_type}")
         graph.remove((class_iri, predicate, concept_iri))
         graph.remove((concept_iri, predicate, class_iri))
         graph.add((concept_iri, predicate, concept_iri))
-        if _class_semantic_relation_failures(graph, "self-test"):
+        if _class_semantic_relations(graph):
             raise AssertionError(f"SKOS pun detector rejected concept relation {predicate}")
     # A missing import can hide the class declaration that makes a relation
     # unsafe, so a clean result requires proving that the catalog reached it.
@@ -286,14 +355,144 @@ def self_test_class_semantic_relations() -> None:
             encoding="utf-8",
         )
         try:
-            _import_closure(root, require_resolved_imports=True)
+            _import_closure(root, base=ROOT, require_resolved_imports=True)
         except ValueError:
             pass
         else:
             raise AssertionError("SKOS pun detector ignored an unresolved import")
 
 
-def check_foreign_subject_labels() -> list:
+# A small ontology that every check accepts. The default build imports a module that no list
+# names, and the pair of alignment-research is the documented staging exception. Terms of two
+# profiles have the label of the shared term.
+EXAMPLE_PREFIXES = """
+@prefix ex: <https://example.org/> .
+@prefix smn: <https://w3id.org/smn/> .
+@prefix a: <https://w3id.org/smn/profile/a/> .
+@prefix b: <https://w3id.org/smn/profile/b/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+"""
+OVERLAY = Path("ontology") / "overlay.ttl"
+MODULE = MODULES / "11-new.ttl"
+VIEW = VIEWS / "view.ttl"
+EXAMPLE = {
+    DEFAULT_BUILD_ROOT: "ex:build owl:imports ex:module , ex:alignment . "
+                        "ex:Main a owl:Class . ex:A skos:closeMatch ex:B .",
+    OVERLAY: "ex:Overlay a owl:Class . ex:A skos:relatedMatch ex:B .",
+    MODULE: 'smn:Stock a owl:Class ; rdfs:label "Stock"@en . '
+            'smn:OldStock a owl:Class ; owl:deprecated true ; rdfs:label "Stock"@en . '
+            'smn:Basis a skos:Concept ; skos:prefLabel "Basis"@en . '
+            'a:Basis a skos:Concept ; skos:prefLabel "Basis"@en ; skos:exactMatch smn:Basis . '
+            'b:basis a skos:Concept ; skos:prefLabel "Basis"@en . '
+            'ex:Stub a owl:Class ; rdfs:comment "A declaration stub."@en .',
+    MODULES / "alignment-main.ttl": "smn:Basis skos:exactMatch ex:Basis . ex:Stub rdfs:subClassOf ex:Main .",
+    MODULES / "alignment-research.ttl": "smn:Basis skos:closeMatch ex:Basis .",
+    VIEW: "ex:View a owl:Class . ex:Stub rdfs:seeAlso ex:Main .",
+}
+EXAMPLE_CATALOG = f"""<catalog xmlns="{CATALOG_NS[1:-1]}">
+<uri name="https://example.org/module" uri="modules/11-new.ttl"/>
+<uri name="https://example.org/alignment" uri="modules/alignment-main.ttl"/>
+</catalog>"""
+
+
+def _run(check, base: Path = ROOT) -> tuple[list[str], str]:
+    """Run a check. A file that it cannot read is a failure too."""
+    try:
+        return check(base)
+    except (FileNotFoundError, ValueError) as error:
+        return [f"{check.__name__} cannot read all the files: {error}"], f"{check.__name__} did not finish."
+
+
+def _failures_on(check, files: dict[Path, str]) -> list[str]:
+    """What a check reports on a small ontology."""
+    with tempfile.TemporaryDirectory() as directory:
+        base = Path(directory).resolve()
+        (base / "ontology").mkdir()
+        (base / "ontology" / "catalog-v001.xml").write_text(EXAMPLE_CATALOG, encoding="utf-8")
+        for name, text in files.items():
+            (base / name).parent.mkdir(parents=True, exist_ok=True)
+            (base / name).write_text(EXAMPLE_PREFIXES + text, encoding="utf-8")
+        return _run(check, base)[0]
+
+
+def self_test_checks() -> None:
+    """Each check must accept EXAMPLE, report each single error in it once, and fail when it reads nothing."""
+    stock_and_concept = "IRI typed both as a class or property and as a SKOS concept: https://w3id.org/smn/Stock in"
+    # Written out, and not read from SCHEMA_KINDS, so that a kind that is lost there is seen.
+    schema_kinds = (
+        "owl:Class rdfs:Class owl:DeprecatedClass rdfs:Datatype owl:ObjectProperty owl:DatatypeProperty "
+        "owl:AnnotationProperty owl:DeprecatedProperty owl:FunctionalProperty owl:InverseFunctionalProperty "
+        "owl:SymmetricProperty owl:TransitiveProperty rdf:Property"
+    ).split()
+    # (the file that gets the error, the error, words that the report must have)
+    wrong = {
+        check_foreign_subjects: [
+            (MODULE, "ex:Stub rdfs:subClassOf ex:Main .", f"{MODULE}: foreign-subject statement"),
+            (VIEW, "ex:Stub ex:link ex:Main .", f"{VIEW}: foreign-subject statement"),
+        ],
+        check_foreign_subject_labels: [
+            (MODULE, 'ex:Stub rdfs:label "Stub"@en .', f"{MODULE}: label on a foreign"),
+            (MODULES / "alignment-main.ttl", 'ex:Stub skos:altLabel "Stub"@en .', "alignment-main.ttl: label on a foreign"),
+            (VIEW, 'ex:Stub skos:prefLabel "Stub"@en .', f"{VIEW}: label on a foreign"),
+        ],
+        check_tier_mixing: [
+            (MODULE, "smn:Basis skos:closeMatch ex:Basis .", "across the default build (tiers 2/3)"),
+            (MODULES / "alignment-research.ttl", "smn:Basis skos:exactMatch ex:Basis .", "within one module (tiers 2/3)"),
+            (VIEW, "smn:Stock owl:equivalentClass ex:Stock ; skos:closeMatch ex:Stock .", "within one module (tiers 1/3)"),
+        ],
+        check_dual_typing: [
+            (MODULE, "smn:Stock a skos:Concept .", f"{stock_and_concept} {MODULE}"),
+            (VIEW, "smn:Stock a skos:Concept .", f"{stock_and_concept} {MODULE}, {VIEW}"),
+            *((VIEW, f"smn:Basis a {kind} .", f"smn/Basis in {MODULE}, {VIEW}") for kind in schema_kinds),
+            (Path("ontology") / "examples" / "row.ttl", "smn:Stock a skos:ConceptScheme .", stock_and_concept),
+        ],
+        check_label_unambiguity: [
+            (MODULE, 'smn:Stock rdfs:label "Stock unit"@en .', "smn/Stock has 2 rdfs:label values"),
+            (MODULE, 'smn:Basis rdfs:label "basis"@en .', "differs from skos:prefLabel 'Basis' by case"),
+            (MODULE, 'a:Basis skos:prefLabel "Basis of a"@en .', "profile/a/Basis has 2 skos:prefLabel values"),
+            (MODULE, 'smn:Deme rdfs:label "Stock"@en .', "2 shared terms have the label 'stock'@en"),
+            (MODULE, 'smn:Deme rdfs:label "Stock"@en-CA .', "2 shared terms have the label 'stock'@en"),
+            (MODULE, 'smn:Deme rdfs:label "Stock" .', "2 shared terms have the label 'stock'@en"),
+            (OVERLAY, 'smn:Deme rdfs:label "Deme"@en . smn:Run skos:prefLabel " deme"@en .', f"{OVERLAY}: 2 shared terms"),
+        ],
+        # Each file has a class of its own, and no build or view imports another. The check
+        # reports a link in one file to the class of another only if it tests all links
+        # against the classes of all files.
+        check_class_semantic_relations: [
+            (name, f"ex:A skos:closeMatch {class_name} .", f"{name}: SKOS semantic relation")
+            for name in (DEFAULT_BUILD_ROOT, OVERLAY, VIEW)
+            for class_name in ("ex:Main", "ex:Overlay", "ex:View")
+        ],
+    }
+    # A folder or file that a check may not miss.
+    needed = {
+        check_foreign_subjects: (MODULES, VIEWS),
+        check_foreign_subject_labels: (MODULES, VIEWS),
+        check_tier_mixing: (MODULES, VIEWS, DEFAULT_BUILD_ROOT),
+        check_dual_typing: (Path("ontology"),),
+        check_label_unambiguity: (Path("ontology"),),
+        check_class_semantic_relations: (OVERLAY, VIEWS, DEFAULT_BUILD_ROOT),
+    }
+    for check, examples in wrong.items():
+        if found := _failures_on(check, EXAMPLE):
+            raise AssertionError(f"{check.__name__} rejected the good example: {found}")
+        for name, text, report in examples:
+            found = _failures_on(check, {**EXAMPLE, name: f"{EXAMPLE.get(name, '')} {text}"})
+            if len(found) != 1 or report not in found[0]:
+                raise AssertionError(f"{check.__name__} did not report {text!r} in {name} once: {found}")
+        for place in needed[check]:
+            rest = {name: text for name, text in EXAMPLE.items() if place not in (name, *name.parents)}
+            if not _failures_on(check, rest):
+                raise AssertionError(f"{check.__name__} passed with no {place}")
+    no_link = dict.fromkeys((DEFAULT_BUILD_ROOT, OVERLAY, VIEW), "ex:Main a owl:Class .")
+    if not _failures_on(check_class_semantic_relations, no_link):
+        raise AssertionError("check 6 passed with no SKOS link to test")
+
+
+def check_foreign_subject_labels(base: Path = ROOT) -> tuple[list[str], str]:
     """No smn source may name a term it does not own (CONVENTIONS 5b rule 3).
 
     Unlike check_foreign_subjects() this covers the alignment modules, because
@@ -302,27 +501,27 @@ def check_foreign_subject_labels() -> list:
     it with prose stays legal; only the lexical predicates are refused.
     """
     failures = []
-    paths = sorted((ROOT / "ontology" / "modules").glob("*.ttl")) + sorted(
-        (ROOT / "ontology" / "views").glob("*.ttl")
-    )
-    for path in paths:
-        graph = Graph()
-        graph.parse(path, format="turtle")
-        for predicate in LEXICAL_LABEL_PREDICATES:
-            for subject, _, obj in sorted(graph.triples((None, predicate, None)), key=str):
-                if not isinstance(subject, URIRef) or str(subject).startswith(SMN):
-                    continue
+    modules = sorted((base / MODULES).glob("*.ttl"))
+    views = sorted((base / VIEWS).glob("*.ttl"))
+    foreign = set()
+    for path in modules + views:
+        graph = Graph().parse(path, format="turtle")
+        for subject, predicate, obj in _foreign(graph):
+            foreign.add(subject)
+            if predicate in LEXICAL_LABEL_PREDICATES:
                 failures.append(
-                    f"{path.relative_to(ROOT)}: label on a foreign-namespace subject "
+                    f"{path.relative_to(base)}: label on a foreign-namespace subject "
                     f"(upstream owns its own labels; declare the term, do not rename it): "
                     f"{subject.n3(graph.namespace_manager)} "
                     f"{predicate.n3(graph.namespace_manager)} {str(obj)!r}"
                     f"@{getattr(obj, 'language', None)}"
                 )
-    return failures
+    return _result(4, failures, {
+        "module files": len(modules), "view files": len(views), "outside terms": len(foreign),
+    })
 
 
-def _catalog_index() -> dict:
+def _catalog_index(base: Path) -> dict:
     """Map ontology IRI -> local file, from the catalog ROBOT itself resolves.
 
     Reusing the catalog rather than re-deriving the mapping keeps this check
@@ -330,13 +529,25 @@ def _catalog_index() -> dict:
     imports included.
     """
     index = {}
-    for entry in ET.parse(CATALOG).getroot().iter(f"{CATALOG_NS}uri"):
-        index[entry.get("name")] = (CATALOG.parent / entry.get("uri")).resolve()
+    catalog = base / "ontology" / "catalog-v001.xml"
+    for entry in ET.parse(catalog).getroot().iter(f"{CATALOG_NS}uri"):
+        index[entry.get("name")] = (catalog.parent / entry.get("uri")).resolve()
     return index
 
 
-def _import_closure(root_path: Path, *, require_resolved_imports: bool = False) -> Graph:
-    index = _catalog_index()
+def _import_closure(
+    *root_paths: Path,
+    base: Path,
+    require_resolved_imports: bool = False,
+    parsed: dict[Path, Graph] | None = None,
+) -> Graph:
+    """Merge the files at root_paths and all that they import, found in the catalog of base.
+
+    Pass the same parsed dictionary to several calls to read each file only
+    once, and to see afterwards which files were read.
+    """
+    parsed = {} if parsed is None else parsed
+    index = _catalog_index(base)
     graph = Graph()
     seen = set()
 
@@ -349,8 +560,9 @@ def _import_closure(root_path: Path, *, require_resolved_imports: bool = False) 
                 raise FileNotFoundError(f"ontology import file does not exist: {path}")
             return
         seen.add(path)
-        local = Graph()
-        local.parse(path, format="turtle")
+        if path not in parsed:
+            parsed[path] = Graph().parse(path, format="turtle")
+        local = parsed[path]
         for triple in local:
             graph.add(triple)
         for imported in sorted(local.objects(None, OWL.imports), key=str):
@@ -361,7 +573,8 @@ def _import_closure(root_path: Path, *, require_resolved_imports: bool = False) 
                 continue
             visit(target)
 
-    visit(root_path)
+    for root_path in root_paths:
+        visit(root_path)
     return graph
 
 
@@ -369,64 +582,86 @@ def _collapse(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().casefold()
 
 
-def check_label_unambiguity() -> list:
-    """One name per subject per language, in every build closure.
+def check_label_unambiguity(base: Path = ROOT) -> tuple[list[str], str]:
+    """One name per subject per language, and one shared smn term per name, in every build closure.
 
     Two equally-valid labels for one subject leave a renderer to choose, and
-    nothing makes it choose the same way twice.
+    nothing makes it choose the same way twice. Two shared terms with one label
+    leave the reader to choose. A profile term is not compared: its label is the
+    name that its agency uses, and CONVENTIONS section 6 keeps it beside the
+    shared term that it maps to.
     """
-    failures = []
-    for root in BUILD_ROOTS:
-        graph = _import_closure(ROOT / root)
+    builds = defaultdict(list)  # a problem -> the build files that have it
+    roots = sorted((base / DEFAULT_BUILD_ROOT).parent.glob("*.ttl"))
+    names = set()
+    parsed = {}
+    for root in roots:
+        graph = _import_closure(root, base=base, require_resolved_imports=True, parsed=parsed)
+        problems = []
+        by_name = defaultdict(set)
         for predicate in (RDFS.label, SKOS.prefLabel):
             by_subject_language = defaultdict(set)
             for subject, _, obj in graph.triples((None, predicate, None)):
-                by_subject_language[(subject, getattr(obj, "language", None))].add(str(obj))
-            for (subject, language), values in sorted(
-                by_subject_language.items(), key=lambda item: str(item[0][0])
-            ):
+                language = getattr(obj, "language", None)
+                by_subject_language[(subject, language)].add(str(obj))
+                retired = (subject, OWL.deprecated, Literal(True)) in graph
+                if SHARED_TERM.fullmatch(str(subject)) and not retired:
+                    # A label with no language, or with a region such as en-CA, is compared as English.
+                    by_name[(_collapse(str(obj)), (language or "en").split("-")[0])].add(str(subject))
+            for (subject, language), values in by_subject_language.items():
                 if len(values) > 1:
                     rendered = ", ".join(repr(v) for v in sorted(values))
-                    failures.append(
-                        f"{root}: {subject} has {len(values)} "
+                    problems.append(
+                        f"{subject} has {len(values)} "
                         f"{predicate.n3(graph.namespace_manager)} values "
                         f"in @{language}: {rendered}"
                     )
-        for subject in sorted(
-            set(graph.subjects(RDFS.label, None)) & set(graph.subjects(SKOS.prefLabel, None)),
-            key=str,
-        ):
+        for (name, language), subjects in by_name.items():
+            if len(subjects) > 1:
+                problems.append(
+                    f"{len(subjects)} shared terms have the label {name!r}@{language}: {', '.join(sorted(subjects))}"
+                )
+        names |= by_name.keys()
+        for subject in set(graph.subjects(RDFS.label, None)) & set(graph.subjects(SKOS.prefLabel, None)):
             labels = {str(o) for o in graph.objects(subject, RDFS.label)}
             preferred = {str(o) for o in graph.objects(subject, SKOS.prefLabel)}
-            for label in sorted(labels):
-                for pref in sorted(preferred):
-                    if label != pref and _collapse(label) == _collapse(pref):
-                        failures.append(
-                            f"{root}: {subject} rdfs:label {label!r} differs from "
-                            f"skos:prefLabel {pref!r} by case or whitespace only"
-                        )
-    return failures
+            for label, pref in product(sorted(labels), sorted(preferred)):
+                if label != pref and _collapse(label) == _collapse(pref):
+                    problems.append(
+                        f"{subject} rdfs:label {label!r} differs from "
+                        f"skos:prefLabel {pref!r} by case or whitespace only"
+                    )
+        for problem in problems:
+            builds[problem].append(str(root.relative_to(base)))
+    failures = [f"{', '.join(files)}: {problem}" for problem, files in sorted(builds.items())]
+    return _result(5, failures, {"build files with their imports": len(roots), "labels of shared smn terms": len(names)})
 
 
 def main() -> None:
     self_test_class_semantic_relations()
-    failures = (
-        check_foreign_subjects()
-        + check_tier_mixing()
-        + check_dual_typing()
-        + check_foreign_subject_labels()
-        + check_label_unambiguity()
-        + check_class_semantic_relations()
-    )
+    self_test_checks()
+    failures = []
+    for check in (
+        check_foreign_subjects,
+        check_tier_mixing,
+        check_dual_typing,
+        check_foreign_subject_labels,
+        check_label_unambiguity,
+        check_class_semantic_relations,
+    ):
+        found, scope = _run(check)
+        failures += found
+        print(scope)
     if failures:
         for failure in failures:
             print(failure)
         raise SystemExit(1)
     print("Mapping policy verified: no foreign-subject axioms outside alignment "
-          "modules, no tier-mixed pairs in the default spine, no dual-typed IRIs, "
+          "modules, no tier-mixed pairs in the default build, no IRI that is both a "
+          "class or property and a SKOS concept, "
           "no labels on foreign-namespace subjects, one label per subject per "
-          "language in every build closure, no SKOS semantic relation on a "
-          "declared class in the default closure.")
+          "language and one shared smn term per label in every build closure, no SKOS "
+          "semantic relation on a declared class in any build file or view.")
 
 
 if __name__ == "__main__":
