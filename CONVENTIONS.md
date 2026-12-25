@@ -312,7 +312,7 @@ Current posture:
 1. Keep the term in its module with the same IRI, kind, label and parents, and mark it `owl:deprecated true`.
 2. Point to the term to use now: `dcterms:isReplacedBy` only when the meaning is the same, otherwise `rdfs:seeAlso`.
 3. Put the notice in a note, never in the definition: `rdfs:comment` for an OWL term, `skos:note` for a SKOS term. It begins with "Deprecated." and says which term to use, or that there is none.
-4. Keep a sourced definition if the term has one. A term with no recorded meaning gets the notice only: do not write a definition for a term that nobody may use. `make verify-term-definitions` accepts a deprecated term with a notice, and still fails when either the mark or the notice is missing.
+4. Keep a sourced definition if the term has one. A term with no recorded meaning gets the notice only: do not write a definition for a term that nobody may use. `make verify-term-definitions` accepts a deprecated term with a notice and no definition, and fails on any term, defined or not, that has only one of the mark and the notice.
 5. Add a row to `docs/migrations/smn-internal-renames.csv`, with an empty `new_iri` when no term replaces it.
 
 ## 10) Term annotation completeness and rendering
