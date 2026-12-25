@@ -12,9 +12,10 @@
 # of sosa:ObservableProperty on 2026-12-24. Its plain-language comment is now in
 # the header above, because views have smn-owned subjects only (CONVENTIONS 5b
 # rule 4).
-# Its closeMatch rows to sosa:Property and iadopt:Property are gone, because a
+# Its closeMatch rows, to a sosa name that the 2017 Recommendation does not have
+# and to iadopt:Property, are gone, because a
 # retired term is no mapping anchor. alignment-main points iadopt:Property to
-# sosa:Property, and alignment-research maps sosa:ObservableProperty to
+# sosa:ObservableProperty, and alignment-research maps sosa:ObservableProperty to
 # iadopt:Property.
 
 smn:FishLength skos:closeMatch iadopt:Property .
