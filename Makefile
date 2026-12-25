@@ -191,6 +191,8 @@ verify-generated-artifacts: ci
 	fi
 	@echo "Generated publication artifacts are synchronized."
 
+# WIDOCO also writes readme.md, the manual of the tool. It is not a document of this
+# repository, so it is not copied into docs/.
 docs-widoco: compose-case-study-modules docs-widoco-input check-widoco
 	@echo "Regenerating WIDOCO docs..."
 	@OUT="release/tmp/widoco"; \
@@ -206,7 +208,7 @@ docs-widoco: compose-case-study-modules docs-widoco-input check-widoco
 		cp "$$OUT/index-en.html" "$$OUT/index.html"; \
 	fi; \
 	mkdir -p docs; \
-	rsync -a --exclude "/ontology.*" "$$OUT/" docs/; \
+	rsync -a --exclude "/ontology.*" --exclude "/readme.md" "$$OUT/" docs/; \
 	rm -f docs/ontology.jsonld docs/ontology.nt docs/ontology.owl docs/ontology.ttl; \
 	rm -rf "$$OUT"
 	@echo "WIDOCO regenerated into docs/"
