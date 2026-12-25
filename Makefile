@@ -269,7 +269,9 @@ snapshot-release:
 		'</body>' \
 		'</html>' \
 		> "$$DEST/index.html"
-	@echo "Wrote snapshot: docs/releases/$(VERSION)/ (index.html + smn.{ttl,owl,jsonld})"
+	@if command -v sha256sum >/dev/null 2>&1; then sum="sha256sum"; else sum="shasum -a 256"; fi; \
+	cd "docs/releases/$(VERSION)" && $$sum smn.ttl smn.owl smn.jsonld > MANIFEST.sha256
+	@echo "Wrote snapshot: docs/releases/$(VERSION)/ (index.html + smn.{ttl,owl,jsonld} + MANIFEST.sha256)"
 
 release-snapshot: docs-refresh snapshot-release
 
