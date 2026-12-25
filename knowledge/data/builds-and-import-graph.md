@@ -81,6 +81,7 @@ function only if the merge itself starts carrying the source bindings.
   foreign-subject statements, tier-mixing per-file and across the spine,
   dual typing), `verify_method_shapes.py` (pyshacl behavioural fixture),
   and an ELK reasoner-gate job over the catalog-resolved closure.
+- **Term structure gate (2026-12-24):** `verify_term_structure.py`, in `make test`, fails on a second definition in one language, a second `rdfs:domain` or `rdfs:range`, a loop in `rdfs:subClassOf`, `rdfs:subPropertyOf` or `skos:broader`, and a `skos:broader` link between `smn:` concepts of different schemes. Before it, a second definition of `smn:Stock` about soup passed. It tests structure and not sense.
 - **`verify_superclass_declarations.py` (added 2026-09-15; full gate in
   `make test` since 2026-12-22).**
   See "What the reasoner gate does not cover" below for why it exists.
