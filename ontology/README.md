@@ -1,6 +1,6 @@
 # Ontology source layout
 
-This folder is the canonical ontology source for the Salmon Domain Ontology. Everything under `docs/` is generated output; this folder contains the local TTL sources and import graph used to build releases.
+This folder is the canonical ontology source for the Salmon Domain Ontology. The web pages, the `smn.*` files and the releases under `docs/` are generated output, and the other documents there are written by hand; this folder contains the local TTL sources and import graph used to build releases.
 
 ## What is in this folder
 
