@@ -66,8 +66,8 @@ def main() -> int:
     require(graph, (SMN.Abundance, RDF.type, OWL.Class), "smn:Abundance must be an OWL class")
     require(
         graph,
-        (SMN.Abundance, RDFS.subClassOf, SMN.Characteristic),
-        "smn:Abundance must specialize smn:Characteristic",
+        (SMN.Abundance, RDFS.subClassOf, SOSA.ObservableProperty),
+        "smn:Abundance must specialize sosa:ObservableProperty",
     )
     require_term_annotations(graph, SMN.Abundance, skos_term=False)
     # QUDT Population and Count are quantity-kind resources, while Abundance

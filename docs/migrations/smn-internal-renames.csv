@@ -6,3 +6,13 @@ https://w3id.org/smn/FishForkLengthMeasurementMethod,https://w3id.org/smn/FishFo
 https://w3id.org/smn/ForkLengthMeasurementMethod,https://w3id.org/smn/ForkLengthMeasurementMethod,07-controlled-vocabularies.ttl,retyped 2026-08-13,"methods-as-SKOS retype; IRI unchanged"
 https://w3id.org/smn/ForkLengthMeasurementFieldMethod,https://w3id.org/smn/ForkLengthMeasurementFieldMethod,07-controlled-vocabularies.ttl,retyped 2026-08-13,"methods-as-SKOS retype; IRI unchanged"
 https://w3id.org/smn/ForkLengthMeasurementLabMethod,https://w3id.org/smn/ForkLengthMeasurementLabMethod,07-controlled-vocabularies.ttl,retyped 2026-08-13,"methods-as-SKOS retype; IRI unchanged"
+https://w3id.org/smn/Characteristic,http://www.w3.org/ns/sosa/ObservableProperty,02-observation-measurement.ttl,deprecated 2026-12-24,"same meaning as the W3C term; IRI, kind and parent kept"
+https://w3id.org/smn/characteristicFor,http://www.w3.org/ns/ssn/isPropertyOf,02-observation-measurement.ttl,deprecated 2026-12-24,"same meaning as the W3C term; IRI, kind, domain and range kept"
+https://w3id.org/smn/basedOn,http://www.w3.org/ns/sosa/usedProcedure,02-observation-measurement.ttl,deprecated 2026-12-24,"same meaning as the W3C term on an aggregated measurement; IRI, kind, domain and range kept"
+https://w3id.org/smn/SalmonStockUnit,,01-entity-systematics.ttl,deprecated 2026-12-24,no exact replacement: use smn:SalmonGroup for the fish and smn:Stock for the assessment or management unit
+https://w3id.org/smn/ForkLengthMeasurementMethod,https://w3id.org/smn/FishForkLengthMeasurementMethod,07-controlled-vocabularies.ttl,deprecated 2026-12-24,duplicate; the field and lab methods moved directly under the replacement
+https://w3id.org/smn/NCBITaxon_8018,http://purl.obolibrary.org/obo/NCBITaxon_8018,02-observation-measurement.ttl,deprecated 2026-12-24,copy of the NCBI chum salmon record; smn mints no species classes
+https://w3id.org/smn/orbitalLength,,02-observation-measurement.ttl,deprecated 2026-12-24,"no recorded meaning and no replacement: use the length that was measured, or smn:FishLength if no specific term exists"
+https://w3id.org/smn/fusiform,http://purl.obolibrary.org/obo/PATO_0002400,02-observation-measurement.ttl,deprecated 2026-12-24,"same shape in PATO, the Phenotype And Trait Ontology"
+https://w3id.org/smn/alevin,https://w3id.org/smn/alevin,07-controlled-vocabularies.ttl,retyped 2026-12-24,"owl:Class subClassOf smn:SalmonLifeStage -> skos:Concept, a value of that characteristic; IRI unchanged; module 02 before"
+https://w3id.org/smn/seiningEvent,https://w3id.org/smn/seiningEvent,07-controlled-vocabularies.ttl,retyped 2026-12-24,"owl:Class subClassOf smn:FishingType -> skos:Concept instance-typed smn:FishingType; IRI unchanged, label now Seining; module 04 before"

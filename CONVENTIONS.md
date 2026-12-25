@@ -166,9 +166,8 @@ These close the policy gaps the alignment pass found (findings F1/F2/F5/F7).
    verify-reasoner` merges the catalog-resolved smn default build but is not
    in `make test`; `scripts/verify_mapping_policy.py` checks explicit dual
    typing in the flat artifact and SKOS semantic relations on declared
-   classes in the default import closure. No targeted SPARQL report or
-   combined smn+gcdfo-closure check runs yet. Do not read a green local gate
-   as proof of that wider invariant.
+   classes in the default import closure.
+   Two checks of `dfo-salmon-ontology` test this rule on smn and gcdfo together, and its CI runs both: `make check-modules` fails on an IRI that is both a class or property and a SKOS concept, and `make observed-target` fails on a class that is both an observed value and a target or limit. In CI they read the smn commit that gcdfo pins; to test a change here first, run `make compose-flat-ttl`, then run them in a checkout of `dfo-salmon-ontology` with `SMN_FLAT_TTL` set to the absolute path of the root `salmon-domain-ontology.ttl`. If no file is at that path, they do not stop: they read the pinned commit, and the output says so. Three more of its checks read both files, so run them too when a change here removes or retires a term: `make declared-terms` fails when a gcdfo shape, example or query names an smn term that is gone or retired, `make released-terms` fails when a gcdfo term sends its readers to such a term, and `make competency-questions` fails when one of its questions finds no answer. Its `make term-kinds` reads the gcdfo file only. CI in neither repository looks for an unsatisfiable class in the merged closure. Do not read a green local gate as proof of the wider invariant.
 6. **One name per term, and only for terms we own (2026-08-16).** A subject
    carries at most one `rdfs:label` and one `skos:prefLabel` per language tag
    in every build closure, and where both are present they agree exactly —
@@ -309,7 +308,15 @@ Current posture:
 2. publish machine-readable old→new mapping for each migration wave
 3. maintain explicit migration notes per release
 4. endpoint cutover timing may be deferred until profile/shared boundary stabilizes
-5. to retire a released term, keep it in its module with the same kind and mark it `owl:deprecated true`. If it must be removed or change kind instead, record that in a row of `ontology/released-term-changes.csv`, under the version of the next release; `make verify-released-terms`, in `make test`, fails until one of the two is done
+5. to retire a released term, follow the pattern below and do not delete it. If it must be removed or change kind instead, record that in a row of `ontology/released-term-changes.csv`, under the version of the next release; `make verify-released-terms`, in `make test`, fails until one of the two is done
+
+### Pattern for a retired term (ruled by Brett Johnson, 2026-12-24)
+
+1. Keep the term in its module with the same IRI, kind, label and parents, and mark it `owl:deprecated true`.
+2. Point to the term to use now: `dcterms:isReplacedBy` only when the meaning is the same, otherwise `rdfs:seeAlso`.
+3. Put the notice in a note, never in the definition: `rdfs:comment` for an OWL term, `skos:note` for a SKOS term. It begins with "Deprecated." and says which term to use, or that there is none.
+4. Keep a sourced definition if the term has one. A term with no recorded meaning gets the notice only: do not write a definition for a term that nobody may use. `make verify-term-definitions` accepts a deprecated term with a notice and no definition, and fails on any term, defined or not, that has only one of the mark and the notice.
+5. Add a row to `docs/migrations/smn-internal-renames.csv`, with an empty `new_iri` when no term replaces it.
 
 ## 10) Term annotation completeness and rendering
 
@@ -321,6 +328,8 @@ Required:
 - `rdfs:label "Human Name"@en`
 - `iao:0000115 "1–2 sentence definition."@en`
 - `rdfs:isDefinedBy <https://w3id.org/smn>`
+
+A retired term is the one exception: with its notice it may have no definition (section 9).
 
 Recommended when authoritative wording already exists:
 - `iao:0000119 "Citation text here."@en`
@@ -387,6 +396,7 @@ Operational rules:
 - Calendar representation is not a biological year basis.
 - A row-varying year or age coordinate is a data dimension, not a fixed constraint on the entire measure column.
 - A fixed basis, notation, or age component may qualify a standalone I-ADOPT variable description when useful, but the canonical data-shape binding remains explicit.
+- A group summary may name a method from any agency's list, not only from `smn:MethodScheme`, and it need not be a counting method (ruled by Brett Johnson, 2026-12-24). The value is typed `sosa:Procedure`, or an entry above it on a `skos:broader` path is; `ontology/shapes/method-shapes.ttl` tests this.
 - Use `smn:Abundance` for the reusable measured characteristic. State absolute/relative status, estimate semantics, units, statistical modifiers, contexts, and procedures separately.
 - Keep compound dataset variables in profile/project SKOS, optionally typed as I-ADOPT variables. Promote only atomic, demonstrably reusable semantics to shared OWL.
 - Mixed-grain tables must bind each measure to the dimensions that actually vary for it; row membership alone is insufficient.

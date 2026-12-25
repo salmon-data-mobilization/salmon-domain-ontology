@@ -19,13 +19,12 @@ smn:SamplingEvent skos:closeMatch sosa:Sampling .
 smn:SurveyEvent skos:closeMatch sosa:Sampling, dwc:Event .
 smn:EscapementSurveyEvent skos:closeMatch sosa:Sampling .
 
-smn:ReportingOrManagementStratum rdfs:comment "In salmon practice this is often the practical feature of interest for assessment and survey reporting."@en ;
-  skos:closeMatch sosa:FeatureOfInterest .
+smn:ReportingOrManagementStratum rdfs:comment "In salmon practice this is often the practical feature of interest for assessment and survey reporting."@en .
 
 smnv:SalmonDataObservation a owl:Class ;
   rdfs:label "salmon data observation"@en ;
   iao:0000115 "A metamodel observation activity that applies a variable to a feature of interest using a procedure and yields a result."@en ;
-  rdfs:subClassOf sosa:Observation ,
+  rdfs:subClassOf smn:Observation ,
     [ a owl:Restriction ; owl:onProperty sosa:hasFeatureOfInterest ; owl:someValuesFrom sosa:FeatureOfInterest ] ,
     [ a owl:Restriction ; owl:onProperty smnv:hasVariable ; owl:someValuesFrom iadopt:Variable ] ,
     [ a owl:Restriction ; owl:onProperty sosa:hasResult ; owl:someValuesFrom sosa:Result ] ;

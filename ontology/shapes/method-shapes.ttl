@@ -1,32 +1,35 @@
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 @prefix smn:  <https://w3id.org/smn/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 
 <https://w3id.org/smn/shapes/method-shapes> a owl:Ontology ;
   rdfs:label "Salmon Domain Ontology method shapes"@en ;
-  rdfs:comment "SHACL shapes carrying the value constraints that the 2026-08-13 methods-as-SKOS migration moved out of OWL. When method concepts became individuals, the module-02 restrictions could only target the generic sosa:Procedure class; the specific 'must be an enumeration method' semantics live here instead, expressed the SKOS-native way (a skos:broader* path into the concept hierarchy). Validation wiring into CI is part of the S9 tooling work; the shape is normative in intent from the moment it is merged."@en .
+  rdfs:comment "SHACL shapes for the method that an aggregated measurement names. The value must be a method: typed sosa:Procedure itself, or with an entry above it on a skos:broader path that is. It may be in any agency's list, not only in smn:MethodScheme, and it need not be a counting method (ruled by Brett Johnson, 2026-12-24). OWL cannot test this, because the restriction on smn:AggregatedMeasurement only says that a procedure exists. To check your own data, validate it together with the Salmon Domain Ontology and with the file that holds the agency's method list, because the shapes read the type and the skos:broader statements of each value. Leave inference off: the range of smn:basedOn would make every value a procedure. scripts/verify_method_shapes.py tests the shapes."@en .
 
 smn:AggregatedMeasurementShape a sh:NodeShape ;
-  rdfs:label "Aggregated measurement based-on shape"@en ;
+  rdfs:label "Aggregated measurement method shape"@en ;
   sh:targetClass smn:AggregatedMeasurement ;
   sh:property [
+    sh:path sosa:usedProcedure ;
+    sh:node smn:MethodValueShape ;
+    sh:message "sosa:usedProcedure values on an aggregated measurement must be methods: typed sosa:Procedure, or below an entry that is by skos:broader. Any agency's list may hold the method; load the file that defines it."@en ;
+  ] ;
+  # smn:basedOn was retired on 2026-12-24 in favour of sosa:usedProcedure. Data
+  # written before then still uses it, so it is held to the same rule.
+  sh:property [
     sh:path smn:basedOn ;
-    sh:node smn:EnumerationMethodValueShape ;
-    sh:message "smn:basedOn values must be method concepts at or below smn:EnumerationMethod in smn:MethodScheme."@en ;
+    sh:node smn:MethodValueShape ;
+    sh:message "smn:basedOn values must be methods: typed sosa:Procedure, or below an entry that is by skos:broader. Any agency's list may hold the method; load the file that defines it. smn:basedOn is deprecated: use sosa:usedProcedure in new data."@en ;
   ] .
 
-smn:EnumerationMethodValueShape a sh:NodeShape ;
-  rdfs:label "Enumeration method value shape"@en ;
+smn:MethodValueShape a sh:NodeShape ;
+  rdfs:label "Method value shape"@en ;
   sh:property [
     sh:path [ sh:zeroOrMorePath skos:broader ] ;
-    sh:qualifiedValueShape [ sh:hasValue smn:EnumerationMethod ] ;
+    sh:qualifiedValueShape [ sh:class sosa:Procedure ] ;
     sh:qualifiedMinCount 1 ;
-    sh:message "The value must reach smn:EnumerationMethod via skos:broader (zero or more steps)."@en ;
-  ] ;
-  sh:property [
-    sh:path skos:inScheme ;
-    sh:hasValue smn:MethodScheme ;
-    sh:message "The value must be a concept in smn:MethodScheme."@en ;
+    sh:message "The value, or an entry that it reaches by skos:broader, must be typed sosa:Procedure."@en ;
   ] .

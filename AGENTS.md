@@ -19,6 +19,8 @@ repo root, with a sibling `psc-data-systems` checkout:
 uv run --project ../psc-data-systems psc-okf check knowledge --tier capture
 ```
 
+This check needs access to the private repository `psc-data-systems`. CI does not run it. Say in the pull request if you did not run it.
+
 ## Coordination
 
 Sequencing for cross-vocabulary work lives in the **metasalmon hub**

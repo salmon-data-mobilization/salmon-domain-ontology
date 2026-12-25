@@ -41,7 +41,6 @@ iadopt:StatisticalModifier a owl:Class .
 obo:BFO_0000015 a owl:Class .    # process
 obo:IAO_0000030 a owl:Class .    # information content entity
 obo:IAO_0000109 a owl:Class .    # measurement datum
-obo:NCBITaxon_8015 a owl:Class . # Salmonidae
 obo:NCBITaxon_8018 a owl:Class . # Oncorhynchus keta
 geosparql:Feature a owl:Class .
 

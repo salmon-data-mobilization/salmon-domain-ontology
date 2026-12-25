@@ -221,6 +221,8 @@ A few terms jump out as relatively straightforward starting points for compariso
 
 These seem like good early terms to talk about because they are specific enough that the modeling issues are visible.
 
+_Update, 2026-12-24: `smn:alevin` is now a SKOS concept and not a class, `smn:ForkLengthMeasurementMethod` is replaced by `smn:FishForkLengthMeasurementMethod`, and `smn:orbitalLength`, named below, is deprecated because nobody recorded its meaning._
+
 ## Where we need to be careful
 
 This is probably the most important part of the note.

@@ -15,7 +15,7 @@ Verified 2026-08-12 against the working tree at commit `3995a17` (main).
 
 | Artifact | Nature | Imports |
 |---|---|---|
-| `ontology/salmon-domain-ontology.ttl` | hand-authored MAIN composition root (21 lines) | modules 01–07 + `alignment-main`, by **absolute w3id IRIs** |
+| `ontology/salmon-domain-ontology.ttl` | hand-authored MAIN composition root (it imports `alignment-upper` since a change after the `3995a17` check above) | modules 01–07 + `alignment-main` + `alignment-upper`, by **absolute w3id IRIs** |
 | `ontology/salmon-domain-ontology-research.ttl` | research root (9 lines) | `<https://w3id.org/smn>` + `alignment-research` |
 | `ontology/salmon-domain-ontology-rda-case-study.ttl` | case-study root (10 lines) | `<https://w3id.org/smn>` + generated bridge modules 08/09 |
 | [`ontology/salmon-domain-ontology-integration-harness.ttl`](../../ontology/salmon-domain-ontology-integration-harness.ttl) | optional project profile composition root (added after the `3995a17` check above) | `<https://w3id.org/smn>` + hand-authored module 10; neither the core nor the flat artifact imports it |
@@ -82,10 +82,12 @@ function only if the merge itself starts carrying the source bindings.
   dual typing), `verify_method_shapes.py` (pyshacl behavioural fixture),
   and an ELK reasoner-gate job over the catalog-resolved closure.
 - **Term structure gate (2026-12-24):** `verify_term_structure.py`, in `make test`, fails on a second definition in one language (`obo:IAO_0000115` and `skos:definition` count together), a second `rdfs:domain` or `rdfs:range`, a loop in `rdfs:subClassOf`, `rdfs:subPropertyOf` or `skos:broader`, and a `skos:broader` link between `smn:` concepts of different schemes. Before it, a second definition of `smn:Stock` about soup passed. It tests structure and not sense. `verify_widoco_term_anchors.py` changed on the same date: it takes the terms from the ontology and not from the page, so a page that leaves a term out now fails.
+- **Unknown-term message (2026-12-25):** the last W3ID rule sends every name to the documentation page, so an invented name such as `https://w3id.org/smn/NoSuchTermXYZ` looked like a real term. `scripts/postprocess_widoco_html.py` now adds a script to `docs/index.html` and `docs/index-en.html` that says "smn has no term Name in version X" when the address has `#/Name` and the page has no element with that id. X is the Revision that the page shows. `verify_widoco_term_anchors.py` fails when a page does not have the script. It reads the script and does not run it, so test a change of the script in a browser. The answer for machines is the same as before: every name gets the whole file.
+- **Table of contents at a term address (2026-12-25):** the page that WIDOCO writes kept its table of contents empty when it opened at `#/Name`, because its script gave the address to jQuery as a selector. The post-processing step now makes the script find the element by its id, and `verify_widoco_term_anchors.py` fails on a page with the old line.
 - **`verify_superclass_declarations.py` (added 2026-09-15; full gate in
   `make test` since 2026-12-22).**
   See "What the reasoner gate does not cover" below for why it exists.
-- **Foreign name gate (2026-12-24):** `verify_foreign_names.py`, in `make test`, fails when a Turtle file under `ontology/` uses a SOSA, PROV-O or Darwin Core name that the byte copy of the owner's file in `ontology/imports/` does not have. Before it, `sosa:Property`, `sosa:ObservingProcedure` and `dwc:protocol` passed every check. It allows one known case, `sosa:Property` in the property view, until `smn:Characteristic` is retired. A name from another TDWG list, such as `dwciri:`, fails until a copy of that list is added. I-ADOPT, OBO and gcdfo names have no copy to compare with.
+- **Foreign name gate (2026-12-24):** `verify_foreign_names.py`, in `make test`, fails when a Turtle file under `ontology/` uses a SOSA, PROV-O or Darwin Core name that the byte copy of the owner's file in `ontology/imports/` does not have. Before it, `sosa:Property`, `sosa:ObservingProcedure` and `dwc:protocol` passed every check. It has a list of known exceptions, which is empty: the last one, `sosa:Property` in the property view, went when `smn:Characteristic` was retired. A name from another TDWG list, such as `dwciri:`, fails until a copy of that list is added. I-ADOPT, OBO and gcdfo names have no copy to compare with.
 - **Definition gate (2026-09-24):** `verify_term_definitions.py`, in
   `make test`, fails when a local `smn:` term in `ontology/modules/` has no
   definition in the property CONVENTIONS §10 names for its kind
@@ -94,9 +96,17 @@ function only if the merge itself starts carrying the source bindings.
   been defined or is no longer local. It seeded that file with the 43 terms
   undefined on `d45f8f7`, each row naming the hub queue item that will retire
   it. `verify_year_age_semantic_contract.py` now takes the same per-kind rule
-  from it rather than stating its own copy.
+  from it rather than stating its own copy. **Update 2026-12-24:** the 43 gaps
+  are closed and the file went with its last row; a new gap brings it back. A
+  term marked `owl:deprecated true` with a note that begins with "Deprecated"
+  now passes with no definition, and any term with only one of the two fails,
+  whether or not it has a definition.
+- **Method shape (rewritten 2026-12-24):** `verify_method_shapes.py` checks `ontology/shapes/method-shapes.ttl`, which looks at the method of an `smn:AggregatedMeasurement` in `sosa:usedProcedure` and in the deprecated `smn:basedOn`. A method from any agency's list passes when it, or an entry above it by `skos:broader`, is typed `sosa:Procedure`; before, only a method in `smn:MethodScheme` passed. The shape sees a type only if the file that states it is loaded, so load the agency's method file with the data.
 - **Released term gate (2026-12-24):** `verify_released_terms.py`, in `make test`, compares every `docs/releases/<version>/smn.ttl` in order, and then the default build, and fails when a published `smn:` term is gone or has another kind with no row in `ontology/released-term-changes.csv`. Before it, deleting `smn:Stock` passed. The file starts with the seven changes of release 0.0.3: `smn:EscapementMeasurement` removed, and six methods changed from class to concept.
+- **Source commit gate (2026-12-24):** `make verify-source-commits` fails while any file under `ontology/` has the all-zero commit, which stands in for the commit of a commons card that is not merged yet. CI runs it as its own step, and `make release` and `make snapshot-release` need it. It is not in `make test`, so a branch that waits for a card can still run every other check. Before it, a trial release passed with 39 dead links.
 - **Value list gate (2026-12-24):** `verify_value_list_shapes.py`, in `make test`, runs `ontology/shapes/value-list-shapes.ttl` with inference off. It covers the four properties that name one scheme (`smn:hasLifeHistory`, `smn:hasJuvenileFreshwaterResidenceDuration`, `smn:hasJuvenileRearingHabitat`, `smn:hasCycleLine`) and fails when a new property of that kind has no shape. The top concept of a scheme passes, because it is in the scheme.
+- **Release checksum gate (2026-12-25):** `verify_release_checksums.py`, in `make test`, fails when a folder in `docs/releases/` has no `MANIFEST.sha256`, or when that file does not list every other file of the folder, except `index.html`, with its checksum. metasalmon compares a release file with this list, when the list exists, and stops when they differ. `make snapshot-release` writes it. The lists of releases 0.0.0 to 0.0.5 were added on 2026-12-25, and on that day they agreed with the files on GitHub Pages.
+- **Prior version rule (2026-12-25):** `verify_widoco_version_metadata.py`, in `make test`, fails when `owl:priorVersion` does not name the newest folder in `docs/releases/` below `owl:versionInfo`, with versions compared as numbers. Release 0.0.3 names itself, and it stays as it is. `make release` takes the prior version from the same folders, and stops when `PRIOR_VERSION` names another one. Before, it took the version in the header, so a second `make release` for one version wrote that version as its own prior version.
 - **Quantity parent gate (2026-12-24):** `verify_quantity_parents.py`, in `make test`, reads the head noun of each `smn:` class definition and fails when it is a quantity (number, rate, proportion, datum and so on) and any class above is a process, through `ontology/imports/` too. Before it, `smn:Escapement`, "the number of mature salmon …", sat under BFO process from release 0.0.1 to 0.0.5. It reads only the opening phrase, so a definition that begins another way passes.
 
 ## What the reasoner gate does not cover
@@ -112,6 +122,8 @@ running `make verify-reasoner` — "Reasoner gate passed: consistent, no
 unsatisfiable classes", exit 0. That is how `sosa:Property` sat under
 `smn:Characteristic` from 2026-08-10 to 2026-09-14, through every CI run, with
 the whole characteristic hierarchy hanging off an IRI SOSA does not publish.
+(`smn:Characteristic` has been deprecated since 2026-12-24, and five live
+classes now sit directly under `sosa:ObservableProperty`.)
 
 The lesson generalises past this one check: **a consistency gate answers
 "do these axioms contradict each other", never "does this name refer to
@@ -128,7 +140,7 @@ vendored imports. One of the nine (`sosa:Property`) is a wrong term in a
 namespace that *is* vendored; the other eight are namespaces never vendored at
 all (`obo:`/BFO/IAO/NCBITaxon, `dwc:`, `geosparql:`).
 
-All nine are resolved as of 2026-12-22, and the full check runs in `make test`. `sosa:Property` was replaced (B-107), the six `obo:` and `geosparql:` IRIs have declaration stubs in module 06, and `dwc:Event` and `dwc:Organism` come from vendored Darwin Core (B-158).
+All nine are resolved as of 2026-12-22, and the full check runs in `make test`. `sosa:Property` was replaced (B-107), the six `obo:` and `geosparql:` IRIs have declaration stubs in module 06, and `dwc:Event` and `dwc:Organism` come from vendored Darwin Core (B-158). Since 2026-12-24 there are five stubs: `obo:NCBITaxon_8015` went with the chum salmon parent line, the only one that used it as a superclass.
 
 **What vendoring Darwin Core does and does not buy (measured 2026-12-22).** TDWG publishes no single RDF file that declares the Darwin Core classes. The whole-namespace list, `http://rs.tdwg.org/dwc/terms.ttl`, types no term at all, while the per-term documents (`http://rs.tdwg.org/dwc/terms/Event.ttl`) do type their term, as `rdfs:Class`. So `alignment-upper` imports the two term documents smn needs, by document URL, and the catalog resolves them to byte copies in `ontology/imports/`. They bring labels, definitions and version history but no subclass, domain or disjointness axiom, so a reasoner concludes no more from them than from a stub.
 

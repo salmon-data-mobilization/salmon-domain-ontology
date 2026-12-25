@@ -9,26 +9,41 @@ definition_property() below is the only place that rule is written in code.
 require_term_annotations() in verify_year_age_semantic_contract.py calls
 has_definition() from here rather than keeping its own copy.
 
-The one exception is a row in ontology/definition-exemptions.csv. Every row
-names the queue item that will retire it, meaning the item that will write the
-definition or delete the term; the ids are items in the metasalmon hub queue
-(queue/items/ in salmon-data-mobilization/metasalmon). A row retires with its
-term, so this check also fails on a stale row: one whose term now has a
-definition, or is no longer a local term. The change that defines or deletes a
-term must therefore delete its row as well, so no row outlives its gap.
+There are two exceptions. The first is a retired term: one marked
+owl:deprecated true whose note begins with the word "Deprecated" needs no
+definition, because nobody may use it for new data and nobody may invent a
+meaning for it. The note is in the property for its kind that note_property()
+names, skos:note or rdfs:comment (CONVENTIONS section 9, ruled 2026-12-24).
+The mark and the notice go together on every local term, whether or not it has a
+definition: a term with only one of the two fails. Some retired terms keep a
+sourced definition, so asking for the pair only where a definition is missing
+would let those terms lose their mark unseen.
+
+The second is a row in ontology/definition-exemptions.csv. Every row names the
+queue item that will retire it, meaning the item that will write the definition
+or retire the term; the ids are items in the metasalmon hub queue (queue/items/
+in salmon-data-mobilization/metasalmon). A row retires with its gap, so this
+check also fails on a stale row: one whose term now has a definition, is
+retired with a notice, or is no longer a local term. The change that closes a
+gap must therefore delete its row as well, so no row outlives its gap. The file
+exists only while it has rows. The first 43 gaps closed on 2026-12-24 and the
+file went with them, so today every local term has a definition or a notice. A
+new gap that cannot be closed at once brings the file back, with the header
+term,retired_by and one row.
 
 The check reads presence only. It judges no definition, so it decides nothing
 about what a term means.
 
 Before it reads the ontology, it runs against a built-in fixture. A planted
-undefined term, a SKOS term defined only in the OWL property, and two stale
-rows must be reported, and nothing may be reported once both terms have the
-right definition and the stale rows are gone. The positive control is there
-because a check that cannot fail looks exactly like one that passes.
+undefined term, a SKOS term defined only in the OWL property, three stale rows,
+and a mark with no notice and a notice with no mark, each on a term with a
+definition and on one without, must be reported. Nothing may be reported once
+the undefined terms are defined, the retired ones have both parts and the stale
+rows are gone. The positive control is there because a check that cannot fail
+looks exactly like one that passes.
 
 Retires when: a gate shared with smn's sibling vocabularies enforces this
 per-kind rule over smn's local terms, which would make this copy redundant.
-The exemptions file goes sooner, when its last row does.
 """
 
 from __future__ import annotations
@@ -39,7 +54,7 @@ from collections import Counter
 from pathlib import Path
 
 from rdflib import Graph, Literal, URIRef
-from rdflib.namespace import OWL, RDF, SKOS
+from rdflib.namespace import OWL, RDF, RDFS, SKOS
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = ROOT / "ontology" / "modules"
@@ -57,7 +72,12 @@ LOCAL_KINDS = SKOS_KINDS | {
 # The shape of a hub queue id: a letter prefix, a hyphen and a number (B-232).
 QUEUE_ID = re.compile(r"[A-Z]+-[0-9]+")
 
-PROPERTY_CURIES = {IAO_DEFINITION: "obo:IAO_0000115", SKOS.definition: "skos:definition"}
+PROPERTY_CURIES = {
+    IAO_DEFINITION: "obo:IAO_0000115",
+    SKOS.definition: "skos:definition",
+    RDFS.comment: "rdfs:comment",
+    SKOS.note: "skos:note",
+}
 
 
 def definition_property(*, skos_term: bool) -> URIRef:
@@ -68,6 +88,24 @@ def definition_property(*, skos_term: bool) -> URIRef:
 def has_definition(graph: Graph, term: URIRef, *, skos_term: bool) -> bool:
     """Whether the term carries the definition property for its kind. Presence only."""
     return (term, definition_property(skos_term=skos_term), None) in graph
+
+
+def note_property(*, skos_term: bool) -> URIRef:
+    """Where a retired term's notice belongs: skos:note for SKOS, rdfs:comment otherwise."""
+    return SKOS.note if skos_term else RDFS.comment
+
+
+def is_marked(graph: Graph, term: URIRef) -> bool:
+    """Whether the term is marked owl:deprecated true."""
+    return (term, OWL.deprecated, Literal(True)) in graph
+
+
+def has_notice(graph: Graph, term: URIRef, *, skos_term: bool) -> bool:
+    """Whether the term carries a note that says it is deprecated."""
+    return any(
+        str(note).startswith("Deprecated")
+        for note in graph.objects(term, note_property(skos_term=skos_term))
+    )
 
 
 def curie(term: URIRef) -> str:
@@ -115,16 +153,32 @@ def read_exemptions(path: Path) -> tuple[dict[URIRef, tuple[int, str]], list[str
     return rows, problems
 
 
-def find_problems(
-    graph: Graph, rows: dict[URIRef, tuple[int, str]]
-) -> tuple[dict[URIRef, bool], list[URIRef], list[tuple[URIRef, str]]]:
-    """Return the local terms, the undefined ones with no row, and each stale row with its reason."""
+def find_problems(graph: Graph, rows: dict[URIRef, tuple[int, str]]) -> tuple[
+    dict[URIRef, bool], list[URIRef], list[tuple[URIRef, str]], list[tuple[URIRef, str]]
+]:
+    """Return the local terms, the open gaps with no row, and with its reason each
+    half-retired term and each stale row.
+
+    An open gap is a term that has no definition and is not retired. A half-retired
+    term has the mark or the notice but not both; it is reported as that, whether or
+    not it has a definition or a row, and not also as an open gap.
+    """
     terms = local_terms(graph)
-    missing = [
-        term
-        for term in sorted(terms, key=str)
-        if term not in rows and not has_definition(graph, term, skos_term=terms[term])
-    ]
+    missing: list[URIRef] = []
+    half_retired: list[tuple[URIRef, str]] = []
+    retired: set[URIRef] = set()
+    for term in sorted(terms, key=str):
+        marked = is_marked(graph, term)
+        notice = has_notice(graph, term, skos_term=terms[term])
+        where = PROPERTY_CURIES[note_property(skos_term=terms[term])]
+        if marked and notice:
+            retired.add(term)
+        elif marked:
+            half_retired.append((term, f"is marked, but has no notice in {where}"))
+        elif notice:
+            half_retired.append((term, f"has a notice in {where}, but is not marked"))
+        elif term not in rows and not has_definition(graph, term, skos_term=terms[term]):
+            missing.append(term)
     stale: list[tuple[URIRef, str]] = []
     for term in sorted(rows, key=str):
         if term not in terms:
@@ -132,13 +186,16 @@ def find_problems(
         elif has_definition(graph, term, skos_term=terms[term]):
             where = PROPERTY_CURIES[definition_property(skos_term=terms[term])]
             stale.append((term, f"has a definition now, in {where}"))
-    return terms, missing, stale
+        elif term in retired:
+            stale.append((term, "is deprecated now, with a notice"))
+    return terms, missing, half_retired, stale
 
 
 FIXTURE = """
 @prefix smn: <https://w3id.org/smn/> .
 @prefix obo: <http://purl.obolibrary.org/obo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 smn:Defined a owl:Class ; obo:IAO_0000115 "A defined class." .
@@ -146,6 +203,16 @@ smn:Planted a owl:Class .
 smn:WrongProperty a skos:Concept ; obo:IAO_0000115 "Defined in the OWL property." .
 smn:Exempted a owl:ObjectProperty .
 smn:ExemptedButDefined a skos:ConceptScheme ; skos:definition "A defined scheme." .
+smn:Retired a owl:Class ; owl:deprecated true ; rdfs:comment "Deprecated. Use smn:Defined." .
+smn:RetiredConcept a skos:Concept ; owl:deprecated true ; skos:note "Deprecated. Use another." .
+smn:ExemptedButRetired a owl:Class ; owl:deprecated true ; rdfs:comment "Deprecated. No use." .
+smn:RetiredNoNotice a owl:Class ; owl:deprecated true ; rdfs:comment "An editorial comment." .
+smn:NoticeNoMark a owl:Class ; owl:deprecated false ; rdfs:comment "Deprecated. Use smn:Defined." .
+smn:DefinedRetired a owl:Class ; obo:IAO_0000115 "A defined class." ; owl:deprecated true ;
+  rdfs:comment "Deprecated. Use smn:Defined." .
+smn:DefinedNoNotice a owl:Class ; obo:IAO_0000115 "A defined class." ; owl:deprecated true .
+smn:DefinedNoMark a skos:Concept ; skos:definition "A defined concept." ;
+  skos:note "Deprecated. Use another." .
 """
 
 
@@ -153,26 +220,41 @@ def self_test() -> list[str]:
     """Run the check on FIXTURE and return what it got wrong, which is nothing when it works."""
     graph = Graph().parse(data=FIXTURE, format="turtle")
     smn = {name: URIRef(SMN + name) for name in (
-        "Planted", "WrongProperty", "Exempted", "ExemptedButDefined", "Gone"
+        "Planted", "WrongProperty", "Exempted", "ExemptedButDefined", "Gone",
+        "ExemptedButRetired", "RetiredNoNotice", "NoticeNoMark", "DefinedNoNotice",
+        "DefinedNoMark",
     )}
-    rows = {smn[name]: (line, "B-1") for line, name in enumerate(
-        ("Exempted", "ExemptedButDefined", "Gone"), start=2
+    undefined = {smn[n] for n in ("Planted", "WrongProperty")}
+    half = {smn[n] for n in (
+        "RetiredNoNotice", "NoticeNoMark", "DefinedNoNotice", "DefinedNoMark"
+    )}
+    outdated = {smn[n] for n in ("ExemptedButDefined", "ExemptedButRetired", "Gone")}
+    rows = {term: (line, "B-1") for line, term in enumerate(
+        [smn["Exempted"], *sorted(outdated)], start=2
     )}
     errors = []
-    _, missing, stale = find_problems(graph, rows)
-    if set(missing) != {smn["Planted"], smn["WrongProperty"]}:
+    _, missing, half_retired, stale = find_problems(graph, rows)
+    if set(missing) != undefined:
         errors.append(f"reported {sorted(map(curie, missing))} as undefined, "
-                      "expected smn:Planted and smn:WrongProperty")
-    if {term for term, _ in stale} != {smn["ExemptedButDefined"], smn["Gone"]}:
+                      f"expected {sorted(map(curie, undefined))}")
+    if {term for term, _ in half_retired} != half:
+        errors.append(f"reported {sorted(curie(t) for t, _ in half_retired)} as half retired, "
+                      f"expected {sorted(map(curie, half))}")
+    if {term for term, _ in stale} != outdated:
         errors.append(f"reported {sorted(curie(t) for t, _ in stale)} as stale, "
-                      "expected smn:ExemptedButDefined and smn:Gone")
+                      f"expected {sorted(map(curie, outdated))}")
     graph.add((smn["Planted"], IAO_DEFINITION, Literal("Now defined.")))
     graph.add((smn["WrongProperty"], SKOS.definition, Literal("Now defined.")))
-    del rows[smn["ExemptedButDefined"]], rows[smn["Gone"]]
-    _, missing, stale = find_problems(graph, rows)
-    if missing or stale:
+    for name in ("RetiredNoNotice", "DefinedNoNotice"):
+        graph.add((smn[name], RDFS.comment, Literal("Deprecated. Use smn:Defined.")))
+    for name in ("NoticeNoMark", "DefinedNoMark"):
+        graph.set((smn[name], OWL.deprecated, Literal(True)))
+    for term in outdated:
+        del rows[term]
+    _, missing, half_retired, stale = find_problems(graph, rows)
+    if missing or half_retired or stale:
         errors.append("still reported problems after the fixture's terms were defined "
-                      "and its stale rows deleted")
+                      "or retired and its stale rows deleted")
     return errors
 
 
@@ -195,25 +277,34 @@ def main() -> int:
 
     exemptions = EXEMPTIONS.relative_to(ROOT).as_posix()
     rows, malformed = read_exemptions(EXEMPTIONS)
-    terms, missing, stale = find_problems(graph, rows)
+    terms, missing, half_retired, stale = find_problems(graph, rows)
 
     if not terms:
         print(f"Found no local terms in {MODULES.relative_to(ROOT).as_posix()}/. "
               "The check is not reading what it thinks it is, so it cannot pass.")
         return 1
 
-    if missing or stale or malformed:
+    if missing or half_retired or stale or malformed:
         print("Term definition check failed.")
         if missing:
             print(f"\nLocal terms with no definition and no row in {exemptions}: {len(missing)}")
             print("Write the definition. If it cannot be written yet, add a row naming "
-                  "the queue item that will write it.")
+                  "the queue item that will write it, under the header term,retired_by "
+                  "if the file does not exist. A retired term may instead carry "
+                  "owl:deprecated true and a note that begins with \"Deprecated\", in "
+                  "rdfs:comment for an OWL term and skos:note for a SKOS term.")
             for term in missing:
                 where = PROPERTY_CURIES[definition_property(skos_term=terms[term])]
                 print(f"  {curie(term)} ({', '.join(typed_in[term])}) needs {where}")
+        if half_retired:
+            print(f"\nTerms that are only half retired: {len(half_retired)}")
+            print("A retired term needs both owl:deprecated true and a note that begins "
+                  "with \"Deprecated\" (CONVENTIONS section 9). A term in use has neither.")
+            for term, reason in half_retired:
+                print(f"  {curie(term)} ({', '.join(typed_in[term])}) {reason}")
         if stale:
             print(f"\nStale rows in {exemptions}: {len(stale)}")
-            print("A row retires with its term, so delete it.")
+            print("A row retires with its gap, so delete it.")
             for term, reason in stale:
                 line, queue_id = rows[term]
                 print(f"  line {line}: {curie(term)} (retired by {queue_id}) {reason}")
@@ -225,9 +316,12 @@ def main() -> int:
 
     by_item = Counter(queue_id for _, queue_id in rows.values())
     counts = ", ".join(f"{queue_id}: {n}" for queue_id, n in sorted(by_item.items()))
+    defined = {term for term in terms if has_definition(graph, term, skos_term=terms[term])}
+    retired = {term for term in terms if is_marked(graph, term)}
     print(f"Term definitions verified: {len(terms)} local terms in ontology/modules/, "
-          f"{len(terms) - len(rows)} defined, {len(rows)} exempted by {exemptions}"
-          + (f" ({counts})." if counts else "."))
+          f"{len(defined)} defined ({len(defined & retired)} of them retired), "
+          f"{len(retired - defined)} retired with a notice and no definition, "
+          + (f"{len(rows)} exempted by {exemptions} ({counts})." if rows else "none exempted."))
     return 0
 
 

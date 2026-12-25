@@ -23,12 +23,10 @@ smn:SurveyEvent rdfs:seeAlso <http://www.w3.org/ns/sosa/Sampling> .
 smn:EscapementSurveyEvent rdfs:seeAlso <http://www.w3.org/ns/sosa/Sampling> .
 smn:EscapementEstimate rdfs:seeAlso <http://www.w3.org/ns/sosa/Result> .
 
-# ReportingOrManagementStratum is information-defined in module 01. The
-# Stock pointer remains advisory because Stock inherits that same model.
-smn:ReportingOrManagementStratum rdfs:seeAlso <http://www.w3.org/ns/sosa/FeatureOfInterest> .
-smn:Stock rdfs:seeAlso <http://www.w3.org/ns/sosa/FeatureOfInterest> .
-# IndicatorRiver already reaches sosa:FeatureOfInterest through its ruled
-# subclass chain via smn:GeographicFeature and geosparql:Feature.
+# ReportingOrManagementStratum, Stock and IndicatorRiver need no pointer
+# to sosa:FeatureOfInterest here. They reach it through smn:Entity in
+# module 01, where the strata and smn:GeographicFeature are ruled
+# subclasses of smn:Entity since 2026-12-24.
 
 smn:ReferencePoint rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> .
 # Foreign-subject row (permitted here per CONVENTIONS 5b): the term was

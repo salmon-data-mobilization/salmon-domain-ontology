@@ -17,7 +17,7 @@ These files are the shared Salmon-layer baseline by default:
 4. `04-management-governance.ttl` — conservative shared event taxonomy (policy schemes remain profile-scoped).
 5. `05-provenance-quality.ttl` — shared provenance/quality artifact classes (program confidence vocabularies profile-scoped).
 6. `06-data-interoperability.ttl` — I-ADOPT/SOSA/Darwin Core interoperability bridge axioms plus conservative Data Cube and OWL-Time year-coordinate bridges.
-7. `07-controlled-vocabularies.ttl` — curated shared SKOS schemes/concepts for year basis, salmon age, context, life phase, origin, methods, statistical modifiers, juvenile freshwater residence duration, juvenile rearing habitat, life-history type, and cycle line.
+7. `07-controlled-vocabularies.ttl` — curated shared SKOS schemes/concepts for year basis, salmon age, context, life phase, origin, methods, statistical modifiers, juvenile freshwater residence duration, juvenile rearing habitat, life-history type, and cycle line, plus one life-stage value and one fishing-type value that have no scheme yet.
 
 ## Profile/case-study modules (08, 09)
 
@@ -47,6 +47,7 @@ The separate `../salmon-domain-ontology-integration-harness.ttl` entrypoint impo
 ## Alignment modules (phase 2 migration)
 
 - `alignment-main.ttl` — conservative merge-safe upper-level alignment bridges.
+- `alignment-upper.ttl` — imports the W3C alignment of SOSA to PROV-O and the Darwin Core documents for `dwc:Event` and `dwc:Organism`; it states no alignment of its own.
 - `alignment-research.ttl` — exploratory alignment candidates with stronger axioms.
 
 ## Optional metamodel views
@@ -58,7 +59,7 @@ These do **not** live in `modules/` because they are not part of the normative s
 
 ## Import behavior
 
-- `../salmon-domain-ontology.ttl` imports modules 01–07 + `alignment-main.ttl`.
+- `../salmon-domain-ontology.ttl` imports modules 01–07 + `alignment-main.ttl` + `alignment-upper.ttl`.
 - `../salmon-domain-ontology-research.ttl` imports the conservative build and then adds `alignment-research.ttl`.
 - `../salmon-domain-ontology-rda-case-study.ttl` imports the conservative build and then adds `08-rda-case-study-profile-bridges.ttl` and `09-rda-neville-decomposition-profile-bridges.ttl`.
 - `../views/salmon-data-metamodel.ttl` is intentionally **not** imported by any of the above entrypoints.

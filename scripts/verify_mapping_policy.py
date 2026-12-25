@@ -7,8 +7,7 @@ Six checks, all CI-fatal:
    not own may carry only documentation annotations (comment/seeAlso/
    isDefinedBy) and bare declaration stubs. Everything else — Tier-1 axioms
    AND instance-level property assertions — is confined to the alignment
-   modules; the annotated NCBITaxon MIREOT mirror in module 02 is the one
-   explicit exception.
+   modules, with no exception.
 2. One strongest mapping per subject-object pair, checked two ways: within
    every single module/view file (covers 08/09, alignment-research, views —
    the promotion-staging exception is cross-module by definition and can
@@ -160,8 +159,6 @@ def check_foreign_subjects() -> list:
                 # print two failures for one defect.
             if predicate == RDF.type and obj in FOREIGN_ALLOWED_TYPE_OBJECTS:
                 continue  # bare declaration stub
-            if path.name == "02-observation-measurement.ttl" and "NCBITaxon" in str(subject):
-                continue  # annotated MIREOT mirror of the upstream taxon hierarchy
             failures.append(
                 f"{path.relative_to(ROOT)}: foreign-subject statement "
                 f"{subject.n3(graph.namespace_manager)} "

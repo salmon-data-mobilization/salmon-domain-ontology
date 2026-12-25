@@ -11,7 +11,7 @@
 
 <https://w3id.org/smn/modules/07-controlled-vocabularies> a owl:Ontology ;
   rdfs:label "Salmon Domain Ontology Module 07: Controlled vocabularies"@en ;
-  rdfs:comment "Curated shared SKOS layer for reusable year basis, age, context, life-phase, origin, method, statistical-modifier, juvenile-freshwater-residence-duration, juvenile-rearing-habitat, life-history-type, and cycle-line concepts. Named life-history types are species-scoped and defined by one or more values from the axis schemes; species is carried as a Darwin Core literal plus a link to the WoRMS record, never as a concept or class. Policy/program-specific schemes, including agency code lists that compose several of these axes into one code, remain profile-scoped by default."@en .
+  rdfs:comment "Curated shared SKOS layer for reusable year basis, age, context, life-phase, origin, method, statistical-modifier, juvenile-freshwater-residence-duration, juvenile-rearing-habitat, life-history-type, and cycle-line concepts, and for the first life-stage and fishing-type values. Named life-history types are species-scoped and defined by one or more values from the axis schemes; species is carried as a Darwin Core literal plus a link to the WoRMS record, never as a concept or class. Policy/program-specific schemes, including agency code lists that compose several of these axes into one code, remain profile-scoped by default."@en .
 
 #################################################################
 # Shared concept schemes
@@ -438,9 +438,12 @@ smn:AgeClassValue7 a skos:Concept ;
 # concepts, not class hierarchies. IRIs are unchanged from their
 # owl:Class era; each concept is additionally instance-typed
 # sosa:Procedure so sosa:usedProcedure stays type-correct
-# (CONVENTIONS section 3, instance-typing rule). Concepts that had no
-# definition as classes still have none: definitions are not invented
-# during migration (CONVENTIONS section 10).
+# (CONVENTIONS section 3, instance-typing rule). The length methods had
+# no definition as classes and got one on 2026-12-24 (ruled by Brett),
+# except the retired smn:ForkLengthMeasurementMethod.
+# The act of measuring (module 02), the method and the condition of the
+# fish are three separate things: a method here never says whether the
+# fish was fresh, frozen or preserved.
 #################################################################
 
 smn:MethodScheme a skos:ConceptScheme ;
@@ -460,33 +463,84 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
 
 smn:FishLengthMeasurementMethod a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Fish length measurement method"@en ;
+  skos:definition "A procedure for measuring the length of a fish, specifying such matters as how the fish is positioned and the instrument used."@en ;
   skos:inScheme smn:MethodScheme ;
   skos:topConceptOf smn:MethodScheme ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Composed. The procedure is that of Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.8.2.1, and of OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 8.5.2. The position of the fish and the instrument are from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2."@en ;
+  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://docs.ogc.org/as/20-082r4/20-082r4.html> , <https://www.fao.org/4/F0752E/F0752E03.htm> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md> .
 
 smn:FishForkLengthMeasurementMethod a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Fish fork-length measurement method"@en ;
+  skos:definition "A fish length measurement method for determining the fork length of a fish, for example by laying the fish on its side on a measuring board with its snout against the headpiece."@en ;
   skos:inScheme smn:MethodScheme ;
   skos:broader smn:FishLengthMeasurementMethod ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Adapted from SALMON_00000631 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0), from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2."@en ;
+  dcterms:source <https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl> , <https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf> , <https://www.fao.org/4/F0752E/F0752E03.htm> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md> .
 
+# Retired 2026-12-24 (ruled by Brett Johnson); CONVENTIONS section 9.
 smn:ForkLengthMeasurementMethod a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Fork-length measurement method"@en ;
+  skos:note "Deprecated. This is a duplicate of smn:FishForkLengthMeasurementMethod; use that term."@en ;
+  owl:deprecated true ;
+  dcterms:isReplacedBy smn:FishForkLengthMeasurementMethod ;
   skos:inScheme smn:MethodScheme ;
   skos:broader smn:FishForkLengthMeasurementMethod ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
 smn:ForkLengthMeasurementFieldMethod a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Fork-length field method"@en ;
+  skos:definition "A fork-length measurement method in which a fish is measured at or near where it was caught, rather than in a laboratory."@en ;
+  skos:scopeNote "This term says where the fish was measured and nothing about its condition. A fish can be measured fresh in a laboratory, so record separately whether it was fresh, frozen or preserved."@en ;
   skos:inScheme smn:MethodScheme ;
-  skos:broader smn:ForkLengthMeasurementMethod ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  skos:broader smn:FishForkLengthMeasurementMethod ;
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Composed. No source read defines a field method for fish length as a term. Related practice, measuring live fish, is in Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and in Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2."@en ;
+  dcterms:source <https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf> , <https://www.fao.org/4/F0752E/F0752E03.htm> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md> .
 
 smn:ForkLengthMeasurementLabMethod a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Fork-length lab method"@en ;
+  skos:definition "A fork-length measurement method in which a fish is measured in a laboratory rather than at or near where it was caught."@en ;
+  skos:scopeNote "This term says where the fish was measured and nothing about its condition. A fish can be measured fresh in a laboratory, so record separately whether it was fresh, frozen or preserved."@en ;
   skos:inScheme smn:MethodScheme ;
-  skos:broader smn:ForkLengthMeasurementMethod ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  skos:broader smn:FishForkLengthMeasurementMethod ;
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Composed. No source read defines a laboratory method for fish length as a term. The practice, fish taken away and measured later, is in Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2, and in the data dictionary of the Hakai Institute Juvenile Salmon Program."@en ;
+  dcterms:source <https://www.fao.org/4/F0752E/F0752E03.htm> , <https://raw.githubusercontent.com/HakaiInstitute/jsp-data/master/data_dictionary.csv> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md> .
+
+#################################################################
+# Life-stage and fishing-type values
+# (migrated from OWL classes in modules 02 and 04, 2026-12-24)
+#
+# Ruled by Brett: these are pick-list values, not classes. The IRIs are
+# unchanged. A fishing type is what smn:hasEventType points at, so
+# smn:seiningEvent is also an instance of the thin class smn:FishingType
+# (CONVENTIONS section 3, instance-typing rule). A life stage is not an
+# instance of the characteristic that it is a value of, so smn:alevin
+# only points to smn:SalmonLifeStage.
+#
+# Neither concept is in a scheme yet. The shared lists of life stages and
+# of fishing types need the normal shared-term review: each follows a
+# published list and accounts for every value that it leaves out
+# (CONVENTIONS sections 8 and 8b; docs/annotation-gap-ledger.md).
+#################################################################
+
+smn:alevin a skos:Concept ;
+  skos:prefLabel "Alevin"@en ;
+  skos:definition "The stage of the salmon life cycle from hatching until yolk absorption is complete or the young fish emerges from the gravel as a fry, during which it lives in the redd and depends on its yolk sac for nourishment."@en ;
+  rdfs:seeAlso smn:SalmonLifeStage ;
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Adapted from the Northwest Power and Conservation Council, Fish and Wildlife Glossary and Acronyms (paraphrased; its licence was not established), from National Marine Fisheries Service 1996, Federal Register 61:41541-41561, page 41542, and from Fisheries and Oceans Canada, Pacific salmonid life cycle."@en ;
+  dcterms:source <https://www.nwcouncil.org/fish-and-wildlife/previous-programs/fish-and-wildlife-glossary-and-acronyms-0/> , <https://www.govinfo.gov/content/pkg/FR-1996-08-09/html/96-20030.htm> , <https://www.pac.dfo-mpo.gc.ca/education/docs/salmonid-cycle-salmonide-eng.html> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/alevin.md> .
+
+smn:seiningEvent a skos:Concept, smn:FishingType ;
+  skos:prefLabel "Seining"@en ;
+  skos:altLabel "Seining event"@en ;
+  skos:definition "A fishing type used to categorize events in which a seine, such as a purse seine or a drag seine, is set around fish to catch them or attempt to catch them, the net then being closed at the bottom or drawn ashore or aboard."@en ;
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Adapted from the definitions of seine, purse seine and drag seine in the Pacific Fishery Regulations, 1993 (SOR/93-54), section 2(1), from the entry for seine in Fisheries and Oceans Canada, Pacific Salmon Glossary, from fishing in the Fisheries Act (R.S.C. 1985, c. F-14), section 2(1), and from He, P., Chopin, F., Suuronen, P., Ferro, R.S.T. and Lansley, J. 2021, Classification and illustrated definition of fishing gears, FAO Fisheries and Aquaculture Technical Paper 672 (paraphrased)."@en ;
+  dcterms:source <https://laws-lois.justice.gc.ca/eng/regulations/SOR-93-54/page-1.html> , <https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html> , <https://laws-lois.justice.gc.ca/eng/acts/f-14/page-1.html> , <https://doi.org/10.4060/cb4966en> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fishing-type-and-seining-event.md> .
 
 #################################################################
 # Statistical modifier scheme (new, 2026-08-13)

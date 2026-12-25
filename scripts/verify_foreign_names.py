@@ -41,12 +41,8 @@ from rdflib.namespace import DCTERMS, OWL
 ROOT = Path(__file__).resolve().parents[1]
 IMPORTS = ROOT / "ontology" / "imports"
 
-# (file, name) pairs that may stay for now. The property view on main maps
-# smn:Characteristic to sosa:Property, and the change that retires that class removes
-# the line. The check says when an entry here is no longer needed.
-KNOWN = {
-    ("ontology/views/salmon-data-metamodel-property.ttl", "http://www.w3.org/ns/sosa/Property"),
-}
+# (file, name) pairs that may stay for now, each with a comment that says what removes it.
+KNOWN: set[tuple[str, str]] = set()
 
 # Links whose object is a document.
 DOCUMENT_LINKS = {OWL.imports, DCTERMS.source}
