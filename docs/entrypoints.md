@@ -24,7 +24,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Verify each property that names one concept scheme takes its values from it, with the SHACL shapes in `ontology/shapes/value-list-shapes.ttl`: `make verify-value-list-shapes`
 - Verify WIDOCO term anchors stay stable: `make verify-doc-term-anchors`
 - Verify every term has at most one definition per language, one domain and one range, and that no parent link makes a loop or leaves its scheme: `make verify-term-structure`
-- Verify WIDOCO version metadata renders from source: `make verify-doc-version-metadata`
+- Verify `owl:priorVersion` names the newest release below the version, and WIDOCO version metadata renders from source: `make verify-doc-version-metadata`
 - Verify every asserted superclass IRI is declared or vendored: `make verify-superclass-declarations`
 - Run the fast validation bundle: `make test`
 - Run the full local CI bundle: `make ci`
@@ -84,7 +84,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
     ```bash
     make verify-term-structure
     ```
-  - Verify the generated WIDOCO HTML still exposes ontology release metadata:
+  - Verify `owl:priorVersion` names the newest release in `docs/releases/` below the version, and the generated WIDOCO HTML still exposes ontology release metadata:
     ```bash
     make verify-doc-version-metadata
     ```
