@@ -331,13 +331,8 @@ This section is canonical for the annotation fields that make shared terms compl
 Required:
 - `rdfs:label "Human Name"@en`
 - `iao:0000115 "1–2 sentence definition."@en`
+- for a new term, the source of its definition: `dcterms:source` or `iao:0000119`, as [Source of a definition](#source-of-a-definition) says
 - `rdfs:isDefinedBy <https://w3id.org/smn>`
-
-A retired term is the one exception: with its notice it may have no definition (section 9).
-
-Recommended when authoritative wording already exists:
-- `iao:0000119 "Citation text here."@en`
-- `dcterms:source <https://example.org/source>`
 
 Use `rdfs:comment` only for editorial notes, migration notes, scope notes, or maintainer guidance. Do **not** use `rdfs:comment` as the primary definition field for OWL terms.
 
@@ -345,12 +340,23 @@ Use `rdfs:comment` only for editorial notes, migration notes, scope notes, or ma
 
 Required:
 - `skos:prefLabel "Human Name"@en`
+- `skos:definition "1–2 sentence definition."@en`
+- for a new term, the source of its definition: `dcterms:source` or `iao:0000119`, as [Source of a definition](#source-of-a-definition) says
 - `rdfs:isDefinedBy <https://w3id.org/smn>`
 
-Additional expectations:
-- Concepts should include `skos:inScheme :SchemeName`
-- Concepts and schemes should include `skos:definition "1–2 sentence definition."@en` whenever authoritative wording is available
-- Provenance should be attached with `iao:0000119` and/or `dcterms:source` when that information already exists
+Concepts should include `skos:inScheme :SchemeName`.
+
+### Source of a definition
+
+A new term has one of these two, or both:
+- `dcterms:source <https://example.org/source>`, with an address that contains the meaning. `iao:0000119 "Citation text here."@en` can give the citation beside it.
+- `iao:0000119` that says that the definition was written here and names the decision record, for example `iao:0000119 "Definition written for the Salmon Domain Ontology; see docs/adr/0005."@en`.
+
+A copy of the term in smn or gcdfo is not a source. A term that was here before this rule gets a source when one is found.
+
+A retired term is the one exception to the lists above: with its notice it may have no definition (section 9).
+
+`make verify-term-definitions`, in `make test`, fails on a term that has no definition, unless the term is retired or has a row in `ontology/definition-exemptions.csv`. No check requires the source of a shared term yet.
 
 ### At most one of each
 
@@ -358,10 +364,10 @@ A term has at most one definition per language, counting `obo:IAO_0000115` and `
 
 ### Backfilling migrated terms
 
-When shared `smn:` terms were migrated from another ontology or profile:
+These rules are for shared `smn:` terms that were migrated from another ontology or profile before. A term that moves here now is a new term, so it needs the source of its definition.
 1. reuse the existing definition/provenance text exactly where possible
 2. do **not** invent new IRIs, sources, or definitions during migration cleanup
-3. if a required/recommended field cannot be filled from existing written material, leave the term unresolved and track it in `docs/annotation-gap-ledger.md` for follow-up
+3. if a field cannot be filled from existing written material, leave the term unresolved and track it in `docs/annotation-gap-ledger.md` for follow-up
 
 ### Rendering rule of thumb
 
