@@ -177,10 +177,10 @@ KNOWN_BAD_CLASSES := PopulationAndPlace PopulationAndStratum ObservedAndTarget
 
 .PHONY: verify-reasoner
 verify-reasoner: check-robot
-	@echo "Running ELK reasoner over the modular build with three known-bad classes added..."
+	@echo "Running ELK reasoner over the modular build with the known-bad classes added..."
 	@out=$$(java -jar $(ROBOT_JAR) merge --catalog ontology/catalog-v001.xml --input $(ONTOLOGY_TTL) \
 	  --input scripts/reasoner-known-bad.ttl reason --reasoner ELK 2>&1); \
-	found=0; \
+	found=0; missed=; \
 	for name in $(KNOWN_BAD_CLASSES); do \
 	  if echo "$$out" | grep -qx ".*unsatisfiable: https://example.org/reasoner-known-bad#$$name"; then \
 	    found=$$((found + 1)); \
@@ -188,10 +188,11 @@ verify-reasoner: check-robot
 	    missed="$$missed $$name"; \
 	  fi; \
 	done; \
-	if [ "$$found" -ne 3 ]; then \
+	if [ "$$found" -eq 0 ] || [ -n "$$missed" ]; then \
 	  echo "$$out"; \
-	  echo "The reasoner reported $$found of the 3 known-bad classes. Not reported:$$missed."; \
-	  echo "The output of ROBOT is above. If ROBOT did run, a statement in module 01 or 03 that two classes cannot share a member is gone."; \
+	  echo "The reasoner reported $$found of the $(words $(KNOWN_BAD_CLASSES)) known-bad classes. Not reported:$$missed."; \
+	  echo "The output of ROBOT is above. If it says that the ontology is inconsistent, look for an individual in two classes that cannot share a member."; \
+	  echo "If it shows no error, or names only some of the classes, a statement in module 01 or 03 that two classes cannot share a member is gone."; \
 	  exit 1; \
 	fi; \
 	echo "The reasoner reported all $$found known-bad classes."
