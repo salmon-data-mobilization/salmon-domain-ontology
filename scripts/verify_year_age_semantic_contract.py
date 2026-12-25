@@ -140,8 +140,8 @@ def main() -> int:
     )
     require(
         graph,
-        (SMN.BroodYearBasis, SKOS.closeMatch, ODO.SALMON_00000520),
-        "brood-year basis must map conservatively to NCEAS/DataONE SALMON",
+        (SMN.BroodYearBasis, RDFS.seeAlso, ODO.SALMON_00000520),
+        "brood-year basis must point to the NCEAS/DataONE brood year with rdfs:seeAlso, because that term is a class",
     )
 
     # The four independent age axes remain independent SKOS schemes.

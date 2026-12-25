@@ -40,10 +40,17 @@ gcdfo:FisheriesReferencePointLower rdfs:seeAlso <https://w3id.org/iadopt/ont/Con
 smn:Abundance rdfs:seeAlso qk:Population, qk:Count ;
   rdfs:seeAlso dwc:individualCount .
 
+# The reason and the date of each SKOS link to gcdfo are in mappings/gcdfo-to-smn.sssom.tsv of dfo-salmon-ontology.
 smn:YearBasis skos:closeMatch gcdfo:YearBasis .
-smn:BroodYearBasis skos:closeMatch gcdfo:BroodYear, odo:SALMON_00000520 .
+smn:BroodYearBasis skos:closeMatch gcdfo:BroodYear ;
+  rdfs:seeAlso odo:SALMON_00000520 .
 smn:ReturnYearBasis skos:closeMatch gcdfo:ReturnYear .
 smn:CatchYearBasis skos:closeMatch gcdfo:CatchYear .
+
+# "Brood year" in the DataONE salmon ontology, which types it as a class, so
+# the pointer above is rdfs:seeAlso and not a SKOS match (CONVENTIONS section
+# 5). The declaration lets verify_mapping_policy.py see that it is a class.
+odo:SALMON_00000520 a owl:Class .
 
 smn:AgeNotation skos:exactMatch gcdfo:AgeNotation .
 smn:GilbertRichAgeNotation skos:closeMatch gcdfo:GilbertRichAgeNotation .
