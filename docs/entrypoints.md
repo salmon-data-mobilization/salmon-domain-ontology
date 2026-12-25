@@ -23,6 +23,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Verify no released term is gone or changed kind without a row in `ontology/released-term-changes.csv`: `make verify-released-terms`
 - Verify each property that names one concept scheme takes its values from it, with the SHACL shapes in `ontology/shapes/value-list-shapes.ttl`: `make verify-value-list-shapes`
 - Verify WIDOCO term anchors stay stable: `make verify-doc-term-anchors`
+- Verify every term has at most one definition per language, one domain and one range, and that no parent link makes a loop or leaves its scheme: `make verify-term-structure`
 - Verify WIDOCO version metadata renders from source: `make verify-doc-version-metadata`
 - Verify every asserted superclass IRI is declared or vendored: `make verify-superclass-declarations`
 - Run the fast validation bundle: `make test`
@@ -78,6 +79,10 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
   - Verify documented `smn:` terms still expose stable WIDOCO `#/Term` anchors:
     ```bash
     make verify-doc-term-anchors
+    ```
+  - Verify no term has a second definition, domain or range, no hierarchy has a loop, and no `skos:broader` link goes into another scheme:
+    ```bash
+    make verify-term-structure
     ```
   - Verify the generated WIDOCO HTML still exposes ontology release metadata:
     ```bash

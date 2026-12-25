@@ -78,7 +78,7 @@ make test                    # fast validation bundle
 make ci                      # full local CI bundle
 ```
 
-Caution (verified, see the builds card): `make verify-flat-ttl` — and thus
-`make test`/`make ci` — currently **rewrites generated modules 08/09 in the
-working tree**; run on a clean tree. The root `salmon-domain-ontology.ttl` is
+`make test` only reads: it writes no tracked file. `make ci` rebuilds modules
+08/09, the flat file and `docs/`, so run it on a clean tree and commit what
+changes. The root `salmon-domain-ontology.ttl` is
 generated; the hand-authored source is `ontology/salmon-domain-ontology.ttl`.
