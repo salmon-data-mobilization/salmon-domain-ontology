@@ -18,6 +18,8 @@
 @prefix time: <http://www.w3.org/2006/time#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+time:Instant a owl:Class .
+
 <https://w3id.org/iadopt/ont/Property> rdfs:seeAlso sosa:ObservableProperty .
 
 <https://w3id.org/iadopt/ont/Variable> a owl:Class ;
@@ -518,7 +520,7 @@ smn:SamplingEvent a owl:Class ;
             owl:someValuesFrom sosa:Sample ],
         [ a owl:Restriction ;
             owl:onProperty sosa:resultTime ;
-            owl:someValuesFrom time:Instant ],
+            owl:someValuesFrom xsd:dateTime ],
         [ a owl:Restriction ;
             owl:onProperty sosa:hasFeatureOfInterest ;
             owl:someValuesFrom geo:Feature ],
@@ -816,12 +818,14 @@ smn:seiningEvent a skos:Concept,
     skos:definition "A fishing type used to categorize events in which a seine, such as a purse seine or a drag seine, is set around fish to catch them or attempt to catch them, the net then being closed at the bottom or drawn ashore or aboard."@en ;
     skos:prefLabel "Seining"@en .
 
-obo:BFO_0000015 a owl:Class .
+<http://purl.dataone.org/odo/SALMON_00000520> a owl:Class .
 
-time:Instant a owl:Class .
+obo:BFO_0000015 a owl:Class .
 
 sosa:Sample rdfs:seeAlso dwc:MaterialEntity,
         dwc:MaterialSample .
+
+sosa:resultTime a owl:DatatypeProperty .
 
 <https://w3id.org/iadopt/ont/Entity> a owl:Class ;
     rdfs:seeAlso sosa:FeatureOfInterest .
@@ -1122,6 +1126,8 @@ smn:totalLength a owl:Class ;
 
 obo:NCBITaxon_8018 a owl:Class .
 
+obo:RO_0002351 a owl:ObjectProperty .
+
 geo:Feature a owl:Class ;
     rdfs:subClassOf sosa:FeatureOfInterest .
 
@@ -1235,9 +1241,9 @@ smn:BroodYearBasis a skos:Concept ;
     obo:IAO_0000119 "Adapted from the Government of Canada Pacific Salmon Glossary definition of brood year."@en ;
     dcterms:source <https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html> ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
+    rdfs:seeAlso <http://purl.dataone.org/odo/SALMON_00000520> ;
     skos:broader smn:YearBasis ;
-    skos:closeMatch <http://purl.dataone.org/odo/SALMON_00000520>,
-        <https://w3id.org/gcdfo/salmon#BroodYear> ;
+    skos:closeMatch <https://w3id.org/gcdfo/salmon#BroodYear> ;
     skos:definition "A year-reference basis in which a calendar year identifies a salmon cohort by the spawning year of its parents."@en ;
     skos:inScheme smn:YearBasisScheme ;
     skos:prefLabel "Brood-year basis"@en ;
