@@ -16,6 +16,7 @@ smn:ObservedRateOrAbundance a owl:Class ;
   rdfs:label "Observed rate or abundance"@en ;
   iao:0000115 "A measurement datum representing an empirically observed rate, count, or abundance derived from monitoring or survey data."@en ;
   rdfs:subClassOf iao:0000109 ;
+  owl:disjointWith smn:TargetOrLimitRateOrAbundance ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "GC DFO Salmon Ontology release 0.0.2, term gcdfo:ObservedRateOrAbundance."@en ;
   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl> .

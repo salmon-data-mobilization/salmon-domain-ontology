@@ -137,6 +137,27 @@ smn:IndicatorRiver a owl:Class ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
 #################################################################
+# Classes that cannot share a member
+#
+# With these two lists, `make verify-reasoner` fails on a class or an
+# individual of two kinds that cannot be the same thing, such as a
+# population that is also a survey event.
+#
+# smn:GeographicFeature and smn:ReportingOrManagementStratum are in
+# separate lists on purpose. One area can be both a place and a reporting
+# unit (ruled by Brett Johnson, 2026-12-24), so no list may hold both.
+#
+# smn:SurveyEvent and smn:Measurement are declared in module 02. Module 03
+# has one more statement of this kind, for observed and target values.
+#################################################################
+
+[] a owl:AllDisjointClasses ;
+  owl:members ( smn:Population smn:SurveyEvent smn:GeographicFeature smn:Measurement ) .
+
+[] a owl:AllDisjointClasses ;
+  owl:members ( smn:Population smn:SurveyEvent smn:ReportingOrManagementStratum smn:Measurement ) .
+
+#################################################################
 # Biological composition relationships (migrated from gcdfo)
 #################################################################
 
