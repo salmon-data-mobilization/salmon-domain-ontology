@@ -148,7 +148,8 @@ smn:Measurement a owl:Class ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
 smn:FishLengthMeasurementType a owl:Class ;
-  rdfs:label "Fish length measurement type"@en ;
+  rdfs:label "Fish length measurement"@en ;
+  iao:0000115 "A measurement whose observed property is a kind of fish length, such as fork, standard or total length, whether of one fish or summarized over a group of fish."@en ;
   rdfs:comment "The used-procedure restriction targets sosa:Procedure since the 2026-08-13 methods-as-SKOS migration: the specific length-method concepts are individuals in module 07's smn:MethodScheme, and someValuesFrom needs a class."@en ;
   rdfs:subClassOf smn:Measurement ,
     [ a owl:Restriction ;
@@ -157,25 +158,42 @@ smn:FishLengthMeasurementType a owl:Class ;
     [ a owl:Restriction ;
       owl:onProperty sosa:usedProcedure ;
       owl:someValuesFrom sosa:Procedure ] ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Composed from the parent class and the observed-property restriction of this class. The act, its procedure and the property that it observes are as in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, sections 4.3.2.2 and 4.3.2.3."@en ;
+  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md> .
 
 smn:ForkLengthMeasurement a owl:Class ;
   rdfs:label "Fork-length measurement"@en ;
+  iao:0000115 "A fish length measurement whose observed property is fork length."@en ;
   rdfs:subClassOf smn:FishLengthMeasurementType ,
     [ a owl:Restriction ;
       owl:onProperty sosa:observedProperty ;
       owl:someValuesFrom smn:forkLength ] ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:forkLength."@en ;
+  dcterms:source <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md> .
 
 smn:StandardLengthMeasurement a owl:Class ;
   rdfs:label "Standard length measurement"@en ;
-  rdfs:subClassOf smn:FishLengthMeasurementType ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  iao:0000115 "A fish length measurement whose observed property is standard length."@en ;
+  rdfs:subClassOf smn:FishLengthMeasurementType ,
+    [ a owl:Restriction ;
+      owl:onProperty sosa:observedProperty ;
+      owl:someValuesFrom smn:standardLength ] ;
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:standardLength."@en ;
+  dcterms:source <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md> .
 
 smn:TotalLengthMeasurement a owl:Class ;
   rdfs:label "Total length measurement"@en ;
-  rdfs:subClassOf smn:FishLengthMeasurementType ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  iao:0000115 "A fish length measurement whose observed property is total length."@en ;
+  rdfs:subClassOf smn:FishLengthMeasurementType ,
+    [ a owl:Restriction ;
+      owl:onProperty sosa:observedProperty ;
+      owl:someValuesFrom smn:totalLength ] ;
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:totalLength."@en ;
+  dcterms:source <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md> .
 
 smn:IndividualMeasurement a owl:Class ;
   rdfs:label "Individual measurement"@en ;

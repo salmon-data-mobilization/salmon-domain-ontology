@@ -438,9 +438,11 @@ smn:AgeClassValue7 a skos:Concept ;
 # concepts, not class hierarchies. IRIs are unchanged from their
 # owl:Class era; each concept is additionally instance-typed
 # sosa:Procedure so sosa:usedProcedure stays type-correct
-# (CONVENTIONS section 3, instance-typing rule). Concepts that had no
-# definition as classes still have none: definitions are not invented
-# during migration (CONVENTIONS section 10).
+# (CONVENTIONS section 3, instance-typing rule). The length methods had
+# no definition as classes and got one on 2026-12-24 (ruled by Brett).
+# The act of measuring (module 02), the method and the condition of the
+# fish are three separate things: a method here never says whether the
+# fish was fresh, frozen or preserved.
 #################################################################
 
 smn:MethodScheme a skos:ConceptScheme ;
@@ -460,15 +462,21 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
 
 smn:FishLengthMeasurementMethod a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Fish length measurement method"@en ;
+  skos:definition "A procedure for measuring the length of a fish, specifying such matters as how the fish is positioned and the instrument used."@en ;
   skos:inScheme smn:MethodScheme ;
   skos:topConceptOf smn:MethodScheme ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Composed. The procedure is that of Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.8.2.1, and of OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 8.5.2. The position of the fish and the instrument are from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2."@en ;
+  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://docs.ogc.org/as/20-082r4/20-082r4.html> , <https://www.fao.org/4/F0752E/F0752E03.htm> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md> .
 
 smn:FishForkLengthMeasurementMethod a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Fish fork-length measurement method"@en ;
+  skos:definition "A fish length measurement method for determining the fork length of a fish, for example by laying the fish on its side on a measuring board with its snout against the headpiece."@en ;
   skos:inScheme smn:MethodScheme ;
   skos:broader smn:FishLengthMeasurementMethod ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Adapted from SALMON_00000631 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0), from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2."@en ;
+  dcterms:source <https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl> , <https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf> , <https://www.fao.org/4/F0752E/F0752E03.htm> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md> .
 
 # Retired 2026-12-24 (ruled by Brett Johnson); CONVENTIONS section 9.
 smn:ForkLengthMeasurementMethod a skos:Concept, sosa:Procedure ;
@@ -482,15 +490,23 @@ smn:ForkLengthMeasurementMethod a skos:Concept, sosa:Procedure ;
 
 smn:ForkLengthMeasurementFieldMethod a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Fork-length field method"@en ;
+  skos:definition "A fork-length measurement method in which a fish is measured at or near where it was caught, rather than in a laboratory."@en ;
+  skos:scopeNote "This term says where the fish was measured and nothing about its condition. A fish can be measured fresh in a laboratory, so record separately whether it was fresh, frozen or preserved."@en ;
   skos:inScheme smn:MethodScheme ;
   skos:broader smn:FishForkLengthMeasurementMethod ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Composed. No source read defines a field method for fish length as a term. Related practice, measuring live fish, is in Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and in Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2."@en ;
+  dcterms:source <https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf> , <https://www.fao.org/4/F0752E/F0752E03.htm> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md> .
 
 smn:ForkLengthMeasurementLabMethod a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Fork-length lab method"@en ;
+  skos:definition "A fork-length measurement method in which a fish is measured in a laboratory rather than at or near where it was caught."@en ;
+  skos:scopeNote "This term says where the fish was measured and nothing about its condition. A fish can be measured fresh in a laboratory, so record separately whether it was fresh, frozen or preserved."@en ;
   skos:inScheme smn:MethodScheme ;
   skos:broader smn:FishForkLengthMeasurementMethod ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Composed. No source read defines a laboratory method for fish length as a term. The practice, fish taken away and measured later, is in Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2, and in the data dictionary of the Hakai Institute Juvenile Salmon Program."@en ;
+  dcterms:source <https://www.fao.org/4/F0752E/F0752E03.htm> , <https://raw.githubusercontent.com/HakaiInstitute/jsp-data/master/data_dictionary.csv> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md> .
 
 #################################################################
 # Statistical modifier scheme (new, 2026-08-13)
