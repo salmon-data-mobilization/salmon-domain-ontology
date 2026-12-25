@@ -17,7 +17,10 @@
      xmlns:dcterms="http://purl.org/dc/terms/">
     <owl:Ontology rdf:about="https://w3id.org/smn">
         <owl:versionIRI rdf:resource="https://w3id.org/smn/0.0.5"/>
+        <dcterms:creator rdf:resource="https://orcid.org/0000-0001-9317-0364"/>
+        <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
         <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-24</dcterms:modified>
+        <dcterms:title xml:lang="en">Salmon Domain Ontology</dcterms:title>
         <rdfs:comment xml:lang="en">Primary modular import graph for reusable salmon-domain concepts and cross-ontology alignments. Phase-1/2/3 scaffold and migration baseline.</rdfs:comment>
         <rdfs:label xml:lang="en">Salmon Domain Ontology (modular build)</rdfs:label>
         <owl:priorVersion rdf:resource="https://w3id.org/smn/0.0.4"/>
@@ -49,6 +52,18 @@
 
 
 
+    <!-- http://purl.org/dc/terms/creator -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/creator"/>
+
+
+
+    <!-- http://purl.org/dc/terms/license -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/license"/>
+
+
+
     <!-- http://purl.org/dc/terms/modified -->
 
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/modified"/>
@@ -58,6 +73,12 @@
     <!-- http://purl.org/dc/terms/source -->
 
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/source"/>
+
+
+
+    <!-- http://purl.org/dc/terms/title -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
 
 
 

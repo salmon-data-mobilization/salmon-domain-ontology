@@ -293,10 +293,26 @@
     "@type": [
       "http://www.w3.org/2002/07/owl#Ontology"
     ],
+    "http://purl.org/dc/terms/creator": [
+      {
+        "@id": "https://orcid.org/0000-0001-9317-0364"
+      }
+    ],
+    "http://purl.org/dc/terms/license": [
+      {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
     "http://purl.org/dc/terms/modified": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#date",
         "@value": "2026-12-24"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Salmon Domain Ontology"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
