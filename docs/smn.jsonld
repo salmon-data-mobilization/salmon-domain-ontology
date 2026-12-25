@@ -75,7 +75,7 @@
     ],
     "http://www.w3.org/2002/07/owl#someValuesFrom": [
       {
-        "@id": "http://www.w3.org/2006/time#Instant"
+        "@id": "http://www.w3.org/2001/XMLSchema#dateTime"
       }
     ]
   },
@@ -176,6 +176,12 @@
     ]
   },
   {
+    "@id": "http://purl.dataone.org/odo/SALMON_00000520",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ]
+  },
+  {
     "@id": "http://purl.obolibrary.org/obo/BFO_0000015",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
@@ -258,6 +264,12 @@
       {
         "@id": "http://rs.tdwg.org/dwc/terms/Event"
       }
+    ]
+  },
+  {
+    "@id": "http://www.w3.org/ns/sosa/resultTime",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#DatatypeProperty"
     ]
   },
   {
@@ -1466,15 +1478,17 @@
         "@id": "https://w3id.org/smn"
       }
     ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "http://purl.dataone.org/odo/SALMON_00000520"
+      }
+    ],
     "http://www.w3.org/2004/02/skos/core#broader": [
       {
         "@id": "https://w3id.org/smn/YearBasis"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#closeMatch": [
-      {
-        "@id": "http://purl.dataone.org/odo/SALMON_00000520"
-      },
       {
         "@id": "https://w3id.org/gcdfo/salmon#BroodYear"
       }
