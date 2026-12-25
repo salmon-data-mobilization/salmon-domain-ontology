@@ -1223,6 +1223,7 @@
         <obo:IAO_0000115 xml:lang="en">A target or limit used to guide management actions.</obo:IAO_0000115>
         <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. Introduction to Stock Assessment - Glossary. https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html"/>
+        <rdfs:comment xml:lang="en">A level of status that guides action. For a value set for a rate, a catch or an abundance, use smn:TargetOrLimitRateOrAbundance. One number can be both.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">Reference point</rdfs:label>
         <rdfs:seeAlso rdf:resource="https://w3id.org/iadopt/ont/Constraint"/>

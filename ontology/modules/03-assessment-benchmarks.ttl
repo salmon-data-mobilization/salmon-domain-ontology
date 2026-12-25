@@ -62,6 +62,7 @@ smn:StockAssessment a owl:Class ;
 smn:ReferencePoint a owl:Class ;
   rdfs:label "Reference point"@en ;
   iao:0000115 "A target or limit used to guide management actions."@en ;
+  rdfs:comment "A level of status that guides action. For a value set for a rate, a catch or an abundance, use smn:TargetOrLimitRateOrAbundance. One number can be both."@en ;
   rdfs:subClassOf iao:0000030 ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "Fisheries and Oceans Canada. Introduction to Stock Assessment - Glossary. https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html."@en ;
