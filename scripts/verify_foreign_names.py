@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail when an ontology file uses a SOSA, PROV-O or Darwin Core name that does not exist.
+"""Fail on a SOSA, PROV-O or Darwin Core name that is not in our copy of its owner's file.
 
 Until 2026-12-24 module 06 had a cross-reference from sosa:ObservingProcedure to
 dwc:protocol and to a Protocol term of the Darwin Core Data Package, and
@@ -8,22 +8,20 @@ owner publishes: the SOSA Recommendation has no such terms, and both TDWG addres
 answered 404. make verify-superclass-declarations could not see it, because it reads
 only the objects of rdfs:subClassOf.
 
-The check compares every IRI in these three families, as subject, predicate or
-object, with the names in a byte copy of the owner's own file in ontology/imports/:
+The check reads every Turtle file under ontology/ except the copies in ontology/imports/.
+It compares every IRI in these three families, as subject, predicate or object, with the
+names in a byte copy of the owner's own file:
 
 - SOSA: sosa.ttl, the 2017 Recommendation, which smn follows (hub item B-107);
 - PROV-O: prov-o.ttl;
 - Darwin Core: dwc-terms.ttl, from http://rs.tdwg.org/dwc/terms.ttl on 2026-12-24.
-  Any other address on rs.tdwg.org fails, because smn uses no other TDWG list.
+  Every other TDWG list fails, also a real one such as dwciri:, because smn uses none
+  and has no copy. To use one, put its file in ontology/imports/ and name it in FAMILIES.
 
 The object of owl:imports or dcterms:source is a document and not a term, so it is left
-out. When an
-owner publishes a new term that smn wants, replace the copy with the owner's new file.
-
-It does not read ontology/views/ yet. The property view still names sosa:Property for
-smn:Characteristic, and the change that retires that class removes the line. Add
-"ontology/views" to SOURCES then. I-ADOPT, OBO and gcdfo have no copy here, so a wrong
-name from them still passes.
+out. When an owner publishes a new term that smn wants, replace the copy with the
+owner's new file. I-ADOPT, OBO and gcdfo have no copy here, so a wrong name from them
+still passes.
 
 Before it reads the ontology, the check runs on a built-in fixture that has the four
 old names and some good ones.
@@ -42,28 +40,34 @@ from rdflib.namespace import DCTERMS, OWL
 
 ROOT = Path(__file__).resolve().parents[1]
 IMPORTS = ROOT / "ontology" / "imports"
-SOURCES = ("ontology/modules", "ontology/examples", "ontology/case-studies")
+
+# (file, name) pairs that may stay for now. The property view on main maps
+# smn:Characteristic to sosa:Property, and the change that retires that class removes
+# the line. The check says when an entry here is no longer needed.
+KNOWN = {("ontology/views/salmon-data-metamodel-property.ttl", "http://www.w3.org/ns/sosa/Property")}
 
 # Links whose object is a document.
 DOCUMENT_LINKS = {OWL.imports, DCTERMS.source}
 
-# Address prefixes of one owner -> (namespace of its terms, the vendored file).
+# Address prefixes of one owner -> the copies of its files in ontology/imports/.
 FAMILIES = {
-    ("http://www.w3.org/ns/sosa/",): ("http://www.w3.org/ns/sosa/", "sosa.ttl"),
-    ("http://www.w3.org/ns/prov#",): ("http://www.w3.org/ns/prov#", "prov-o.ttl"),
-    ("http://rs.tdwg.org/", "https://rs.tdwg.org/"): ("http://rs.tdwg.org/dwc/terms/", "dwc-terms.ttl"),
+    ("http://www.w3.org/ns/sosa/",): ("sosa.ttl",),
+    ("http://www.w3.org/ns/prov#",): ("prov-o.ttl",),
+    ("http://rs.tdwg.org/", "https://rs.tdwg.org/"): ("dwc-terms.ttl",),
 }
 
 
 def published_names() -> dict[tuple[str, ...], set[str]]:
-    """The names that each owner's own file describes."""
+    """The names that each owner's own files describe."""
     names = {}
-    for prefixes, (namespace, filename) in FAMILIES.items():
-        graph = Graph().parse(IMPORTS / filename, format="turtle")
-        found = {str(term) for term in graph.subjects() if str(term).startswith(namespace)}
-        if not found:
-            raise SystemExit(f"ontology/imports/{filename} describes no term in {namespace}")
-        names[prefixes] = found
+    for prefixes, filenames in FAMILIES.items():
+        names[prefixes] = set()
+        for filename in filenames:
+            graph = Graph().parse(IMPORTS / filename, format="turtle")
+            found = {str(term) for term in graph.subjects() if str(term).startswith(prefixes)}
+            if not found:
+                raise SystemExit(f"ontology/imports/{filename} describes no term under {' or '.join(prefixes)}")
+            names[prefixes] |= found
     return names
 
 
@@ -78,8 +82,13 @@ def names_used(graph: Graph) -> set[str]:
     }
 
 
+def owners_files(name: str) -> str:
+    """The copies that a name of the three families is looked up in."""
+    return next(" or ".join(files) for prefixes, files in FAMILIES.items() if name.startswith(prefixes))
+
+
 def split_names(used: set[str], published: dict[tuple[str, ...], set[str]]) -> tuple[set[str], set[str]]:
-    """Return (the names that exist, the names that do not), for the three families only."""
+    """Return (the names in the owner's file, the names that are not), for the three families only."""
     good, bad = set(), set()
     for name in used:
         for prefixes, known in published.items():
@@ -132,21 +141,36 @@ def main() -> None:
         )
 
     used: set[str] = set()
+    known = set()
     places = defaultdict(list)
-    for folder in SOURCES:
-        for path in sorted((ROOT / folder).rglob("*.ttl")):
-            good, bad = split_names(names_used(Graph().parse(path, format="turtle")), published)
-            used |= good
-            for name in bad:
-                places[name].append(path.relative_to(ROOT).as_posix())
+    for path in sorted((ROOT / "ontology").rglob("*.ttl")):
+        if IMPORTS in path.parents:
+            continue
+        file = path.relative_to(ROOT).as_posix()
+        good, bad = split_names(names_used(Graph().parse(path, format="turtle")), published)
+        used |= good
+        for name in bad:
+            if (file, name) in KNOWN:
+                known.add((file, name))
+            else:
+                places[name].append(file)
     if places:
-        lines = [f"{name} does not exist: {', '.join(files)}" for name, files in sorted(places.items())]
+        lines = [
+            f"{name} is not in ontology/imports/{owners_files(name)}: {', '.join(files)}"
+            for name, files in sorted(places.items())
+        ]
         raise SystemExit(
-            "\n".join(lines) + "\nUse a name that the owner's file in ontology/imports/ has (CONVENTIONS 5b rule 7)."
+            "\n".join(lines) + "\nUse a name that the file has. If the owner does publish this one, update the copy, "
+            "or add a copy of the list that has it and name it in FAMILIES in this script (CONVENTIONS 5b rule 7)."
         )
     if not used:
         raise SystemExit("Found no SOSA, PROV-O or Darwin Core name, so there is nothing to check.")
-    print(f"Foreign names verified: {len(used)} SOSA, PROV-O and Darwin Core names in use, and all of them exist.")
+    print(
+        f"Foreign names verified: {len(used)} SOSA, PROV-O and Darwin Core names in use are in the owners' files; "
+        f"{len(known)} known exception."
+    )
+    for file, name in sorted(KNOWN - known):
+        print(f"  Remove the entry for {file} from KNOWN: the file no longer names {name}.")
 
 
 if __name__ == "__main__":
