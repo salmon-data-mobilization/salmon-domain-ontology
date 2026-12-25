@@ -38,8 +38,9 @@ note. Any rdfs:seeAlso counts, also a link to a web page that the term had befor
 it was retired, so read the pointer yourself when you retire a term.
 verify_foreign_names.py finds a pointer to an smn term that does not exist. Today
 each retired term has a pointer, so there is no exception for a term that nothing
-replaces. When the first one comes, its row with an empty new_iri in
-docs/migrations/smn-internal-renames.csv can be the exception.
+replaces. When the first one comes, name that term in an exception here. An empty
+new_iri in docs/migrations/smn-internal-renames.csv is not enough: a term that has
+only a rdfs:seeAlso pointer has an empty one too.
 
 The check reads presence only. It judges no definition, so it decides nothing
 about what a term means.
