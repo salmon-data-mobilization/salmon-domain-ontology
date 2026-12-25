@@ -63,4 +63,5 @@ Immutable version snapshots:
 - Treat `docs/index.html` and `docs/index-en.html` as generated output after WIDOCO is adopted.
 - Keep project-specific HTML tweaks in `scripts/postprocess_widoco_html.py` rather than hand-editing generated HTML.
 - Keep the `#/Term` fragment contract stable; run `make verify-doc-term-anchors` after WIDOCO refreshes or ontology doc-structure changes.
+- Before `make release`, compare the lists in `docs/migrations/changes-since-<last release>.md` with the files, and rename the note after the new version. No check does this.
 - Keep ontology release metadata in `ontology/salmon-domain-ontology.ttl`; update it through `make release VERSION=X.Y.Z` or `scripts/update_root_release_metadata.py` rather than patching generated docs by hand.
