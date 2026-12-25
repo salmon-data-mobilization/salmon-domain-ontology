@@ -416,7 +416,9 @@ sosa:Observation rdf:type owl:Class ;
 
 ###  http://www.w3.org/ns/sosa/Procedure
 sosa:Procedure rdf:type owl:Class ;
-               rdfs:seeAlso <https://rs.tdwg.org/dwc/dp/terms/Protocol> .
+               rdfs:comment "Documentation-level bridge only: in salmon data exchange this usually points to a Darwin Core Protocol record or a sampling protocol value, not to an OWL-equivalent class."@en ;
+               rdfs:seeAlso dwc:Protocol ,
+                            dwc:samplingProtocol .
 
 
 ###  http://www.w3.org/ns/sosa/Sample
@@ -2202,15 +2204,10 @@ smn:seiningEvent rdf:type owl:NamedIndividual ,
 #    Annotations
 #################################################################
 
-sosa:ObservingProcedure rdfs:comment "Documentation-level bridge only: in salmon data exchange this usually points to a Darwin Core protocol value or a DwC-DP Protocol record, not to an OWL-equivalent class."@en ;
-                        rdfs:seeAlso dwc:protocol ,
-                                     <https://rs.tdwg.org/dwc/dp/terms/Protocol> .
-
-
 <https://w3id.org/gcdfo/salmon#FisheriesReferencePointLower> rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> .
 
 
-<https://w3id.org/iadopt/ont/Property> rdfs:seeAlso sosa:Property .
+<https://w3id.org/iadopt/ont/Property> rdfs:seeAlso sosa:ObservableProperty .
 
 
 smn:broodYear obo:IAO_0000115 "Relates a data record or observation to the calendar year that identifies a salmon cohort by the spawning year of its parents."@en ;

@@ -17,11 +17,13 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Build the root-ontology-only WIDOCO input: `make docs-widoco-input`
 - Verify flat TTL is up-to-date: `make verify-flat-ttl`
 - Verify ontology Turtle parses cleanly: `make verify-ontology-parse`
+- Verify every SOSA, PROV-O and Darwin Core name in use is one that its owner publishes: `make verify-foreign-names`
 - Verify year/age/abundance semantic contracts and the mixed-grain example: `make verify-year-age-semantic-contract`
 - Verify every local term has a definition, is retired with a notice, or has a row in `ontology/definition-exemptions.csv` (a file that exists only while it has rows) naming the item that will define or retire it: `make verify-term-definitions`
 - Verify no released term is gone or changed kind without a row in `ontology/released-term-changes.csv`: `make verify-released-terms`
 - Verify each property that names one concept scheme takes its values from it, with the SHACL shapes in `ontology/shapes/value-list-shapes.ttl`: `make verify-value-list-shapes`
 - Verify WIDOCO term anchors stay stable: `make verify-doc-term-anchors`
+- Verify every term has at most one definition per language, one domain and one range, and that no parent link makes a loop or leaves its scheme: `make verify-term-structure`
 - Verify WIDOCO version metadata renders from source: `make verify-doc-version-metadata`
 - Verify every asserted superclass IRI is declared or vendored: `make verify-superclass-declarations`
 - Verify no source link still has the all-zero placeholder commit (its own step in CI, and needed by both release targets, but not in `make test`): `make verify-source-commits`
@@ -51,6 +53,10 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
     ```bash
     make verify-ontology-parse
     ```
+  - Verify every SOSA, PROV-O and Darwin Core name in use exists in the vendored copy of its owner's file:
+    ```bash
+    make verify-foreign-names
+    ```
   - Rebuild and verify the flat master artifact does not drift:
     ```bash
     make verify-flat-ttl
@@ -74,6 +80,10 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
   - Verify documented `smn:` terms still expose stable WIDOCO `#/Term` anchors:
     ```bash
     make verify-doc-term-anchors
+    ```
+  - Verify no term has a second definition, domain or range, no hierarchy has a loop, and no `skos:broader` link goes into another scheme:
+    ```bash
+    make verify-term-structure
     ```
   - Verify the generated WIDOCO HTML still exposes ontology release metadata:
     ```bash

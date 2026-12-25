@@ -96,14 +96,15 @@ smn:hasPopulation rdfs:subPropertyOf ro:0002351 .
 <http://www.w3.org/ns/sosa/Sampling> rdfs:seeAlso dwc:Event .
 <http://www.w3.org/ns/sosa/Sample> rdfs:seeAlso dwc:MaterialEntity, dwc:MaterialSample .
 <http://www.w3.org/ns/sosa/Observation> rdfs:seeAlso dwc:Occurrence .
-<http://www.w3.org/ns/sosa/Procedure> rdfs:seeAlso <https://rs.tdwg.org/dwc/dp/terms/Protocol> .
 
 # Demoted from module 06's owl:equivalentClass on 2026-08-13 (F5/F7):
 # I-ADOPT publishes no SOSA alignment, and its Property is defined as "a
 # type of a characteristic of the ObjectOfInterest" — a characteristic,
-# not provably equivalent to sosa:Property; Entity likewise.
+# not provably equivalent to SOSA's property class; Entity likewise. That
+# class is sosa:ObservableProperty in the 2017 Recommendation, which smn
+# follows; sosa:Property is only in a later draft.
 <https://w3id.org/iadopt/ont/Entity> rdfs:seeAlso <http://www.w3.org/ns/sosa/FeatureOfInterest> .
-<https://w3id.org/iadopt/ont/Property> rdfs:seeAlso <http://www.w3.org/ns/sosa/Property> .
+<https://w3id.org/iadopt/ont/Property> rdfs:seeAlso <http://www.w3.org/ns/sosa/ObservableProperty> .
 <https://w3id.org/iadopt/ont/Variable> rdfs:seeAlso <http://www.w3.org/ns/sosa/ObservableProperty> .
 
 # Moved from module 01 on 2026-08-13 (foreign-subject axiom out of the

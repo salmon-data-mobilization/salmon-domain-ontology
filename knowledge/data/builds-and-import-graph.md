@@ -81,9 +81,11 @@ function only if the merge itself starts carrying the source bindings.
   foreign-subject statements, tier-mixing per-file and across the spine,
   dual typing), `verify_method_shapes.py` (pyshacl behavioural fixture),
   and an ELK reasoner-gate job over the catalog-resolved closure.
+- **Term structure gate (2026-12-24):** `verify_term_structure.py`, in `make test`, fails on a second definition in one language (`obo:IAO_0000115` and `skos:definition` count together), a second `rdfs:domain` or `rdfs:range`, a loop in `rdfs:subClassOf`, `rdfs:subPropertyOf` or `skos:broader`, and a `skos:broader` link between `smn:` concepts of different schemes. Before it, a second definition of `smn:Stock` about soup passed. It tests structure and not sense. `verify_widoco_term_anchors.py` changed on the same date: it takes the terms from the ontology and not from the page, so a page that leaves a term out now fails.
 - **`verify_superclass_declarations.py` (added 2026-09-15; full gate in
   `make test` since 2026-12-22).**
   See "What the reasoner gate does not cover" below for why it exists.
+- **Foreign name gate (2026-12-24):** `verify_foreign_names.py`, in `make test`, fails when a Turtle file under `ontology/` uses a SOSA, PROV-O or Darwin Core name that the byte copy of the owner's file in `ontology/imports/` does not have. Before it, `sosa:Property`, `sosa:ObservingProcedure` and `dwc:protocol` passed every check. It allows one known case, `sosa:Property` in the property view, until `smn:Characteristic` is retired. A name from another TDWG list, such as `dwciri:`, fails until a copy of that list is added. I-ADOPT, OBO and gcdfo names have no copy to compare with.
 - **Definition gate (2026-09-24):** `verify_term_definitions.py`, in
   `make test`, fails when a local `smn:` term in `ontology/modules/` has no
   definition in the property CONVENTIONS §10 names for its kind
