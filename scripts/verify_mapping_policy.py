@@ -454,6 +454,8 @@ def self_test_checks() -> None:
             (MODULE, 'smn:Basis rdfs:label "basis"@en .', "differs from skos:prefLabel 'Basis' by case"),
             (MODULE, 'a:Basis skos:prefLabel "Basis of a"@en .', "profile/a/Basis has 2 skos:prefLabel values"),
             (MODULE, 'smn:Deme rdfs:label "Stock"@en .', "2 shared terms have the label 'stock'@en"),
+            (MODULE, 'smn:Deme rdfs:label "Stock"@en-CA .', "2 shared terms have the label 'stock'@en"),
+            (MODULE, 'smn:Deme rdfs:label "Stock" .', "2 shared terms have the label 'stock'@en"),
             (OVERLAY, 'smn:Deme rdfs:label "Deme"@en . smn:Run skos:prefLabel " deme"@en .', f"{OVERLAY}: 2 shared terms"),
         ],
         # Each file has a class of its own, and no build or view imports another. The check
@@ -604,7 +606,8 @@ def check_label_unambiguity(base: Path = ROOT) -> tuple[list[str], str]:
                 by_subject_language[(subject, language)].add(str(obj))
                 retired = (subject, OWL.deprecated, Literal(True)) in graph
                 if SHARED_TERM.fullmatch(str(subject)) and not retired:
-                    by_name[(_collapse(str(obj)), language)].add(str(subject))
+                    # A label with no language, or with a region such as en-CA, is compared as English.
+                    by_name[(_collapse(str(obj)), (language or "en").split("-")[0])].add(str(subject))
             for (subject, language), values in by_subject_language.items():
                 if len(values) > 1:
                     rendered = ", ".join(repr(v) for v in sorted(values))
