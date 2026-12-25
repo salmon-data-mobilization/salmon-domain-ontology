@@ -305,6 +305,7 @@ Current posture:
 2. publish machine-readable old→new mapping for each migration wave
 3. maintain explicit migration notes per release
 4. endpoint cutover timing may be deferred until profile/shared boundary stabilizes
+5. to retire a released term, keep it in its module with the same kind and mark it `owl:deprecated true`. If it must be removed or change kind instead, record that in a row of `ontology/released-term-changes.csv`, under the version of the next release; `make verify-released-terms`, in `make test`, fails until one of the two is done
 
 ## 10) Term annotation completeness and rendering
 
