@@ -21,7 +21,9 @@
 # The terms marked owl:deprecated in this module were retired on
 # 2026-12-24 (ruled by Brett Johnson). Nothing was deleted. CONVENTIONS
 # section 9 has the pattern, and the old-to-new rows are in
-# docs/migrations/smn-internal-renames.csv.
+# docs/migrations/smn-internal-renames.csv. smn:EscapementMeasurement is
+# the exception: it was renamed on 2026-08-13, and its entry came back on
+# 2026-12-25.
 #################################################################
 
 smn:Observation a owl:Class ;
@@ -327,6 +329,20 @@ smn:EscapementEstimate a owl:Class ;
   rdfs:label "Escapement estimate"@en ;
   iao:0000115 "A measurement or estimate of escapement tied to a stock and a survey event."@en ;
   rdfs:comment "A datum (IAO measurement datum), not an activity: the corresponding survey activity is smn:EscapementSurveyEvent. Renamed from smn:EscapementMeasurement on 2026-08-13 (alignment pass, finding F6) because every other *Measurement class in this module is a subclass of the activity smn:Measurement, and this one is not — the name was the defect, inherited verbatim from gcdfo:EscapementMeasurement, whose hyponym family should be coordinated in the boundary pass."@en ;
+  rdfs:subClassOf iao:0000109 ;
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "GC DFO Salmon Ontology release 0.0.2, term gcdfo:EscapementMeasurement."@en ;
+  dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl> .
+
+# Releases 0.0.1 and 0.0.2 have this name, and release 0.0.3 removed its entry.
+# The entry of release 0.0.2 is back, so that old data finds the new name
+# (CONVENTIONS section 9). Its SKOS link to the class sosa:Result is left out.
+smn:EscapementMeasurement a owl:Class ;
+  rdfs:label "Escapement measurement"@en ;
+  iao:0000115 "A measurement or estimate of escapement tied to a stock and a survey event."@en ;
+  rdfs:comment "Deprecated. Use smn:EscapementEstimate."@en ;
+  owl:deprecated true ;
+  dcterms:isReplacedBy smn:EscapementEstimate ;
   rdfs:subClassOf iao:0000109 ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   iao:0000119 "GC DFO Salmon Ontology release 0.0.2, term gcdfo:EscapementMeasurement."@en ;

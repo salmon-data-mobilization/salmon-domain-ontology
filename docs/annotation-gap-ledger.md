@@ -19,7 +19,7 @@ Imported external IRIs are intentionally out of scope for these counts.
 
 ## Current status (2026-12-25)
 
-190 local terms, of which 8 are deprecated.
+191 local terms, of which 9 are deprecated.
 
 - Missing `rdfs:isDefinedBy`: **0**
 - Missing definitions: **0**; see [Definition gaps](#definition-gaps)

@@ -8,7 +8,7 @@ assignees: []
 
 ## Existing term IRI and label (required)
 
-<!-- e.g., https://w3id.org/smn/EscapementMeasurement -->
+<!-- e.g., https://w3id.org/smn/EscapementEstimate -->
 
 ## Proposed new superclass IRI and label (required)
 
