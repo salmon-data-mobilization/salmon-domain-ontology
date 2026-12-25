@@ -2,16 +2,20 @@
 @prefix owl:   <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
-@prefix sosa:  <http://www.w3.org/ns/sosa/> .
 @prefix iadopt: <https://w3id.org/iadopt/ont/> .
 
 <https://w3id.org/smn/views/salmon-data-metamodel/property> a owl:Ontology ;
   rdfs:label "Salmon data metamodel view — property slice"@en ;
-  rdfs:comment "Property-focused slice: the aspect or characteristic of a salmon entity that an observation is trying to describe. The former foreign-subject axioms (iadopt:Property under IAO information content entity — rejected 2026-08-13, F5: I-ADOPT defines Property as a characteristic, not a description; and the iadopt/sosa closeMatch) were removed; the surviving bridge lives in alignment-main."@en .
+  rdfs:comment "Property-focused slice: the aspect or characteristic of a salmon entity that an observation is trying to describe, such as length, weight, abundance, escapement, or life stage. The former foreign-subject axioms (iadopt:Property under IAO information content entity — rejected 2026-08-13, F5: I-ADOPT defines Property as a characteristic, not a description; and the iadopt/sosa closeMatch) were removed; the surviving bridge lives in alignment-main."@en .
 
-# Documentation only. This comment sat on smn:Characteristic until that term
-# was retired in favour of the W3C term on 2026-12-24.
-sosa:ObservableProperty rdfs:comment "Plain-language anchor for the aspect being described, such as length, weight, abundance, escapement, or life stage."@en .
+# smn:Characteristic was the anchor of this slice until it was retired in favour
+# of sosa:ObservableProperty on 2026-12-24. Its plain-language comment is now in
+# the header above, because views have smn-owned subjects only (CONVENTIONS 5b
+# rule 4).
+# Its closeMatch rows to sosa:Property and iadopt:Property are gone, because a
+# retired term is no mapping anchor. alignment-main points iadopt:Property to
+# sosa:Property, and alignment-research maps sosa:ObservableProperty to
+# iadopt:Property.
 
 smn:FishLength skos:closeMatch iadopt:Property .
 smn:FishWeight skos:closeMatch iadopt:Property .

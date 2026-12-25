@@ -52,7 +52,7 @@ This folder is the canonical ontology source for the Salmon Domain Ontology. Eve
   - Use case: interoperability-focused profiles and mappings, not required for bare-minimum domain mapping.
 
 7. **`modules/07-controlled-vocabularies.ttl`**
-  - Shared SKOS control layers for year basis, salmon age axes, life phase, origin, measurement context, and related facets.
+  - Shared SKOS control layers for year basis, salmon age axes, life phase, origin, measurement context, and related facets, plus one life-stage value and one fishing-type value that have no scheme yet.
   - Use case: statistical modifiers and constrained categorical terms.
 
 ### Bridge/profile modules
