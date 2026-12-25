@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Verify WIDOCO HTML has a stable #/Term anchor for every smn: term.
+"""Verify WIDOCO HTML has a stable #/Term anchor for every smn: term, and the unknown-term message.
 
 The terms come from the generated one-file ontology, and not from the page. The
 earlier check took them from the page, so a page with no terms passed with "0
 documented smn terms". A term that a page names and the ontology does not have needs an anchor
 too, because a link on the page points at it.
 
+Each page must also have, one time, the message that postprocess_widoco_html.py adds
+for an address that names no term, with the version that the page itself shows. The
+check reads the text of the script. It does not run it in a browser.
+
 Before it reads the pages, the check runs on an empty page and on a page with one
-anchor missing, and both must fail.
+anchor missing, and on pages with no message, two messages and the message of another
+version, and all of them must fail.
 """
 
 from __future__ import annotations
@@ -17,6 +22,7 @@ from pathlib import Path
 
 from rdflib import Graph
 
+from postprocess_widoco_html import unknown_term_message
 from verify_term_definitions import SMN, local_terms
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,12 +36,22 @@ def missing_anchors(html: str, terms: set[str]) -> list[str]:
     return sorted(term for term in terms | set(TERM_REF_PATTERN.findall(html)) if f'id="/{term}"' not in html)
 
 
+def has_unknown_term_message(html: str) -> bool:
+    """Whether the page has the message one time, with the version that the page shows."""
+    message = unknown_term_message(html)
+    return message is not None and html.count(message) == 1
+
+
 def self_test() -> bool:
     page = '<div id="/Stock"></div> <a href="#/Deme" title="https://w3id.org/smn/Deme">Deme</a>'
+    old, new = "<dt>Revision:</dt>\n<dd>1.0</dd>\n", "<dt>Revision:</dt>\n<dd>2.0</dd>\n"
+    message = unknown_term_message(new) or ""
     return (
         missing_anchors("", {"Stock"}) == ["Stock"]
         and missing_anchors(page, {"Stock"}) == ["Deme"]
         and missing_anchors(page + '<div id="/Deme"></div>', {"Stock", "Deme"}) == []
+        and has_unknown_term_message(new + message)
+        and not any(map(has_unknown_term_message, ("", message, new, new + message * 2, old + message)))
     )
 
 
@@ -51,13 +67,20 @@ def main() -> int:
 
     failed = False
     for rel in PAGES:
-        missing = missing_anchors((ROOT / rel).read_text(encoding="utf-8"), terms)
+        html = (ROOT / rel).read_text(encoding="utf-8")
+        if has_unknown_term_message(html):
+            print(f"OK {rel}: has the unknown-term message with the version of the page")
+        else:
+            failed = True
+            print(f"FAIL {rel}: the unknown-term message is missing or old. Run 'make docs-postprocess'.")
+        missing = missing_anchors(html, terms)
         if missing:
             failed = True
             print(f"FAIL {rel}: {len(missing)} smn terms have no HTML anchor: {', '.join(missing[:10])}")
         else:
             print(f"OK {rel}: all {len(terms)} smn terms have a stable #/Term anchor")
-    return int(failed)
+    print(f"Looked at {len(PAGES)} pages")
+    return int(failed or not PAGES)
 
 
 if __name__ == "__main__":
