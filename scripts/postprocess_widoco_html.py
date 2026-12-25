@@ -11,6 +11,7 @@ Current policy for this repo:
 - inject the version IRI into the rendered metadata block
 - show each creator's name from CITATION.cff instead of the bare ORCID IRI
 - say "smn has no term Name in version X" when the address names no term
+- build the table of contents also when the page opens at `#/Term`
 - strip trailing whitespace from generated publication artifacts
 """
 
@@ -74,6 +75,13 @@ UNKNOWN_TERM_MESSAGE = """<!-- unknown-term message -->
 UNKNOWN_TERM_PATTERN = re.compile(
     r"<!-- unknown-term message -->.*?<!-- end of unknown-term message -->\n", flags=re.S
 )
+
+
+# WIDOCO gives the address to jQuery as a selector. jQuery refuses "#/Name", so its
+# script stopped before it built the table of contents, for each reader who came
+# from https://w3id.org/smn/Name. The browser finds the element by its id instead.
+WIDOCO_HASH_LINE = "\tvar hash = location.hash;\n"
+SAFE_HASH_LINE = "\tvar hash = document.getElementById(location.hash.slice(1));\n"
 
 
 GENERATED_ARTIFACTS = (
@@ -218,6 +226,18 @@ def _inject_unknown_term_message(content: str) -> str:
     return content.replace("<body>\n", "<body>\n" + message)
 
 
+def has_safe_hash_lookup(content: str) -> bool:
+    """Whether the page finds the element of its address by id, one time, and never by a selector."""
+    return content.count(SAFE_HASH_LINE) == 1 and WIDOCO_HASH_LINE not in content
+
+
+def _find_hash_target_by_id(content: str) -> str:
+    content = content.replace(WIDOCO_HASH_LINE, SAFE_HASH_LINE)
+    if not has_safe_hash_lookup(content):
+        raise SystemExit("The WIDOCO script that reads the address has another form, so the table of contents can stay empty.")
+    return content
+
+
 def _strip_trailing_whitespace(path: Path) -> None:
     content = path.read_text(encoding="utf-8")
     stripped = "\n".join(line.rstrip() for line in content.splitlines()).rstrip("\n") + "\n"
@@ -239,6 +259,7 @@ def patch_html(path: Path) -> None:
     content = _inject_version_iri(content, version_iri)
     content = _name_creators(content, _load_author_names())
     content = _inject_unknown_term_message(content)
+    content = _find_hash_target_by_id(content)
 
     if content != original:
         path.write_text(content, encoding="utf-8")

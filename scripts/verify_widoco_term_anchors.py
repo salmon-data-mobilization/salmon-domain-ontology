@@ -8,11 +8,13 @@ too, because a link on the page points at it.
 
 Each page must also have, one time, the message that postprocess_widoco_html.py adds
 for an address that names no term, with the version that the page itself shows. The
-check reads the text of the script. It does not run it in a browser.
+check reads the text of the script. It does not run it in a browser. The same is true
+for the line that finds the element of the address: with the line that WIDOCO writes,
+the table of contents stays empty on each page that opens at #/Term.
 
 Before it reads the pages, the check runs on an empty page and on a page with one
 anchor missing, and on pages with no message, two messages and the message of another
-version, and all of them must fail.
+version, and on pages with the old address line, and all of them must fail.
 """
 
 from __future__ import annotations
@@ -22,7 +24,7 @@ from pathlib import Path
 
 from rdflib import Graph
 
-from postprocess_widoco_html import unknown_term_message
+from postprocess_widoco_html import SAFE_HASH_LINE, WIDOCO_HASH_LINE, has_safe_hash_lookup, unknown_term_message
 from verify_term_definitions import SMN, local_terms
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,6 +54,8 @@ def self_test() -> bool:
         and missing_anchors(page + '<div id="/Deme"></div>', {"Stock", "Deme"}) == []
         and has_unknown_term_message(new + message)
         and not any(map(has_unknown_term_message, ("", message, new, new + message * 2, old + message, new + stale + message)))
+        and has_safe_hash_lookup(SAFE_HASH_LINE)
+        and not any(map(has_safe_hash_lookup, ("", WIDOCO_HASH_LINE, SAFE_HASH_LINE + WIDOCO_HASH_LINE, SAFE_HASH_LINE * 2)))
     )
 
 
@@ -73,6 +77,11 @@ def main() -> int:
         else:
             failed = True
             print(f"FAIL {rel}: the unknown-term message is missing or old. Run 'make docs-postprocess'.")
+        if has_safe_hash_lookup(html):
+            print(f"OK {rel}: finds the element of its address by id")
+        else:
+            failed = True
+            print(f"FAIL {rel}: the table of contents stays empty at #/Term. Run 'make docs-postprocess'.")
         missing = missing_anchors(html, terms)
         if missing:
             failed = True

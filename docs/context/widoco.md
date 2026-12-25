@@ -52,6 +52,7 @@ Immutable version snapshots:
 - W3ID now points the shared ontology root and SemVer release paths at the generated GitHub Pages publication surface using content negotiation.
 - The WIDOCO HTML exposes stable term anchors such as `#/Escapement`, and live W3ID term paths now dereference to those anchors by default while preserving RDF serialization redirects through content negotiation.
 - W3ID sends every name to the page, also a misspelled or invented one. When the address has `#/Name` and the page has no such term, the page says "smn has no term Name in version X" at the top. A small script that `scripts/postprocess_widoco_html.py` adds does this in the browser. A machine that asks for Turtle, RDF/XML or JSON-LD still gets the whole file for any name, and must look for the term in it.
+- WIDOCO's own script gave `#/Name` to jQuery as a selector, which jQuery refuses, so the table of contents stayed empty for each reader who came from a term address. `scripts/postprocess_widoco_html.py` changes that one line, and stops when WIDOCO writes it in another form.
 - Module / research / case-study / profile secondary surfaces remain Turtle-first.
 - Ontology header metadata now carries `owl:versionInfo`, `owl:versionIRI`, `owl:priorVersion`, and `dcterms:modified` so WIDOCO can render release metadata directly from the canonical source ontology.
 
