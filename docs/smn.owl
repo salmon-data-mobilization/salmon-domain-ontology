@@ -547,7 +547,9 @@
     <!-- http://www.w3.org/ns/sosa/Procedure -->
 
     <owl:Class rdf:about="http://www.w3.org/ns/sosa/Procedure">
-        <rdfs:seeAlso rdf:resource="https://rs.tdwg.org/dwc/dp/terms/Protocol"/>
+        <rdfs:comment xml:lang="en">Documentation-level bridge only: in salmon data exchange this usually points to a Darwin Core Protocol record or a sampling protocol value, not to an OWL-equivalent class.</rdfs:comment>
+        <rdfs:seeAlso rdf:resource="http://rs.tdwg.org/dwc/terms/Protocol"/>
+        <rdfs:seeAlso rdf:resource="http://rs.tdwg.org/dwc/terms/samplingProtocol"/>
     </owl:Class>
 
 
@@ -2574,16 +2576,11 @@
     ///////////////////////////////////////////////////////////////////////////////////////
      -->
 
-    <rdf:Description rdf:about="http://www.w3.org/ns/sosa/ObservingProcedure">
-        <rdfs:comment xml:lang="en">Documentation-level bridge only: in salmon data exchange this usually points to a Darwin Core protocol value or a DwC-DP Protocol record, not to an OWL-equivalent class.</rdfs:comment>
-        <rdfs:seeAlso rdf:resource="http://rs.tdwg.org/dwc/terms/protocol"/>
-        <rdfs:seeAlso rdf:resource="https://rs.tdwg.org/dwc/dp/terms/Protocol"/>
-    </rdf:Description>
     <rdf:Description rdf:about="https://w3id.org/gcdfo/salmon#FisheriesReferencePointLower">
         <rdfs:seeAlso rdf:resource="https://w3id.org/iadopt/ont/Constraint"/>
     </rdf:Description>
     <rdf:Description rdf:about="https://w3id.org/iadopt/ont/Property">
-        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/sosa/Property"/>
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
     </rdf:Description>
     <rdf:Description rdf:about="https://w3id.org/smn/broodYear">
         <obo:IAO_0000115 xml:lang="en">Relates a data record or observation to the calendar year that identifies a salmon cohort by the spawning year of its parents.</obo:IAO_0000115>

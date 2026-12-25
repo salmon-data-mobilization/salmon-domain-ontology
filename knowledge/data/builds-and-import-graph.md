@@ -84,6 +84,7 @@ function only if the merge itself starts carrying the source bindings.
 - **`verify_superclass_declarations.py` (added 2026-09-15; full gate in
   `make test` since 2026-12-22).**
   See "What the reasoner gate does not cover" below for why it exists.
+- **Foreign name gate (2026-12-24):** `verify_foreign_names.py`, in `make test`, fails when a file in `ontology/modules/`, `ontology/examples/` or `ontology/case-studies/` uses a SOSA, PROV-O or Darwin Core name that the byte copy of the owner's file in `ontology/imports/` does not have. Before it, `sosa:Property`, `sosa:ObservingProcedure` and `dwc:protocol` passed every check. It does not read `ontology/views/` yet, and I-ADOPT, OBO and gcdfo names have no copy to compare with.
 - **Definition gate (2026-09-24):** `verify_term_definitions.py`, in
   `make test`, fails when a local `smn:` term in `ontology/modules/` has no
   definition in the property CONVENTIONS §10 names for its kind

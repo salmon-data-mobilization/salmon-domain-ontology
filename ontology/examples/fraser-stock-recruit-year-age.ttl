@@ -143,7 +143,7 @@ ex:FraserSockeyeStock a smn:Stock ;
 ex:salmonAbundanceProperty a smn:Abundance ;
   rdfs:label "abundance of salmon in the defined reporting unit"@en .
 
-ex:salmonAgeProperty a sosa:Property ;
+ex:salmonAgeProperty a sosa:ObservableProperty ;
   rdfs:label "age of salmon in the scale sample"@en .
 
 ex:spawnerEstimationProcedure a sosa:Procedure ;

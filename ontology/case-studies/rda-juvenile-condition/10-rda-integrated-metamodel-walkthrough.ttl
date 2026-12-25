@@ -62,7 +62,7 @@ rdac:SharedTermCandidateScheme a skos:ConceptScheme ;
 # Integrated variables (metamodel slot connections)
 #################################################################
 
-rda:JuvenileForkLengthVariable a skos:Concept, iadopt:Variable, sosa:Property ;
+rda:JuvenileForkLengthVariable a skos:Concept, iadopt:Variable, sosa:ObservableProperty ;
   skos:prefLabel "Juvenile fork length variable"@en ;
   rdfs:label "Juvenile fork length variable"@en ;
   skos:definition "Integrated variable for juvenile salmon fork length observations across Hakai and Neville sources."@en ;
@@ -74,7 +74,7 @@ rda:JuvenileForkLengthVariable a skos:Concept, iadopt:Variable, sosa:Property ;
   skos:relatedMatch smnv:SalmonDataVariable ;
   rdfs:isDefinedBy <https://w3id.org/smn/profile/rda-case-study> .
 
-rda:JuvenileWeightVariable a skos:Concept, iadopt:Variable, sosa:Property ;
+rda:JuvenileWeightVariable a skos:Concept, iadopt:Variable, sosa:ObservableProperty ;
   skos:prefLabel "Juvenile weight variable"@en ;
   rdfs:label "Juvenile weight variable"@en ;
   skos:definition "Integrated variable for juvenile salmon body weight observations across Neville decomposition contexts."@en ;
@@ -86,7 +86,7 @@ rda:JuvenileWeightVariable a skos:Concept, iadopt:Variable, sosa:Property ;
   skos:relatedMatch smnv:SalmonDataVariable ;
   rdfs:isDefinedBy <https://w3id.org/smn/profile/rda-case-study> .
 
-rda:AverageJuvenileWeightVariable a skos:Concept, iadopt:Variable, sosa:Property ;
+rda:AverageJuvenileWeightVariable a skos:Concept, iadopt:Variable, sosa:ObservableProperty ;
   skos:prefLabel "Average juvenile weight variable"@en ;
   rdfs:label "Average juvenile weight variable"@en ;
   skos:definition "Integrated variable for averaged juvenile salmon weight over a defined spatial-temporal subset."@en ;
@@ -99,7 +99,7 @@ rda:AverageJuvenileWeightVariable a skos:Concept, iadopt:Variable, sosa:Property
   skos:relatedMatch smnv:SalmonDataVariable ;
   rdfs:isDefinedBy <https://w3id.org/smn/profile/rda-case-study> .
 
-rda:AverageJuvenileConditionFactorVariable a skos:Concept, iadopt:Variable, sosa:Property ;
+rda:AverageJuvenileConditionFactorVariable a skos:Concept, iadopt:Variable, sosa:ObservableProperty ;
   skos:prefLabel "Average juvenile condition factor variable"@en ;
   rdfs:label "Average juvenile condition factor variable"@en ;
   skos:definition "Integrated variable for averaged juvenile condition factor over a defined spatial-temporal subset."@en ;
@@ -112,7 +112,7 @@ rda:AverageJuvenileConditionFactorVariable a skos:Concept, iadopt:Variable, sosa
   skos:relatedMatch smnv:SalmonDataVariable ;
   rdfs:isDefinedBy <https://w3id.org/smn/profile/rda-case-study> .
 
-rda:JuvenileSampleCountVariable a skos:Concept, iadopt:Variable, sosa:Property ;
+rda:JuvenileSampleCountVariable a skos:Concept, iadopt:Variable, sosa:ObservableProperty ;
   skos:prefLabel "Juvenile sample count variable"@en ;
   rdfs:label "Juvenile sample count variable"@en ;
   skos:definition "Integrated variable for number of juveniles sampled in a defined spatial-temporal subset."@en ;

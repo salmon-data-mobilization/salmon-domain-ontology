@@ -211,6 +211,10 @@ These close the policy gaps the alignment pass found (findings F1/F2/F5/F7).
    `scripts/verify_superclass_declarations.py`, which runs in `make test` and
    carries its own retirement condition.
 
+   SOSA, PROV-O and Darwin Core names must exist in every position, not only as
+   a superclass. `scripts/verify_foreign_names.py`, in `make test`, compares them
+   with byte copies of the owners' files in `ontology/imports/`.
+
 ## 6) Profile-to-domain bridge pattern
 
 When a profile concept corresponds to a shared domain **concept**:
