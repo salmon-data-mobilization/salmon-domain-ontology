@@ -25,7 +25,7 @@ help:
 	@echo "  verify-profile-rules  Check harness modules (PROFILE_QUESTIONS: pinned graph question directory)"
 	@echo "  test-profile-rules  Exercise the profile verifier's invented fixtures"
 	@echo "  verify-year-age-semantic-contract  Verify year, age, abundance, and example semantics"
-	@echo "  verify-term-definitions  Fail on a local term with no definition and no exemption row"
+	@echo "  verify-term-definitions  Fail on a local term with no definition, unless it is retired with a notice or has an exemption row"
 	@echo "  verify-released-terms  Fail on a released term that is gone or changed kind and has no recorded change"
 	@echo "  verify-value-list-shapes  Fail on a value from outside the concept scheme that its property names"
 	@echo "  verify-flat-ttl  Verify committed flat TTL is in sync with source"

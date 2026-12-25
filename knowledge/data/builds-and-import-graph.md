@@ -92,7 +92,11 @@ function only if the merge itself starts carrying the source bindings.
   been defined or is no longer local. It seeded that file with the 43 terms
   undefined on `d45f8f7`, each row naming the hub queue item that will retire
   it. `verify_year_age_semantic_contract.py` now takes the same per-kind rule
-  from it rather than stating its own copy.
+  from it rather than stating its own copy. **Update 2026-12-24:** the 43 gaps
+  are closed and the file went with its last row; a new gap brings it back. A
+  term marked `owl:deprecated true` with a note that begins with "Deprecated"
+  now passes with no definition.
+- **Method shape (rewritten 2026-12-24):** `verify_method_shapes.py` checks `ontology/shapes/method-shapes.ttl`, which looks at the method of an `smn:AggregatedMeasurement` in `sosa:usedProcedure` and in the deprecated `smn:basedOn`. A method from any agency's list passes when it, or an entry above it by `skos:broader`, is typed `sosa:Procedure`; before, only a method in `smn:MethodScheme` passed. The shape sees a type only if the file that states it is loaded, so load the agency's method file with the data.
 - **Released term gate (2026-12-24):** `verify_released_terms.py`, in `make test`, compares every `docs/releases/<version>/smn.ttl` in order, and then the default build, and fails when a published `smn:` term is gone or has another kind with no row in `ontology/released-term-changes.csv`. Before it, deleting `smn:Stock` passed. The file starts with the seven changes of release 0.0.3: `smn:EscapementMeasurement` removed, and six methods changed from class to concept.
 - **Value list gate (2026-12-24):** `verify_value_list_shapes.py`, in `make test`, runs `ontology/shapes/value-list-shapes.ttl` with inference off. It covers the four properties that name one scheme (`smn:hasLifeHistory`, `smn:hasJuvenileFreshwaterResidenceDuration`, `smn:hasJuvenileRearingHabitat`, `smn:hasCycleLine`) and fails when a new property of that kind has no shape. The top concept of a scheme passes, because it is in the scheme.
 
@@ -109,6 +113,8 @@ running `make verify-reasoner` — "Reasoner gate passed: consistent, no
 unsatisfiable classes", exit 0. That is how `sosa:Property` sat under
 `smn:Characteristic` from 2026-08-10 to 2026-09-14, through every CI run, with
 the whole characteristic hierarchy hanging off an IRI SOSA does not publish.
+(`smn:Characteristic` has been deprecated since 2026-12-24, and five live
+classes now sit directly under `sosa:ObservableProperty`.)
 
 The lesson generalises past this one check: **a consistency gate answers
 "do these axioms contradict each other", never "does this name refer to

@@ -18,7 +18,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Verify flat TTL is up-to-date: `make verify-flat-ttl`
 - Verify ontology Turtle parses cleanly: `make verify-ontology-parse`
 - Verify year/age/abundance semantic contracts and the mixed-grain example: `make verify-year-age-semantic-contract`
-- Verify every local term has a definition, or a row in `ontology/definition-exemptions.csv` naming the item that will define or delete it: `make verify-term-definitions`
+- Verify every local term has a definition, is retired with a notice, or has a row in `ontology/definition-exemptions.csv` (a file that exists only while it has rows) naming the item that will define or retire it: `make verify-term-definitions`
 - Verify no released term is gone or changed kind without a row in `ontology/released-term-changes.csv`: `make verify-released-terms`
 - Verify each property that names one concept scheme takes its values from it, with the SHACL shapes in `ontology/shapes/value-list-shapes.ttl`: `make verify-value-list-shapes`
 - Verify WIDOCO term anchors stay stable: `make verify-doc-term-anchors`
@@ -58,7 +58,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
     ```bash
     make verify-year-age-semantic-contract
     ```
-  - Verify every local `smn:` term has a definition, or an exemption row that is not stale:
+  - Verify every local `smn:` term has a definition, a notice that retires it, or an exemption row that is not stale:
     ```bash
     make verify-term-definitions
     ```

@@ -24,6 +24,8 @@ Added to `ontology/modules/02-observation-measurement.ttl`:
 5. `smn:totalLength`
 6. Taxonomy bridge axiom: `obo:NCBITaxon_8018 rdfs:subClassOf obo:NCBITaxon_8015`
 
+Update, 2026-12-24: `smn:NCBITaxon_8018` and `smn:orbitalLength` are deprecated ([`smn-internal-renames.csv`](smn-internal-renames.csv) says what to use instead), and the bridge axiom is removed. A record names its species with `smn:observedTaxonSpecies` and the record in an outside list.
+
 ## Profile-bridge additions from graph and decomposition source terms
 
 Added modules:

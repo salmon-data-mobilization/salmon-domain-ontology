@@ -16,7 +16,8 @@ step 1 of `metasalmon/knowledge/plans/2026-08-12-ontology-alignment-pass.md`.
 ## What holds
 
 - File-level OWL/SKOS separation is clean: modules 01–05 pure OWL, module
-  07 pure SKOS (**14 schemes, 63 concepts** as of 2026-12-22; 10/49 as of
+  07 pure SKOS (**14 schemes, 65 concepts** as of 2026-12-24, when `smn:alevin`
+  and `smn:seiningEvent` moved there from classes; 14/63 as of 2026-12-22; 10/49 as of
   2026-08-13 — the original recon counted 8/36 before `smn:MethodScheme` and
   `smn:StatisticalModifierScheme` landed; six method concepts carry
   `sosa:Procedure` and seven carry `iadopt:StatisticalModifier` instance
@@ -38,6 +39,10 @@ step 1 of `metasalmon/knowledge/plans/2026-08-12-ontology-alignment-pass.md`.
   `ontology/definition-exemptions.csv`, and `make verify-term-definitions`
   fails on an undefined term with no row there and on a row whose term has
   since been defined or removed.)*
+  *(Updated 2026-12-24: none is missing. 39 of the 43 have a definition that
+  Brett ruled, and the other four are deprecated with a notice and no
+  definition. The exemptions file went with its last row, and
+  `docs/annotation-gap-ledger.md` lists the meanings that still have no term.)*
 
 ## Verified divergences (adversarial verdicts, 2026-08-12)
 

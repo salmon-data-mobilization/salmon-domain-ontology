@@ -23,7 +23,11 @@ or retire the term; the ids are items in the metasalmon hub queue (queue/items/
 in salmon-data-mobilization/metasalmon). A row retires with its gap, so this
 check also fails on a stale row: one whose term now has a definition, is
 retired with a notice, or is no longer a local term. The change that closes a
-gap must therefore delete its row as well, so no row outlives its gap.
+gap must therefore delete its row as well, so no row outlives its gap. The file
+exists only while it has rows. The first 43 gaps closed on 2026-12-24 and the
+file went with them, so today every local term has a definition or a notice. A
+new gap that cannot be closed at once brings the file back, with the header
+term,retired_by and one row.
 
 The check reads presence only. It judges no definition, so it decides nothing
 about what a term means.
@@ -37,7 +41,6 @@ because a check that cannot fail looks exactly like one that passes.
 
 Retires when: a gate shared with smn's sibling vocabularies enforces this
 per-kind rule over smn's local terms, which would make this copy redundant.
-The exemptions file goes sooner, when its last row does.
 """
 
 from __future__ import annotations
@@ -248,7 +251,8 @@ def main() -> int:
         if missing:
             print(f"\nLocal terms with no definition and no row in {exemptions}: {len(missing)}")
             print("Write the definition. If it cannot be written yet, add a row naming "
-                  "the queue item that will write it. A retired term may instead carry "
+                  "the queue item that will write it, under the header term,retired_by "
+                  "if the file does not exist. A retired term may instead carry "
                   "owl:deprecated true and a note that begins with \"Deprecated\", in "
                   "rdfs:comment for an OWL term and skos:note for a SKOS term.")
             for term in missing:
@@ -271,8 +275,8 @@ def main() -> int:
     defined = sum(has_definition(graph, term, skos_term=terms[term]) for term in terms)
     print(f"Term definitions verified: {len(terms)} local terms in ontology/modules/, "
           f"{defined} defined, {len(terms) - defined - len(rows)} retired with a notice and "
-          f"no definition, {len(rows)} exempted by {exemptions}"
-          + (f" ({counts})." if counts else "."))
+          f"no definition, "
+          + (f"{len(rows)} exempted by {exemptions} ({counts})." if rows else "none exempted."))
     return 0
 
 

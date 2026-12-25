@@ -17,11 +17,14 @@ Current counts below cover **local typed terms in `ontology/modules/*.ttl`** wit
 
 Imported external IRIs are intentionally out of scope for these counts.
 
-## Current status (2026-05-13)
+## Current status (2026-12-24)
+
+190 local terms, of which 8 are deprecated.
 
 - Missing `rdfs:isDefinedBy`: **0**
-- Missing definitions: no longer counted here; see [Definition gaps](#definition-gaps)
-- Missing provenance (`iao:0000119` / `dcterms:source`): **50**
+- Missing definitions: **0**; see [Definition gaps](#definition-gaps)
+- Missing provenance (`iao:0000119` / `dcterms:source`): **25**, of which 4 are deprecated terms that have no definition to source
+- Meanings with no term, and lists not yet written: see [Open gaps in meaning](#open-gaps-in-meaning)
 
 ## 2026-05-13 backfill note
 
@@ -31,80 +34,64 @@ No new definition was added where the only available text was inferred, generali
 
 ## Definition gaps
 
-This ledger no longer keeps that list. It lives in
-[`ontology/definition-exemptions.csv`](https://github.com/salmon-data-mobilization/salmon-domain-ontology/blob/main/ontology/definition-exemptions.csv):
-one row per local term with no definition, and each row names the item that will
-write the definition or delete the term. The ids are items in the
-[metasalmon hub queue](https://github.com/salmon-data-mobilization/metasalmon/tree/main/queue/items),
-where cross-vocabulary work is sequenced.
+There are none. The 43 terms that had no definition were closed on 2026-12-24, with the definitions that Brett ruled: 39 have a definition, and 4 are retired with a notice and no definition (`smn:NCBITaxon_8018`, `smn:orbitalLength`, `smn:SalmonStockUnit` and `smn:ForkLengthMeasurementMethod`). Four of those 39 are also deprecated, and keep their definition as a record (`smn:Characteristic`, `smn:characteristicFor`, `smn:basedOn` and `smn:fusiform`).
 
-`make verify-term-definitions`, part of `make test` and of CI, holds the file to
-the ontology in both directions. It fails on a local term with no definition and
-no row, so a new gap cannot go unrecorded. It also fails on a row whose term now
-has a definition or is no longer a local term, so the change that closes a gap
-deletes its row too, and a row cannot outlive the gap it records. The definition
-must be in the property CONVENTIONS section 10 names for the term's kind:
-`skos:definition` for a SKOS concept or scheme, `iao:0000115` for an OWL class
-or property.
+`make verify-term-definitions`, part of `make test` and of CI, keeps it so. It fails on a local term that has no definition, unless the term is marked `owl:deprecated true` with a note that begins with "Deprecated", or has a row in `ontology/definition-exemptions.csv`. The definition must be in the property that CONVENTIONS section 10 names for the term's kind: `skos:definition` for a SKOS concept or scheme, `iao:0000115` for an OWL class or property.
+
+The exemptions file exists only while it has rows, so it does not exist now. A new gap that cannot be closed at once brings it back: one row per term under the header `term,retired_by`, naming the item in the [metasalmon hub queue](https://github.com/salmon-data-mobilization/metasalmon/tree/main/queue/items) that will write the definition or retire the term. The check also fails on a row whose term now has a definition, is retired with a notice, or is no longer a local term, so a row cannot outlive its gap.
 
 The ground rules above still govern how a gap is closed.
 
+## Open gaps in meaning
+
+These came from the rulings of 2026-12-24. Nothing here has a term yet, and nobody should use a nearby term in its place.
+
+- **A run, as the fish.** `smn:Run` is the time of year when adults enter fresh water. The group of fish that returns, such as a spring run, has no term. It needs its own evidence first, for example a PSC or RMIS definition that makes the release run codes named groups of fish.
+- **A shared list of life stages.** `smn:alevin` is a concept with no scheme. The list goes through the normal shared-term review; the PSC release stages with DFO's life-cycle page are candidate sources, and fry and smolt are the next proposals. It does not include maturity classes based on years at sea, such as jack.
+- **A shared list of fishing types.** `smn:seiningEvent` is a concept with no scheme. The list goes through the normal shared-term review; FAO's classification of fishing gears is a candidate source. A fishing type is the gear or technique, not the fishery category.
+- **Head length.** `smn:FishLength` is a length of the whole body, so the two PSC length codes that are head lengths have no property here.
+- **Catch weight, as a full variable.** `smn:FishWeight` is the property only.
+- **The condition of a measured fish**, such as fresh, frozen or preserved. The length methods say only where the fish was measured. The vocabulary is a gap in the salmon knowledge commons, not here.
+
+Each of the two lists must follow a published list and explain every value that it leaves out (CONVENTIONS section 8b).
+
 ## Provenance gaps by module
 
+Recounted 2026-12-24. The names are local terms with neither `iao:0000119` nor `dcterms:source`.
+
 ### `ontology/modules/01-entity-systematics.ttl`
-- `Entity`
-- `GeographicFeature`
-- `HabitatUnit`
-- `SalmonGroup`
-- `SalmonIndividual`
-- `SalmonPopulationGroup`
-- `SalmonStockUnit`
+- `SalmonStockUnit` (deprecated, notice only)
+- `hasCycleLine`
+- `hasLifeHistory`
 - `hasPopulation`
 - `populationOf`
 
 ### `ontology/modules/02-observation-measurement.ttl`
-- `AggregatedMeasurement`
-- `BodyShape`
-- `Characteristic`
-- `FishForkLengthMeasurementMethod`
-- `FishLength`
-- `FishLengthMeasurementMethod`
-- `FishLengthMeasurementType`
-- `FishWeight`
-- `ForkLengthMeasurement`
-- `ForkLengthMeasurementFieldMethod`
-- `ForkLengthMeasurementLabMethod`
-- `ForkLengthMeasurementMethod`
-- `IndividualMeasurement`
-- `Life-HistoryCharacteristic`
 - `Measurement`
-- `ModelMeasurement`
-- `MorphologicalCharacteristic`
-- `NCBITaxon_8018`
-- `Observation`
-- `Run`
-- `SalmonLifeStage`
+- `NCBITaxon_8018` (deprecated, notice only)
 - `SamplingEvent`
-- `StandardLengthMeasurement`
-- `TotalLengthMeasurement`
-- `alevin`
-- `basedOn`
-- `characteristicFor`
-- `forkLength`
-- `fusiform`
-- `hasEventType`
-- `hasMeasurement`
-- `observedTaxonFamily`
-- `observedTaxonSpecies`
-- `orbitalLength`
-- `standardLength`
-- `totalLength`
+- `hasJuvenileFreshwaterResidenceDuration`
+- `hasJuvenileRearingHabitat`
+- `orbitalLength` (deprecated, notice only)
 
 ### `ontology/modules/04-management-governance.ttl`
 - `EventType`
-- `FishingType`
-- `seiningEvent`
 
 ### `ontology/modules/05-provenance-quality.ttl`
 - `DataQualityAssessment`
 - `MethodDocumentation`
+
+### `ontology/modules/07-controlled-vocabularies.ttl`
+- `CountStatisticalModifier`
+- `ForkLengthMeasurementMethod` (deprecated, notice only)
+- `MaximumStatisticalModifier`
+- `MeanStatisticalModifier`
+- `MedianStatisticalModifier`
+- `MethodScheme`
+- `MinimumStatisticalModifier`
+- `PeakStatisticalModifier`
+- `StatisticalModifierScheme`
+- `TotalStatisticalModifier`
+
+### `ontology/modules/10-integration-harness.ttl`
+- `profile/integration-harness/HarnessScheme`
