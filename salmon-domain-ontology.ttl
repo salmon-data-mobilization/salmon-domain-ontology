@@ -613,7 +613,7 @@ smn:TargetOrLimitRateOrAbundance a owl:Class ;
     obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.2, term gcdfo:TargetOrLimitRateOrAbundance."@en ;
     dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl> ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
-    rdfs:subClassOf obo:IAO_0000109 .
+    rdfs:subClassOf obo:IAO_0000030 .
 
 smn:TerminalPhase a skos:Concept ;
     obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
@@ -893,7 +893,7 @@ smn:ExploitationRate a owl:Class ;
     obo:IAO_0000119 "Fisheries and Oceans Canada. Pacific Salmon - Glossary (Pacific Region). https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html."@en ;
     dcterms:source <https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html> ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
-    rdfs:subClassOf obo:IAO_0000109 .
+    rdfs:subClassOf obo:IAO_0000030 .
 
 smn:FishingType a owl:Class ;
     rdfs:label "Fishing type"@en ;
@@ -1216,6 +1216,8 @@ smn:YearlingFreshwaterResidence a skos:Concept ;
     skos:inScheme smn:JuvenileFreshwaterResidenceDurationScheme ;
     skos:prefLabel "Yearling or older freshwater residence"@en .
 
+obo:IAO_0000109 a owl:Class .
+
 sosa:Observation rdfs:seeAlso dwc:Occurrence .
 
 sosa:Sampling rdfs:seeAlso dwc:Event .
@@ -1465,10 +1467,6 @@ smn:YearBasisScheme a skos:ConceptScheme ;
     skos:prefLabel "Year basis scheme"@en ;
     skos:scopeNote "Calendar representation is not itself a year basis. Use a separate datatype property with an xsd:gYear value for the coordinate."@en .
 
-obo:IAO_0000030 a owl:Class .
-
-obo:IAO_0000109 a owl:Class .
-
 smn:CycleLineScheme a skos:ConceptScheme ;
     obo:IAO_0000119 "The construct, and the condition on age at reproduction that it depends on, are the broodline of Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Canadian Science Advisory Secretariat Research Document 2007/070, glossary: in a semelparous species, if the age of reproduction is fixed or nearly so, the fish spawning in sequential generations are called broodlines, and in Pink Salmon there are even-year and odd-year broodlines in most rivers. That document treats the two as separate races for establishing Conservation Units. That document says broodline. The name cycle line is the usual one for the year series: it is used for Fraser Sockeye Salmon by DFO 1998, DFO Science Stock Status Report D6-01, page 1, and by the Pacific Salmon Commission 2017, Report of the Fraser River Panel on the 2016 Fraser River Sockeye Salmon fishing season, and for Fraser River Pink Salmon by Glaser, D.M., Connors, B.M., Dionne, K. and Huang, A.M. 2025, DFO Can. Sci. Advis. Sec. Res. Doc. 2024/063, page 1, which also gives the timing of the juvenile sea migration. That closure is nearly complete and not absolute is from Holtby and Ciruna 2007, page 23, and from Hard, J.J., Kope, R.G., Grant, W.S., Waknitz, F.W., Parker, L.T. and Waples, R.S. 1996, Status review of pink salmon from Washington, Oregon, and California, NOAA Tech. Memo. NMFS-NWFSC-25, page 18, which records 1- and 3-year-old adults."@en ;
     dcterms:source <https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2007/2007_070-eng.htm> ;
@@ -1553,6 +1551,8 @@ smn:FishLength a owl:Class ;
     rdfs:comment "A length of the whole body, so head length and eye diameter are not included."@en ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:subClassOf smn:MorphologicalCharacteristic .
+
+obo:IAO_0000030 a owl:Class .
 
 <https://w3id.org/iadopt/ont/Constraint> a owl:Class .
 

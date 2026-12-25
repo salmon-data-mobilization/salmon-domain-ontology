@@ -616,7 +616,7 @@ smn:EventType rdf:type owl:Class ;
 
 ###  https://w3id.org/smn/ExploitationRate
 smn:ExploitationRate rdf:type owl:Class ;
-                     rdfs:subClassOf obo:IAO_0000109 ;
+                     rdfs:subClassOf obo:IAO_0000030 ;
                      obo:IAO_0000115 "The proportion of returning adult salmon removed by fishing activity over a defined period."@en ;
                      obo:IAO_0000119 "Fisheries and Oceans Canada. Pacific Salmon - Glossary (Pacific Region). https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html."@en ;
                      dcterms:source <https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html> ;
@@ -1062,7 +1062,7 @@ smn:SurveyEvent rdf:type owl:Class ;
 
 ###  https://w3id.org/smn/TargetOrLimitRateOrAbundance
 smn:TargetOrLimitRateOrAbundance rdf:type owl:Class ;
-                                 rdfs:subClassOf obo:IAO_0000109 ;
+                                 rdfs:subClassOf obo:IAO_0000030 ;
                                  obo:IAO_0000115 "A value specification representing a policy- or model-defined target or limit, such as TAC or UMSY."@en ;
                                  obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.2, term gcdfo:TargetOrLimitRateOrAbundance."@en ;
                                  dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl> ;
