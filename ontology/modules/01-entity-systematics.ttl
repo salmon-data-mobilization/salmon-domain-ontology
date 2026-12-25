@@ -116,7 +116,7 @@ smn:Deme a owl:Class ;
   iao:0000115 "A local interbreeding group of organisms within a species. In salmon, a deme typically corresponds to a spawning population at a specific site. Demes are the finest biological unit and make up populations."@en ;
   rdfs:subClassOf dwc:Organism, smn:Entity ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Definition first released in GC DFO Salmon Ontology 0.0.8, which gives no outside source."@en ;
+  iao:0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> .
 
 smn:Population a owl:Class ;
@@ -124,7 +124,7 @@ smn:Population a owl:Class ;
   iao:0000115 "A group of organisms of the same species occupying a defined area that interbreed and share a gene pool. In salmon, populations are composed of one or more demes and form the biological basis for Conservation Units."@en ;
   rdfs:subClassOf dwc:Organism, smn:Entity ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Definition first released in GC DFO Salmon Ontology 0.0.8, which gives no outside source."@en ;
+  iao:0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> .
 
 
@@ -146,7 +146,7 @@ smn:hasDeme a owl:ObjectProperty ;
   rdfs:domain smn:Population ;
   rdfs:range smn:Deme ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Definition first released in GC DFO Salmon Ontology 0.0.8, which gives no outside source."@en ;
+  iao:0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> .
 
 smn:demeOf a owl:ObjectProperty ;
@@ -156,7 +156,7 @@ smn:demeOf a owl:ObjectProperty ;
   rdfs:domain smn:Deme ;
   rdfs:range smn:Population ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Definition first released in GC DFO Salmon Ontology 0.0.8, which gives no outside source."@en ;
+  iao:0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> .
 
 smn:hasPopulation a owl:ObjectProperty ;

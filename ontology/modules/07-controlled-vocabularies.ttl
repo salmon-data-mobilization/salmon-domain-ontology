@@ -22,7 +22,7 @@ smn:MeasurementContextScheme a skos:ConceptScheme ;
   skos:hasTopConcept smn:MeasurementContext ;
   skos:definition "Controlled vocabulary for compositional measurement context qualifiers (for example, catch context, run context)."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Definition first released in GC DFO Salmon Ontology 0.0.8, which gives no outside source."@en ;
+  iao:0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> .
 
 smn:LifePhaseScheme a skos:ConceptScheme ;
@@ -30,7 +30,7 @@ smn:LifePhaseScheme a skos:ConceptScheme ;
   skos:hasTopConcept smn:LifePhase ;
   skos:definition "Controlled vocabulary for life-phase or fishery/migration segment qualifiers used to stratify measurements (e.g., ocean, terminal, mainstem)."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Definition first released in GC DFO Salmon Ontology 0.0.8, which gives no outside source."@en ;
+  iao:0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> .
 
 smn:SalmonOriginScheme a skos:ConceptScheme ;
@@ -50,7 +50,7 @@ smn:MeasurementContext a skos:Concept ;
   skos:inScheme smn:MeasurementContextScheme ;
   skos:definition "A context qualifier used to disambiguate the interpretation of a measurement column."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Definition first released in GC DFO Salmon Ontology 0.0.8, which gives no outside source."@en ;
+  iao:0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> .
 
 smn:CatchContext a skos:Concept ;
@@ -59,7 +59,7 @@ smn:CatchContext a skos:Concept ;
   skos:inScheme smn:MeasurementContextScheme ;
   skos:definition "Measurement context indicating values refer to fishery catch."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Definition first released in GC DFO Salmon Ontology 0.0.8, which gives no outside source."@en ;
+  iao:0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> .
 
 smn:RunContext a skos:Concept ;
@@ -68,7 +68,7 @@ smn:RunContext a skos:Concept ;
   skos:inScheme smn:MeasurementContextScheme ;
   skos:definition "Measurement context indicating values refer to run size or returning run composition."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Definition first released in GC DFO Salmon Ontology 0.0.8, which gives no outside source."@en ;
+  iao:0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> .
 
 smn:SpawnerStageContext a skos:Concept ;
@@ -77,7 +77,7 @@ smn:SpawnerStageContext a skos:Concept ;
   skos:inScheme smn:MeasurementContextScheme ;
   skos:definition "Measurement context indicating values refer to spawners or spawning-stage fish."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Definition first released in GC DFO Salmon Ontology 0.0.8, which gives no outside source."@en ;
+  iao:0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> .
 
 smn:SurvivalOrMortalityContext a skos:Concept ;
@@ -86,7 +86,7 @@ smn:SurvivalOrMortalityContext a skos:Concept ;
   skos:inScheme smn:MeasurementContextScheme ;
   skos:definition "Measurement context indicating values represent survival, mortality, or related rates."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Definition first released in GC DFO Salmon Ontology 0.0.8, which gives no outside source."@en ;
+  iao:0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> .
 
 smn:LifePhase a skos:Concept ;
@@ -94,7 +94,7 @@ smn:LifePhase a skos:Concept ;
   skos:inScheme smn:LifePhaseScheme ;
   skos:definition "A phase or segment used to stratify salmon measurements by where or when they apply (e.g., ocean phase, terminal phase)."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Definition first released in GC DFO Salmon Ontology 0.0.8, which gives no outside source."@en ;
+  iao:0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> .
 
 smn:OceanPhase a skos:Concept ;
@@ -104,7 +104,7 @@ smn:OceanPhase a skos:Concept ;
   skos:inScheme smn:LifePhaseScheme ;
   skos:definition "Phase of the salmon life cycle or assessment period occurring in the marine environment."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Definition first released in GC DFO Salmon Ontology 0.0.8, which gives no outside source."@en ;
+  iao:0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> .
 
 smn:TerminalPhase a skos:Concept ;
@@ -113,7 +113,7 @@ smn:TerminalPhase a skos:Concept ;
   skos:inScheme smn:LifePhaseScheme ;
   skos:definition "Phase occurring in terminal areas near river mouths or spawning areas (often including terminal fisheries and local migration to spawning sites)."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Definition first released in GC DFO Salmon Ontology 0.0.8, which gives no outside source."@en ;
+  iao:0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> .
 
 smn:MainstemPhase a skos:Concept ;
@@ -122,7 +122,7 @@ smn:MainstemPhase a skos:Concept ;
   skos:inScheme smn:LifePhaseScheme ;
   skos:definition "Freshwater mainstem migration phase in a river system (often corresponding to mainstem in-river fisheries or monitoring segments)."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Definition first released in GC DFO Salmon Ontology 0.0.8, which gives no outside source."@en ;
+  iao:0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> .
 
 smn:InRiverPhase a skos:Concept ;
@@ -131,7 +131,7 @@ smn:InRiverPhase a skos:Concept ;
   skos:inScheme smn:LifePhaseScheme ;
   skos:definition "Freshwater in-river phase (migration and/or residence) outside the marine environment."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Definition first released in GC DFO Salmon Ontology 0.0.8, which gives no outside source."@en ;
+  iao:0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> .
 
 smn:SalmonOrigin a skos:Concept ;
@@ -139,7 +139,7 @@ smn:SalmonOrigin a skos:Concept ;
   skos:inScheme smn:SalmonOriginScheme ;
   skos:definition "Origin category describing whether salmon are naturally produced, hatchery produced, or mixed-origin."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Definition first released in GC DFO Salmon Ontology 0.0.8, which gives no outside source."@en ;
+  iao:0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
   dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> .
 
 smn:NaturalOrigin a skos:Concept ;
