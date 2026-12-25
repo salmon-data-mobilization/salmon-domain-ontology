@@ -25,6 +25,7 @@ Root `/`, SemVer release paths `/X.Y.Z`, and current Turtle-first module / profi
 
 - Anchor-presence check: `make verify-doc-term-anchors`
 - Browser check: open `https://salmon-data-mobilization.github.io/salmon-domain-ontology/#/Escapement`
+- Browser check for a name that is not a term: open `#/NoSuchTermXYZ` on the same page. The page must say that smn has no such term. The redirect itself is the same for every name.
 - Resolver contract reference: `.htaccess` in this folder
 
 ## Live behavior
