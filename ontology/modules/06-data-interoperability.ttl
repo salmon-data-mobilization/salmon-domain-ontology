@@ -35,7 +35,7 @@ iadopt:Variable a owl:Class .
 iadopt:Constraint a owl:Class .
 iadopt:StatisticalModifier a owl:Class .
 iadopt:Entity a owl:Class .
-time:Instant a owl:Class .
+time:Instant a owl:Class .    # named only in the case-study files, by rdfs:seeAlso
 
 # The same for the OBO and GeoSPARQL terms that modules 01, 02, 03 and 05 name
 # as superclasses. Stubbed rather than vendored because smn does not rely on

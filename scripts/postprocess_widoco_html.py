@@ -224,10 +224,16 @@ def _name_creators(content: str, names: dict[str, str]) -> str:
     return content
 
 
+def page_version(content: str) -> str | None:
+    """The version that this page shows, or None if it shows none."""
+    revision = REVISION_PATTERN.search(content)
+    return revision.group(1).strip() or None if revision else None
+
+
 def unknown_term_message(content: str) -> str | None:
     """The message block with the version that this page shows, or None if it shows none."""
-    revision = REVISION_PATTERN.search(content)
-    return UNKNOWN_TERM_MESSAGE.replace("@VERSION@", revision.group(1).strip()) if revision else None
+    version = page_version(content)
+    return UNKNOWN_TERM_MESSAGE.replace("@VERSION@", version) if version else None
 
 
 def _inject_unknown_term_message(content: str) -> str:
@@ -240,7 +246,8 @@ def _inject_unknown_term_message(content: str) -> str:
 
 def has_safe_hash_lookup(content: str) -> bool:
     """Whether the page finds the element of its address by id, one time, and never by a selector."""
-    return content.count(SAFE_HASH_LINE) == 1 and WIDOCO_HASH_LINE not in content
+    lines = content.splitlines(keepends=True)
+    return lines.count(SAFE_HASH_LINE) == 1 and WIDOCO_HASH_LINE.strip() not in content
 
 
 def _find_hash_target_by_id(content: str) -> str:

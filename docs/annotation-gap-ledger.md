@@ -34,9 +34,9 @@ No new definition was added where the only available text was inferred, generali
 
 ## Definition gaps
 
-There are none. The 43 terms that had no definition were closed on 2026-12-24, with the definitions that Brett ruled: 39 have a definition, and 4 are retired with a notice and no definition (`smn:NCBITaxon_8018`, `smn:orbitalLength`, `smn:SalmonStockUnit` and `smn:ForkLengthMeasurementMethod`). Four of those 39 are also deprecated, and keep their definition as a record (`smn:Characteristic`, `smn:characteristicFor`, `smn:basedOn` and `smn:fusiform`).
+There are none. The 43 terms that had no definition were closed on 2026-12-24. 39 have a definition: Brett ruled 36 of them, and `smn:forkLength`, `smn:standardLength` and `smn:totalLength` have the wording of the salmon-knowledge-commons card on length landmarks, because his ruling lists them as terms that need none. The other 4 are retired with a notice and no definition (`smn:NCBITaxon_8018`, `smn:orbitalLength`, `smn:SalmonStockUnit` and `smn:ForkLengthMeasurementMethod`). Four of those 39 are also deprecated, and keep their definition as a record (`smn:Characteristic`, `smn:characteristicFor`, `smn:basedOn` and `smn:fusiform`).
 
-`make verify-term-definitions`, part of `make test` and of CI, keeps it so. It fails on a local term that has no definition, unless the term is marked `owl:deprecated true` with a note that begins with "Deprecated", or has a row in `ontology/definition-exemptions.csv`. It also fails on a term, defined or not, that has only the mark or only the note. The definition must be in the property that CONVENTIONS section 10 names for the term's kind: `skos:definition` for a SKOS concept or scheme, `iao:0000115` for an OWL class or property.
+`make verify-term-definitions`, part of `make test` and of CI, keeps it so. It fails on a local term that has no definition, unless the term is marked `owl:deprecated true` with a note that begins with "Deprecated", or has a row in `ontology/definition-exemptions.csv`. It also fails on a term, defined or not, that has only the mark or only the note, and on a retired term with no `dcterms:isReplacedBy` or `rdfs:seeAlso`, or with one that ends on another retired `smn:` term. The definition must be in the property that CONVENTIONS section 10 names for the term's kind: `skos:definition` for a SKOS concept or scheme, `iao:0000115` for an OWL class or property.
 
 The exemptions file exists only while it has rows, so it does not exist now. A new gap that cannot be closed at once brings it back: one row per term under the header `term,retired_by`, naming the item in the [metasalmon hub queue](https://github.com/salmon-data-mobilization/metasalmon/tree/main/queue/items) that will write the definition or retire the term. The check also fails on a row whose term now has a definition, is retired with a notice, or is no longer a local term, so a row cannot outlive its gap.
 
@@ -70,7 +70,7 @@ An outside source is added one term at a time, from a card in the [salmon knowle
 
 ## Provenance gaps by module
 
-Recounted 2026-12-25. The names are local terms with neither `iao:0000119` nor `dcterms:source`.
+Recounted 2026-12-25. The names are local terms with neither `iao:0000119` nor `dcterms:source`. Do not add a new term to this list: it needs the source of its definition (CONVENTIONS section 10).
 
 ### `ontology/modules/01-entity-systematics.ttl`
 - `SalmonStockUnit` (deprecated, notice only)

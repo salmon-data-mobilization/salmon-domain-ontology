@@ -39,10 +39,12 @@ step 1 of `metasalmon/knowledge/plans/2026-08-12-ontology-alignment-pass.md`.
   `ontology/definition-exemptions.csv`, and `make verify-term-definitions`
   fails on an undefined term with no row there and on a row whose term has
   since been defined or removed.)*
-  *(Updated 2026-12-24: none is missing. 39 of the 43 have a definition that
-  Brett ruled, and the other four are deprecated with a notice and no
-  definition. The exemptions file went with its last row, and
+  *(Updated 2026-12-24: none is missing. 39 of the 43 have a definition: Brett
+  ruled 36 of them, and fork, standard and total length have the wording of
+  their salmon-knowledge-commons card. The other four are deprecated with a
+  notice and no definition. The exemptions file went with its last row, and
   `docs/annotation-gap-ledger.md` lists the meanings that still have no term.)*
+  *(Updated 2026-12-25: §10 now requires a definition for SKOS terms too, which the gate already did, and the source of the definition for each new term. No check requires the source of a shared term. The same ledger lists the older terms that have none.)*
 
 ## Verified divergences (adversarial verdicts, 2026-08-12)
 
@@ -125,7 +127,7 @@ each of those six subjects two English labels, upstream's and ours. Confirmed
 with `robot merge --catalog` over both build roots: **6 duplicated subjects in
 the research closure, 0 in the default closure** — which is why no published
 artifact ever showed it and no gate caught it. Five parallel I-ADOPT stubs were
-latent rather than live only because I-ADOPT is not vendored.
+latent rather than live only because I-ADOPT was not vendored then. Since 2026-12-25 `ontology/imports/iadopt.ttl` is a copy of I-ADOPT 1.1.0 for the name check. No build imports it, and the five stubs have no label now.
 
 Fixed 2026-08-16 by dropping the labels and keeping the bare `owl:Class`
 declaration stubs. Because `alignment-research` is outside the default build,
@@ -225,6 +227,6 @@ semantics. This branch is authored evidence, not independent verification.
 
 > **Update 2026-12-22.** The counts still hold after merging `main` at `b1e13ff`: 17 before the change and none after, and the integration-harness build added since then has none. The detector now also counts terms typed only `rdfs:Class`, because the vendored Darwin Core declares `dwc:Event` and `dwc:Organism` that way and a SKOS mapping onto either would have passed unseen. A separate row review found one advisory row that reads as a true subclass, `smn:EscapementEstimate` to `sosa:Result`, which gcdfo already asserts. It stays `rdfs:seeAlso` here until it is ruled.
 
-> **Update 2026-12-25.** The optional files follow the same rule now. Each SKOS link that ended on a class is `rdfs:seeAlso`, on the same pair: 11 in `alignment-research`, 28 in the case-study fragments for modules 08 and 09, 14 in the case-study walkthrough, 17 in the views and 1 in module 10. The detector sees only classes that a file here declares, so it did not see two of these, which end on `obo:NCBITaxon_8015` and `obo:OBI_0000789`. One such link is left, in the published build: `smn:BroodYearBasis skos:closeMatch odo:SALMON_00000520` in `alignment-main`. The [DataONE salmon ontology](https://github.com/DataONEorg/sem-prov-ontologies/blob/fedc11b78726ab3830362249ba67b6b9d119003c/salmon/SALMON.ttl#L3710) types that term as `owl:Class`, and no file here says so. The other SKOS links to outside terms end on concepts (checked at the owners' addresses for the five ODM2 and two NERC terms, and in the DFO ontology for the `gcdfo:` terms).
+> **Update 2026-12-25.** The optional files follow the same rule now. Each SKOS link that ended on a class is `rdfs:seeAlso`, on the same pair: 11 in `alignment-research`, 28 in the case-study fragments for modules 08 and 09, 14 in the case-study walkthrough, 17 in the views and 1 in module 10. The detector sees only classes that a file here declares, so it did not see two of these, which end on `obo:NCBITaxon_8015` and `obo:OBI_0000789`. The last one was in the published build, `smn:BroodYearBasis skos:closeMatch odo:SALMON_00000520` in `alignment-main`, and it is `rdfs:seeAlso` too since the same day. The [DataONE salmon ontology](https://github.com/DataONEorg/sem-prov-ontologies/blob/fedc11b78726ab3830362249ba67b6b9d119003c/salmon/SALMON.ttl#L3710) types that term as `owl:Class`. `alignment-main` now declares it, so the detector reports a SKOS link to it, and `verify_year_age_semantic_contract.py`, which demanded the old link, demands the new one and the declaration. The other SKOS links to outside terms end on concepts (checked at the owners' addresses for the five ODM2 and two NERC terms, and in the DFO ontology for the `gcdfo:` terms).
 
 > **Update 2026-12-25, the check.** The limited scope above is retired. The detector now reads the four build files in `ontology/` and every view, all as one graph, because a link in one file can end on a class that only another file declares. On the files of commit `19ed123`, before the links changed, it reports 54 of the 57 links in the modules and views. The other three ended on `obo:NCBITaxon_8015`, `obo:OBI_0000789` and `time:Instant`, which no file declared at that commit (`time:Instant` has a declaration now). It does not read the case-study walkthrough or the example, because no build imports them.

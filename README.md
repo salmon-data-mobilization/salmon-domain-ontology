@@ -20,6 +20,10 @@ For practical exercises on describing salmon data, building local vocabularies a
 
 This repository is under active development as we build out the **Salmon Domain Ontology** as a reusable, cross-organization semantic layer for salmon data.
 
+## Which file to use
+
+A data package cites a release with its version, `https://w3id.org/smn/<version>`. The live file, `https://w3id.org/smn`, can change with each merge. `MANIFEST.sha256` in the release folder, `docs/releases/<version>/`, has the checksum of each data file (`smn.ttl`, `smn.owl` and `smn.jsonld`).
+
 ## Contributions welcome
 
 We welcome contributions from domain experts, data stewards, and ontology practitioners.
@@ -33,7 +37,7 @@ If you want to contribute:
 
 ## Current structure
 
-- `ontology/salmon-domain-ontology.ttl` - modular primary build (imports modules 01-07 + conservative alignment)
+- `ontology/salmon-domain-ontology.ttl` - modular primary build (imports modules 01-07, `alignment-main` and `alignment-upper`)
 - `salmon-domain-ontology.ttl` - flattened, import-free master TTL artifact for one-file consumers (generated)
 - `ontology/salmon-domain-ontology-research.ttl` - optional research build (adds exploratory alignment module)
 - `ontology/salmon-domain-ontology-rda-case-study.ttl` - optional case-study bridge build (adds profile bridge mappings from the RDA juvenile-condition graph, including Hakai + Neville decomposition terms)

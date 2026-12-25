@@ -162,10 +162,11 @@ These close the policy gaps the alignment pass found (findings F1/F2/F5/F7).
    A DL-profile gate does not catch class-as-individual modelling mistakes
    (legal punning). Current gates cover narrower surfaces: `make
    verify-reasoner` merges the catalog-resolved smn default build but is not
-   in `make test`; `scripts/verify_mapping_policy.py` checks explicit dual
-   typing in the flat artifact, and SKOS semantic relations on declared
+   in `make test`; `scripts/verify_mapping_policy.py` checks that no
+   IRI is typed both as a class or property and as a SKOS concept or scheme in
+   any Turtle file under `ontology/`, and SKOS semantic relations on declared
    classes in every build file in `ontology/` and in the views.
-   Two checks of `dfo-salmon-ontology` read smn and gcdfo together, and its CI runs both: `make check-modules` fails on a new IRI that is both a class or property and a SKOS concept, and `make observed-target` fails on a class that is both an observed value and a target or limit. In CI they read the smn commit that gcdfo pins; to test a change here first, run `make compose-flat-ttl`, then run them in a checkout of `dfo-salmon-ontology` with `SMN_FLAT_TTL` set to the absolute path of the root `salmon-domain-ontology.ttl`. If no file is at that path, they do not stop: they read the pinned commit, and the output says so. Its `make term-kinds` reads the gcdfo file only. CI in neither repository looks for an unsatisfiable class in the merged closure. Do not read a green local gate as proof of the wider invariant.
+   Two checks of `dfo-salmon-ontology` test this rule on smn and gcdfo together, and its CI runs both: `make check-modules` fails on a new IRI that is both a class or property and a SKOS concept, and `make observed-target` fails on a class that is both an observed value and a target or limit. In CI they read the smn commit that gcdfo pins; to test a change here first, run `make compose-flat-ttl`, then run them in a checkout of `dfo-salmon-ontology` with `SMN_FLAT_TTL` set to the absolute path of the root `salmon-domain-ontology.ttl`. If no file is at that path, they do not stop: they read the pinned commit, and the output says so. Its `make declared-terms` reads both files too, and fails when a gcdfo shape, example or query names an smn term that is gone. Its `make term-kinds` reads the gcdfo file only. CI in neither repository looks for an unsatisfiable class in the merged closure. Do not read a green local gate as proof of the wider invariant.
 6. **One name per term, and only for terms we own (2026-08-16).** A subject
    carries at most one `rdfs:label` and one `skos:prefLabel` per language tag
    in every build closure, and where both are present they agree exactly —
@@ -175,6 +176,8 @@ These close the policy gaps the alignment pass found (findings F1/F2/F5/F7).
    `skos:altLabel` on a foreign-namespace subject at all: declaring the term
    and annotating it with `rdfs:comment` is in scope, renaming it is rule 3's
    restatement problem in lexical form.
+
+   No two shared `smn:` terms in one build have the same label, and a difference in case or spaces, or between `en`, `en-CA` and no language tag, does not count. A retired term may keep the label that its replacement also has. A profile term may have the label of the shared term that it maps to (section 6), or of a term of another profile, because it keeps the words of its agency.
 
    The reason is downstream, not aesthetic. Given two equally-valid English
    labels for one subject a renderer must pick one, and nothing obliges it to
@@ -208,9 +211,7 @@ These close the policy gaps the alignment pass found (findings F1/F2/F5/F7).
    `scripts/verify_superclass_declarations.py`, which runs in `make test` and
    carries its own retirement condition.
 
-   SOSA, PROV-O and Darwin Core names must exist in every position, not only as
-   a superclass. `scripts/verify_foreign_names.py`, in `make test`, compares them
-   with byte copies of the owners' files in `ontology/imports/`.
+   SOSA, PROV-O, Darwin Core, I-ADOPT, gcdfo and `smn:` names must exist in every position, not only as a superclass. `scripts/verify_foreign_names.py`, in `make test`, compares the outside names with copies of the owners' files in `ontology/imports/` (for gcdfo, a list of names), and the `smn:` names in every Turtle file under `ontology/` with the names that the modules declare. It does not look up the addresses of modules, profiles, views and examples (`https://w3id.org/smn/profile/` and so on). OBO and QUDT names have no list yet. A wrong name of these kinds passes.
 
 ## 6) Profile-to-domain bridge pattern
 
@@ -302,19 +303,27 @@ gcdfo (its ADR-009), rather than only the subareas a given catch extract touches
 ## 9) Versioning and transition
 
 Current posture:
-1. migration mode can use direct replacement for alpha transitions when risk is low
+1. migration mode can use direct replacement for alpha transitions when risk is low, but never to give an address a new meaning
 2. publish machine-readable old→new mapping for each migration wave
-3. maintain explicit migration notes per release
+3. maintain explicit migration notes per release in `docs/migrations/`, not in the release folder, and list in them each corrected parent, domain or range
 4. endpoint cutover timing may be deferred until profile/shared boundary stabilizes
 5. to retire a released term, follow the pattern below and do not delete it. If it must be removed or change kind instead, record that in a row of `ontology/released-term-changes.csv`, under the version of the next release; `make verify-released-terms`, in `make test`, fails until one of the two is done
+
+### When a meaning changes
+
+An address keeps its meaning. A new meaning gets a new address, and the old term stays, marked as replaced. If a definition described the intended meaning wrongly, correct it at the same address and say in the pull request and in `knowledge/log.md` what was wrong. A corrected parent, domain or range for the same meaning keeps the address and is listed in the release. That list is in the migration notes of the release (point 3 above).
+
+Mark the old term as the pattern below says. Its pointer to the new term is `rdfs:seeAlso`, because the meaning is not the same. For the same reason, leave `new_iri` empty in its row of `docs/migrations/smn-internal-renames.csv`, and name the new term in the notes.
+
+No check compares a definition with the released one, so a changed meaning can pass: `make verify-released-terms` compares only presence and kind.
 
 ### Pattern for a retired term (ruled by Brett Johnson, 2026-12-24)
 
 1. Keep the term in its module with the same IRI, kind, label and parents, and mark it `owl:deprecated true`.
 2. Point to the term to use now: `dcterms:isReplacedBy` only when the meaning is the same, otherwise `rdfs:seeAlso`.
 3. Put the notice in a note, never in the definition: `rdfs:comment` for an OWL term, `skos:note` for a SKOS term. It begins with "Deprecated." and says which term to use, or that there is none.
-4. Keep a sourced definition if the term has one. A term with no recorded meaning gets the notice only: do not write a definition for a term that nobody may use. `make verify-term-definitions` accepts a deprecated term with a notice and no definition, and fails on any term, defined or not, that has only one of the mark and the notice.
-5. Add a row to `docs/migrations/smn-internal-renames.csv`, with an empty `new_iri` when no term replaces it.
+4. Keep a sourced definition if the term has one. A term with no recorded meaning gets the notice only: do not write a definition for a term that nobody may use. `make verify-term-definitions` accepts a deprecated term with a notice and no definition, and fails on any term, defined or not, that has only one of the mark and the notice. It also fails on a retired term with neither of the two links of point 2, and on such a link to an `smn:` term that is retired too. Any `rdfs:seeAlso` passes, also an old link to a web page, so check yourself that it leads to the term to use. It has no exception yet for a retired term that nothing replaces, because no such term exists today.
+5. Add a row to `docs/migrations/smn-internal-renames.csv`, with an empty `new_iri` when no term has the same meaning.
 
 ## 10) Term annotation completeness and rendering
 
@@ -325,13 +334,8 @@ This section is canonical for the annotation fields that make shared terms compl
 Required:
 - `rdfs:label "Human Name"@en`
 - `iao:0000115 "1–2 sentence definition."@en`
+- for a new term, the source of its definition: `dcterms:source` or `iao:0000119`, as [Source of a definition](#source-of-a-definition) says
 - `rdfs:isDefinedBy <https://w3id.org/smn>`
-
-A retired term is the one exception: with its notice it may have no definition (section 9).
-
-Recommended when authoritative wording already exists:
-- `iao:0000119 "Citation text here."@en`
-- `dcterms:source <https://example.org/source>`
 
 Use `rdfs:comment` only for editorial notes, migration notes, scope notes, or maintainer guidance. Do **not** use `rdfs:comment` as the primary definition field for OWL terms.
 
@@ -339,12 +343,23 @@ Use `rdfs:comment` only for editorial notes, migration notes, scope notes, or ma
 
 Required:
 - `skos:prefLabel "Human Name"@en`
+- `skos:definition "1–2 sentence definition."@en`
+- for a new term, the source of its definition: `dcterms:source` or `iao:0000119`, as [Source of a definition](#source-of-a-definition) says
 - `rdfs:isDefinedBy <https://w3id.org/smn>`
 
-Additional expectations:
-- Concepts should include `skos:inScheme :SchemeName`
-- Concepts and schemes should include `skos:definition "1–2 sentence definition."@en` whenever authoritative wording is available
-- Provenance should be attached with `iao:0000119` and/or `dcterms:source` when that information already exists
+Concepts should include `skos:inScheme :SchemeName`.
+
+### Source of a definition
+
+A new term has one of these two, or both:
+- `dcterms:source <https://example.org/source>`, with an address that contains the meaning. `iao:0000119 "Citation text here."@en` can give the citation beside it.
+- `iao:0000119` that says that the definition was written here and names the decision record, for example `iao:0000119 "Definition written for the Salmon Domain Ontology; see docs/adr/0005."@en`.
+
+A copy of the term in smn or gcdfo is not a source. If neither form is possible, for example for a book with no address or for a definition that only gcdfo has, do not add the term yet and ask in the pull request. A term that was here before this rule gets a source when one is found.
+
+A retired term is the one exception to the lists above: with its notice it may have no definition (section 9).
+
+`make verify-term-definitions`, in `make test`, fails on a term that has no definition, unless the term is retired or has a row in `ontology/definition-exemptions.csv`. No check requires the source of a shared term yet.
 
 ### At most one of each
 
@@ -352,10 +367,12 @@ A term has at most one definition per language, counting `obo:IAO_0000115` and `
 
 ### Backfilling migrated terms
 
-When shared `smn:` terms were migrated from another ontology or profile:
+When a shared `smn:` term comes from another ontology or profile, now or before:
 1. reuse the existing definition/provenance text exactly where possible
 2. do **not** invent new IRIs, sources, or definitions during migration cleanup
-3. if a required/recommended field cannot be filled from existing written material, leave the term unresolved and track it in `docs/annotation-gap-ledger.md` for follow-up
+3. if a field cannot be filled from existing written material, leave the term unresolved and track it in `docs/annotation-gap-ledger.md` for follow-up
+
+A term that moves here now is also a new term. Rule 3 is not enough for it: it needs the source of its definition.
 
 ### Rendering rule of thumb
 
