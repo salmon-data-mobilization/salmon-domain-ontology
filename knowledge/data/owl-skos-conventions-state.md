@@ -128,7 +128,7 @@ each of those six subjects two English labels, upstream's and ours. Confirmed
 with `robot merge --catalog` over both build roots: **6 duplicated subjects in
 the research closure, 0 in the default closure** — which is why no published
 artifact ever showed it and no gate caught it. Five parallel I-ADOPT stubs were
-latent rather than live only because I-ADOPT is not vendored.
+latent rather than live only because I-ADOPT was not vendored then. Since 2026-12-25 `ontology/imports/iadopt.ttl` is a copy of I-ADOPT 1.1.0 for the name check. No build imports it, and the five stubs have no label now.
 
 Fixed 2026-08-16 by dropping the labels and keeping the bare `owl:Class`
 declaration stubs. Because `alignment-research` is outside the default build,

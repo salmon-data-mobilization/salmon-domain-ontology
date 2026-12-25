@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail the build when a local smn term has no definition.
+"""Fail the build when a local smn term has no definition, or a retired one leads nowhere.
 
 A local term is an smn: IRI that a file in ontology/modules/ types as an OWL
 class, object, datatype or annotation property, or as a SKOS concept or concept
@@ -31,15 +31,26 @@ file went with them, so today every local term has a definition or a notice. A
 new gap that cannot be closed at once brings the file back, with the header
 term,retired_by and one row.
 
+A marked term must also have a pointer to the term to use now, in
+dcterms:isReplacedBy or rdfs:seeAlso, and no pointer to an smn term may end on
+a term that is retired too. A program follows the pointer and cannot read the
+note. Any rdfs:seeAlso counts, also a link to a web page that the term had before
+it was retired, so read the pointer yourself when you retire a term.
+verify_foreign_names.py finds a pointer to an smn term that does not exist. Today
+each retired term has a pointer, so there is no exception for a term that nothing
+replaces. When the first one comes, its row with an empty new_iri in
+docs/migrations/smn-internal-renames.csv can be the exception.
+
 The check reads presence only. It judges no definition, so it decides nothing
 about what a term means.
 
 Before it reads the ontology, it runs against a built-in fixture. A planted
 undefined term, a SKOS term defined only in the OWL property, three stale rows,
-and a mark with no notice and a notice with no mark, each on a term with a
-definition and on one without, must be reported. Nothing may be reported once
-the undefined terms are defined, the retired ones have both parts and the stale
-rows are gone. The positive control is there because a check that cannot fail
+a mark with no notice and a notice with no mark, each on a term with a
+definition and on one without, and a retired term with no pointer or with a
+pointer to another retired term, must be reported. Nothing may be reported once
+the undefined terms are defined, the retired ones have all their parts and the
+stale rows are gone. The positive control is there because a check that cannot fail
 looks exactly like one that passes.
 
 Retires when: a gate shared with smn's sibling vocabularies enforces this
@@ -54,7 +65,7 @@ from collections import Counter
 from pathlib import Path
 
 from rdflib import Graph, Literal, URIRef
-from rdflib.namespace import OWL, RDF, RDFS, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = ROOT / "ontology" / "modules"
@@ -112,6 +123,20 @@ def curie(term: URIRef) -> str:
     return "smn:" + str(term)[len(SMN):] if str(term).startswith(SMN) else f"<{term}>"
 
 
+def pointer_problem(graph: Graph, term: URIRef) -> str | None:
+    """Why a retired term does not lead to a term that is in use, or None when it does."""
+    targets = {
+        target
+        for link in (DCTERMS.isReplacedBy, RDFS.seeAlso)
+        for target in graph.objects(term, link)
+        if isinstance(target, URIRef)
+    }
+    if not targets:
+        return "is marked, but has no dcterms:isReplacedBy and no rdfs:seeAlso"
+    retired = sorted(curie(t) for t in targets if str(t).startswith(SMN) and is_marked(graph, t))
+    return f"points to {', '.join(retired)}, which is retired too" if retired else None
+
+
 def local_terms(graph: Graph) -> dict[URIRef, bool]:
     """Every local term in the graph, mapped to whether it is a SKOS term."""
     terms: dict[URIRef, bool] = {}
@@ -160,8 +185,9 @@ def find_problems(graph: Graph, rows: dict[URIRef, tuple[int, str]]) -> tuple[
     half-retired term and each stale row.
 
     An open gap is a term that has no definition and is not retired. A half-retired
-    term has the mark or the notice but not both; it is reported as that, whether or
-    not it has a definition or a row, and not also as an open gap.
+    term has the mark or the notice but not both, or has a mark and no good pointer;
+    it is reported as that, whether or not it has a definition or a row, and not also
+    as an open gap.
     """
     terms = local_terms(graph)
     missing: list[URIRef] = []
@@ -179,6 +205,8 @@ def find_problems(graph: Graph, rows: dict[URIRef, tuple[int, str]]) -> tuple[
             half_retired.append((term, f"has a notice in {where}, but is not marked"))
         elif term not in rows and not has_definition(graph, term, skos_term=terms[term]):
             missing.append(term)
+        if marked and (reason := pointer_problem(graph, term)):
+            half_retired.append((term, reason))
     stale: list[tuple[URIRef, str]] = []
     for term in sorted(rows, key=str):
         if term not in terms:
@@ -193,6 +221,7 @@ def find_problems(graph: Graph, rows: dict[URIRef, tuple[int, str]]) -> tuple[
 
 FIXTURE = """
 @prefix smn: <https://w3id.org/smn/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix obo: <http://purl.obolibrary.org/obo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -213,6 +242,21 @@ smn:DefinedRetired a owl:Class ; obo:IAO_0000115 "A defined class." ; owl:deprec
 smn:DefinedNoNotice a owl:Class ; obo:IAO_0000115 "A defined class." ; owl:deprecated true .
 smn:DefinedNoMark a skos:Concept ; skos:definition "A defined concept." ;
   skos:note "Deprecated. Use another." .
+smn:NoPointer a owl:Class ; owl:deprecated true ; rdfs:comment "Deprecated. Use smn:Defined." .
+smn:TextPointer a owl:Class ; owl:deprecated true ; rdfs:comment "Deprecated. Use smn:Defined." ;
+  dcterms:isReplacedBy "smn:Defined" .
+smn:ReplacedByRetired a owl:Class ; owl:deprecated true ; rdfs:comment "Deprecated. Use smn:Retired." ;
+  dcterms:isReplacedBy smn:Retired .
+smn:SeeAlsoRetired a owl:Class ; owl:deprecated true ; rdfs:comment "Deprecated. Use smn:Retired." ;
+  rdfs:seeAlso smn:Defined , smn:Retired .
+
+# The pointers of the other retired terms are good.
+smn:Retired rdfs:seeAlso smn:Defined .
+smn:RetiredConcept dcterms:isReplacedBy <https://example.org/concept> .
+smn:ExemptedButRetired rdfs:seeAlso smn:Defined .
+smn:RetiredNoNotice dcterms:isReplacedBy smn:Defined .
+smn:DefinedRetired dcterms:isReplacedBy smn:Defined .
+smn:DefinedNoNotice dcterms:isReplacedBy smn:Defined .
 """
 
 
@@ -222,11 +266,13 @@ def self_test() -> list[str]:
     smn = {name: URIRef(SMN + name) for name in (
         "Planted", "WrongProperty", "Exempted", "ExemptedButDefined", "Gone",
         "ExemptedButRetired", "RetiredNoNotice", "NoticeNoMark", "DefinedNoNotice",
-        "DefinedNoMark",
+        "DefinedNoMark", "NoPointer", "TextPointer", "ReplacedByRetired", "SeeAlsoRetired",
+        "Defined", "Retired",
     )}
     undefined = {smn[n] for n in ("Planted", "WrongProperty")}
     half = {smn[n] for n in (
-        "RetiredNoNotice", "NoticeNoMark", "DefinedNoNotice", "DefinedNoMark"
+        "RetiredNoNotice", "NoticeNoMark", "DefinedNoNotice", "DefinedNoMark",
+        "NoPointer", "TextPointer", "ReplacedByRetired", "SeeAlsoRetired",
     )}
     outdated = {smn[n] for n in ("ExemptedButDefined", "ExemptedButRetired", "Gone")}
     rows = {term: (line, "B-1") for line, term in enumerate(
@@ -249,6 +295,10 @@ def self_test() -> list[str]:
         graph.add((smn[name], RDFS.comment, Literal("Deprecated. Use smn:Defined.")))
     for name in ("NoticeNoMark", "DefinedNoMark"):
         graph.set((smn[name], OWL.deprecated, Literal(True)))
+        graph.add((smn[name], RDFS.seeAlso, smn["Defined"]))
+    for name in ("NoPointer", "TextPointer", "ReplacedByRetired"):
+        graph.set((smn[name], DCTERMS.isReplacedBy, smn["Defined"]))
+    graph.remove((smn["SeeAlsoRetired"], RDFS.seeAlso, smn["Retired"]))
     for term in outdated:
         del rows[term]
     _, missing, half_retired, stale = find_problems(graph, rows)
@@ -283,6 +333,11 @@ def main() -> int:
         print(f"Found no local terms in {MODULES.relative_to(ROOT).as_posix()}/. "
               "The check is not reading what it thinks it is, so it cannot pass.")
         return 1
+    retired = {term for term in terms if is_marked(graph, term)}
+    if not retired:
+        print("Found no retired term, so no pointer was tested. A retired term stays in its "
+              "module (CONVENTIONS section 9), so the check does not see the marks.")
+        return 1
 
     if missing or half_retired or stale or malformed:
         print("Term definition check failed.")
@@ -298,8 +353,9 @@ def main() -> int:
                 print(f"  {curie(term)} ({', '.join(typed_in[term])}) needs {where}")
         if half_retired:
             print(f"\nTerms that are only half retired: {len(half_retired)}")
-            print("A retired term needs both owl:deprecated true and a note that begins "
-                  "with \"Deprecated\" (CONVENTIONS section 9). A term in use has neither.")
+            print("A retired term needs owl:deprecated true, a note that begins with "
+                  "\"Deprecated\", and a pointer to the term to use now in dcterms:isReplacedBy "
+                  "or rdfs:seeAlso (CONVENTIONS section 9). A term in use has no mark and no such note.")
             for term, reason in half_retired:
                 print(f"  {curie(term)} ({', '.join(typed_in[term])}) {reason}")
         if stale:
@@ -317,10 +373,10 @@ def main() -> int:
     by_item = Counter(queue_id for _, queue_id in rows.values())
     counts = ", ".join(f"{queue_id}: {n}" for queue_id, n in sorted(by_item.items()))
     defined = {term for term in terms if has_definition(graph, term, skos_term=terms[term])}
-    retired = {term for term in terms if is_marked(graph, term)}
     print(f"Term definitions verified: {len(terms)} local terms in ontology/modules/, "
           f"{len(defined)} defined ({len(defined & retired)} of them retired), "
           f"{len(retired - defined)} retired with a notice and no definition, "
+          f"{len(retired)} retired with a pointer that does not end on a retired smn: term, "
           + (f"{len(rows)} exempted by {exemptions} ({counts})." if rows else "none exempted."))
     return 0
 
