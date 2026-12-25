@@ -54,6 +54,7 @@ Immutable version snapshots:
 - The WIDOCO HTML exposes stable term anchors such as `#/Escapement`, and live W3ID term paths now dereference to those anchors by default while preserving RDF serialization redirects through content negotiation.
 - W3ID sends every name to the page, also a misspelled or invented one. When the address has `#/Name` and the page has no such term, the page says "smn has no term Name in version X" at the top. A small script that `scripts/postprocess_widoco_html.py` adds does this in the browser. A machine that asks for Turtle, RDF/XML or JSON-LD still gets the whole file for any name, and must look for the term in it.
 - WIDOCO's own script gave `#/Name` to jQuery as a selector, which jQuery refuses, so the table of contents stayed empty for each reader who came from a term address. `scripts/postprocess_widoco_html.py` changes that one line, and stops when WIDOCO writes it in another form.
+- WIDOCO does not print `rdfs:seeAlso` in the entry of a term. A pointer of that kind, such as the one from `smn:BroodYearBasis` to the DataONE brood year, is only in the Turtle, RDF/XML and JSON-LD files.
 - Module / research / case-study / profile secondary surfaces remain Turtle-first.
 - Ontology header metadata now carries `owl:versionInfo`, `owl:versionIRI`, `owl:priorVersion`, and `dcterms:modified` so WIDOCO can render release metadata directly from the canonical source ontology.
 
@@ -62,4 +63,5 @@ Immutable version snapshots:
 - Treat `docs/index.html` and `docs/index-en.html` as generated output after WIDOCO is adopted.
 - Keep project-specific HTML tweaks in `scripts/postprocess_widoco_html.py` rather than hand-editing generated HTML.
 - Keep the `#/Term` fragment contract stable; run `make verify-doc-term-anchors` after WIDOCO refreshes or ontology doc-structure changes.
+- Before `make release`, compare the lists in `docs/migrations/changes-since-<last release>.md` with the files, and rename the note after the new version. No check does this.
 - Keep ontology release metadata in `ontology/salmon-domain-ontology.ttl`; update it through `make release VERSION=X.Y.Z` or `scripts/update_root_release_metadata.py` rather than patching generated docs by hand.

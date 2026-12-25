@@ -52,6 +52,7 @@ Any earlier claim that the smn/gcdfo boundary is "prose-only" is stale.
   `AgeClassValue1` to `AgeClassValue7` stay `skos:closeMatch` (gcdfo says "year
   class", and smn says that its values do not identify one). smn changed its three
   rows in `alignment-main.ttl`; gcdfo changes its seven rows in its mapping file.
+- **DataONE brood year, open on the gcdfo side (2026-12-25):** `gcdfo:BroodYear` still has `skos:closeMatch` to `odo:SALMON_00000520`, a DataONE class. smn had the same link on `smn:BroodYearBasis` until 2026-12-25, and its flat file now declares the class. With that file, `make check-modules` of `dfo-salmon-ontology` (at `9c05ffa`) stops on the gcdfo link. It passes when that link is `rdfs:seeAlso`. gcdfo CI reads a pinned smn commit, so gcdfo must change its link before, or together with, its next pin. A local run stops earlier: the gcdfo Makefile reads an smn checkout beside the gcdfo checkout, if there is one, and not the pinned commit. So `make check-modules` and `make test` stop there as soon as that smn checkout has this change.
 - ~~Zero-delta duplicates~~ **Resolved 2026-08-13 (step 3, gcdfo PR #78):**
   the four duplicate object properties are removed; consumers use the smn
   twins directly.

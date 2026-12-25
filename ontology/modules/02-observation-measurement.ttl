@@ -2,7 +2,6 @@
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
 @prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
 @prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
-@prefix time: <http://www.w3.org/2006/time#> .
 @prefix obo: <http://purl.obolibrary.org/obo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -84,7 +83,7 @@ smn:standardLength a owl:Class ;
   iao:0000115 "A fish length measured in a straight line from the anterior tip of the snout to the posterior end of the vertebral column at the hypural plate, so excluding the caudal fin."@en ;
   rdfs:subClassOf smn:FishLength ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, with the hypural plate as UBERON:2000364 describes it."@en ;
+  iao:0000119 "Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, with a hypural bone as UBERON:2000364 describes it."@en ;
   dcterms:source <https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf> , <https://www.fao.org/4/F0752E/F0752E03.htm> , obo:UBERON_2000364 , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md> .
 
 smn:totalLength a owl:Class ;
@@ -128,7 +127,7 @@ smn:SalmonLifeStage a owl:Class ;
   rdfs:comment "Life stage does not include maturity classes based on years at sea, such as jack. The values are SKOS concepts, such as smn:alevin, and not subclasses of this class."@en ;
   rdfs:subClassOf sosa:ObservableProperty ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Adapted from Stalberg, H.C., Lauzier, R.B., MacIsaac, E.A., Porter, M. and Murray, C. 2009, Canada's Policy for Conservation of Wild Pacific Salmon: Stream, Lake, and Estuarine Habitat Indicators, Can. Manuscr. Rep. Fish. Aquat. Sci. 2859, page xi, and from dwc:lifeStage in the Darwin Core List of Terms (TDWG)."@en ;
+  iao:0000119 "Adapted from Stalberg, H.C., Lauzier, R.B., MacIsaac, E.A., Porter, M. and Murray, C. 2009, Canada's Policy for Conservation of Wild Pacific Salmon: Stream, Lake, and Estuarine Habitat Indicators, Can. Manuscr. Rep. Fish. Aquat. Sci. 2859, page xii, and from dwc:lifeStage in the Darwin Core List of Terms (TDWG)."@en ;
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/338996.pdf> , <https://dwc.tdwg.org/list/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/salmon-life-stage.md> .
 
 smn:Life-HistoryCharacteristic a owl:Class ;
@@ -278,9 +277,14 @@ smn:SamplingEvent a owl:Class ;
       owl:someValuesFrom sosa:Sample ],
     [ a owl:Restriction ;
       owl:onProperty sosa:resultTime ;
-      owl:someValuesFrom time:Instant ] ;
+      owl:someValuesFrom xsd:dateTime ] ;
   iao:0000115 "A sampling activity that targets a geographic feature, yields a sample, and records a time."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
+
+# W3C defines sosa:resultTime as a datatype property with range xsd:dateTime
+# (ontology/imports/sosa.ttl). It is declared here because the flat file does
+# not import that copy, and without this line a tool has to guess its kind.
+sosa:resultTime a owl:DatatypeProperty .
 
 # The two class-level property assertions that used to sit here
 # (sosa:FeatureOfInterest sosa:hasSample sosa:Sample; sosa:Sample

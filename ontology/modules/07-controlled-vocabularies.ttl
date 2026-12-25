@@ -440,7 +440,8 @@ smn:AgeClassValue7 a skos:Concept ;
 # owl:Class era; each concept is additionally instance-typed
 # sosa:Procedure so sosa:usedProcedure stays type-correct
 # (CONVENTIONS section 3, instance-typing rule). The length methods had
-# no definition as classes and got one on 2026-12-24 (ruled by Brett).
+# no definition as classes and got one on 2026-12-24 (ruled by Brett),
+# except the retired smn:ForkLengthMeasurementMethod.
 # The act of measuring (module 02), the method and the condition of the
 # fish are three separate things: a method here never says whether the
 # fish was fresh, frozen or preserved.

@@ -36,10 +36,18 @@ smn:ReferencePoint rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> .
 smn:Abundance rdfs:seeAlso qk:Population, qk:Count ;
   rdfs:seeAlso dwc:individualCount .
 
+# The reason and the date of each SKOS link to gcdfo are in mappings/gcdfo-to-smn.sssom.tsv of dfo-salmon-ontology.
 smn:YearBasis skos:closeMatch gcdfo:YearBasis .
-smn:BroodYearBasis skos:closeMatch gcdfo:BroodYear, odo:SALMON_00000520 .
+smn:BroodYearBasis skos:closeMatch gcdfo:BroodYear ;
+  rdfs:seeAlso odo:SALMON_00000520 .
 smn:ReturnYearBasis skos:closeMatch gcdfo:ReturnYear .
 smn:CatchYearBasis skos:closeMatch gcdfo:CatchYear .
+
+# "Brood year" in the DataONE salmon ontology, which types it as a class, so
+# the pointer above is rdfs:seeAlso and not a SKOS match (CONVENTIONS section
+# 5). The declaration lets verify_mapping_policy.py see that it is a class, and
+# verify_year_age_semantic_contract.py fails without it.
+odo:SALMON_00000520 a owl:Class .
 
 smn:AgeNotation skos:exactMatch gcdfo:AgeNotation .
 smn:GilbertRichAgeNotation skos:closeMatch gcdfo:GilbertRichAgeNotation .
@@ -73,6 +81,10 @@ smn:AgeClassValueScheme rdfs:seeAlso gcdfo:AgeClassValueScheme .
 # Safe property reuse links
 #################################################################
 
+# "Has member" is an object property in the Relation Ontology, and no file here
+# loads that ontology. Without this line ROBOT has to guess the kind, and in the
+# optional builds it read the two links below as links between annotations.
+ro:0002351 a owl:ObjectProperty .
 smn:hasDeme rdfs:subPropertyOf ro:0002351 .
 smn:hasPopulation rdfs:subPropertyOf ro:0002351 .
 
