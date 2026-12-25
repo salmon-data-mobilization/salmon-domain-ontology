@@ -20,7 +20,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Verify ontology Turtle parses cleanly: `make verify-ontology-parse`
 - Verify every SOSA, PROV-O, Darwin Core, I-ADOPT and gcdfo name in use is one that its owner publishes, and every `smn:` name is declared, except the module, profile, view and example addresses, which are not looked up: `make verify-foreign-names`
 - Verify year/age/abundance semantic contracts and the mixed-grain example: `make verify-year-age-semantic-contract`
-- Verify every local term has a definition, is retired with a notice, or has a row in `ontology/definition-exemptions.csv` (a file that exists only while it has rows) naming the item that will define or retire it, and that each retired term points to a term to use now: `make verify-term-definitions`
+- Verify every local term has a definition, is retired with a notice, or has a row in `ontology/definition-exemptions.csv` (a file that exists only while it has rows) naming the item that will define or retire it, and that each retired term has `dcterms:isReplacedBy` or `rdfs:seeAlso` and none that ends on a retired `smn:` term: `make verify-term-definitions`
 - Verify no released term is gone or changed kind without a row in `ontology/released-term-changes.csv`: `make verify-released-terms`
 - Verify each release folder has a `MANIFEST.sha256` that agrees with its files: `make verify-release-checksums`
 - Released files stay as they are: a step in `.github/workflows/ci.yml` rejects a pull request that changes, renames or deletes an `smn.*` file or `MANIFEST.sha256` in a release folder that the base commit has. It has no make target. A new folder passes, and so does a change of `index.html`.
@@ -70,7 +70,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
     ```bash
     make verify-year-age-semantic-contract
     ```
-  - Verify every local `smn:` term has a definition, a notice that retires it, or an exemption row that is not stale, and that no retired term lacks a pointer or points to another retired `smn:` term:
+  - Verify every local `smn:` term has a definition, a notice that retires it, or an exemption row that is not stale, and that each retired term has `dcterms:isReplacedBy` or `rdfs:seeAlso` and none that ends on a retired `smn:` term:
     ```bash
     make verify-term-definitions
     ```
