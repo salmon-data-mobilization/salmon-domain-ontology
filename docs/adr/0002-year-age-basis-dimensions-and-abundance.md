@@ -46,6 +46,7 @@ Treating a basis, a table dimension, and a coordinate value as the same thing pr
 - The worked example is `ontology/examples/fraser-stock-recruit-year-age.ttl`.
 - The machine-readable migration record is `docs/migrations/gcdfo-to-salmon-year-age.csv`.
 - `scripts/verify_year_age_semantic_contract.py` checks annotations, scheme membership, mappings, coordinate types, and the mixed-grain example.
+- 2026-12-24: `smn:Escapement` is now a subclass of `smn:Abundance`. Decision 5 is about new narrower characteristics, and this is not one: the term and its definition, a number of salmon, date from release 0.0.1. Only its parent, BFO process, was wrong. A recorded value of it stays `smn:EscapementEstimate`.
 
 ## Related
 
