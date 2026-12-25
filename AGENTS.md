@@ -62,6 +62,8 @@ Agents may merge a **profile-only** pull request: one that changes only those ha
 
 - Agents may open pull requests here, and push to the ones that are open, without asking Brett first (Brett, 2026-12-24).
 - Brett merges them. The one exception is a profile-only pull request that meets every condition in the section above.
+- If a pull request changes a check and the content that the check reads, write a line **Changed checks:** in its text that says what passes now that failed before.
+- An agent never approves a term, a mapping or a check that it wrote. In a profile-only pull request, the approval is the review by a model from another family.
 - A GitHub release makes a permanent Zenodo DOI, so ask Brett before you publish one. A git tag does not.
 
 ## Before changing docs / ontology / builds
