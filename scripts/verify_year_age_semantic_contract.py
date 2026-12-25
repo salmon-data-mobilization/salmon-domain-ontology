@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Verify the shared year, age, abundance, and example modeling contract."""
+"""Verify the shared year, age, abundance, and example modeling contract.
+
+Before it reads the real files as they are, the check runs on wrong examples: an empty graph,
+an empty migration table, and copies of the real graph with one statement removed or added.
+There is one example for each place in check_contract() that can fail. When you add such a
+place, add its example. The check stops if it accepts one of them.
+"""
 
 from __future__ import annotations
 
 import csv
+from collections.abc import Iterator
 from pathlib import Path
 
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import OWL, RDF, RDFS, SKOS, XSD
 
-from verify_term_definitions import has_definition
+from verify_term_definitions import definition_property, has_definition
 
 
 SMN = Namespace("https://w3id.org/smn/")
@@ -23,8 +30,13 @@ DWC = Namespace("http://rs.tdwg.org/dwc/terms/")
 EX = Namespace("https://w3id.org/smn/example/fraser-stock-recruit#")
 
 
+# The statements that require() looked for, to print how many there are.
+REQUIRED: set[tuple] = set()
+
+
 def require(graph: Graph, triple: tuple, message: str) -> None:
     """Fail with a focused message when a required triple is absent."""
+    REQUIRED.add(triple)
     if triple not in graph:
         raise AssertionError(message)
 
@@ -47,20 +59,31 @@ def require_term_annotations(graph: Graph, term: URIRef, *, skos_term: bool) -> 
     )
 
 
-def main() -> int:
-    root = Path(__file__).resolve().parents[1]
-    graph = Graph()
-
-    for path in (
-        root / "ontology/modules/02-observation-measurement.ttl",
-        root / "ontology/modules/03-assessment-benchmarks.ttl",
-        root / "ontology/modules/06-data-interoperability.ttl",
-        root / "ontology/modules/07-controlled-vocabularies.ttl",
-        root / "ontology/modules/alignment-main.ttl",
-        root / "ontology/examples/fraser-stock-recruit-year-age.ttl",
+def wrong_examples(graph: Graph, migrations: dict) -> Iterator[tuple[str, Graph, dict]]:
+    """Yield (what is wrong, graph, migrations), one for each place in check_contract() that can fail."""
+    yield "an empty graph", Graph(), migrations
+    yield "an empty migration table", graph, {}
+    for removed in (
+        (SMN.BroodYearBasis, RDFS.seeAlso, ODO.SALMON_00000520),
+        (SMN.Abundance, RDFS.label, None),
+        (SMN.Abundance, definition_property(skos_term=False), None),
     ):
-        graph.parse(path, format="turtle")
+        wrong = Graph() + graph
+        wrong.remove(removed)
+        yield f"a graph without {' '.join(filter(None, removed))}", wrong, migrations
+    for added in (
+        (SMN.Abundance, SKOS.closeMatch, DWC.individualCount),
+        (SMN.BroodYearBasis, RDF.type, OWL.Class),
+        (SMN.AgeClassValue4, SKOS.prefLabel, Literal("Age-4 year class", lang="en")),
+        (EX.spawnerEstimateDSD, QB.component, EX.spawnerReturnYearComponent),
+        (EX.recruits2000_2004_age42, SOSA.usedProcedure, EX.scaleAgeDeterminationProcedure),
+        (EX.ageDetermination2000_2004_age42, SOSA.observedProperty, EX.salmonAbundanceProperty),
+    ):
+        yield f"a graph with {' '.join(added)}", (Graph() + graph).add(added), migrations
 
+
+def check_contract(graph: Graph, migrations: dict) -> None:
+    """Raise an AssertionError at the first statement that breaks the contract."""
     # Shared abundance is an atomic SOSA-aligned characteristic, not a compound
     # variable or a synonym for the unit COUNT.
     require(graph, (SMN.Abundance, RDF.type, OWL.Class), "smn:Abundance must be an OWL class")
@@ -251,9 +274,6 @@ def main() -> int:
             "age result must expose the determined freshwater age",
         )
 
-    migration_path = root / "docs/migrations/gcdfo-to-salmon-year-age.csv"
-    with migration_path.open(newline="", encoding="utf-8") as handle:
-        migrations = {(row["old_iri"], row["new_iri"]): row for row in csv.DictReader(handle)}
     for old, new in (
         (str(GCDFO.YearBasis), str(SMN.YearBasis)),
         (str(GCDFO.BroodYear), str(SMN.BroodYearBasis)),
@@ -268,7 +288,40 @@ def main() -> int:
         if (old, new) not in migrations:
             raise AssertionError(f"migration map is missing {old} -> {new}")
 
-    print("Year/age/abundance semantic contract verified.")
+
+def main() -> int:
+    root = Path(__file__).resolve().parents[1]
+    graph = Graph()
+
+    for path in (
+        root / "ontology/modules/02-observation-measurement.ttl",
+        root / "ontology/modules/03-assessment-benchmarks.ttl",
+        root / "ontology/modules/06-data-interoperability.ttl",
+        root / "ontology/modules/07-controlled-vocabularies.ttl",
+        root / "ontology/modules/alignment-main.ttl",
+        root / "ontology/examples/fraser-stock-recruit-year-age.ttl",
+    ):
+        graph.parse(path, format="turtle")
+
+    migration_path = root / "docs/migrations/gcdfo-to-salmon-year-age.csv"
+    with migration_path.open(newline="", encoding="utf-8") as handle:
+        migrations = {(row["old_iri"], row["new_iri"]): row for row in csv.DictReader(handle)}
+
+    rejected = 0
+    for name, wrong_graph, wrong_migrations in wrong_examples(graph, migrations):
+        try:
+            check_contract(wrong_graph, wrong_migrations)
+        except AssertionError:
+            rejected += 1
+        else:
+            raise SystemExit(f"The check accepts {name}, so it does not work.")
+
+    check_contract(graph, migrations)
+    print(
+        f"Year/age/abundance semantic contract verified: {len(REQUIRED)} required statements found among the "
+        f"{len(graph)} statements in five modules and the example, {len(migrations)} migration rows read; "
+        f"{rejected} wrong examples rejected first."
+    )
     return 0
 
 
