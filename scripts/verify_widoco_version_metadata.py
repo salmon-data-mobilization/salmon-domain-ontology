@@ -65,6 +65,9 @@ def self_test() -> bool:
     def reports(version: str, priors: list[str], releases: list[str]) -> bool:
         return version_problem(version.split(), [f"{ONTOLOGY}/{prior}" for prior in priors], releases) is not None
 
+    def header_priors(turtle: str) -> list[str]:
+        return prior_versions(Graph().parse(data=turtle, format="turtle"), URIRef(ONTOLOGY))
+
     return (
         reports("0.0.3", ["0.0.3"], ["0.0.1", "0.0.2", "0.0.3"])  # what release 0.0.3 says
         and reports("0.0.11", ["0.0.9"], ["0.0.10", "0.0.9"])  # the newest when versions compare as text
@@ -72,15 +75,16 @@ def self_test() -> bool:
         and reports("0.0.11", ["0.0.10"], [])
         and reports("0.0.9", ["0.0.8"], ["0.0.10", "0.0.8"])  # goes back below a release
         and reports("0.0.10 0.0.11", ["0.0.9"], ["0.0.9"])  # two versions in one header
-        and prior_versions(Graph().parse(data=f'<{ONTOLOGY}> <{OWL.priorVersion}> "text" .', format="turtle")) == ['"text"']
+        and header_priors(f'<{ONTOLOGY}> <{OWL.priorVersion}> "text" .') == ['"text"']
+        and header_priors(f"<{ONTOLOGY}/0.0.11> <{OWL.priorVersion}> <{ONTOLOGY}/0.0.10> .") == []  # not in the header
         and not reports("0.0.11", ["0.0.10"], ["0.0.10", "0.0.9"])
         and not reports("0.0.10", ["0.0.9"], ["0.0.10", "0.0.9"])
     )
 
 
-def prior_versions(graph: Graph) -> list[str]:
-    """The owl:priorVersion values. A text in place of an IRI keeps its quotes, so it is never the expected IRI."""
-    return sorted(str(prior) if isinstance(prior, URIRef) else prior.n3() for prior in graph.objects(None, OWL.priorVersion))
+def prior_versions(graph: Graph, ontology: Node) -> list[str]:
+    """The owl:priorVersion values of the header. A text in place of an IRI keeps its quotes, so it is never the expected IRI."""
+    return sorted(str(prior) if isinstance(prior, URIRef) else prior.n3() for prior in graph.objects(ontology, OWL.priorVersion))
 
 
 def load_header() -> tuple[Graph, Node]:
@@ -119,7 +123,7 @@ def main() -> int:
         return 1
 
     graph, ontology = load_header()
-    versions, priors = sorted(map(str, graph.objects(ontology, OWL.versionInfo))), prior_versions(graph)
+    versions, priors = sorted(map(str, graph.objects(ontology, OWL.versionInfo))), prior_versions(graph, ontology)
     releases = released_versions()
     problem = version_problem(versions, priors, releases)
     if problem:
