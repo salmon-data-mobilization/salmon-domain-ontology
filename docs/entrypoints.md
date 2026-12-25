@@ -10,6 +10,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 
 ## Build
 
+- Install the Python packages of the checks and the docs build, in the versions that CI uses: `pip install -r scripts/requirements.txt`
 - Canonical release path: `make release VERSION=X.Y.Z`
 - Canonical publication refresh: `make docs-refresh`
 - Compose split case-study fragments: `make compose-case-study-modules`
@@ -21,11 +22,12 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Verify year/age/abundance semantic contracts and the mixed-grain example: `make verify-year-age-semantic-contract`
 - Verify every local term has a definition, or a row in `ontology/definition-exemptions.csv` naming the item that will define or delete it: `make verify-term-definitions`
 - Verify no released term is gone or changed kind without a row in `ontology/released-term-changes.csv`: `make verify-released-terms`
+- Verify each release folder has a `MANIFEST.sha256` that agrees with its files: `make verify-release-checksums`
 - Verify each property that names one concept scheme takes its values from it, with the SHACL shapes in `ontology/shapes/value-list-shapes.ttl`: `make verify-value-list-shapes`
 - Verify no class that is defined as a quantity (a number, a rate, a proportion) sits under a process: `make verify-quantity-parents`
-- Verify WIDOCO term anchors stay stable: `make verify-doc-term-anchors`
+- Verify WIDOCO term anchors stay stable, and that both pages have the unknown-term message: `make verify-doc-term-anchors`
 - Verify every term has at most one definition per language, one domain and one range, and that no parent link makes a loop or leaves its scheme: `make verify-term-structure`
-- Verify WIDOCO version metadata renders from source: `make verify-doc-version-metadata`
+- Verify `owl:priorVersion` names the newest release below the version, and WIDOCO version metadata renders from source: `make verify-doc-version-metadata`
 - Verify every asserted superclass IRI is declared or vendored: `make verify-superclass-declarations`
 - Run the fast validation bundle: `make test`
 - Run the full local CI bundle: `make ci`
@@ -42,7 +44,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
   - `salmon-domain-ontology.ttl` - generated flattened, import-free master TTL artifact for one-file consumers
   - `docs/index.html` - latest generated HTML docs
   - `docs/smn.ttl` / `docs/smn.owl` / `docs/smn.jsonld` - latest downloadable serializations
-  - `docs/releases/<version>/` - immutable release snapshot surface
+  - `docs/releases/<version>/` - immutable release snapshot surface, with the checksums of its files in `MANIFEST.sha256`
   - `ontology/views/salmon-data-metamodel.ttl` - optional non-normative metamodel view (not part of default imports)
   - `ontology/examples/fraser-stock-recruit-year-age.ttl` - non-normative Data Cube/SOSA competency example (not part of default imports)
 
@@ -73,6 +75,10 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
     ```bash
     make verify-released-terms
     ```
+  - Verify each folder in `docs/releases/` has a `MANIFEST.sha256` that lists its files with their checksums:
+    ```bash
+    make verify-release-checksums
+    ```
   - Verify the value list shapes report every value from the wrong scheme, and run them over the ontology's own statements:
     ```bash
     make verify-value-list-shapes
@@ -81,7 +87,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
     ```bash
     make verify-quantity-parents
     ```
-  - Verify documented `smn:` terms still expose stable WIDOCO `#/Term` anchors:
+  - Verify documented `smn:` terms still expose stable WIDOCO `#/Term` anchors, and that both pages have the message for a name that is not a term:
     ```bash
     make verify-doc-term-anchors
     ```
@@ -89,7 +95,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
     ```bash
     make verify-term-structure
     ```
-  - Verify the generated WIDOCO HTML still exposes ontology release metadata:
+  - Verify `owl:priorVersion` names the newest release in `docs/releases/` below the version, and the generated WIDOCO HTML still exposes ontology release metadata:
     ```bash
     make verify-doc-version-metadata
     ```
@@ -136,7 +142,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 
 ## Canonical Implementations (Per Feature)
 
-- Shared ontology core -> `ontology/salmon-domain-ontology.ttl` importing modules `01`-`07` plus `ontology/modules/alignment-main.ttl`
+- Shared ontology core -> `ontology/salmon-domain-ontology.ttl` importing modules `01`-`07` plus `ontology/modules/alignment-main.ttl` and `ontology/modules/alignment-upper.ttl`
 - Flattened one-file build artifact -> `salmon-domain-ontology.ttl` (auto-generated from the canonical core source)
 - WIDOCO docs input -> `release/tmp/widoco-input.ttl` (auto-generated from the flattened artifact with only the root ontology declaration retained)
 - Research alignment overlay -> `ontology/salmon-domain-ontology-research.ttl` + `ontology/modules/alignment-research.ttl`
