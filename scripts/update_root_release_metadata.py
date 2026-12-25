@@ -8,7 +8,7 @@ import datetime as dt
 import re
 from pathlib import Path
 
-from verify_widoco_version_metadata import newest_release_below, released_versions
+from verify_widoco_version_metadata import newer_release, newest_release_below, released_versions
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +39,9 @@ def require_semver(value: str, label: str) -> str:
 
 
 def find_prior_version(version: str, given: str | None) -> str:
+    newer = newer_release(version, released_versions())
+    if newer:
+        raise SystemExit(f"version must not be below {newer}, which docs/releases/ already has, got: {version}")
     newest = newest_release_below(version, released_versions())
     if newest is None:
         raise SystemExit(f"docs/releases/ has no release below {version}, so there is no prior version.")
