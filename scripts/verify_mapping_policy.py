@@ -29,9 +29,10 @@ Six checks, all CI-fatal:
    typing through skos:semanticRelation (SKOS Reference S19-S22, S39-S42).
    The check reads the default build, each other build file in ontology/ (the
    research, case-study and integration-harness builds) and every file in
-   ontology/views/, with all that they import. It reads each of them together
-   with the default build, because the views do not import it and it declares
-   the classes that they link. No build imports the case-study walkthrough
+   ontology/views/, with all that they import. It reads them all as one graph,
+   because a link in one file can end on a class that only another file
+   declares: the views do not import the default build, and a build can declare
+   a class that no other build has. No build imports the case-study walkthrough
    (10-rda-integrated-metamodel-walkthrough.ttl) or the files in
    ontology/examples/, so the check does not read them. It knows a class only
    from a declaration in the files that it reads, so a link to an outside class
@@ -257,38 +258,29 @@ def check_class_semantic_relations(base: Path = ROOT) -> tuple[list[str], str]:
     default = base / DEFAULT_BUILD_ROOT
     overlays = sorted(set(default.parent.glob("*.ttl")) - {default})
     views = sorted((default.parent / "views").glob("*.ttl"))
-    # A name for the messages, and the files to read as one graph.
-    builds = [(str(DEFAULT_BUILD_ROOT), [default])]
-    builds += [(str(path.relative_to(base)), [default, path]) for path in overlays]
-    builds += [("the views", [default, *views])]
-
     failures = []
     if not overlays:
         failures.append(f"check 6 found no build file beside {DEFAULT_BUILD_ROOT}")
     if not views:
         failures.append(f"check 6 found no view in {DEFAULT_BUILD_ROOT.parent / 'views'}")
     parsed = {}
-    links, classes, bad = set(), set(), {}
-    for name, roots in builds:
-        try:
-            graph = _import_closure(*roots, require_resolved_imports=True, parsed=parsed)
-        except (FileNotFoundError, ValueError) as error:
-            failures.append(f"{name}: {error}")
-            continue
-        links.update(triple for triple in graph if triple[1] in SKOS_SEMANTIC_RELATIONS)
-        classes.update(c for c in _declared_classes(graph) if isinstance(c, URIRef))
-        for triple in _class_semantic_relations(graph):
-            # Every build has the default build in it, so name only the first
-            # build that shows a link.
-            bad.setdefault(triple, name)
-    for triple, name in bad.items():
+    graph = Graph()
+    try:
+        graph = _import_closure(
+            default, *overlays, *views, require_resolved_imports=True, parsed=parsed
+        )
+    except (FileNotFoundError, ValueError) as error:
+        failures.append(f"check 6 cannot read all the files: {error}")
+    links = [triple for triple in graph if triple[1] in SKOS_SEMANTIC_RELATIONS]
+    classes = [term for term in _declared_classes(graph) if isinstance(term, URIRef)]
+    for triple in _class_semantic_relations(graph):
         subject, predicate, obj = triple
         files = ", ".join(
             str(path.relative_to(base)) for path, local in parsed.items() if triple in local
         )
         failures.append(
             f"{files}: SKOS semantic relation on a declared class: "
-            f"{subject} {predicate} {obj} (read with {name})"
+            f"{subject} {predicate} {obj}"
         )
     if not links or not classes:
         failures.append(
@@ -342,9 +334,9 @@ def self_test_class_semantic_relations() -> None:
 def self_test_class_link_files() -> None:
     """Check 6 must report a wrong link in each kind of file that it reads.
 
-    Only the default build of this small ontology declares the class. The other
-    two files do not import it, as the real views do not, so the check reports
-    their links only if it reads them together with the default build.
+    Each file of this small ontology declares a class of its own, and no file
+    imports another. The check reports a link in one file to the class of
+    another only if it tests all links against the classes of all files.
     """
     prefixes = (
         "@prefix ex: <https://example.org/> . "
@@ -352,11 +344,11 @@ def self_test_class_link_files() -> None:
         "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . "
         "@prefix skos: <http://www.w3.org/2004/02/skos/core#> . "
     )
-    declarations = "ex:Class a owl:Class . ex:A a skos:Concept . ex:B a skos:Concept . "
     good = {
-        DEFAULT_BUILD_ROOT: declarations + "ex:A skos:closeMatch ex:B .",
-        Path("ontology") / "overlay.ttl": "ex:A skos:relatedMatch ex:B .",
-        Path("ontology") / "views" / "view.ttl": "ex:A rdfs:seeAlso ex:Class .",
+        DEFAULT_BUILD_ROOT: "ex:Main a owl:Class . ex:A skos:closeMatch ex:B .",
+        Path("ontology") / "overlay.ttl": "ex:Overlay a owl:Class . ex:A skos:relatedMatch ex:B .",
+        Path("ontology") / "views" / "view.ttl":
+            "ex:View a owl:Class . ex:A rdfs:seeAlso ex:Main .",
     }
 
     def failures(files: dict) -> list[str]:
@@ -370,12 +362,15 @@ def self_test_class_link_files() -> None:
     if found := failures(good):
         raise AssertionError(f"check 6 rejected its good example: {found}")
     for name, text in good.items():
-        found = failures({**good, name: text + " ex:A skos:closeMatch ex:Class ."})
-        if len(found) != 1 or not found[0].startswith(f"{name}: SKOS semantic relation"):
-            raise AssertionError(f"check 6 did not report a wrong link in {name} once: {found}")
+        for class_name in ("ex:Main", "ex:Overlay", "ex:View"):
+            found = failures({**good, name: f"{text} ex:A skos:closeMatch {class_name} ."})
+            if len(found) != 1 or not found[0].startswith(f"{name}: SKOS semantic relation"):
+                raise AssertionError(
+                    f"check 6 did not report a link from {name} to {class_name} once: {found}"
+                )
         if not failures({other: good[other] for other in good if other != name}):
             raise AssertionError(f"check 6 passed with no {name}")
-    if not failures({name: declarations for name in good}):
+    if not failures({name: "ex:Main a owl:Class ." for name in good}):
         raise AssertionError("check 6 passed with no SKOS link to test")
 
 
