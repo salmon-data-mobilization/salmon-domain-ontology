@@ -25,6 +25,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Verify each release folder has a `MANIFEST.sha256` that agrees with its files: `make verify-release-checksums`
 - Verify each property that names one concept scheme takes its values from it, with the SHACL shapes in `ontology/shapes/value-list-shapes.ttl`: `make verify-value-list-shapes`
 - Verify no class that is defined as a quantity (a number, a rate, a proportion) sits under a process: `make verify-quantity-parents`
+- Verify the default build gives the exact expected names for three questions (kinds of salmon entity, kinds of abundance, kinds of measured data): `make verify-questions`
 - Verify WIDOCO term anchors stay stable, and that both pages have the unknown-term message: `make verify-doc-term-anchors`
 - Verify every term has at most one definition per language, one domain and one range, and that no parent link makes a loop or leaves its scheme: `make verify-term-structure`
 - Verify `owl:priorVersion` names the newest release below the version, and WIDOCO version metadata renders from source: `make verify-doc-version-metadata`
@@ -88,6 +89,10 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
   - Verify no class that is defined as a quantity sits under a process:
     ```bash
     make verify-quantity-parents
+    ```
+  - Verify the default build gives the exact expected names for three questions about kinds:
+    ```bash
+    make verify-questions
     ```
   - Verify documented `smn:` terms still expose stable WIDOCO `#/Term` anchors, and that both pages have the message for a name that is not a term:
     ```bash

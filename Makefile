@@ -31,6 +31,7 @@ help:
 	@echo "  verify-release-checksums  Fail on a release folder whose MANIFEST.sha256 is missing or disagrees with its files"
 	@echo "  verify-value-list-shapes  Fail on a value from outside the concept scheme that its property names"
 	@echo "  verify-quantity-parents  Fail on a class that is defined as a quantity and sits under a process"
+	@echo "  verify-questions  Fail when the default build gives another answer to one of three questions about kinds"
 	@echo "  verify-flat-ttl  Verify committed flat TTL is in sync with source"
 	@echo "  verify-term-structure  Fail on a second definition, domain or range, a loop, or a broader link into another scheme"
 	@echo "  verify-doc-term-anchors  Verify WIDOCO HTML exposes stable #/Term anchors and the unknown-term message"
@@ -161,6 +162,12 @@ verify-quantity-parents:
 	@python3 scripts/verify_quantity_parents.py
 
 test: verify-quantity-parents
+
+.PHONY: verify-questions
+verify-questions:
+	@python3 scripts/verify_questions.py
+
+test: verify-questions
 
 # The reasoner first gets a file of classes that must not be possible, and it must name
 # each of them. The names are tested and not only the exit code, because a missing file
