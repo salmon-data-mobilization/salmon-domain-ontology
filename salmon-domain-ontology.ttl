@@ -982,6 +982,7 @@ smn:ReferencePoint a owl:Class ;
     obo:IAO_0000115 "A target or limit used to guide management actions."@en ;
     obo:IAO_0000119 "Fisheries and Oceans Canada. Introduction to Stock Assessment - Glossary. https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html."@en ;
     dcterms:source <https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html> ;
+    rdfs:comment "A level of status that guides action. For a value set for a rate, a catch or an abundance, use smn:TargetOrLimitRateOrAbundance. One number can be both."@en ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> ;
     rdfs:subClassOf obo:IAO_0000030 .
