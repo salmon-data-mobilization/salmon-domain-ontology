@@ -163,8 +163,8 @@ These close the policy gaps the alignment pass found (findings F1/F2/F5/F7).
    (legal punning). Current gates cover narrower surfaces: `make
    verify-reasoner` merges the catalog-resolved smn default build but is not
    in `make test`; `scripts/verify_mapping_policy.py` checks explicit dual
-   typing in the flat artifact and SKOS semantic relations on declared
-   classes in the default import closure. No targeted SPARQL report or
+   typing in the flat artifact, and SKOS semantic relations on declared
+   classes in every build file in `ontology/` and in the views. No targeted SPARQL report or
    combined smn+gcdfo-closure check runs yet. Do not read a green local gate
    as proof of that wider invariant.
 6. **One name per term, and only for terms we own (2026-08-16).** A subject
