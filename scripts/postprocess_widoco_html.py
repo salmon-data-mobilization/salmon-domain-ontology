@@ -65,7 +65,10 @@ def _canonicalize_change_lists(content: str) -> str:
     ul_pattern = re.compile(r"<ul>(?:(?!<ul>|</ul>).)*</ul>", flags=re.S)
 
     def _normalize_ul(match: re.Match[str]) -> str:
-        block = match.group(0)
+        # WIDOCO opens an item for a change of an OWL restriction and writes no
+        # text for it, so the next change starts with "<li><li>". Without this
+        # line such a list keeps the order of WIDOCO, which differs per run.
+        block = re.sub(r"<li>\s*(?=<li>(?:Added|Deleted):)", "", match.group(0))
         items = re.findall(r"<li>.*?</li>", block, flags=re.S)
         if not items:
             return block
@@ -110,6 +113,15 @@ def _self_test_changelog_predicate_visibility() -> None:
     collector.feed(_canonicalize_change_lists(example))
     if f"<{iri}>" not in "".join(collector.text):
         raise AssertionError("WIDOCO change predicate IRI is hidden as an HTML tag")
+
+
+def _self_test_change_order() -> None:
+    """The same changes in another order, one after an empty item, give the same list."""
+    one, two = "<li>Added: a</li>", "<li>Added: b</li>"
+    first = _canonicalize_change_lists(f"<ul>\n<li>{one}\n{two}\n</ul>")
+    second = _canonicalize_change_lists(f"<ul>\n<li>{two}\n{one}\n</ul>")
+    if first != second or "<li><li>" in first:
+        raise AssertionError("the order of WIDOCO's change items is not fixed")
 
 
 def _restore_smn_term_anchors(content: str) -> str:
@@ -195,6 +207,7 @@ def patch_html(path: Path) -> None:
 
 def main() -> None:
     _self_test_changelog_predicate_visibility()
+    _self_test_change_order()
     for rel in ["docs/index.html", "docs/index-en.html"]:
         path = ROOT / rel
         if path.exists():

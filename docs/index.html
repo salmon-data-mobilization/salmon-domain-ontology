@@ -8417,11 +8417,11 @@ This section provides details for each class and property defined by Salmon Doma
 </li>
 <li><a href="#/AggregatedMeasurement">https://w3id.org/smn/AggregatedMeasurement</a>
 <ul>
+<li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A measurement whose feature of interest is a group, stratum or sample of individuals, such as a release group, a catch stratum or a population, so that its result, such as a count, total, mean or proportion, summarizes that group."@en</li>
+<li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed. The usage is that of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026), chapter 2, release fields 25 and 26, where one value gives the average weight or length of a release group."@en</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf</li>
 <li>Added: rdfs:comment "The restriction says only that some procedure was used, because someValuesFrom cannot range over the method concepts. ontology/shapes/method-shapes.ttl tests which values are methods: any value typed sosa:Procedure, or below one that is by skos:broader, in any agency's list. It need not be a counting method (Brett Johnson, 2026-12-24)."@en</li>
-<li>Added: <http://purl.org/dc/terms/source> https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf</li>
-<li>Added: <http://purl.obolibrary.org/obo/IAO_0000119> "Composed. The usage is that of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026), chapter 2, release fields 25 and 26, where one value gives the average weight or length of a release group."@en</li>
-<li><li>Added: <http://purl.obolibrary.org/obo/IAO_0000115> "A measurement whose feature of interest is a group, stratum or sample of individuals, such as a release group, a catch stratum or a population, so that its result, such as a count, total, mean or proportion, summarizes that group."@en</li>
-<li>Added: <http://purl.org/dc/terms/source> https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md</li>
 </ul>
 <ul>
 <li>Deleted: rdfs:comment "The based-on restriction targets sosa:Procedure since the 2026-08-13 methods-as-SKOS migration. The specific constraint — values must be method concepts at or below smn:EnumerationMethod in smn:MethodScheme — is normative and lives in ontology/shapes/method-shapes.ttl (smn:AggregatedMeasurementShape), expressed as a skos:broader* path, since someValuesFrom cannot range over concept individuals."@en</li>
@@ -8716,9 +8716,9 @@ This section provides details for each class and property defined by Salmon Doma
 </li>
 <li><a href="#/StandardLengthMeasurement">https://w3id.org/smn/StandardLengthMeasurement</a>
 <ul>
-<li><li>Added: <http://purl.org/dc/terms/source> https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md</li>
-<li>Added: <http://purl.obolibrary.org/obo/IAO_0000115> "A fish length measurement whose observed property is standard length."@en</li>
-<li>Added: <http://purl.obolibrary.org/obo/IAO_0000119> "Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:standardLength."@en</li>
+<li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A fish length measurement whose observed property is standard length."@en</li>
+<li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:standardLength."@en</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md</li>
 </ul>
 </li>
 <li><a href="#/Stock">https://w3id.org/smn/Stock</a>
