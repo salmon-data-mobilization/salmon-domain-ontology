@@ -39,19 +39,19 @@ def missing_anchors(html: str, terms: set[str]) -> list[str]:
 def has_unknown_term_message(html: str) -> bool:
     """Whether the page has the message one time, with the version that the page shows."""
     message = unknown_term_message(html)
-    return message is not None and html.count(message) == 1
+    return message is not None and html.count(message) == 1 and html.count('id="unknown-term"') == 1
 
 
 def self_test() -> bool:
     page = '<div id="/Stock"></div> <a href="#/Deme" title="https://w3id.org/smn/Deme">Deme</a>'
     old, new = "<dt>Revision:</dt>\n<dd>1.0</dd>\n", "<dt>Revision:</dt>\n<dd>2.0</dd>\n"
-    message = unknown_term_message(new) or ""
+    message, stale = unknown_term_message(new) or "", unknown_term_message(old) or ""
     return (
         missing_anchors("", {"Stock"}) == ["Stock"]
         and missing_anchors(page, {"Stock"}) == ["Deme"]
         and missing_anchors(page + '<div id="/Deme"></div>', {"Stock", "Deme"}) == []
         and has_unknown_term_message(new + message)
-        and not any(map(has_unknown_term_message, ("", message, new, new + message * 2, old + message)))
+        and not any(map(has_unknown_term_message, ("", message, new, new + message * 2, old + message, new + stale + message)))
     )
 
 
