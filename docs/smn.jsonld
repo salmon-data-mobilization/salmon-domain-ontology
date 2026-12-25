@@ -48,6 +48,54 @@
     ]
   },
   {
+    "@id": "_:b12",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#AllDisjointClasses"
+    ],
+    "http://www.w3.org/2002/07/owl#members": [
+      {
+        "@list": [
+          {
+            "@id": "https://w3id.org/smn/Population"
+          },
+          {
+            "@id": "https://w3id.org/smn/SurveyEvent"
+          },
+          {
+            "@id": "https://w3id.org/smn/GeographicFeature"
+          },
+          {
+            "@id": "https://w3id.org/smn/Measurement"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "@id": "_:b13",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#AllDisjointClasses"
+    ],
+    "http://www.w3.org/2002/07/owl#members": [
+      {
+        "@list": [
+          {
+            "@id": "https://w3id.org/smn/Population"
+          },
+          {
+            "@id": "https://w3id.org/smn/SurveyEvent"
+          },
+          {
+            "@id": "https://w3id.org/smn/ReportingOrManagementStratum"
+          },
+          {
+            "@id": "https://w3id.org/smn/Measurement"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "@id": "_:b2",
     "@type": [
       "http://www.w3.org/2002/07/owl#Restriction"
@@ -257,14 +305,6 @@
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
       {
         "@id": "http://rs.tdwg.org/dwc/terms/Event"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/gcdfo/salmon#FisheriesReferencePointLower",
-    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
-      {
-        "@id": "https://w3id.org/iadopt/ont/Constraint"
       }
     ]
   },
@@ -4505,6 +4545,11 @@
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
         "@id": "http://purl.obolibrary.org/obo/IAO_0000109"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#disjointWith": [
+      {
+        "@id": "https://w3id.org/smn/TargetOrLimitRateOrAbundance"
       }
     ]
   },
