@@ -189,7 +189,7 @@ smn:ModelMeasurement a owl:Class ;
 
 smn:AggregatedMeasurement a owl:Class ;
   rdfs:label "Aggregated measurement"@en ;
-  rdfs:comment "The used-procedure restriction targets sosa:Procedure since the 2026-08-13 methods-as-SKOS migration. The specific constraint — values must be method concepts at or below smn:EnumerationMethod in smn:MethodScheme — is normative and lives in ontology/shapes/method-shapes.ttl (smn:AggregatedMeasurementShape), expressed as a skos:broader* path, since someValuesFrom cannot range over concept individuals."@en ;
+  rdfs:comment "The restriction says only that some procedure was used, because someValuesFrom cannot range over the method concepts. ontology/shapes/method-shapes.ttl tests which values are methods: any value typed sosa:Procedure, or below one that is by skos:broader, in any agency's list. It need not be a counting method (Brett Johnson, 2026-12-24)."@en ;
   rdfs:subClassOf smn:Measurement ,
     [ a owl:Restriction ;
       owl:onProperty sosa:usedProcedure ;

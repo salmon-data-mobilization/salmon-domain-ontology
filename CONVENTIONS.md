@@ -389,6 +389,7 @@ Operational rules:
 - Calendar representation is not a biological year basis.
 - A row-varying year or age coordinate is a data dimension, not a fixed constraint on the entire measure column.
 - A fixed basis, notation, or age component may qualify a standalone I-ADOPT variable description when useful, but the canonical data-shape binding remains explicit.
+- A group summary may name a method from any agency's list, not only from `smn:MethodScheme`, and it need not be a counting method (ruled by Brett Johnson, 2026-12-24). The value is typed `sosa:Procedure`, or an entry above it on a `skos:broader` path is; `ontology/shapes/method-shapes.ttl` tests this.
 - Use `smn:Abundance` for the reusable measured characteristic. State absolute/relative status, estimate semantics, units, statistical modifiers, contexts, and procedures separately.
 - Keep compound dataset variables in profile/project SKOS, optionally typed as I-ADOPT variables. Promote only atomic, demonstrably reusable semantics to shared OWL.
 - Mixed-grain tables must bind each measure to the dimensions that actually vary for it; row membership alone is insufficient.
