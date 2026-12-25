@@ -22,6 +22,7 @@ help:
 	@echo "  compose-flat-ttl  Build flattened read-only root TTL from source imports"
 	@echo "  docs-widoco-input Build the root-ontology-only input used by WIDOCO"
 	@echo "  verify-ontology-parse  Parse all ontology Turtle files with rdflib"
+	@echo "  verify-foreign-names  Fail on a SOSA, PROV-O or Darwin Core name that its owner does not publish"
 	@echo "  verify-profile-rules  Check harness modules (PROFILE_QUESTIONS: pinned graph question directory)"
 	@echo "  test-profile-rules  Exercise the profile verifier's invented fixtures"
 	@echo "  verify-year-age-semantic-contract  Verify year, age, abundance, and example semantics"
@@ -30,6 +31,7 @@ help:
 	@echo "  verify-value-list-shapes  Fail on a value from outside the concept scheme that its property names"
 	@echo "  verify-quantity-parents  Fail on a class that is defined as a quantity and sits under a process"
 	@echo "  verify-flat-ttl  Verify committed flat TTL is in sync with source"
+	@echo "  verify-term-structure  Fail on a second definition, domain or range, a loop, or a broader link into another scheme"
 	@echo "  verify-doc-term-anchors  Verify WIDOCO HTML exposes stable #/Term anchors"
 	@echo "  verify-doc-version-metadata  Verify WIDOCO HTML exposes ontology version metadata"
 	@echo "  verify-superclass-declarations  Fail on an asserted superclass IRI that nothing declares"
@@ -105,6 +107,12 @@ docs-widoco-input: compose-flat-ttl
 verify-ontology-parse:
 	@python3 scripts/verify_ontology_parse.py
 
+.PHONY: verify-foreign-names
+verify-foreign-names:
+	@python3 scripts/verify_foreign_names.py
+
+test: verify-foreign-names
+
 verify-profile-rules:
 	@python3 -I scripts/verify_profile_rules.py --questions "$(PROFILE_QUESTIONS)"
 
@@ -126,6 +134,12 @@ verify-case-study-modules:
 
 verify-mapping-policy:
 	@python3 scripts/verify_mapping_policy.py
+
+.PHONY: verify-term-structure
+verify-term-structure:
+	@python3 scripts/verify_term_structure.py
+
+test: verify-term-structure
 
 verify-method-shapes:
 	@python3 scripts/verify_method_shapes.py

@@ -211,6 +211,10 @@ These close the policy gaps the alignment pass found (findings F1/F2/F5/F7).
    `scripts/verify_superclass_declarations.py`, which runs in `make test` and
    carries its own retirement condition.
 
+   SOSA, PROV-O and Darwin Core names must exist in every position, not only as
+   a superclass. `scripts/verify_foreign_names.py`, in `make test`, compares them
+   with byte copies of the owners' files in `ontology/imports/`.
+
 ## 6) Profile-to-domain bridge pattern
 
 When a profile concept corresponds to a shared domain **concept**:
@@ -334,6 +338,10 @@ Additional expectations:
 - Concepts should include `skos:inScheme :SchemeName`
 - Concepts and schemes should include `skos:definition "1–2 sentence definition."@en` whenever authoritative wording is available
 - Provenance should be attached with `iao:0000119` and/or `dcterms:source` when that information already exists
+
+### At most one of each
+
+A term has at most one definition per language, counting `obo:IAO_0000115` and `skos:definition` together, one `rdfs:domain` and one `rdfs:range`. Two ranges do not mean "one or the other": they mean that every value is both. To allow either, name one parent class or one `owl:unionOf`. No parent link makes a loop, and `skos:broader` stays inside one scheme. `make verify-term-structure`, in `make test`, checks this.
 
 ### Backfilling migrated terms
 

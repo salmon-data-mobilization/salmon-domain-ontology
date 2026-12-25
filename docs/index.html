@@ -753,12 +753,6 @@ This section provides details for each class and property defined by Salmon Doma
    <dd>
     <a href="#/Characteristic" title="https://w3id.org/smn/Characteristic">Characteristic</a> <sup class="type-c" title="class">c</sup>
    </dd>
-   <dt>
-    has sub-classes
-   </dt>
-   <dd>
-    <a href="#/Escapement" title="https://w3id.org/smn/Escapement">Escapement</a> <sup class="type-c" title="class">c</sup>
-   </dd>
   </dl>
  </div>
  <div class="entity" id="/AggregatedMeasurement">
@@ -1009,9 +1003,6 @@ This section provides details for each class and property defined by Salmon Doma
   <div class="comment">
    <span class="markdown">The number of mature salmon that pass through (or escape) fisheries and return to fresh water to spawn.</span>
   </div>
-  <div class="comment">
-   <span class="markdown">The quantity itself. It is not an activity: the field activity is smn:EscapementSurveyEvent. It is not a recorded value: a measured or estimated value of escapement is smn:EscapementEstimate.</span>
-  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
@@ -1036,7 +1027,7 @@ This section provides details for each class and property defined by Salmon Doma
     has super-classes
    </dt>
    <dd>
-    <a href="#/Abundance" title="https://w3id.org/smn/Abundance">Abundance</a> <sup class="type-c" title="class">c</sup>
+    <a href="http://purl.obolibrary.org/obo/BFO_0000015" target="_blank" title="http://purl.obolibrary.org/obo/BFO_0000015">B F O 0000015</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -1851,6 +1842,9 @@ This section provides details for each class and property defined by Salmon Doma
  <div class="entity" id="http://www.w3.org/ns/sosa/Procedure">
   <h3>Procedure<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/Procedure</p>
+  <div class="comment">
+   <span class="markdown">Documentation-level bridge only: in salmon data exchange this usually points to a Darwin Core Protocol record or a sampling protocol value, not to an OWL-equivalent class.</span>
+  </div>
   <dl class="description">
    <dt>
     is in range of
@@ -7368,13 +7362,14 @@ This section provides details for each class and property defined by Salmon Doma
 <h2 id="changes" class="list">Changes from last version</h2>
 <h3 id="changeClass" class="list">Classes</h3>
 <details><summary><u>Modified classes</u></summary>
-<ul><li><a href="#/Escapement">https://w3id.org/smn/Escapement</a>
+<ul><li><a href="#http://www.w3.org/ns/sosa/Procedure">http://www.w3.org/ns/sosa/Procedure</a>
 <ul>
-<li>Added: SubClass of https://w3id.org/smn/Abundance</li>
-<li>Added: rdfs:comment "The quantity itself. It is not an activity: the field activity is smn:EscapementSurveyEvent. It is not a recorded value: a measured or estimated value of escapement is smn:EscapementEstimate."@en</li>
+<li>Added: rdfs:comment "Documentation-level bridge only: in salmon data exchange this usually points to a Darwin Core Protocol record or a sampling protocol value, not to an OWL-equivalent class."@en</li>
+<li>Added: rdfs:seeAlso http://rs.tdwg.org/dwc/terms/Protocol</li>
+<li>Added: rdfs:seeAlso http://rs.tdwg.org/dwc/terms/samplingProtocol</li>
 </ul>
 <ul>
-<li>Deleted: SubClass of http://purl.obolibrary.org/obo/BFO_0000015</li>
+<li>Deleted: rdfs:seeAlso https://rs.tdwg.org/dwc/dp/terms/Protocol</li>
 </ul>
 </li>
 <li><a href="#/Life-HistoryCharacteristic">https://w3id.org/smn/Life-HistoryCharacteristic</a>

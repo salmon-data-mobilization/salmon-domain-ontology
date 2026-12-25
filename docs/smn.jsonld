@@ -198,27 +198,19 @@
     ]
   },
   {
-    "@id": "http://www.w3.org/ns/sosa/ObservingProcedure",
+    "@id": "http://www.w3.org/ns/sosa/Procedure",
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Documentation-level bridge only: in salmon data exchange this usually points to a Darwin Core protocol value or a DwC-DP Protocol record, not to an OWL-equivalent class."
+        "@value": "Documentation-level bridge only: in salmon data exchange this usually points to a Darwin Core Protocol record or a sampling protocol value, not to an OWL-equivalent class."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
       {
-        "@id": "http://rs.tdwg.org/dwc/terms/protocol"
+        "@id": "http://rs.tdwg.org/dwc/terms/Protocol"
       },
       {
-        "@id": "https://rs.tdwg.org/dwc/dp/terms/Protocol"
-      }
-    ]
-  },
-  {
-    "@id": "http://www.w3.org/ns/sosa/Procedure",
-    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
-      {
-        "@id": "https://rs.tdwg.org/dwc/dp/terms/Protocol"
+        "@id": "http://rs.tdwg.org/dwc/terms/samplingProtocol"
       }
     ]
   },
@@ -267,7 +259,7 @@
     "@id": "https://w3id.org/iadopt/ont/Property",
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
       {
-        "@id": "http://www.w3.org/ns/sosa/Property"
+        "@id": "http://www.w3.org/ns/sosa/ObservableProperty"
       }
     ]
   },
