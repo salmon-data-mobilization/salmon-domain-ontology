@@ -59,9 +59,9 @@ this repo-local restatement is redundant rather than load-bearing. Until then
 they stay: this repo publishes terms other repos re-serialize, and it is the
 only place the invariant is checked at the source.
 
-Before they read the ontology, checks 2, 3, 5 and 6 run on a small built-in
-ontology that they must accept, and on copies of it with one error each, which
-they must report. Each check says how much it read, and fails when that is
+Before they read the ontology, the six checks run on a small built-in ontology
+that they must accept, and on copies of it with one error each, which they must
+report. Each check says how much it read, and fails when that is
 nothing.
 
 Retirement condition for check 6: retire it only when a shared ecosystem gate
@@ -158,19 +158,23 @@ def _result(number: int, failures: list[str], counts: dict[str, int]) -> tuple[l
     return failures, f"Check {number} read " + ", ".join(f"{count} {what}" for what, count in counts.items()) + "."
 
 
-def check_foreign_subjects() -> list:
+def _foreign(graph: Graph) -> list[tuple]:
+    """The statements whose subject is an IRI that smn does not own."""
+    return [
+        triple for triple in sorted(graph, key=lambda triple: tuple(map(str, triple)))
+        if isinstance(triple[0], URIRef) and not str(triple[0]).startswith(SMN)
+    ]
+
+
+def check_foreign_subjects(base: Path = ROOT) -> tuple[list[str], str]:
     failures = []
-    paths = sorted((ROOT / "ontology" / "modules").glob("*.ttl")) + sorted(
-        (ROOT / "ontology" / "views").glob("*.ttl")
-    )
-    for path in paths:
-        if path.name in ALIGNMENT_MODULES:
-            continue
-        graph = Graph()
-        graph.parse(path, format="turtle")
-        for subject, predicate, obj in graph:
-            if not isinstance(subject, URIRef) or str(subject).startswith(SMN):
-                continue
+    modules = [path for path in sorted((base / MODULES).glob("*.ttl")) if path.name not in ALIGNMENT_MODULES]
+    views = sorted((base / VIEWS).glob("*.ttl"))
+    count = 0
+    for path in modules + views:
+        graph = Graph().parse(path, format="turtle")
+        for subject, predicate, obj in _foreign(graph):
+            count += 1
             if predicate in FOREIGN_ALLOWED_PREDICATES:
                 continue
             if predicate in LEXICAL_LABEL_PREDICATES:
@@ -180,12 +184,14 @@ def check_foreign_subjects() -> list:
             if predicate == RDF.type and obj in FOREIGN_ALLOWED_TYPE_OBJECTS:
                 continue  # bare declaration stub
             failures.append(
-                f"{path.relative_to(ROOT)}: foreign-subject statement "
+                f"{path.relative_to(base)}: foreign-subject statement "
                 f"{subject.n3(graph.namespace_manager)} "
                 f"{predicate.n3(graph.namespace_manager)} "
                 f"{obj.n3(graph.namespace_manager)}"
             )
-    return failures
+    return _result(1, failures, {
+        "module files": len(modules), "view files": len(views), "statements about outside terms": count,
+    })
 
 
 def _pair_tiers(graph: Graph) -> dict:
@@ -402,6 +408,15 @@ def self_test_checks() -> None:
     stock_and_concept = "IRI typed both as a class or property and as a SKOS concept: https://w3id.org/smn/Stock in"
     # (the file that gets the error, the error, words that the report must have)
     wrong = {
+        check_foreign_subjects: [
+            (MODULE, "ex:Stub rdfs:subClassOf ex:Main .", f"{MODULE}: foreign-subject statement"),
+            (VIEW, "ex:Stub ex:link ex:Main .", f"{VIEW}: foreign-subject statement"),
+        ],
+        check_foreign_subject_labels: [
+            (MODULE, 'ex:Stub rdfs:label "Stub"@en .', f"{MODULE}: label on a foreign"),
+            (MODULES / "alignment-main.ttl", 'ex:Stub skos:altLabel "Stub"@en .', "alignment-main.ttl: label on a foreign"),
+            (VIEW, 'ex:Stub skos:prefLabel "Stub"@en .', f"{VIEW}: label on a foreign"),
+        ],
         check_tier_mixing: [
             (MODULE, "smn:Basis skos:closeMatch ex:Basis .", "across the default build (tiers 2/3)"),
             (MODULES / "alignment-research.ttl", "smn:Basis skos:exactMatch ex:Basis .", "within one module (tiers 2/3)"),
@@ -430,6 +445,8 @@ def self_test_checks() -> None:
     }
     # A folder or file that a check may not miss.
     needed = {
+        check_foreign_subjects: (MODULES, VIEWS),
+        check_foreign_subject_labels: (MODULES, VIEWS),
         check_tier_mixing: (MODULES, VIEWS, DEFAULT_BUILD_ROOT),
         check_dual_typing: (Path("ontology"),),
         check_label_unambiguity: (Path("ontology"),),
@@ -451,7 +468,7 @@ def self_test_checks() -> None:
         raise AssertionError("check 6 passed with no SKOS link to test")
 
 
-def check_foreign_subject_labels() -> list:
+def check_foreign_subject_labels(base: Path = ROOT) -> tuple[list[str], str]:
     """No smn source may name a term it does not own (CONVENTIONS 5b rule 3).
 
     Unlike check_foreign_subjects() this covers the alignment modules, because
@@ -460,24 +477,24 @@ def check_foreign_subject_labels() -> list:
     it with prose stays legal; only the lexical predicates are refused.
     """
     failures = []
-    paths = sorted((ROOT / "ontology" / "modules").glob("*.ttl")) + sorted(
-        (ROOT / "ontology" / "views").glob("*.ttl")
-    )
-    for path in paths:
-        graph = Graph()
-        graph.parse(path, format="turtle")
-        for predicate in LEXICAL_LABEL_PREDICATES:
-            for subject, _, obj in sorted(graph.triples((None, predicate, None)), key=str):
-                if not isinstance(subject, URIRef) or str(subject).startswith(SMN):
-                    continue
+    modules = sorted((base / MODULES).glob("*.ttl"))
+    views = sorted((base / VIEWS).glob("*.ttl"))
+    foreign = set()
+    for path in modules + views:
+        graph = Graph().parse(path, format="turtle")
+        for subject, predicate, obj in _foreign(graph):
+            foreign.add(subject)
+            if predicate in LEXICAL_LABEL_PREDICATES:
                 failures.append(
-                    f"{path.relative_to(ROOT)}: label on a foreign-namespace subject "
+                    f"{path.relative_to(base)}: label on a foreign-namespace subject "
                     f"(upstream owns its own labels; declare the term, do not rename it): "
                     f"{subject.n3(graph.namespace_manager)} "
                     f"{predicate.n3(graph.namespace_manager)} {str(obj)!r}"
                     f"@{getattr(obj, 'language', None)}"
                 )
-    return failures
+    return _result(4, failures, {
+        "module files": len(modules), "view files": len(views), "outside terms": len(foreign),
+    })
 
 
 def _catalog_index(base: Path) -> dict:
@@ -596,8 +613,15 @@ def check_label_unambiguity(base: Path = ROOT) -> tuple[list[str], str]:
 def main() -> None:
     self_test_class_semantic_relations()
     self_test_checks()
-    failures = check_foreign_subjects() + check_foreign_subject_labels()
-    for check in (check_tier_mixing, check_dual_typing, check_label_unambiguity, check_class_semantic_relations):
+    failures = []
+    for check in (
+        check_foreign_subjects,
+        check_tier_mixing,
+        check_dual_typing,
+        check_foreign_subject_labels,
+        check_label_unambiguity,
+        check_class_semantic_relations,
+    ):
         found, scope = _run(check)
         failures += found
         print(scope)
