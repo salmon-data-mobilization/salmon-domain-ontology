@@ -1168,6 +1168,7 @@
 
     <owl:Class rdf:about="https://w3id.org/smn/ObservedRateOrAbundance">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/IAO_0000109"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/smn/TargetOrLimitRateOrAbundance"/>
         <obo:IAO_0000115 xml:lang="en">A measurement datum representing an empirically observed rate, count, or abundance derived from monitoring or survey data.</obo:IAO_0000115>
         <obo:IAO_0000119 xml:lang="en">GC DFO Salmon Ontology release 0.0.2, term gcdfo:ObservedRateOrAbundance.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl"/>
@@ -2876,9 +2877,6 @@
     ///////////////////////////////////////////////////////////////////////////////////////
      -->
 
-    <rdf:Description rdf:about="https://w3id.org/gcdfo/salmon#FisheriesReferencePointLower">
-        <rdfs:seeAlso rdf:resource="https://w3id.org/iadopt/ont/Constraint"/>
-    </rdf:Description>
     <rdf:Description rdf:about="https://w3id.org/iadopt/ont/Property">
         <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
     </rdf:Description>
@@ -2911,6 +2909,35 @@
         <rdfs:label xml:lang="en">return year</rdfs:label>
         <rdfs:seeAlso rdf:resource="http://www.w3.org/2006/time#inXSDgYear"/>
         <rdfs:seeAlso rdf:resource="https://w3id.org/smn/ReturnYearBasis"/>
+    </rdf:Description>
+
+
+
+    <!--
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/smn/GeographicFeature"/>
+            <rdf:Description rdf:about="https://w3id.org/smn/Measurement"/>
+            <rdf:Description rdf:about="https://w3id.org/smn/Population"/>
+            <rdf:Description rdf:about="https://w3id.org/smn/SurveyEvent"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/smn/Measurement"/>
+            <rdf:Description rdf:about="https://w3id.org/smn/Population"/>
+            <rdf:Description rdf:about="https://w3id.org/smn/ReportingOrManagementStratum"/>
+            <rdf:Description rdf:about="https://w3id.org/smn/SurveyEvent"/>
+        </owl:members>
     </rdf:Description>
 </rdf:RDF>
 

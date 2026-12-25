@@ -109,6 +109,14 @@ function only if the merge itself starts carrying the source bindings.
 - **Prior version rule (2026-12-25):** `verify_widoco_version_metadata.py`, in `make test`, fails when `owl:priorVersion` does not name the newest folder in `docs/releases/` below `owl:versionInfo`, with versions compared as numbers. Release 0.0.3 names itself, and it stays as it is. `make release` takes the prior version from the same folders, and stops when `PRIOR_VERSION` names another one. Before, it took the version in the header, so a second `make release` for one version wrote that version as its own prior version.
 - **Quantity parent gate (2026-12-24):** `verify_quantity_parents.py`, in `make test`, reads the head noun of each `smn:` class definition and fails when it is a quantity (number, rate, proportion, datum and so on) and any class above is a process, through `ontology/imports/` too. Before it, `smn:Escapement`, "the number of mature salmon …", sat under BFO process from release 0.0.1 to 0.0.5. It reads only the opening phrase, so a definition that begins another way passes.
 
+## What the reasoner gate can catch
+
+**Three statements of classes that cannot overlap (2026-12-25).** No `smn:` module had such a statement before. The gate could find a clash only through PROV-O, where an activity is not an entity: it failed on a measurement that was also a population, a place or a reporting stratum. A planted class that was both a population and a survey event passed.
+
+Module 01 now has two `owl:AllDisjointClasses` lists. Both have `smn:Population`, `smn:SurveyEvent` and `smn:Measurement`. The first adds `smn:GeographicFeature` and the second adds `smn:ReportingOrManagementStratum`. These two classes are not in one list, because one area can be both a place and a reporting unit. Module 03 says that `smn:ObservedRateOrAbundance` is disjoint with `smn:TargetOrLimitRateOrAbundance`. The gate fails when a class or an individual is in both classes of one of these pairs.
+
+Checked with ELK and HermiT, and consistent: the default, research, case-study and harness builds, the year and age example, and the default and research builds merged with dfo-salmon-ontology `45627c1`.
+
 ## What the reasoner gate does not cover
 
 Verified 2026-09-15 against the working tree at commit `d45f8f7` (main).

@@ -29,10 +29,6 @@ smn:EscapementEstimate rdfs:seeAlso <http://www.w3.org/ns/sosa/Result> .
 # subclasses of smn:Entity since 2026-12-24.
 
 smn:ReferencePoint rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> .
-# Foreign-subject row (permitted here per CONVENTIONS 5b): the term was
-# re-namespaced to gcdfo on 2026-08-13 — it was minted as smn: in the gcdfo
-# file but never declared in smn, and it is DFO-policy-scoped.
-gcdfo:FisheriesReferencePointLower rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> .
 
 # Abundance is an OWL characteristic; QUDT Population and Count are quantity
 # kinds. Module 02 retains Population as the term's cited source. These links

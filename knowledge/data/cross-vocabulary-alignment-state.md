@@ -35,6 +35,8 @@ Any earlier claim that the smn/gcdfo boundary is "prose-only" is stale.
   `smn:FisheriesReferencePointLower` is re-namespaced to
   `gcdfo:FisheriesReferencePointLower` (policy-scoped like its sibling
   reference-point terms); smn's two alignment rows retargeted.
+  **Update 2026-12-25:** the two smn rows are gone. gcdfo has the same link to
+  `iadopt:Constraint` in its own `alignment-main` and `alignment-research`.
 - ~~Unbridged duplication~~ **Resolved 2026-08-13 (step 3, gcdfo PR #78):**
   `mappings/gcdfo-to-smn.sssom.tsv` publishes the boundary as data — 32
   reviewed rows (incl. four replacement rows for the removed duplicate
