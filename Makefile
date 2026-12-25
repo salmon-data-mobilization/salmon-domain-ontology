@@ -22,17 +22,20 @@ help:
 	@echo "  compose-flat-ttl  Build flattened read-only root TTL from source imports"
 	@echo "  docs-widoco-input Build the root-ontology-only input used by WIDOCO"
 	@echo "  verify-ontology-parse  Parse all ontology Turtle files with rdflib"
-	@echo "  verify-foreign-names  Fail on a SOSA, PROV-O or Darwin Core name that its owner does not publish"
+	@echo "  verify-foreign-names  Fail on an undeclared smn name, or a SOSA, PROV-O, Darwin Core, I-ADOPT or gcdfo name that its owner does not publish"
 	@echo "  verify-profile-rules  Check harness modules (PROFILE_QUESTIONS: pinned graph question directory)"
 	@echo "  test-profile-rules  Exercise the profile verifier's invented fixtures"
 	@echo "  verify-year-age-semantic-contract  Verify year, age, abundance, and example semantics"
-	@echo "  verify-term-definitions  Fail on a local term with no definition, unless it is retired with a notice or has an exemption row"
+	@echo "  verify-term-definitions  Fail on a local term with no definition, unless it is retired with a notice or has an exemption row, and on a retired term that has no dcterms:isReplacedBy or rdfs:seeAlso, or has one that ends on a retired smn term"
 	@echo "  verify-released-terms  Fail on a released term that is gone or changed kind and has no recorded change"
+	@echo "  verify-release-checksums  Fail on a release folder whose MANIFEST.sha256 is missing or disagrees with its files"
+	@echo "  verify-mapping-policy  Fail on a misplaced or double mapping, a class or property that is also a SKOS concept, a SKOS link on a class, a label on an outside term, a second label on a term, or a label that two shared smn terms have"
 	@echo "  verify-value-list-shapes  Fail on a value from outside the concept scheme that its property names"
+	@echo "  verify-quantity-parents  Fail on a class that is defined as a quantity and sits under a process"
 	@echo "  verify-flat-ttl  Verify committed flat TTL is in sync with source"
 	@echo "  verify-term-structure  Fail on a second definition, domain or range, a loop, or a broader link into another scheme"
-	@echo "  verify-doc-term-anchors  Verify WIDOCO HTML exposes stable #/Term anchors"
-	@echo "  verify-doc-version-metadata  Verify WIDOCO HTML exposes ontology version metadata"
+	@echo "  verify-doc-term-anchors  Verify WIDOCO HTML exposes stable #/Term anchors and the unknown-term message"
+	@echo "  verify-doc-version-metadata  Verify the prior version, and that WIDOCO HTML exposes ontology version metadata"
 	@echo "  verify-superclass-declarations  Fail on an asserted superclass IRI that nothing declares"
 	@echo "  verify-source-commits  Fail on a source link that still has the all-zero placeholder commit"
 	@echo "  test            Run the fast validation bundle"
@@ -129,6 +132,12 @@ verify-term-definitions:
 verify-released-terms:
 	@python3 scripts/verify_released_terms.py
 
+.PHONY: verify-release-checksums
+verify-release-checksums:
+	@python3 scripts/verify_release_checksums.py
+
+test: verify-release-checksums
+
 verify-case-study-modules:
 	@python3 scripts/build_rda_case_study_modules.py --check
 
@@ -146,6 +155,12 @@ verify-method-shapes:
 
 verify-value-list-shapes:
 	@python3 scripts/verify_value_list_shapes.py
+
+.PHONY: verify-quantity-parents
+verify-quantity-parents:
+	@python3 scripts/verify_quantity_parents.py
+
+test: verify-quantity-parents
 
 verify-reasoner: check-robot
 	@echo "Running ELK reasoner over the modular build (catalog-resolved imports)..."
@@ -207,6 +222,8 @@ verify-generated-artifacts: ci
 	fi
 	@echo "Generated publication artifacts are synchronized."
 
+# WIDOCO also writes readme.md, the manual of the tool. It is not a document of this
+# repository, so it is not copied into docs/.
 docs-widoco: compose-case-study-modules docs-widoco-input check-widoco
 	@echo "Regenerating WIDOCO docs..."
 	@OUT="release/tmp/widoco"; \
@@ -222,7 +239,7 @@ docs-widoco: compose-case-study-modules docs-widoco-input check-widoco
 		cp "$$OUT/index-en.html" "$$OUT/index.html"; \
 	fi; \
 	mkdir -p docs; \
-	rsync -a --exclude "/ontology.*" "$$OUT/" docs/; \
+	rsync -a --exclude "/ontology.*" --exclude "/readme.md" "$$OUT/" docs/; \
 	rm -f docs/ontology.jsonld docs/ontology.nt docs/ontology.owl docs/ontology.ttl; \
 	rm -rf "$$OUT"
 	@echo "WIDOCO regenerated into docs/"
@@ -285,7 +302,9 @@ snapshot-release: verify-source-commits
 		'</body>' \
 		'</html>' \
 		> "$$DEST/index.html"
-	@echo "Wrote snapshot: docs/releases/$(VERSION)/ (index.html + smn.{ttl,owl,jsonld})"
+	@if command -v sha256sum >/dev/null 2>&1; then sum="sha256sum"; else sum="shasum -a 256"; fi; \
+	cd "docs/releases/$(VERSION)" && $$sum smn.ttl smn.owl smn.jsonld > MANIFEST.sha256
+	@echo "Wrote snapshot: docs/releases/$(VERSION)/ (index.html + smn.{ttl,owl,jsonld} + MANIFEST.sha256)"
 
 release-snapshot: docs-refresh snapshot-release
 
