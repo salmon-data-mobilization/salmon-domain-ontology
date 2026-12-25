@@ -177,7 +177,7 @@ These close the policy gaps the alignment pass found (findings F1/F2/F5/F7).
    and annotating it with `rdfs:comment` is in scope, renaming it is rule 3's
    restatement problem in lexical form.
 
-   No two shared `smn:` terms in one build have the same label, and a difference in case or spaces does not count. A retired term may keep the label that its replacement also has. A profile term may have the label of the shared term that it maps to (section 6), or of a term of another profile, because it keeps the words of its agency.
+   No two shared `smn:` terms in one build have the same label, and a difference in case or spaces, or between `en`, `en-CA` and no language tag, does not count. A retired term may keep the label that its replacement also has. A profile term may have the label of the shared term that it maps to (section 6), or of a term of another profile, because it keeps the words of its agency.
 
    The reason is downstream, not aesthetic. Given two equally-valid English
    labels for one subject a renderer must pick one, and nothing obliges it to
