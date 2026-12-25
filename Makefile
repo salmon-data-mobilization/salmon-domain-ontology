@@ -30,6 +30,7 @@ help:
 	@echo "  verify-released-terms  Fail on a released term that is gone or changed kind and has no recorded change"
 	@echo "  verify-release-checksums  Fail on a release folder whose MANIFEST.sha256 is missing or disagrees with its files"
 	@echo "  verify-value-list-shapes  Fail on a value from outside the concept scheme that its property names"
+	@echo "  verify-quantity-parents  Fail on a class that is defined as a quantity and sits under a process"
 	@echo "  verify-flat-ttl  Verify committed flat TTL is in sync with source"
 	@echo "  verify-term-structure  Fail on a second definition, domain or range, a loop, or a broader link into another scheme"
 	@echo "  verify-doc-term-anchors  Verify WIDOCO HTML exposes stable #/Term anchors"
@@ -152,6 +153,12 @@ verify-method-shapes:
 
 verify-value-list-shapes:
 	@python3 scripts/verify_value_list_shapes.py
+
+.PHONY: verify-quantity-parents
+verify-quantity-parents:
+	@python3 scripts/verify_quantity_parents.py
+
+test: verify-quantity-parents
 
 verify-reasoner: check-robot
 	@echo "Running ELK reasoner over the modular build (catalog-resolved imports)..."
