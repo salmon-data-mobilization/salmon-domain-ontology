@@ -12,7 +12,7 @@ PROFILE_QUESTIONS ?= ../smn-data-graph/competency/questions
 
 .PHONY: verify-profile-rules test-profile-rules
 
-.PHONY: help install-robot install-widoco check-robot check-widoco compose-case-study-modules compose-flat-ttl docs-widoco-input verify-ontology-parse verify-year-age-semantic-contract verify-term-definitions verify-released-terms verify-value-list-shapes verify-flat-ttl verify-doc-term-anchors verify-doc-version-metadata verify-superclass-declarations test ci verify-generated-artifacts docs-widoco docs-serializations docs-postprocess docs-refresh snapshot-release release-snapshot release
+.PHONY: help install-robot install-widoco check-robot check-widoco compose-case-study-modules compose-flat-ttl docs-widoco-input verify-ontology-parse verify-year-age-semantic-contract verify-term-definitions verify-released-terms verify-value-list-shapes verify-flat-ttl verify-doc-term-anchors verify-doc-version-metadata verify-superclass-declarations verify-source-commits test ci verify-generated-artifacts docs-widoco docs-serializations docs-postprocess docs-refresh snapshot-release release-snapshot release
 
 help:
 	@echo "Salmon Domain Ontology build targets"
@@ -32,6 +32,7 @@ help:
 	@echo "  verify-doc-term-anchors  Verify WIDOCO HTML exposes stable #/Term anchors"
 	@echo "  verify-doc-version-metadata  Verify WIDOCO HTML exposes ontology version metadata"
 	@echo "  verify-superclass-declarations  Fail on an asserted superclass IRI that nothing declares"
+	@echo "  verify-source-commits  Fail on a source link that still has the all-zero placeholder commit"
 	@echo "  test            Run the fast validation bundle"
 	@echo "  ci              Run the full local CI bundle (docs refresh + validation)"
 	@echo "  verify-generated-artifacts  Rebuild publication artifacts and fail if git shows drift"
@@ -161,6 +162,21 @@ verify-doc-version-metadata:
 verify-superclass-declarations:
 	@python3 scripts/verify_superclass_declarations.py
 
+# A dcterms:source link to a commons card names the commit it was read at. While
+# that card is unmerged, a branch may hold the all-zero commit in its place. The
+# link is dead until it is replaced, and w3id.org serves the modules from main, so
+# CI runs this check as its own step and both release targets need it. It is not in
+# `make test`, so the rest of a branch can be checked while it waits for a card.
+# grep exits 0 on a match, 1 on none and 2 on an error, and only 1 passes.
+verify-source-commits:
+	@hits=$$(grep -rnoE '0{40}[^>]*' ontology); \
+	case $$? in \
+	  0) echo "Source links with the all-zero placeholder commit:"; echo "$$hits"; \
+	     echo "Replace it with the commit that has the card, then run: make ci"; exit 1;; \
+	  1) echo "Source commits verified: no placeholder commit under ontology/.";; \
+	  *) echo "Could not search ontology/ for the placeholder commit."; exit 1;; \
+	esac
+
 test: verify-ontology-parse verify-case-study-modules verify-year-age-semantic-contract verify-term-definitions verify-released-terms verify-mapping-policy verify-method-shapes verify-value-list-shapes verify-superclass-declarations verify-flat-ttl verify-doc-term-anchors verify-doc-version-metadata
 	@echo "Validation bundle completed."
 
@@ -213,7 +229,7 @@ docs-postprocess:
 docs-refresh: compose-flat-ttl docs-widoco docs-serializations docs-postprocess
 	@echo "Docs refresh complete."
 
-snapshot-release:
+snapshot-release: verify-source-commits
 	@if [ -z "$(VERSION)" ]; then \
 		echo "VERSION is required (e.g., make snapshot-release VERSION=0.0.1)"; \
 		exit 1; \
@@ -259,7 +275,7 @@ snapshot-release:
 
 release-snapshot: docs-refresh snapshot-release
 
-release:
+release: verify-source-commits
 	@if [ -z "$(VERSION)" ]; then \
 		echo "VERSION is required (e.g., make release VERSION=0.0.1)"; \
 		exit 1; \

@@ -24,6 +24,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Verify WIDOCO term anchors stay stable: `make verify-doc-term-anchors`
 - Verify WIDOCO version metadata renders from source: `make verify-doc-version-metadata`
 - Verify every asserted superclass IRI is declared or vendored: `make verify-superclass-declarations`
+- Verify no source link still has the all-zero placeholder commit (its own step in CI, and needed by both release targets, but not in `make test`): `make verify-source-commits`
 - Run the fast validation bundle: `make test`
 - Run the full local CI bundle: `make ci`
 - CI drift gate for generated artifacts: `make verify-generated-artifacts`

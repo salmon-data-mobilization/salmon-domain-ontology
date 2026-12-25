@@ -73,6 +73,7 @@ Core commands:
 - `make verify-flat-ttl`
 - `make verify-doc-term-anchors`
 - `make verify-doc-version-metadata`
+- `make verify-source-commits`
 - `make test`
 - `make ci`
 - `make verify-generated-artifacts`
