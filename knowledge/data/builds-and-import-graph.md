@@ -104,6 +104,14 @@ function only if the merge itself starts carrying the source bindings.
 - **Source commit gate (2026-12-24):** `make verify-source-commits` fails while any file under `ontology/` has the all-zero commit, which stands in for the commit of a commons card that is not merged yet. CI runs it as its own step, and `make release` and `make snapshot-release` need it. It is not in `make test`, so a branch that waits for a card can still run every other check. Before it, a trial release passed with 39 dead links.
 - **Value list gate (2026-12-24):** `verify_value_list_shapes.py`, in `make test`, runs `ontology/shapes/value-list-shapes.ttl` with inference off. It covers the four properties that name one scheme (`smn:hasLifeHistory`, `smn:hasJuvenileFreshwaterResidenceDuration`, `smn:hasJuvenileRearingHabitat`, `smn:hasCycleLine`) and fails when a new property of that kind has no shape. The top concept of a scheme passes, because it is in the scheme.
 
+## What the reasoner gate can catch
+
+**Three statements of classes that cannot overlap (2026-12-25).** No `smn:` module had such a statement before. The gate could find a clash only through PROV-O, where an activity is not an entity: it failed on a measurement that was also a population, a place or a reporting stratum. A planted class that was both a population and a survey event passed.
+
+Module 01 now has two `owl:AllDisjointClasses` lists. Both have `smn:Population`, `smn:SurveyEvent` and `smn:Measurement`. The first adds `smn:GeographicFeature` and the second adds `smn:ReportingOrManagementStratum`. These two classes are not in one list, because one area can be both a place and a reporting unit. Module 03 says that `smn:ObservedRateOrAbundance` is disjoint with `smn:TargetOrLimitRateOrAbundance`. The gate fails when a class or an individual is in both classes of one of these pairs.
+
+Checked with ELK and HermiT, and consistent: the default, research, case-study and harness builds, the year and age example, and the default and research builds merged with dfo-salmon-ontology `45627c1`.
+
 ## What the reasoner gate does not cover
 
 Verified 2026-09-15 against the working tree at commit `d45f8f7` (main).
