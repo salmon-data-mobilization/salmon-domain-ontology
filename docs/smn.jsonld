@@ -5182,7 +5182,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "Adapted from Stalberg, H.C., Lauzier, R.B., MacIsaac, E.A., Porter, M. and Murray, C. 2009, Canada's Policy for Conservation of Wild Pacific Salmon: Stream, Lake, and Estuarine Habitat Indicators, Can. Manuscr. Rep. Fish. Aquat. Sci. 2859, page xi, and from dwc:lifeStage in the Darwin Core List of Terms (TDWG). The reasons are in the card salmon-life-stage of the Salmon Knowledge Commons."
+        "@value": "Adapted from Stalberg, H.C., Lauzier, R.B., MacIsaac, E.A., Porter, M. and Murray, C. 2009, Canada's Policy for Conservation of Wild Pacific Salmon: Stream, Lake, and Estuarine Habitat Indicators, Can. Manuscr. Rep. Fish. Aquat. Sci. 2859, page xii, and from dwc:lifeStage in the Darwin Core List of Terms (TDWG). The reasons are in the card salmon-life-stage of the Salmon Knowledge Commons."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -7573,7 +7573,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, with the hypural plate as UBERON:2000364 describes it. The reasons are in the card fish-length-landmarks of the Salmon Knowledge Commons."
+        "@value": "Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, with a hypural bone as UBERON:2000364 describes it. The reasons are in the card fish-length-landmarks of the Salmon Knowledge Commons."
       }
     ],
     "http://purl.org/dc/terms/source": [

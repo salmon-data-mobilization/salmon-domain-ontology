@@ -39,9 +39,10 @@ step 1 of `metasalmon/knowledge/plans/2026-08-12-ontology-alignment-pass.md`.
   `ontology/definition-exemptions.csv`, and `make verify-term-definitions`
   fails on an undefined term with no row there and on a row whose term has
   since been defined or removed.)*
-  *(Updated 2026-12-24: none is missing. 39 of the 43 have a definition that
-  Brett ruled, and the other four are deprecated with a notice and no
-  definition. The exemptions file went with its last row, and
+  *(Updated 2026-12-24: none is missing. 39 of the 43 have a definition: Brett
+  ruled 36 of them, and fork, standard and total length have the wording of
+  their salmon-knowledge-commons card. The other four are deprecated with a
+  notice and no definition. The exemptions file went with its last row, and
   `docs/annotation-gap-ledger.md` lists the meanings that still have no term.)*
   *(Updated 2026-12-25: §10 now requires a definition for SKOS terms too, which the gate already did, and the source of the definition for each new term. A printed work with no web address counts, with its full citation and page. No check requires the source of a shared term. The same ledger lists the older terms that have none.)*
 
