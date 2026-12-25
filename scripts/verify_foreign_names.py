@@ -44,7 +44,9 @@ IMPORTS = ROOT / "ontology" / "imports"
 # (file, name) pairs that may stay for now. The property view on main maps
 # smn:Characteristic to sosa:Property, and the change that retires that class removes
 # the line. The check says when an entry here is no longer needed.
-KNOWN = {("ontology/views/salmon-data-metamodel-property.ttl", "http://www.w3.org/ns/sosa/Property")}
+KNOWN = {
+    ("ontology/views/salmon-data-metamodel-property.ttl", "http://www.w3.org/ns/sosa/Property"),
+}
 
 # Links whose object is a document.
 DOCUMENT_LINKS = {OWL.imports, DCTERMS.source}
@@ -169,7 +171,7 @@ def main() -> None:
         f"Foreign names verified: {len(used)} SOSA, PROV-O and Darwin Core names in use are in the owners' files; "
         f"known exceptions: {len(known)}."
     )
-    for file, name in sorted(KNOWN - known):
+    for file, name in sorted(set(KNOWN) - known):
         print(f"  Remove the entry for {file} from KNOWN: the file no longer names {name}.")
 
 
