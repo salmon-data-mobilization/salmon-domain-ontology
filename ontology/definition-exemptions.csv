@@ -18,11 +18,8 @@ smn:SalmonIndividual,B-232
 smn:SalmonLifeStage,B-232
 smn:SalmonPopulationGroup,B-232
 smn:alevin,B-232
-smn:forkLength,B-232
 smn:hasEventType,B-232
 smn:hasMeasurement,B-232
 smn:observedTaxonFamily,B-232
 smn:observedTaxonSpecies,B-232
 smn:seiningEvent,B-232
-smn:standardLength,B-232
-smn:totalLength,B-232

@@ -60,18 +60,28 @@ smn:FishLength a owl:Class ;
 
 smn:forkLength a owl:Class ;
   rdfs:label "Fork length"@en ;
+  iao:0000115 "A fish length measured in a straight line from the tip of the snout (upper jaw), with the mouth closed, to the posterior edge of the median caudal fin rays at the centre of the tail fork."@en ;
   rdfs:subClassOf smn:FishLength ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, and from SALMON_00000128 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0)."@en ;
+  dcterms:source <https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf> , <https://www.fao.org/4/F0752E/F0752E03.htm> , <https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md> .
 
 smn:standardLength a owl:Class ;
   rdfs:label "Standard length"@en ;
+  iao:0000115 "A fish length measured in a straight line from the anterior tip of the snout to the posterior end of the vertebral column at the hypural plate, so excluding the caudal fin."@en ;
   rdfs:subClassOf smn:FishLength ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, with the hypural plate as UBERON:2000364 describes it."@en ;
+  dcterms:source <https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf> , <https://www.fao.org/4/F0752E/F0752E03.htm> , obo:UBERON_2000364 , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md> .
 
 smn:totalLength a owl:Class ;
   rdfs:label "Total length"@en ;
+  iao:0000115 "A fish length measured in a straight line from the anterior tip of the snout to the tips of the longest caudal fin rays."@en ;
+  rdfs:comment "Agencies handle the tail lobes in different ways: the dorsal, the ventral or the longer lobe, in a natural position or drawn to the midline. The value depends on that choice, so record it with the method."@en ;
   rdfs:subClassOf smn:FishLength ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, from SALMON_00000134 and SALMON_00000638 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0), and from Pahlke, K.A. 1989, Length conversion equations for sockeye, chinook, chum, and coho salmon in Southeast Alaska, ADF&G Fishery Research Bulletin 89-02."@en ;
+  dcterms:source <https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf> , <https://www.fao.org/4/F0752E/F0752E03.htm> , <https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl> , <https://www.adfg.alaska.gov/fedaidpdfs/frb.1989.02.pdf> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md> .
 
 smn:orbitalLength a owl:Class ;
   rdfs:label "Orbital length"@en ;
