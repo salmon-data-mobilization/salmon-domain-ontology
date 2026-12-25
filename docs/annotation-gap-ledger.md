@@ -17,13 +17,13 @@ Current counts below cover **local typed terms in `ontology/modules/*.ttl`** wit
 
 Imported external IRIs are intentionally out of scope for these counts.
 
-## Current status (2026-12-24)
+## Current status (2026-12-25)
 
 190 local terms, of which 8 are deprecated.
 
 - Missing `rdfs:isDefinedBy`: **0**
 - Missing definitions: **0**; see [Definition gaps](#definition-gaps)
-- Missing provenance (`iao:0000119` / `dcterms:source`): **25**, of which 4 are deprecated terms that have no definition to source
+- Missing provenance (`iao:0000119` / `dcterms:source`): **21**, of which 4 are deprecated terms that have no definition to source
 - Meanings with no term, and lists not yet written: see [Open gaps in meaning](#open-gaps-in-meaning)
 
 ## 2026-05-13 backfill note
@@ -55,14 +55,22 @@ These came from the rulings of 2026-12-24. Nothing here has a term yet, and nobo
 
 Each of the two lists must follow a published list and explain every value that it leaves out (CONVENTIONS section 8b).
 
+## Source notes that name no outside source
+
+These terms have a source note, so the count above does not have them. The note says where the definition was written, which is not outside evidence for it.
+
+- The definition was first released in GC DFO Salmon Ontology 0.0.8, which gives no outside source (checked 2026-12-25 for each term, also in every revision of the DFO file up to that release): `CatchContext`, `Deme`, `InRiverPhase`, `LifePhase`, `LifePhaseScheme`, `MainstemPhase`, `MeasurementContext`, `MeasurementContextScheme`, `OceanPhase`, `Population`, `RunContext`, `SalmonOrigin`, `SpawnerStageContext`, `SurvivalOrMortalityContext`, `TerminalPhase`, `demeOf` and `hasDeme`.
+- The definition was written for this ontology, and a decision record in `docs/adr/` has the reasons: `hasCycleLine`, `hasJuvenileFreshwaterResidenceDuration`, `hasJuvenileRearingHabitat` and `hasLifeHistory`.
+- The source note names a DFO term, and the DFO release that it names gives no outside source for that term (checked 2026-12-25; deprecated terms are left out): `EnumerationMethod`, `EscapementEstimate`, `EscapementSurveyEvent`, `ObservedRateOrAbundance`, `ReportingOrManagementStratum`, `SalmonOriginScheme`, `TargetOrLimitRateOrAbundance` and `TotalExploitationRate`, and in the research module `hasFeatureOfInterest`, `hasObservationResult`, `isSampleOfStratum` and `usesObservationProcedure`.
+
+An outside source is added one term at a time, from a card in the [salmon knowledge commons](https://github.com/salmon-data-mobilization/salmon-knowledge-commons). `Population` and `Deme` come first.
+
 ## Provenance gaps by module
 
-Recounted 2026-12-24. The names are local terms with neither `iao:0000119` nor `dcterms:source`.
+Recounted 2026-12-25. The names are local terms with neither `iao:0000119` nor `dcterms:source`.
 
 ### `ontology/modules/01-entity-systematics.ttl`
 - `SalmonStockUnit` (deprecated, notice only)
-- `hasCycleLine`
-- `hasLifeHistory`
 - `hasPopulation`
 - `populationOf`
 
@@ -70,8 +78,6 @@ Recounted 2026-12-24. The names are local terms with neither `iao:0000119` nor `
 - `Measurement`
 - `NCBITaxon_8018` (deprecated, notice only)
 - `SamplingEvent`
-- `hasJuvenileFreshwaterResidenceDuration`
-- `hasJuvenileRearingHabitat`
 - `orbitalLength` (deprecated, notice only)
 
 ### `ontology/modules/04-management-governance.ttl`

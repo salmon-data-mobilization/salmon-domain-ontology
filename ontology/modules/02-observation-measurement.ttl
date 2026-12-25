@@ -440,7 +440,8 @@ smn:hasJuvenileFreshwaterResidenceDuration a owl:ObjectProperty ;
   rdfs:range skos:Concept ;
   rdfs:seeAlso smn:JuvenileFreshwaterResidenceDurationScheme ;
   rdfs:comment "On a concept in smn:LifeHistoryTypeScheme, the value is part of what defines that named type. On a group, the value describes its juveniles as a group, never one fish. A group with both kinds of juvenile carries both values. An agency code does not take this property. Domain is omitted because a concept and a group of salmon have no common superclass. The name carries \"duration\" because without it the property reads as whether the group has a freshwater residence at all, which is true of every anadromous salmon and therefore says nothing; it carries \"juvenile\" because adults also reside in fresh water, on a migration this axis does not measure."@en ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Definition written for the Salmon Domain Ontology; see docs/adr/0004."@en .
 
 smn:hasJuvenileRearingHabitat a owl:ObjectProperty ;
   rdfs:label "has juvenile rearing habitat"@en ;
@@ -448,4 +449,5 @@ smn:hasJuvenileRearingHabitat a owl:ObjectProperty ;
   rdfs:range skos:Concept ;
   rdfs:seeAlso smn:JuvenileRearingHabitatScheme ;
   rdfs:comment "Takes the same subjects as smn:hasJuvenileFreshwaterResidenceDuration, with domain omitted for the same reason. On a group, the value describes its juveniles as a group, never one fish. A group with both kinds of juvenile carries both values. An agency code does not take this property. The value is a kind of water, never a named water body: this property says lake or not lake, and the unqualified name a future property relating a population to an actual lake or river would want is deliberately left free. \"Rearing\" rather than \"nursery\" because the salmon literature applies \"nursery\" to freshwater lakes and to estuaries alike, so the word does not say which kind of water is meant."@en ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Definition written for the Salmon Domain Ontology; see docs/adr/0004."@en .
