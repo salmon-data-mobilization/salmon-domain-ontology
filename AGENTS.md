@@ -56,6 +56,12 @@ Under the 2026-12-06 rule, when no pinned vocabulary names the meaning a registe
 
 Agents may merge a **profile-only** pull request: one that changes only those harness profile modules and their wiring (composition root, catalog entry, module documentation, `ontology/profile-register.sha`), after CI passes, a positive/near-miss competency test passes and a model from a family other than the author's accepts the change in review. The generated case-study modules 08 and 09 are not harness profiles. A pull request that changes anything else is not covered by this rule. Shared `smn:` terms and core OWL keep their existing human review and approval gate.
 
+## Pull requests
+
+- Agents may open pull requests here, and push to the ones that are open, without asking Brett first (Brett, 2026-12-24).
+- Brett merges them. The one exception is a profile-only pull request that meets every condition in the section above.
+- A GitHub release makes a permanent Zenodo DOI, so ask Brett before you publish one. A git tag does not.
+
 ## Before changing docs / ontology / builds
 
 - `knowledge/index.md` — verified repo knowledge (OKF bundle)
