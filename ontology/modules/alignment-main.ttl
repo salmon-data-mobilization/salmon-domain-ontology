@@ -85,6 +85,10 @@ smn:AgeClassValueScheme rdfs:seeAlso gcdfo:AgeClassValueScheme .
 # Safe property reuse links
 #################################################################
 
+# "Has member" is an object property in the Relation Ontology, and no file here
+# loads that ontology. Without this line ROBOT has to guess the kind, and in the
+# optional builds it read the two links below as links between annotations.
+ro:0002351 a owl:ObjectProperty .
 smn:hasDeme rdfs:subPropertyOf ro:0002351 .
 smn:hasPopulation rdfs:subPropertyOf ro:0002351 .
 
