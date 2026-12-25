@@ -13,8 +13,9 @@ An answer says what a term means. If a change here is intended, change the expec
 in the same pull request and show the full new answer in its text, so that the merge
 approves it.
 
-Each question first runs on a copy of the build with one mistake in it, the one that
-release 0.0.5 had, and that copy must give another answer.
+Each question first runs on a copy of the build with one mistake in it, and that copy must
+give another answer. The mistake gives one class only the parent that it had in release
+0.0.5, so it stays a mistake when the class gets a new parent between it and the top.
 
 Retires when: the question register of smn-data-graph asks these questions of this file.
 """
@@ -30,6 +31,7 @@ from verify_term_definitions import SMN, curie
 
 BUILD = Path(__file__).resolve().parents[1] / "salmon-domain-ontology.ttl"
 OBO = "http://purl.obolibrary.org/obo/"
+ORGANISM = URIRef("http://rs.tdwg.org/dwc/terms/Organism")
 PROCESS = URIRef(OBO + "BFO_0000015")
 MEASUREMENT_DATUM = URIRef(OBO + "IAO_0000109")
 
@@ -47,27 +49,27 @@ def smn(name: str) -> URIRef:
     return URIRef(SMN + name)
 
 
-# The question, the class to look below, the expected names, and the mistake of release
-# 0.0.5: a class, the parent that it loses, and the parent that it gets.
+# The question, the class to look below, the expected names, and the mistake: a class and
+# the only parent that it had in release 0.0.5.
 QUESTIONS = (
     (
         "Which kinds of salmon entity are there?",
         smn("Entity"),
         "Deme GeographicFeature HabitatUnit IndicatorRiver Population ReportingOrManagementStratum "
         "SalmonGroup SalmonIndividual SalmonPopulationGroup Stock",
-        (smn("Population"), smn("Entity"), None),
+        (smn("Population"), ORGANISM),
     ),
     (
         "Which kinds of abundance are there?",
         smn("Abundance"),
         "Escapement",
-        (smn("Escapement"), smn("Abundance"), PROCESS),
+        (smn("Escapement"), PROCESS),
     ),
     (
         "Which kinds of measured data are there?",
         MEASUREMENT_DATUM,
         "CatchAbundance EscapementEstimate ObservedRateOrAbundance RecruitAbundance",
-        (smn("TargetOrLimitRateOrAbundance"), None, MEASUREMENT_DATUM),
+        (smn("TargetOrLimitRateOrAbundance"), MEASUREMENT_DATUM),
     ),
 )
 
@@ -76,12 +78,10 @@ def answer(graph: Graph, top: URIRef) -> set[str]:
     return {curie(row.kind) for row in graph.query(KINDS, initBindings={"top": top})}
 
 
-def with_mistake(graph: Graph, term: URIRef, loses: URIRef | None, gets: URIRef | None) -> Graph:
+def with_mistake(graph: Graph, term: URIRef, parent: URIRef) -> Graph:
     copy = Graph() + graph
-    if loses:
-        copy.remove((term, RDFS.subClassOf, loses))
-    if gets:
-        copy.add((term, RDFS.subClassOf, gets))
+    copy.remove((term, RDFS.subClassOf, None))
+    copy.add((term, RDFS.subClassOf, parent))
     return copy
 
 
@@ -96,7 +96,7 @@ def main() -> None:
         if answer(with_mistake(graph, *mistake), top) == expected:
             raise SystemExit(
                 f"{question} The copy with a known mistake in {curie(mistake[0])} gave the expected "
-                "answer, so the check does not work."
+                "answer. The check does not work, or its mistake is no longer a mistake."
             )
         found = answer(graph, top)
         lines.append(f"  {question} {len(found)}: {', '.join(sorted(found))}")
