@@ -115,6 +115,8 @@ function only if the merge itself starts carrying the source bindings.
 
 Module 01 now has two `owl:AllDisjointClasses` lists. Both have `smn:Population`, `smn:SurveyEvent` and `smn:Measurement`. The first adds `smn:GeographicFeature` and the second adds `smn:ReportingOrManagementStratum`. These two classes are not in one list, because one area can be both a place and a reporting unit. Module 03 says that `smn:ObservedRateOrAbundance` is disjoint with `smn:TargetOrLimitRateOrAbundance`. The gate fails when a class or an individual is in both classes of one of these pairs.
 
+The gate first proves that it can fail. `make verify-reasoner` adds `scripts/reasoner-known-bad.ttl` to the build and stops unless ROBOT names all three classes in it: one that is both a population and a place, one that is both a population and a reporting stratum, and one that is both an observed and a target value. Each class breaks one of the three statements only, so the gate also stops when any one of them is deleted. Before this step, all checks passed with all three deleted. It does not see the loss of one member of a list, such as `smn:SurveyEvent`.
+
 Checked with ELK and HermiT, and consistent: the default, research, case-study and harness builds, the year and age example, and the default and research builds merged with dfo-salmon-ontology `45627c1`.
 
 ## What the reasoner gate does not cover
