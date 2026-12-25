@@ -303,11 +303,19 @@ gcdfo (its ADR-009), rather than only the subareas a given catch extract touches
 ## 9) Versioning and transition
 
 Current posture:
-1. migration mode can use direct replacement for alpha transitions when risk is low
+1. migration mode can use direct replacement for alpha transitions when risk is low, but never to give an address a new meaning
 2. publish machine-readable old→new mapping for each migration wave
-3. maintain explicit migration notes per release
+3. maintain explicit migration notes per release in `docs/migrations/`, not in the release folder, and list in them each corrected parent, domain or range
 4. endpoint cutover timing may be deferred until profile/shared boundary stabilizes
 5. to retire a released term, follow the pattern below and do not delete it. If it must be removed or change kind instead, record that in a row of `ontology/released-term-changes.csv`, under the version of the next release; `make verify-released-terms`, in `make test`, fails until one of the two is done
+
+### When a meaning changes
+
+An address keeps its meaning. A new meaning gets a new address, and the old term stays, marked as replaced. If a definition described the intended meaning wrongly, correct it at the same address and say in the pull request and in `knowledge/log.md` what was wrong. A corrected parent, domain or range for the same meaning keeps the address and is listed in the release. That list is in the migration notes of the release (point 3 above).
+
+Mark the old term as the pattern below says. Its pointer to the new term is `rdfs:seeAlso`, because the meaning is not the same. For the same reason, leave `new_iri` empty in its row of `docs/migrations/smn-internal-renames.csv`, and name the new term in the notes.
+
+No check compares a definition with the released one, so a changed meaning can pass: `make verify-released-terms` compares only presence and kind.
 
 ### Pattern for a retired term (ruled by Brett Johnson, 2026-12-24)
 
@@ -315,7 +323,7 @@ Current posture:
 2. Point to the term to use now: `dcterms:isReplacedBy` only when the meaning is the same, otherwise `rdfs:seeAlso`.
 3. Put the notice in a note, never in the definition: `rdfs:comment` for an OWL term, `skos:note` for a SKOS term. It begins with "Deprecated." and says which term to use, or that there is none.
 4. Keep a sourced definition if the term has one. A term with no recorded meaning gets the notice only: do not write a definition for a term that nobody may use. `make verify-term-definitions` accepts a deprecated term with a notice and no definition, and fails on any term, defined or not, that has only one of the mark and the notice. It also fails on a retired term with neither of the two links of point 2, and on such a link to an `smn:` term that is retired too. Any `rdfs:seeAlso` passes, also an old link to a web page, so check yourself that it leads to the term to use. It has no exception yet for a retired term that nothing replaces, because no such term exists today.
-5. Add a row to `docs/migrations/smn-internal-renames.csv`, with an empty `new_iri` when no term replaces it.
+5. Add a row to `docs/migrations/smn-internal-renames.csv`, with an empty `new_iri` when no term has the same meaning.
 
 ## 10) Term annotation completeness and rendering
 
@@ -326,13 +334,8 @@ This section is canonical for the annotation fields that make shared terms compl
 Required:
 - `rdfs:label "Human Name"@en`
 - `iao:0000115 "1–2 sentence definition."@en`
+- for a new term, the source of its definition: `dcterms:source` or `iao:0000119`, as [Source of a definition](#source-of-a-definition) says
 - `rdfs:isDefinedBy <https://w3id.org/smn>`
-
-A retired term is the one exception: with its notice it may have no definition (section 9).
-
-Recommended when authoritative wording already exists:
-- `iao:0000119 "Citation text here."@en`
-- `dcterms:source <https://example.org/source>`
 
 Use `rdfs:comment` only for editorial notes, migration notes, scope notes, or maintainer guidance. Do **not** use `rdfs:comment` as the primary definition field for OWL terms.
 
@@ -340,12 +343,23 @@ Use `rdfs:comment` only for editorial notes, migration notes, scope notes, or ma
 
 Required:
 - `skos:prefLabel "Human Name"@en`
+- `skos:definition "1–2 sentence definition."@en`
+- for a new term, the source of its definition: `dcterms:source` or `iao:0000119`, as [Source of a definition](#source-of-a-definition) says
 - `rdfs:isDefinedBy <https://w3id.org/smn>`
 
-Additional expectations:
-- Concepts should include `skos:inScheme :SchemeName`
-- Concepts and schemes should include `skos:definition "1–2 sentence definition."@en` whenever authoritative wording is available
-- Provenance should be attached with `iao:0000119` and/or `dcterms:source` when that information already exists
+Concepts should include `skos:inScheme :SchemeName`.
+
+### Source of a definition
+
+A new term has one of these two, or both:
+- `dcterms:source <https://example.org/source>`, with an address that contains the meaning. `iao:0000119 "Citation text here."@en` can give the citation beside it.
+- `iao:0000119` that says that the definition was written here and names the decision record, for example `iao:0000119 "Definition written for the Salmon Domain Ontology; see docs/adr/0005."@en`.
+
+A copy of the term in smn or gcdfo is not a source. If neither form is possible, for example for a book with no address or for a definition that only gcdfo has, do not add the term yet and ask in the pull request. A term that was here before this rule gets a source when one is found.
+
+A retired term is the one exception to the lists above: with its notice it may have no definition (section 9).
+
+`make verify-term-definitions`, in `make test`, fails on a term that has no definition, unless the term is retired or has a row in `ontology/definition-exemptions.csv`. No check requires the source of a shared term yet.
 
 ### At most one of each
 
@@ -353,10 +367,12 @@ A term has at most one definition per language, counting `obo:IAO_0000115` and `
 
 ### Backfilling migrated terms
 
-When shared `smn:` terms were migrated from another ontology or profile:
+When a shared `smn:` term comes from another ontology or profile, now or before:
 1. reuse the existing definition/provenance text exactly where possible
 2. do **not** invent new IRIs, sources, or definitions during migration cleanup
-3. if a required/recommended field cannot be filled from existing written material, leave the term unresolved and track it in `docs/annotation-gap-ledger.md` for follow-up
+3. if a field cannot be filled from existing written material, leave the term unresolved and track it in `docs/annotation-gap-ledger.md` for follow-up
+
+A term that moves here now is also a new term. Rule 3 is not enough for it: it needs the source of its definition.
 
 ### Rendering rule of thumb
 

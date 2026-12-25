@@ -70,7 +70,7 @@ An outside source is added one term at a time, from a card in the [salmon knowle
 
 ## Provenance gaps by module
 
-Recounted 2026-12-25. The names are local terms with neither `iao:0000119` nor `dcterms:source`.
+Recounted 2026-12-25. The names are local terms with neither `iao:0000119` nor `dcterms:source`. Do not add a new term to this list: it needs the source of its definition (CONVENTIONS section 10).
 
 ### `ontology/modules/01-entity-systematics.ttl`
 - `SalmonStockUnit` (deprecated, notice only)

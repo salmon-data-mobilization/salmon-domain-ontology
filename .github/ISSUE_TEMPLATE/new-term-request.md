@@ -16,7 +16,7 @@ assignees: []
 
 ## Definition source (required)
 
-<!-- Citation, URL, standard, report, or glossary source -->
+<!-- The address (URL or DOI) of a standard, report or glossary that contains the meaning. A copy of the term in smn or gcdfo is not a source. If you wrote the definition yourself, say so. -->
 
 ## Proposed term type (required)
 
