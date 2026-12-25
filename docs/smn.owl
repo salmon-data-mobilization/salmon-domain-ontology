@@ -256,9 +256,8 @@
         <rdfs:domain rdf:resource="https://w3id.org/smn/AggregatedMeasurement"/>
         <rdfs:range rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <obo:IAO_0000115 xml:lang="en">Relates an aggregated measurement to the procedure used to derive its summarized value, such as an enumeration method, a method used to enumerate or count salmon in the field.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed. It is modelled on sosa:usedProcedure in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.8.2.2, and repeats the definition of smn:EnumerationMethod, which is from GC DFO Salmon Ontology release 0.0.2, term gcdfo:EnumerationMethod.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Composed. It is modelled on sosa:usedProcedure in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.8.2.2, and repeats the definition of smn:EnumerationMethod, which is from GC DFO Salmon Ontology release 0.0.2, term gcdfo:EnumerationMethod. The reasons are in the card individual-aggregated-and-model-measurements of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:isReplacedBy rdf:resource="http://www.w3.org/ns/sosa/usedProcedure"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md"/>
         <dcterms:source rdf:resource="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/"/>
         <rdfs:comment xml:lang="en">Deprecated. Use sosa:usedProcedure, the W3C term for the procedure used in making an observation.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
@@ -274,9 +273,8 @@
         <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
         <rdfs:range rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
         <obo:IAO_0000115 xml:lang="en">Relation between a Property and the entity it belongs to.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.6, exact wording.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.6, exact wording. The reasons are in the card characteristic-the-observed-property of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:isReplacedBy rdf:resource="http://www.w3.org/ns/ssn/isPropertyOf"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/characteristic-the-observed-property.md"/>
         <dcterms:source rdf:resource="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/"/>
         <rdfs:comment xml:lang="en">Deprecated. Use ssn:isPropertyOf, the W3C term for the relation from a property to the entity it belongs to.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
@@ -336,9 +334,8 @@
         <rdfs:domain rdf:resource="http://rs.tdwg.org/dwc/terms/Event"/>
         <rdfs:range rdf:resource="https://w3id.org/smn/EventType"/>
         <obo:IAO_0000115 xml:lang="en">Relates an event, such as a sampling, survey or fishery event, to the event type that categorizes it by operational type, for example seining.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed from the definition of smn:EventType. The pattern is that of dwciri:eventType in the Darwin Core List of Terms (TDWG).</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Composed from the definition of smn:EventType. The pattern is that of dwciri:eventType in the Darwin Core List of Terms (TDWG). The reasons are in the card sampling-event-has-event-type of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://dwc.tdwg.org/list/"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/sampling-event-has-event-type.md"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">has event type</rdfs:label>
     </owl:ObjectProperty>
@@ -394,9 +391,8 @@
         <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
         <rdfs:range rdf:resource="https://w3id.org/smn/Measurement"/>
         <obo:IAO_0000115 xml:lang="en">Relates an entity that is a feature of interest, such as a fish, a group of fish or a habitat unit, to a measurement made of one of its characteristics.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Adapted from sosa:isFeatureOfInterestOf in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.3, narrowed to measurements. The comment is about OBOE, the Extensible Observation Ontology, version 1.1.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Adapted from sosa:isFeatureOfInterestOf in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.3, narrowed to measurements. The comment is about OBOE, the Extensible Observation Ontology, version 1.1. The reasons are in the card observation-in-the-salmon-domain-ontology of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observation-in-the-salmon-domain-ontology.md"/>
         <dcterms:source rdf:resource="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/"/>
         <rdfs:comment xml:lang="en">OBOE, the Extensible Observation Ontology, has a different property of the same name. Its hasMeasurement starts from an observation; this one starts from the entity that was measured.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
@@ -424,11 +420,10 @@
     <owl:ObjectProperty rdf:about="https://w3id.org/smn/observedTaxonFamily">
         <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
         <obo:IAO_0000115 xml:lang="en">Relates an observation to the family in which the taxon assigned to the observed organism or organisms is classified, given as a reference to that family in a named taxonomic authority; the value refers to the taxon and is not an instance of it.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed from the Darwin Core List of Terms (TDWG), the Darwin Core RDF guide and the Darwin Core Conceptual Model, and from the observation of Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Composed from the Darwin Core List of Terms (TDWG), the Darwin Core RDF guide and the Darwin Core Conceptual Model, and from the observation of Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017. The reasons are in the card observed-taxon-family-and-species of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://dwc.tdwg.org/cm/"/>
         <dcterms:source rdf:resource="https://dwc.tdwg.org/list/"/>
         <dcterms:source rdf:resource="https://dwc.tdwg.org/rdf/"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observed-taxon-family-and-species.md"/>
         <dcterms:source rdf:resource="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">observed taxon family</rdfs:label>
@@ -441,11 +436,10 @@
     <owl:ObjectProperty rdf:about="https://w3id.org/smn/observedTaxonSpecies">
         <rdfs:domain rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
         <obo:IAO_0000115 xml:lang="en">Relates an observation to the species-rank taxon assigned to the observed organism or organisms, given as a reference to that species in a named taxonomic authority; the value refers to the taxon and is not an instance of it.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed from the Darwin Core List of Terms (TDWG), the Darwin Core RDF guide and the Darwin Core Conceptual Model, and from the observation of Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Composed from the Darwin Core List of Terms (TDWG), the Darwin Core RDF guide and the Darwin Core Conceptual Model, and from the observation of Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017. The reasons are in the card observed-taxon-family-and-species of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://dwc.tdwg.org/cm/"/>
         <dcterms:source rdf:resource="https://dwc.tdwg.org/list/"/>
         <dcterms:source rdf:resource="https://dwc.tdwg.org/rdf/"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observed-taxon-family-and-species.md"/>
         <dcterms:source rdf:resource="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/"/>
         <rdfs:comment xml:lang="en">Records coded as steelhead refer to Oncorhynchus mykiss.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
@@ -694,8 +688,7 @@
             </owl:Restriction>
         </rdfs:subClassOf>
         <obo:IAO_0000115 xml:lang="en">A measurement whose feature of interest is a group, stratum or sample of individuals, such as a release group, a catch stratum or a population, so that its result, such as a count, total, mean or proportion, summarizes that group.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed. The usage is that of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026), chapter 2, release fields 25 and 26, where one value gives the average weight or length of a release group.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md"/>
+        <obo:IAO_0000119 xml:lang="en">Composed. The usage is that of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026), chapter 2, release fields 25 and 26, where one value gives the average weight or length of a release group. The reasons are in the card individual-aggregated-and-model-measurements of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf"/>
         <rdfs:comment xml:lang="en">The restriction says only that some procedure was used, because someValuesFrom cannot range over the method concepts. ontology/shapes/method-shapes.ttl tests which values are methods: any value typed sosa:Procedure, or below one that is by skos:broader, in any agency&apos;s list. It need not be a counting method (Brett Johnson, 2026-12-24).</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
@@ -709,10 +702,9 @@
     <owl:Class rdf:about="https://w3id.org/smn/BodyShape">
         <rdfs:subClassOf rdf:resource="https://w3id.org/smn/MorphologicalCharacteristic"/>
         <obo:IAO_0000115 xml:lang="en">A morphological characteristic that is the overall form of an organism&apos;s body independent of its size, set by the proportions among its body features and described by categories such as fusiform or by morphometric measures.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Adapted, with the wording changed, from PATO:0000052 (shape) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), and from Claverie, T. and Wainwright, P.C. 2014, A morphospace for reef fishes: elongation is the dominant axis of body shape evolution, PLoS ONE 9(11):e112732 (CC BY 4.0).</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Adapted, with the wording changed, from PATO:0000052 (shape) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), and from Claverie, T. and Wainwright, P.C. 2014, A morphospace for reef fishes: elongation is the dominant axis of body shape evolution, PLoS ONE 9(11):e112732 (CC BY 4.0). The reasons are in the card body-shape-and-fusiform of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/PATO_0000052"/>
         <dcterms:source rdf:resource="https://doi.org/10.1371/journal.pone.0112732"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/body-shape-and-fusiform.md"/>
         <rdfs:comment xml:lang="en">Body shape changes as salmon mature, so a value holds for a fish at the time it was observed.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">Body shape</rdfs:label>
@@ -741,9 +733,8 @@
     <owl:Class rdf:about="https://w3id.org/smn/Characteristic">
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
         <obo:IAO_0000115 xml:lang="en">An observable quality (property, characteristic) of a FeatureOfInterest.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.3.2.1, exact wording.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.3.2.1, exact wording. The reasons are in the card characteristic-the-observed-property of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:isReplacedBy rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/characteristic-the-observed-property.md"/>
         <dcterms:source rdf:resource="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/"/>
         <rdfs:comment xml:lang="en">Deprecated. Use sosa:ObservableProperty, the W3C term for an observable property.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
@@ -784,9 +775,8 @@
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/iadopt/ont/Entity"/>
         <obo:IAO_0000115 xml:lang="en">A feature of interest in the salmon domain, such as an individual salmon, a group of salmon, a habitat unit, a river or other place, or a stock or other reporting or management unit, whose characteristics are observed, measured or estimated.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed. Adapted from Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.1, and from OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 3.8. The examples are the kinds of entity in smn.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Composed. Adapted from Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.1, and from OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 3.8. The examples are the kinds of entity in smn. The reasons are in the card entity-individual-and-group of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://docs.ogc.org/as/20-082r4/20-082r4.html"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md"/>
         <dcterms:source rdf:resource="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">Entity</rdfs:label>
@@ -881,10 +871,9 @@
     <owl:Class rdf:about="https://w3id.org/smn/FishLength">
         <rdfs:subClassOf rdf:resource="https://w3id.org/smn/MorphologicalCharacteristic"/>
         <obo:IAO_0000115 xml:lang="en">A morphological characteristic that is the straight-line length of a fish&apos;s body, measured parallel to its long axis between a defined anterior landmark on the head and a defined posterior landmark on the tail or caudal skeleton; the landmarks define the kind of fish length.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed from PATO:0000122 (length) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), from VT:0001256 (body length) in the Vertebrate Trait Ontology, release 2026-09-09, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, and from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, pages 62 to 65.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Composed from PATO:0000122 (length) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), from VT:0001256 (body length) in the Vertebrate Trait Ontology, release 2026-09-09, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, and from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, pages 62 to 65. The reasons are in the card fish-length-landmarks of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/PATO_0000122"/>
         <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/VT_0001256"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md"/>
         <dcterms:source rdf:resource="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf"/>
         <dcterms:source rdf:resource="https://www.fao.org/4/F0752E/F0752E03.htm"/>
         <rdfs:comment xml:lang="en">A length of the whole body, so head length and eye diameter are not included.</rdfs:comment>
@@ -911,8 +900,7 @@
             </owl:Restriction>
         </rdfs:subClassOf>
         <obo:IAO_0000115 xml:lang="en">A measurement whose observed property is a kind of fish length, such as fork, standard or total length, whether of one fish or summarized over a group of fish.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed from the parent class and the observed-property restriction of this class. The act, its procedure and the property that it observes are as in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, sections 4.3.2.2 and 4.3.2.3.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md"/>
+        <obo:IAO_0000119 xml:lang="en">Composed from the parent class and the observed-property restriction of this class. The act, its procedure and the property that it observes are as in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, sections 4.3.2.2 and 4.3.2.3. The reasons are in the card fish-length-measurement-types of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/"/>
         <rdfs:comment xml:lang="en">The used-procedure restriction targets sosa:Procedure since the 2026-08-13 methods-as-SKOS migration: the specific length-method concepts are individuals in module 07&apos;s smn:MethodScheme, and someValuesFrom needs a class.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
@@ -926,10 +914,9 @@
     <owl:Class rdf:about="https://w3id.org/smn/FishWeight">
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
         <obo:IAO_0000115 xml:lang="en">A characteristic that is the mass of a fish, or of a group of fish taken together, conventionally reported as weight.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed. The characteristic is mass: PATO:0000125 (mass) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), and VT:0001259 (body mass) in the Vertebrate Trait Ontology, release 2026-09-09. That a mass is reported as a weight in everyday use is from the NIST Guide to the SI (NIST Special Publication 811), section 8.3.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Composed. The characteristic is mass: PATO:0000125 (mass) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), and VT:0001259 (body mass) in the Vertebrate Trait Ontology, release 2026-09-09. That a mass is reported as a weight in everyday use is from the NIST Guide to the SI (NIST Special Publication 811), section 8.3. The reasons are in the card fish-weight-and-morphological-characteristics of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/PATO_0000125"/>
         <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/VT_0001259"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-weight-and-morphological-characteristics.md"/>
         <dcterms:source rdf:resource="https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8"/>
         <rdfs:comment xml:lang="en">Covers one fish, or several fish weighed together. Record beside the weight whether the fish was whole or dressed.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
@@ -943,8 +930,7 @@
     <owl:Class rdf:about="https://w3id.org/smn/FishingType">
         <rdfs:subClassOf rdf:resource="https://w3id.org/smn/EventType"/>
         <obo:IAO_0000115 xml:lang="en">An event type used to categorize events in which fish are caught, or an attempt is made to catch them, by the fishing method or gear used, such as seining.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed. It follows the definition of smn:EventType and that of fishing in the Fisheries Act (R.S.C. 1985, c. F-14), section 2(1), which includes attempts and sets no purpose.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fishing-type-and-seining-event.md"/>
+        <obo:IAO_0000119 xml:lang="en">Composed. It follows the definition of smn:EventType and that of fishing in the Fisheries Act (R.S.C. 1985, c. F-14), section 2(1), which includes attempts and sets no purpose. The reasons are in the card fishing-type-and-seining-event of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://laws-lois.justice.gc.ca/eng/acts/f-14/page-1.html"/>
         <rdfs:comment xml:lang="en">Applies whatever the catch is for, such as harvest, test fishing, sampling of juveniles or spawners, or broodstock collection. It is not a fishery category: the sector, area and purpose of a fishery are recorded separately.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
@@ -964,8 +950,7 @@
             </owl:Restriction>
         </rdfs:subClassOf>
         <obo:IAO_0000115 xml:lang="en">A fish length measurement whose observed property is fork length.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:forkLength.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md"/>
+        <obo:IAO_0000119 xml:lang="en">Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:forkLength. The reasons are in the card fish-length-measurement-types of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">Fork-length measurement</rdfs:label>
     </owl:Class>
@@ -978,9 +963,8 @@
         <rdfs:subClassOf rdf:resource="http://www.opengis.net/ont/geosparql#Feature"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Entity"/>
         <obo:IAO_0000115 xml:lang="en">A discrete spatial phenomenon associated with a location relative to the Earth, whose boundary may be physical, declared or vague, such as a river, stream, lake, estuary, ocean area, hatchery site or survey area: the place itself, as distinct from a reporting or aggregation stratum defined over places.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed. The first part is from OGC GeoSPARQL version 1.1, OGC 22-047r1, section 8.2.2, and from ISO 19101-1:2014 as quoted in the glossary of Spatial Data on the Web Best Practices, W3C Group Draft Note 19 September 2023. The last clause, which separates the place from a stratum, is written for smn.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Composed. The first part is from OGC GeoSPARQL version 1.1, OGC 22-047r1, section 8.2.2, and from ISO 19101-1:2014 as quoted in the glossary of Spatial Data on the Web Best Practices, W3C Group Draft Note 19 September 2023. The last clause, which separates the place from a stratum, is written for smn. The reasons are in the card geographic-feature of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://docs.ogc.org/is/22-047r1/22-047r1.html"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/geographic-feature.md"/>
         <dcterms:source rdf:resource="https://www.w3.org/TR/sdw-bp/"/>
         <rdfs:comment xml:lang="en">One area may be both a place and a reporting unit, such as a Pacific Fishery Management Area. Give it both types; do not choose one.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
@@ -994,8 +978,7 @@
     <owl:Class rdf:about="https://w3id.org/smn/HabitatUnit">
         <rdfs:subClassOf rdf:resource="https://w3id.org/smn/GeographicFeature"/>
         <obo:IAO_0000115 xml:lang="en">A geographic feature that is a relatively homogeneous part of a stream channel, classified by bed form, flow and water-surface slope, such as a pool, riffle, glide or cascade, used as a unit of stream habitat survey.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed. Adapted from Oregon Department of Fish and Wildlife 2023, Aquatic Inventories Program: Methods for Stream Habitat and Snorkel Surveys, page 13, and from Johnston, N.T. and Slaney, P.A. 1996, Fish Habitat Assessment Procedures, Watershed Restoration Technical Circular No. 8, British Columbia, page 39.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/habitat-unit.md"/>
+        <obo:IAO_0000119 xml:lang="en">Composed. Adapted from Oregon Department of Fish and Wildlife 2023, Aquatic Inventories Program: Methods for Stream Habitat and Snorkel Surveys, page 13, and from Johnston, N.T. and Slaney, P.A. 1996, Fish Habitat Assessment Procedures, Watershed Restoration Technical Circular No. 8, British Columbia, page 39. The reasons are in the card habitat-unit of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://odfw-aqi.forestry.oregonstate.edu/sites/default/files/2023-03/hmethd23_2023%20Manual.pdf"/>
         <dcterms:source rdf:resource="https://www.friendsofkootenaylake.ca/wp-content/uploads/2012/12/fishHabitatassessmentprocedures_1996.pdf"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
@@ -1022,9 +1005,8 @@
     <owl:Class rdf:about="https://w3id.org/smn/IndividualMeasurement">
         <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Measurement"/>
         <obo:IAO_0000115 xml:lang="en">A measurement whose feature of interest is one individual organism, such as a sampled fish, or another single object that is not a group, stratum or sample of individuals, such as one habitat unit.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed. It uses the contrast between one entity and many in the individual characteristic of OBOE, the Extensible Observation Ontology, version 1.1, and between smn:SalmonIndividual and smn:SalmonGroup.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Composed. It uses the contrast between one entity and many in the individual characteristic of OBOE, the Extensible Observation Ontology, version 1.1, and between smn:SalmonIndividual and smn:SalmonGroup. The reasons are in the card individual-aggregated-and-model-measurements of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">Individual measurement</rdfs:label>
     </owl:Class>
@@ -1036,10 +1018,9 @@
     <owl:Class rdf:about="https://w3id.org/smn/Life-HistoryCharacteristic">
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
         <obo:IAO_0000115 xml:lang="en">A characteristic that describes how salmon grow, survive, migrate, mature and reproduce over their life cycle, such as age and timing of seaward migration, length of freshwater or estuarine residence, time of return to fresh water, age at maturity, or fecundity.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed from ECOCORE:00000018 (life history), from the Medical Subject Heading D000071421 (Life History Traits), from Healey, M.C. 1991, Life history of chinook salmon (Oncorhynchus tshawytscha), in Groot, C. and Margolis, L. (eds.), Pacific Salmon Life Histories, UBC Press, pages 311-393, Figure 1, and from Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070, section 4.2.4.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Composed from ECOCORE:00000018 (life history), from the Medical Subject Heading D000071421 (Life History Traits), from Healey, M.C. 1991, Life history of chinook salmon (Oncorhynchus tshawytscha), in Groot, C. and Margolis, L. (eds.), Pacific Salmon Life Histories, UBC Press, pages 311-393, Figure 1, and from Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070, section 4.2.4. The reasons are in the card life-history-characteristic of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="http://id.nlm.nih.gov/mesh/D000071421"/>
         <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/ECOCORE_00000018"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/life-history-characteristic.md"/>
         <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/334860.pdf"/>
         <dcterms:source rdf:resource="https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/deltaflow/docs/exhibits/nmfs/spprt_docs/nmfs_exh4_healey_1991.pdf"/>
         <rdfs:comment xml:lang="en">A characteristic that can be observed, not a controlled value. Do not use this IRI as the vocabulary identifier for a coded life-history column: the values belong to module 07&apos;s smn:LifeHistoryTypeScheme and its two axis schemes, smn:JuvenileFreshwaterResidenceDurationScheme and smn:JuvenileRearingHabitatScheme, and a code list needs a skos:ConceptScheme, not an owl:Class (CONVENTIONS sections 3 and 4).</rdfs:comment>
@@ -1116,10 +1097,9 @@
     <owl:Class rdf:about="https://w3id.org/smn/ModelMeasurement">
         <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Measurement"/>
         <obo:IAO_0000115 xml:lang="en">A measurement whose result is inferred through a statistical or mechanistic model with assumptions or parameters beyond the arithmetic combination or summarization of its input observations, such as a regression prediction, a forecast or a simulation.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed. OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), sections 3.15 and 8.2.2, allows an algorithm as the observer and counts a forecast or simulation as an observation, and it draws no line between them and other observations (Annex D.2.4), so the line is a choice made here. The comment is composed from the DFO Salmon Ontology definitions of gcdfo:ExpansionMathematicalOperations and gcdfo:CalibratedTimeSeries.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Composed. OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), sections 3.15 and 8.2.2, allows an algorithm as the observer and counts a forecast or simulation as an observation, and it draws no line between them and other observations (Annex D.2.4), so the line is a choice made here. The comment is composed from the DFO Salmon Ontology definitions of gcdfo:ExpansionMathematicalOperations and gcdfo:CalibratedTimeSeries. The reasons are in the card individual-aggregated-and-model-measurements of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://docs.ogc.org/as/20-082r4/20-082r4.html"/>
         <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/4501fe2f5df62b07afcc5db5f5074f8d9bb1305c/ontology/dfo-salmon.ttl"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md"/>
         <rdfs:comment xml:lang="en">A count raised by a supplied expansion factor is not a model measurement. If the factor or the total is itself estimated by fitting a model, as in mark-recapture or trap-efficiency analysis, it is. One measurement can be both aggregated and modelled.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">Model measurement</rdfs:label>
@@ -1132,9 +1112,8 @@
     <owl:Class rdf:about="https://w3id.org/smn/MorphologicalCharacteristic">
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
         <obo:IAO_0000115 xml:lang="en">A characteristic that an organism or one of its parts has by virtue of its size, shape or structure, such as the fork length or the body shape of a fish.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Adapted, with the wording changed, from PATO:0000051 (morphology) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Adapted, with the wording changed, from PATO:0000051 (morphology) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). The reasons are in the card fish-weight-and-morphological-characteristics of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/PATO_0000051"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-weight-and-morphological-characteristics.md"/>
         <rdfs:comment xml:lang="en">Size, shape and structure only. Weight is not included: smn:FishWeight is a separate characteristic.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">Morphological characteristic</rdfs:label>
@@ -1160,9 +1139,8 @@
     <owl:Class rdf:about="https://w3id.org/smn/Observation">
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
         <obo:IAO_0000115 xml:lang="en">An act of carrying out a procedure to estimate or calculate the value of a property of a feature of interest, performed in salmon monitoring, assessment or research.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Adapted from Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.3.2.2, and from OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 3.13.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Adapted from Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.3.2.2, and from OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 3.13. The reasons are in the card observation-in-the-salmon-domain-ontology of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://docs.ogc.org/as/20-082r4/20-082r4.html"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observation-in-the-salmon-domain-ontology.md"/>
         <dcterms:source rdf:resource="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">Observation</rdfs:label>
@@ -1249,8 +1227,7 @@
     <owl:Class rdf:about="https://w3id.org/smn/Run">
         <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Life-HistoryCharacteristic"/>
         <obo:IAO_0000115 xml:lang="en">A life-history characteristic: the time of year during which adult salmon enter fresh water on their spawning migration, conventionally named by season (spring, summer, fall or winter).</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Adapted from Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070, section 8.7, page 50, from the field Run in the enhancement data dictionary of Fisheries and Oceans Canada (Salmonid Enhancement Program, IFMP Post Season Report 2024, field definitions), and from National Marine Fisheries Service 1996, Federal Register 61:41541-41561, page 41542.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/run.md"/>
+        <obo:IAO_0000119 xml:lang="en">Adapted from Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070, section 8.7, page 50, from the field Run in the enhancement data dictionary of Fisheries and Oceans Canada (Salmonid Enhancement Program, IFMP Post Season Report 2024, field definitions), and from National Marine Fisheries Service 1996, Federal Register 61:41541-41561, page 41542. The reasons are in the card run of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/334860.pdf"/>
         <dcterms:source rdf:resource="https://www.govinfo.gov/content/pkg/FR-1996-08-09/html/96-20030.htm"/>
         <dcterms:source rdf:resource="https://www.pac.dfo-mpo.gc.ca/sep-pmvs/data-donnees/SCNC-IFMP-PSR-2024-eng_files/sheet001.htm"/>
@@ -1266,9 +1243,8 @@
     <owl:Class rdf:about="https://w3id.org/smn/SalmonGroup">
         <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Entity"/>
         <obo:IAO_0000115 xml:lang="en">An entity that is a set of salmon considered together as one subject of observation, whatever the basis of membership, such as a release group, the juvenile salmon of one area and period, or the fish of a population or of a stock.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed. One subject of observation is the feature of interest of OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 3.8. The species in the comment are those of release field 12 of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026); that steelhead is Oncorhynchus mykiss is from ADR-0005 of the Salmon Domain Ontology.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Composed. One subject of observation is the feature of interest of OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 3.8. The species in the comment are those of release field 12 of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026); that steelhead is Oncorhynchus mykiss is from ADR-0005 of the Salmon Domain Ontology. The reasons are in the card entity-individual-and-group of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://docs.ogc.org/as/20-082r4/20-082r4.html"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md"/>
         <dcterms:source rdf:resource="https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf"/>
         <rdfs:comment xml:lang="en">A group defined by place, period or origin is still a group when the number of fish found is zero or one. A set of fish taken as a sample is also a salmon group. When it was taken to represent a larger group, type it sosa:Sample as well and link it with sosa:isSampleOf.</rdfs:comment>
         <rdfs:comment xml:lang="en">Salmon here means the species coded in the PSC coded-wire-tag format: Chinook, coho, steelhead (Oncorhynchus mykiss), sockeye, chum, pink, masu, cutthroat and Atlantic salmon. The species link for steelhead is Oncorhynchus mykiss.</rdfs:comment>
@@ -1284,9 +1260,8 @@
         <rdfs:subClassOf rdf:resource="http://rs.tdwg.org/dwc/terms/Organism"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Entity"/>
         <obo:IAO_0000115 xml:lang="en">An entity that is a single organism, one individual member of a salmon species, at any stage from the fertilized egg onward and living or dead, such as a fish that is caught, tagged, measured, sampled or recovered, as distinct from a group of salmon or from a sample (such as a scale, tissue or snout) taken from one.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed, with dwc:Organism in the Darwin Core List of Terms (TDWG) and with the release stages and recoveries of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026), chapters 2 and 3. No source read draws the line at the fertilized egg. The species in the comment are those of release field 12 of the same format; that steelhead is Oncorhynchus mykiss is from ADR-0005 of the Salmon Domain Ontology.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Composed, with dwc:Organism in the Darwin Core List of Terms (TDWG) and with the release stages and recoveries of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026), chapters 2 and 3. No source read draws the line at the fertilized egg. The species in the comment are those of release field 12 of the same format; that steelhead is Oncorhynchus mykiss is from ADR-0005 of the Salmon Domain Ontology. The reasons are in the card entity-individual-and-group of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://dwc.tdwg.org/list/"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md"/>
         <dcterms:source rdf:resource="https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf"/>
         <rdfs:comment xml:lang="en">Salmon here means the species coded in the PSC coded-wire-tag format: Chinook, coho, steelhead (Oncorhynchus mykiss), sockeye, chum, pink, masu, cutthroat and Atlantic salmon. The species link for steelhead is Oncorhynchus mykiss.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
@@ -1300,9 +1275,8 @@
     <owl:Class rdf:about="https://w3id.org/smn/SalmonLifeStage">
         <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
         <obo:IAO_0000115 xml:lang="en">A characteristic of a salmon or group of salmon, as observed at a given time, that assigns it to one of the conventional categories into which the salmon life cycle is divided by body form, development, reproductive potential or age, such as egg, alevin, fry, yearling or adult.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Adapted from Stalberg, H.C., Lauzier, R.B., MacIsaac, E.A., Porter, M. and Murray, C. 2009, Canada&apos;s Policy for Conservation of Wild Pacific Salmon: Stream, Lake, and Estuarine Habitat Indicators, Can. Manuscr. Rep. Fish. Aquat. Sci. 2859, page xi, and from dwc:lifeStage in the Darwin Core List of Terms (TDWG).</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Adapted from Stalberg, H.C., Lauzier, R.B., MacIsaac, E.A., Porter, M. and Murray, C. 2009, Canada&apos;s Policy for Conservation of Wild Pacific Salmon: Stream, Lake, and Estuarine Habitat Indicators, Can. Manuscr. Rep. Fish. Aquat. Sci. 2859, page xi, and from dwc:lifeStage in the Darwin Core List of Terms (TDWG). The reasons are in the card salmon-life-stage of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://dwc.tdwg.org/list/"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/salmon-life-stage.md"/>
         <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/338996.pdf"/>
         <rdfs:comment xml:lang="en">Life stage does not include maturity classes based on years at sea, such as jack. The values are SKOS concepts, such as smn:alevin, and not subclasses of this class.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
@@ -1316,8 +1290,7 @@
     <owl:Class rdf:about="https://w3id.org/smn/SalmonPopulationGroup">
         <rdfs:subClassOf rdf:resource="https://w3id.org/smn/SalmonGroup"/>
         <obo:IAO_0000115 xml:lang="en">A salmon group whose membership follows biological population structure, such as reproductive isolation, shared spawning place and season, or genetic and phenotypic similarity: the fish of a deme, of a population, or of an aggregate of one or more populations that an agency has delineated on biological criteria, such as a conservation unit or evolutionarily significant unit.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed from Fisheries and Oceans Canada 2005, Canada&apos;s Policy for Conservation of Wild Pacific Salmon, pages 10 and 12, from McElhany, P., Ruckelshaus, M.H., Ford, M.J., Wainwright, T.C. and Bjorkstedt, E.P. 2000, Viable salmonid populations and the recovery of evolutionarily significant units, NOAA Tech. Memo. NMFS-NWFSC-42, and from National Marine Fisheries Service 1991, Policy on Applying the Definition of Species Under the Endangered Species Act to Pacific Salmon, Federal Register 56:58612.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/population-groups-and-stock-units.md"/>
+        <obo:IAO_0000119 xml:lang="en">Composed from Fisheries and Oceans Canada 2005, Canada&apos;s Policy for Conservation of Wild Pacific Salmon, pages 10 and 12, from McElhany, P., Ruckelshaus, M.H., Ford, M.J., Wainwright, T.C. and Bjorkstedt, E.P. 2000, Viable salmonid populations and the recovery of evolutionarily significant units, NOAA Tech. Memo. NMFS-NWFSC-42, and from National Marine Fisheries Service 1991, Policy on Applying the Definition of Species Under the Endangered Species Act to Pacific Salmon, Federal Register 56:58612. The reasons are in the card population-groups-and-stock-units of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://media.fisheries.noaa.gov/dam-migration/02-102.pdf"/>
         <dcterms:source rdf:resource="https://repository.library.noaa.gov/view/noaa/3139"/>
         <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/315577.pdf"/>
@@ -1382,8 +1355,7 @@
             </owl:Restriction>
         </rdfs:subClassOf>
         <obo:IAO_0000115 xml:lang="en">A fish length measurement whose observed property is standard length.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:standardLength.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md"/>
+        <obo:IAO_0000119 xml:lang="en">Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:standardLength. The reasons are in the card fish-length-measurement-types of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">Standard length measurement</rdfs:label>
     </owl:Class>
@@ -1468,8 +1440,7 @@
             </owl:Restriction>
         </rdfs:subClassOf>
         <obo:IAO_0000115 xml:lang="en">A fish length measurement whose observed property is total length.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:totalLength.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md"/>
+        <obo:IAO_0000119 xml:lang="en">Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:totalLength. The reasons are in the card fish-length-measurement-types of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">Total length measurement</rdfs:label>
     </owl:Class>
@@ -1481,8 +1452,7 @@
     <owl:Class rdf:about="https://w3id.org/smn/forkLength">
         <rdfs:subClassOf rdf:resource="https://w3id.org/smn/FishLength"/>
         <obo:IAO_0000115 xml:lang="en">A fish length measured in a straight line from the tip of the snout (upper jaw), with the mouth closed, to the posterior edge of the median caudal fin rays at the centre of the tail fork.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, and from SALMON_00000128 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0).</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md"/>
+        <obo:IAO_0000119 xml:lang="en">Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, and from SALMON_00000128 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0). The reasons are in the card fish-length-landmarks of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf"/>
         <dcterms:source rdf:resource="https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl"/>
         <dcterms:source rdf:resource="https://www.fao.org/4/F0752E/F0752E03.htm"/>
@@ -1497,10 +1467,9 @@
     <owl:Class rdf:about="https://w3id.org/smn/fusiform">
         <rdfs:subClassOf rdf:resource="https://w3id.org/smn/BodyShape"/>
         <obo:IAO_0000115 xml:lang="en">A body shape that is spindle-like: wide in the middle and tapering toward both ends.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Adapted, with the wording changed, from PATO:0002400 (fusiform) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Adapted, with the wording changed, from PATO:0002400 (fusiform) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). The reasons are in the card body-shape-and-fusiform of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:isReplacedBy rdf:resource="http://purl.obolibrary.org/obo/PATO_0002400"/>
         <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/PATO_0002400"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/body-shape-and-fusiform.md"/>
         <rdfs:comment xml:lang="en">Deprecated. Use obo:PATO_0002400 (fusiform), the same shape in PATO, the Phenotype And Trait Ontology.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">Fusiform</rdfs:label>
@@ -1527,9 +1496,8 @@
     <owl:Class rdf:about="https://w3id.org/smn/standardLength">
         <rdfs:subClassOf rdf:resource="https://w3id.org/smn/FishLength"/>
         <obo:IAO_0000115 xml:lang="en">A fish length measured in a straight line from the anterior tip of the snout to the posterior end of the vertebral column at the hypural plate, so excluding the caudal fin.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, with the hypural plate as UBERON:2000364 describes it.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, with the hypural plate as UBERON:2000364 describes it. The reasons are in the card fish-length-landmarks of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/UBERON_2000364"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md"/>
         <dcterms:source rdf:resource="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf"/>
         <dcterms:source rdf:resource="https://www.fao.org/4/F0752E/F0752E03.htm"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
@@ -1543,8 +1511,7 @@
     <owl:Class rdf:about="https://w3id.org/smn/totalLength">
         <rdfs:subClassOf rdf:resource="https://w3id.org/smn/FishLength"/>
         <obo:IAO_0000115 xml:lang="en">A fish length measured in a straight line from the anterior tip of the snout to the tips of the longest caudal fin rays.</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, from SALMON_00000134 and SALMON_00000638 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0), and from Pahlke, K.A. 1989, Length conversion equations for sockeye, chinook, chum, and coho salmon in Southeast Alaska, ADF&amp;G Fishery Research Bulletin 89-02.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md"/>
+        <obo:IAO_0000119 xml:lang="en">Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, from SALMON_00000134 and SALMON_00000638 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0), and from Pahlke, K.A. 1989, Length conversion equations for sockeye, chinook, chum, and coho salmon in Southeast Alaska, ADF&amp;G Fishery Research Bulletin 89-02. The reasons are in the card fish-length-landmarks of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf"/>
         <dcterms:source rdf:resource="https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl"/>
         <dcterms:source rdf:resource="https://www.adfg.alaska.gov/fedaidpdfs/frb.1989.02.pdf"/>
@@ -2013,8 +1980,7 @@
     <owl:NamedIndividual rdf:about="https://w3id.org/smn/FishForkLengthMeasurementMethod">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
-        <obo:IAO_0000119 xml:lang="en">Adapted from SALMON_00000631 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0), from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md"/>
+        <obo:IAO_0000119 xml:lang="en">Adapted from SALMON_00000631 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0), from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2. The reasons are in the card fish-length-measurement-methods of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf"/>
         <dcterms:source rdf:resource="https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl"/>
         <dcterms:source rdf:resource="https://www.fao.org/4/F0752E/F0752E03.htm"/>
@@ -2032,9 +1998,8 @@
     <owl:NamedIndividual rdf:about="https://w3id.org/smn/FishLengthMeasurementMethod">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
-        <obo:IAO_0000119 xml:lang="en">Composed. The procedure is that of Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.8.2.1, and of OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 8.5.2. The position of the fish and the instrument are from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Composed. The procedure is that of Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.8.2.1, and of OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 8.5.2. The position of the fish and the instrument are from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2. The reasons are in the card fish-length-measurement-methods of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://docs.ogc.org/as/20-082r4/20-082r4.html"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md"/>
         <dcterms:source rdf:resource="https://www.fao.org/4/F0752E/F0752E03.htm"/>
         <dcterms:source rdf:resource="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
@@ -2051,8 +2016,7 @@
     <owl:NamedIndividual rdf:about="https://w3id.org/smn/ForkLengthMeasurementFieldMethod">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
-        <obo:IAO_0000119 xml:lang="en">Composed. No source read defines a field method for fish length as a term. Related practice, measuring live fish, is in Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and in Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md"/>
+        <obo:IAO_0000119 xml:lang="en">Composed. No source read defines a field method for fish length as a term. Related practice, measuring live fish, is in Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and in Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2. The reasons are in the card fish-length-measurement-methods of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf"/>
         <dcterms:source rdf:resource="https://www.fao.org/4/F0752E/F0752E03.htm"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
@@ -2070,8 +2034,7 @@
     <owl:NamedIndividual rdf:about="https://w3id.org/smn/ForkLengthMeasurementLabMethod">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
-        <obo:IAO_0000119 xml:lang="en">Composed. No source read defines a laboratory method for fish length as a term. The practice, fish taken away and measured later, is in Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2, and in the data dictionary of the Hakai Institute Juvenile Salmon Program.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md"/>
+        <obo:IAO_0000119 xml:lang="en">Composed. No source read defines a laboratory method for fish length as a term. The practice, fish taken away and measured later, is in Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2, and in the data dictionary of the Hakai Institute Juvenile Salmon Program. The reasons are in the card fish-length-measurement-methods of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://raw.githubusercontent.com/HakaiInstitute/jsp-data/master/data_dictionary.csv"/>
         <dcterms:source rdf:resource="https://www.fao.org/4/F0752E/F0752E03.htm"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
@@ -2818,8 +2781,7 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/smn/alevin">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <obo:IAO_0000119 xml:lang="en">Adapted from the Northwest Power and Conservation Council, Fish and Wildlife Glossary and Acronyms (paraphrased; its licence was not established), from National Marine Fisheries Service 1996, Federal Register 61:41541-41561, page 41542, and from Fisheries and Oceans Canada, Pacific salmonid life cycle.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/alevin.md"/>
+        <obo:IAO_0000119 xml:lang="en">Adapted from the Northwest Power and Conservation Council, Fish and Wildlife Glossary and Acronyms (paraphrased; its licence was not established), from National Marine Fisheries Service 1996, Federal Register 61:41541-41561, page 41542, and from Fisheries and Oceans Canada, Pacific salmonid life cycle. The reasons are in the card alevin of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://www.govinfo.gov/content/pkg/FR-1996-08-09/html/96-20030.htm"/>
         <dcterms:source rdf:resource="https://www.nwcouncil.org/fish-and-wildlife/previous-programs/fish-and-wildlife-glossary-and-acronyms-0/"/>
         <dcterms:source rdf:resource="https://www.pac.dfo-mpo.gc.ca/education/docs/salmonid-cycle-salmonide-eng.html"/>
@@ -2860,9 +2822,8 @@
     <owl:NamedIndividual rdf:about="https://w3id.org/smn/seiningEvent">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdf:type rdf:resource="https://w3id.org/smn/FishingType"/>
-        <obo:IAO_0000119 xml:lang="en">Adapted from the definitions of seine, purse seine and drag seine in the Pacific Fishery Regulations, 1993 (SOR/93-54), section 2(1), from the entry for seine in Fisheries and Oceans Canada, Pacific Salmon Glossary, from fishing in the Fisheries Act (R.S.C. 1985, c. F-14), section 2(1), and from He, P., Chopin, F., Suuronen, P., Ferro, R.S.T. and Lansley, J. 2021, Classification and illustrated definition of fishing gears, FAO Fisheries and Aquaculture Technical Paper 672 (paraphrased).</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">Adapted from the definitions of seine, purse seine and drag seine in the Pacific Fishery Regulations, 1993 (SOR/93-54), section 2(1), from the entry for seine in Fisheries and Oceans Canada, Pacific Salmon Glossary, from fishing in the Fisheries Act (R.S.C. 1985, c. F-14), section 2(1), and from He, P., Chopin, F., Suuronen, P., Ferro, R.S.T. and Lansley, J. 2021, Classification and illustrated definition of fishing gears, FAO Fisheries and Aquaculture Technical Paper 672 (paraphrased). The reasons are in the card fishing-type-and-seining-event of the Salmon Knowledge Commons.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://doi.org/10.4060/cb4966en"/>
-        <dcterms:source rdf:resource="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fishing-type-and-seining-event.md"/>
         <dcterms:source rdf:resource="https://laws-lois.justice.gc.ca/eng/acts/f-14/page-1.html"/>
         <dcterms:source rdf:resource="https://laws-lois.justice.gc.ca/eng/regulations/SOR-93-54/page-1.html"/>
         <dcterms:source rdf:resource="https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html"/>
