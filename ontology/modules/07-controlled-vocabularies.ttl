@@ -470,8 +470,12 @@ smn:FishForkLengthMeasurementMethod a skos:Concept, sosa:Procedure ;
   skos:broader smn:FishLengthMeasurementMethod ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
+# Retired 2026-12-24 (ruled by Brett Johnson); CONVENTIONS section 9.
 smn:ForkLengthMeasurementMethod a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Fork-length measurement method"@en ;
+  skos:note "Deprecated. This is a duplicate of smn:FishForkLengthMeasurementMethod; use that term."@en ;
+  owl:deprecated true ;
+  dcterms:isReplacedBy smn:FishForkLengthMeasurementMethod ;
   skos:inScheme smn:MethodScheme ;
   skos:broader smn:FishForkLengthMeasurementMethod ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
@@ -479,13 +483,13 @@ smn:ForkLengthMeasurementMethod a skos:Concept, sosa:Procedure ;
 smn:ForkLengthMeasurementFieldMethod a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Fork-length field method"@en ;
   skos:inScheme smn:MethodScheme ;
-  skos:broader smn:ForkLengthMeasurementMethod ;
+  skos:broader smn:FishForkLengthMeasurementMethod ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
 smn:ForkLengthMeasurementLabMethod a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Fork-length lab method"@en ;
   skos:inScheme smn:MethodScheme ;
-  skos:broader smn:ForkLengthMeasurementMethod ;
+  skos:broader smn:FishForkLengthMeasurementMethod ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
 #################################################################

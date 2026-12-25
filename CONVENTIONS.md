@@ -305,7 +305,15 @@ Current posture:
 2. publish machine-readable old→new mapping for each migration wave
 3. maintain explicit migration notes per release
 4. endpoint cutover timing may be deferred until profile/shared boundary stabilizes
-5. to retire a released term, keep it in its module with the same kind and mark it `owl:deprecated true`. If it must be removed or change kind instead, record that in a row of `ontology/released-term-changes.csv`, under the version of the next release; `make verify-released-terms`, in `make test`, fails until one of the two is done
+5. to retire a released term, follow the pattern below and do not delete it. If it must be removed or change kind instead, record that in a row of `ontology/released-term-changes.csv`, under the version of the next release; `make verify-released-terms`, in `make test`, fails until one of the two is done
+
+### Pattern for a retired term (ruled by Brett Johnson, 2026-12-24)
+
+1. Keep the term in its module with the same IRI, kind, label and parents, and mark it `owl:deprecated true`.
+2. Point to the term to use now: `dcterms:isReplacedBy` only when the meaning is the same, otherwise `rdfs:seeAlso`.
+3. Put the notice in a note, never in the definition: `rdfs:comment` for an OWL term, `skos:note` for a SKOS term. It begins with "Deprecated." and says which term to use, or that there is none.
+4. Keep a sourced definition if the term has one. A term with no recorded meaning gets the notice only: do not write a definition for a term that nobody may use. `make verify-term-definitions` accepts a deprecated term with a notice, and still fails when either the mark or the notice is missing.
+5. Add a row to `docs/migrations/smn-internal-renames.csv`, with an empty `new_iri` when no term replaces it.
 
 ## 10) Term annotation completeness and rendering
 
@@ -317,6 +325,8 @@ Required:
 - `rdfs:label "Human Name"@en`
 - `iao:0000115 "1–2 sentence definition."@en`
 - `rdfs:isDefinedBy <https://w3id.org/smn>`
+
+A retired term is the one exception: with its notice it may have no definition (section 9).
 
 Recommended when authoritative wording already exists:
 - `iao:0000119 "Citation text here."@en`

@@ -17,6 +17,11 @@
 
 #################################################################
 # Observation and measurement classes (existing salmon-domain terms)
+#
+# The terms marked owl:deprecated in this module were retired on
+# 2026-12-24 (ruled by Brett Johnson). Nothing was deleted. CONVENTIONS
+# section 9 has the pattern, and the old-to-new rows are in
+# docs/migrations/smn-internal-renames.csv.
 #################################################################
 
 smn:Observation a owl:Class ;
@@ -26,20 +31,26 @@ smn:Observation a owl:Class ;
 
 smn:Characteristic a owl:Class ;
   rdfs:label "Characteristic"@en ;
+  iao:0000115 "An observable quality (property, characteristic) of a FeatureOfInterest."@en ;
+  rdfs:comment "Deprecated. Use sosa:ObservableProperty, the W3C term for an observable property."@en ;
+  owl:deprecated true ;
+  dcterms:isReplacedBy sosa:ObservableProperty ;
   rdfs:subClassOf sosa:ObservableProperty ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.3.2.1, exact wording."@en ;
+  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/characteristic-the-observed-property.md> .
 
 smn:Abundance a owl:Class ;
   rdfs:label "Abundance"@en ;
   iao:0000115 "A characteristic representing the quantity of salmon or other organisms associated with a defined entity, place, and time."@en ;
   rdfs:comment "Use units, statistical modifiers, measurement context, and procedures to distinguish absolute counts, relative indices, estimates, expansions, and other representations. Those qualifiers do not change the reusable characteristic into a compound OWL class."@en ;
-  rdfs:subClassOf smn:Characteristic ;
+  rdfs:subClassOf sosa:ObservableProperty ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
   dcterms:source <http://qudt.org/vocab/quantitykind/Population> .
 
 smn:MorphologicalCharacteristic a owl:Class ;
   rdfs:label "Morphological characteristic"@en ;
-  rdfs:subClassOf smn:Characteristic ;
+  rdfs:subClassOf sosa:ObservableProperty ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
 smn:FishLength a owl:Class ;
@@ -64,6 +75,9 @@ smn:totalLength a owl:Class ;
 
 smn:orbitalLength a owl:Class ;
   rdfs:label "Orbital length"@en ;
+  rdfs:comment "Deprecated. This term was published with no recorded meaning and must not be used for new data. Use the fish length that was measured, named by its two landmarks, or smn:FishLength if no specific term exists."@en ;
+  owl:deprecated true ;
+  rdfs:seeAlso smn:FishLength ;
   rdfs:subClassOf smn:FishLength ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
@@ -74,24 +88,30 @@ smn:FishWeight a owl:Class ;
 
 smn:BodyShape a owl:Class ;
   rdfs:label "Body shape"@en ;
-  rdfs:subClassOf smn:Characteristic ;
+  rdfs:subClassOf sosa:ObservableProperty ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
 smn:SalmonLifeStage a owl:Class ;
   rdfs:label "Salmon life stage"@en ;
-  rdfs:subClassOf smn:Characteristic ;
+  rdfs:subClassOf sosa:ObservableProperty ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
 smn:Life-HistoryCharacteristic a owl:Class ;
   rdfs:label "Life-history characteristic"@en ;
   rdfs:comment "A characteristic that can be observed, not a controlled value. Do not use this IRI as the vocabulary identifier for a coded life-history column: the values belong to module 07's smn:LifeHistoryTypeScheme and its two axis schemes, smn:JuvenileFreshwaterResidenceDurationScheme and smn:JuvenileRearingHabitatScheme, and a code list needs a skos:ConceptScheme, not an owl:Class (CONVENTIONS sections 3 and 4)."@en ;
-  rdfs:subClassOf smn:Characteristic ;
+  rdfs:subClassOf sosa:ObservableProperty ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
 smn:fusiform a owl:Class ;
   rdfs:label "Fusiform"@en ;
+  iao:0000115 "A body shape that is spindle-like: wide in the middle and tapering toward both ends."@en ;
+  rdfs:comment "Deprecated. Use obo:PATO_0002400 (fusiform), the same shape in PATO, the Phenotype And Trait Ontology."@en ;
+  owl:deprecated true ;
+  dcterms:isReplacedBy obo:PATO_0002400 ;
   rdfs:subClassOf smn:BodyShape ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Adapted, with the wording changed, from PATO:0002400 (fusiform) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)."@en ;
+  dcterms:source obo:PATO_0002400 , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/body-shape-and-fusiform.md> .
 
 smn:alevin a owl:Class ;
   rdfs:label "Alevin"@en ;
@@ -123,7 +143,7 @@ smn:Measurement a owl:Class ;
       owl:someValuesFrom smn:Entity ],
     [ a owl:Restriction ;
       owl:onProperty sosa:observedProperty ;
-      owl:someValuesFrom smn:Characteristic ] ;
+      owl:someValuesFrom sosa:ObservableProperty ] ;
   iao:0000115 "A salmon-domain observation focused on one feature of interest and one characteristic."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
@@ -169,10 +189,10 @@ smn:ModelMeasurement a owl:Class ;
 
 smn:AggregatedMeasurement a owl:Class ;
   rdfs:label "Aggregated measurement"@en ;
-  rdfs:comment "The based-on restriction targets sosa:Procedure since the 2026-08-13 methods-as-SKOS migration. The specific constraint — values must be method concepts at or below smn:EnumerationMethod in smn:MethodScheme — is normative and lives in ontology/shapes/method-shapes.ttl (smn:AggregatedMeasurementShape), expressed as a skos:broader* path, since someValuesFrom cannot range over concept individuals."@en ;
+  rdfs:comment "The used-procedure restriction targets sosa:Procedure since the 2026-08-13 methods-as-SKOS migration. The specific constraint — values must be method concepts at or below smn:EnumerationMethod in smn:MethodScheme — is normative and lives in ontology/shapes/method-shapes.ttl (smn:AggregatedMeasurementShape), expressed as a skos:broader* path, since someValuesFrom cannot range over concept individuals."@en ;
   rdfs:subClassOf smn:Measurement ,
     [ a owl:Restriction ;
-      owl:onProperty smn:basedOn ;
+      owl:onProperty sosa:usedProcedure ;
       owl:someValuesFrom sosa:Procedure ] ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
@@ -199,12 +219,11 @@ smn:SamplingEvent a owl:Class ;
 # instances. The intended instance-level semantics already live in the
 # smn:SamplingEvent restrictions above.
 
-# MIREOT-style mirror of the upstream NCBITaxon hierarchy (Oncorhynchus
-# keta under Salmonidae); byte-faithful to the source, not an smn claim.
-obo:NCBITaxon_8018 rdfs:subClassOf obo:NCBITaxon_8015 .
-
 smn:NCBITaxon_8018 a owl:Class ;
   rdfs:label "Oncorhynchus keta proxy class"@en ;
+  rdfs:comment "Deprecated. Use obo:NCBITaxon_8018 (Oncorhynchus keta, chum salmon)."@en ;
+  owl:deprecated true ;
+  dcterms:isReplacedBy obo:NCBITaxon_8018 ;
   rdfs:subClassOf obo:NCBITaxon_8018 ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
@@ -273,15 +292,27 @@ smn:hasEventType a owl:ObjectProperty ;
 
 smn:basedOn a owl:ObjectProperty ;
   rdfs:label "based on"@en ;
+  iao:0000115 "Relates an aggregated measurement to the procedure used to derive its summarized value, such as an enumeration method, a method used to enumerate or count salmon in the field."@en ;
+  rdfs:comment "Deprecated. Use sosa:usedProcedure, the W3C term for the procedure used in making an observation."@en ;
+  owl:deprecated true ;
+  dcterms:isReplacedBy sosa:usedProcedure ;
   rdfs:domain smn:AggregatedMeasurement ;
   rdfs:range sosa:Procedure ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Composed. It is modelled on sosa:usedProcedure in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.8.2.2, and repeats the definition of smn:EnumerationMethod, which is from GC DFO Salmon Ontology release 0.0.2, term gcdfo:EnumerationMethod."@en ;
+  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md> .
 
 smn:characteristicFor a owl:ObjectProperty ;
   rdfs:label "characteristic for"@en ;
+  iao:0000115 "Relation between a Property and the entity it belongs to."@en ;
+  rdfs:comment "Deprecated. Use ssn:isPropertyOf, the W3C term for the relation from a property to the entity it belongs to."@en ;
+  owl:deprecated true ;
+  dcterms:isReplacedBy <http://www.w3.org/ns/ssn/isPropertyOf> ;
   rdfs:domain sosa:ObservableProperty ;
   rdfs:range sosa:FeatureOfInterest ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.6, exact wording."@en ;
+  dcterms:source <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/characteristic-the-observed-property.md> .
 
 #################################################################
 # Typed temporal coordinate properties

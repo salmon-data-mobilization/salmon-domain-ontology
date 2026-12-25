@@ -9,8 +9,9 @@
   rdfs:label "Salmon data metamodel view — property slice"@en ;
   rdfs:comment "Property-focused slice: the aspect or characteristic of a salmon entity that an observation is trying to describe. The former foreign-subject axioms (iadopt:Property under IAO information content entity — rejected 2026-08-13, F5: I-ADOPT defines Property as a characteristic, not a description; and the iadopt/sosa closeMatch) were removed; the surviving bridge lives in alignment-main."@en .
 
-smn:Characteristic rdfs:comment "Plain-language anchor for the aspect being described, such as length, weight, abundance, escapement, or life stage."@en ;
-  skos:closeMatch sosa:Property, iadopt:Property .
+# Documentation only. This comment sat on smn:Characteristic until that term
+# was retired in favour of the W3C term on 2026-12-24.
+sosa:ObservableProperty rdfs:comment "Plain-language anchor for the aspect being described, such as length, weight, abundance, escapement, or life stage."@en .
 
 smn:FishLength skos:closeMatch iadopt:Property .
 smn:FishWeight skos:closeMatch iadopt:Property .

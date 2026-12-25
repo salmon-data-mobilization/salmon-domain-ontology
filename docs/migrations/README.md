@@ -4,6 +4,7 @@
 
 - `gcdfo-to-salmon-wave1.csv` — machine-readable old->new IRI map with migration status
 - `gcdfo-to-salmon-year-age.csv` — machine-readable DFO->SMN migration map for year-basis concepts and promoted age vocabularies
+- `smn-internal-renames.csv` — machine-readable old->new IRI map for `smn:` terms that were renamed, changed kind or were retired, with the reason for each; `new_iri` is empty for a retired term that has no exact replacement
 - `year-age-basis-abundance-change-note.md` — `0.0.2` change note, modeling boundaries, and downstream migration guidance
 - `wave1-term-inventory.md` — migrated vs deferred scope summary
 - `rda-graph-concept-coverage.md` — RDA juvenile-condition graph coverage and bridge additions

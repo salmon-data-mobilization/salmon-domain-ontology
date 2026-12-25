@@ -38,8 +38,12 @@ smn:SalmonPopulationGroup a owl:Class ;
   rdfs:subClassOf smn:SalmonGroup ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
+# Retired 2026-12-24 (ruled by Brett Johnson); CONVENTIONS section 9.
 smn:SalmonStockUnit a owl:Class ;
   rdfs:label "Salmon stock unit"@en ;
+  rdfs:comment "Deprecated. For the fish, use smn:SalmonGroup. For the assessment or management unit, use smn:Stock."@en ;
+  owl:deprecated true ;
+  rdfs:seeAlso smn:SalmonGroup , smn:Stock ;
   rdfs:subClassOf smn:SalmonGroup ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
