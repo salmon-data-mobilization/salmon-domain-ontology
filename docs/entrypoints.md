@@ -18,7 +18,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Build the root-ontology-only WIDOCO input: `make docs-widoco-input`
 - Verify flat TTL is up-to-date: `make verify-flat-ttl`
 - Verify ontology Turtle parses cleanly: `make verify-ontology-parse`
-- Verify every SOSA, PROV-O, Darwin Core, I-ADOPT and gcdfo name in use is one that its owner publishes, and every `smn:` name is declared: `make verify-foreign-names`
+- Verify every SOSA, PROV-O, Darwin Core, I-ADOPT and gcdfo name in use is one that its owner publishes, and every `smn:` name is declared, except the module, profile, view and example addresses, which are not looked up: `make verify-foreign-names`
 - Verify year/age/abundance semantic contracts and the mixed-grain example: `make verify-year-age-semantic-contract`
 - Verify every local term has a definition, is retired with a notice, or has a row in `ontology/definition-exemptions.csv` (a file that exists only while it has rows) naming the item that will define or retire it, and that each retired term points to a term to use now: `make verify-term-definitions`
 - Verify no released term is gone or changed kind without a row in `ontology/released-term-changes.csv`: `make verify-released-terms`
@@ -58,7 +58,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
     ```bash
     make verify-ontology-parse
     ```
-  - Verify every SOSA, PROV-O, Darwin Core, I-ADOPT and gcdfo name in use exists in the vendored copy or list of its owner's names, and every `smn:` name under `ontology/` is declared:
+  - Verify every SOSA, PROV-O, Darwin Core, I-ADOPT and gcdfo name in use exists in the vendored copy or list of its owner's names, and every `smn:` name under `ontology/` is declared, except the module, profile, view and example addresses:
     ```bash
     make verify-foreign-names
     ```

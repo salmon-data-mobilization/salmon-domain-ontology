@@ -211,7 +211,7 @@ These close the policy gaps the alignment pass found (findings F1/F2/F5/F7).
    `scripts/verify_superclass_declarations.py`, which runs in `make test` and
    carries its own retirement condition.
 
-   SOSA, PROV-O, Darwin Core, I-ADOPT, gcdfo and `smn:` names must exist in every position, not only as a superclass. `scripts/verify_foreign_names.py`, in `make test`, compares the outside names with copies of the owners' files in `ontology/imports/` (for gcdfo, a list of names), and the `smn:` names in every Turtle file under `ontology/` with the terms that the modules declare. OBO and QUDT names have no list yet, so a wrong one passes.
+   SOSA, PROV-O, Darwin Core, I-ADOPT, gcdfo and `smn:` names must exist in every position, not only as a superclass. `scripts/verify_foreign_names.py`, in `make test`, compares the outside names with copies of the owners' files in `ontology/imports/` (for gcdfo, a list of names), and the `smn:` names in every Turtle file under `ontology/` with the names that the modules declare. It does not look up the addresses of modules, profiles, views and examples (`https://w3id.org/smn/profile/` and so on). OBO and QUDT names have no list yet. A wrong name of these kinds passes.
 
 ## 6) Profile-to-domain bridge pattern
 

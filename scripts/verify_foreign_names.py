@@ -24,8 +24,11 @@ that the owner publishes:
   It is a list and not a copy, because other checks read every Turtle file in
   ontology/imports/, and gcdfo 0.0.9 has parents of its own for smn terms. A name that
   only another file of gcdfo declares, such as a subarea, fails;
-- smn: the terms in ontology/modules/, and each shape and ontology under ontology/. The
-  address of a module, profile, view or example, and a name below it, is left out.
+- smn: the names that ontology/modules/ declares as one of SMN_KINDS, and each shape and
+  ontology under ontology/. Another type is not a declaration: module 06 gives
+  smn:broodYear, which module 02 declares, a second type, and a misspelled name there must
+  fail. The addresses below smn/modules/, smn/profile/, smn/views/ and smn/example/ are not
+  looked up, so a wrong name there passes.
 
 The object of owl:imports, dcterms:source, owl:versionIRI or owl:priorVersion is a document
 and not a term, so it is left out. When an owner publishes a new term that smn wants,
@@ -56,9 +59,9 @@ from hashlib import sha256
 from pathlib import Path
 
 from rdflib import Graph, URIRef
-from rdflib.namespace import DCTERMS, OWL, RDF, SH
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SH, SKOS
 
-from verify_term_definitions import local_terms
+from verify_term_definitions import LOCAL_KINDS
 
 ROOT = Path(__file__).resolve().parents[1]
 IMPORTS = ROOT / "ontology" / "imports"
@@ -81,7 +84,9 @@ FAMILIES = {
 GCDFO = "https://w3id.org/gcdfo/"
 SMN_PREFIXES = ("https://w3id.org/smn/", "https://w3id.org/smn#", "http://w3id.org/smn")
 # The address of a module, profile, view or example, or a name below it, such as smn/modules/07-....
-SMN_BELOW = re.compile(r"https://w3id\.org/smn/[^/#]*[/#]")
+SMN_BELOW = re.compile(r"https://w3id\.org/smn/(modules|profile|views|example)/")
+# The types that declare an smn: name in ontology/modules/.
+SMN_KINDS = LOCAL_KINDS | {SKOS.Collection, SKOS.OrderedCollection, RDFS.Datatype, OWL.NamedIndividual}
 
 # The copies with a pinned checksum.
 CHECKSUMS = {
@@ -125,20 +130,24 @@ def list_gcdfo(path: str, commit: str) -> None:
 
 
 def names_used(graph: Graph) -> set[str]:
-    """Every IRI in the graph except the namespaces, the documents and what is below an smn: address."""
+    """Every IRI in the graph except the documents and what is below an address in SMN_BELOW."""
     return {
         str(term)
         for subject, predicate, obj in graph
         for term in ((subject, predicate) if predicate in DOCUMENT_LINKS else (subject, predicate, obj))
-        if isinstance(term, URIRef) and not str(term).endswith(("/", "#")) and not SMN_BELOW.match(term)
+        if isinstance(term, URIRef) and not SMN_BELOW.match(term)
     }
 
 
 def smn_names(modules: Graph, everything: Graph) -> set[str]:
-    """The terms in ontology/modules/, and the shapes and ontologies in all the files."""
-    kinds = (SH.NodeShape, SH.PropertyShape, OWL.Ontology)
-    others = {term for kind in kinds for term in everything.subjects(RDF.type, kind)}
-    return set(map(str, local_terms(modules).keys() | others))
+    """The names that ontology/modules/ declares, and the shapes and ontologies in all the files."""
+    others = (SH.NodeShape, SH.PropertyShape, OWL.Ontology)
+    return {
+        str(term)
+        for graph, kinds in ((modules, SMN_KINDS), (everything, others))
+        for kind in kinds
+        for term in graph.subjects(RDF.type, kind)
+    }
 
 
 def owners_file(name: str) -> str:
@@ -149,11 +158,16 @@ def owners_file(name: str) -> str:
 
 
 def split_names(used: set[str], published: dict[tuple[str, ...], set[str]]) -> tuple[set[str], set[str]]:
-    """Return (the names that their owner publishes, the names that it does not), for these families only."""
+    """Return (the names that their owner publishes, the names that it does not), for these families only.
+
+    A namespace, such as http://www.w3.org/ns/sosa/, is in neither: it ends with / or #, and
+    the owner's names start with it.
+    """
     good, bad = set(), set()
     for name in used:
         for prefixes, known in published.items():
-            if name.startswith(prefixes):
+            is_namespace = name.endswith(("/", "#")) and any(other.startswith(name) for other in known)
+            if name.startswith(prefixes) and not is_namespace:
                 (good if name in known else bad).add(name)
     return good, bad
 
@@ -168,29 +182,39 @@ FIXTURE = """
 @prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
 @prefix iadopt: <https://w3id.org/iadopt/ont/> .
 @prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix smn: <https://w3id.org/smn/> .
 
-# Good names, an import that is a document, and version, module and profile addresses.
+# Good names, an import that is a document, namespaces, and version, module, profile, view and
+# example addresses.
 <http://example.org/file> owl:imports <http://rs.tdwg.org/dwc/terms/Event.ttl> , <http://www.w3.org/ns/sosa/prov> .
 sosa:Procedure rdfs:seeAlso dwc:Protocol , dwc:samplingProtocol .
 ex:property a sosa:ObservableProperty ; prov:wasDerivedFrom ex:source .
 smn:Good a owl:Class ; rdfs:seeAlso gcdfo:AgeAtReturnBasis , iadopt:Property .
 smn:GoodShape a sh:NodeShape ; sh:targetClass smn:Good .
+smn:GoodCollection a skos:Collection . smn:GoodList a skos:OrderedCollection .
+smn:GoodDatatype a rdfs:Datatype . smn:GoodIndividual a smn:Good , owl:NamedIndividual .
+smn:Good rdfs:isDefinedBy smn: , sosa: , gcdfo: .
 <https://w3id.org/smn> owl:versionIRI smn:0.0.5 ; owl:priorVersion smn:0.0.4 .
 <https://w3id.org/smn/modules/01> owl:imports <https://w3id.org/smn/modules/02> .
-<https://w3id.org/smn/profile/ex/Term> a owl:Class .
+<https://w3id.org/smn/profile/ex/Term> rdfs:seeAlso <https://w3id.org/smn/views/ex#Term> , <https://w3id.org/smn/example/ex#row> .
 
 # Names that nobody publishes: subject, object, object in another TDWG list, class, predicate.
 sosa:ObservingProcedure rdfs:seeAlso dwc:protocol , <https://rs.tdwg.org/dwc/dp/terms/Protocol> .
 ex:other a sosa:Property ; prov:noSuchLink ex:source .
 # A misspelled mapping, cross-reference, pointer, class of a row, property of a row and target of
-# a shape, a term that has a source and no type, and an address with http.
+# a shape, a term that has a source and no type, a term with a type that declares nothing, an
+# address with http, a wrong folder, and three addresses with a / or # that does not belong there.
 smn:Good rdfs:seeAlso gcdfo:AgeAtRetrunBasis , iadopt:Propertie , <http://w3id.org/smn/Good> .
 smn:Good dcterms:isReplacedBy smn:Goood .
 ex:row a smn:NoSuchMeasurement ; smn:broodYeer "2000" .
 smn:GoodShape sh:targetClass smn:AgregatedMeasurement .
 smn:SourceOnly dcterms:source ex:source .
+smn:goood a qb:DimensionProperty .
+smn:Good rdfs:seeAlso <https://w3id.org/smn/profil/ex/Term> , <https://w3id.org/smn/#Good> ,
+  <https://w3id.org/smn/Good/> , <https://w3id.org/smn/Good#x> .
 """
 FIXTURE_GOOD = {
     "http://www.w3.org/ns/sosa/Procedure",
@@ -202,6 +226,10 @@ FIXTURE_GOOD = {
     "https://w3id.org/gcdfo/salmon#AgeAtReturnBasis",
     "https://w3id.org/smn/Good",
     "https://w3id.org/smn/GoodShape",
+    "https://w3id.org/smn/GoodCollection",
+    "https://w3id.org/smn/GoodList",
+    "https://w3id.org/smn/GoodDatatype",
+    "https://w3id.org/smn/GoodIndividual",
 }
 FIXTURE_BAD = {
     "http://www.w3.org/ns/sosa/ObservingProcedure",
@@ -217,6 +245,11 @@ FIXTURE_BAD = {
     "https://w3id.org/smn/broodYeer",
     "https://w3id.org/smn/AgregatedMeasurement",
     "https://w3id.org/smn/SourceOnly",
+    "https://w3id.org/smn/goood",
+    "https://w3id.org/smn/profil/ex/Term",
+    "https://w3id.org/smn/#Good",
+    "https://w3id.org/smn/Good/",
+    "https://w3id.org/smn/Good#x",
 }
 
 
@@ -261,7 +294,8 @@ def main() -> None:
         lines = [f"{name} is not {owners_file(name)}: {', '.join(files)}" for name, files in sorted(places.items())]
         raise SystemExit(
             "\n".join(lines) + "\nUse a name that is there. If the owner does publish this one, update the copy, "
-            "or add a copy of the list that has it and name it in FAMILIES in this script (CONVENTIONS 5b rule 7)."
+            "or add a copy of the list that has it and name it in FAMILIES in this script (CONVENTIONS 5b rule 7). "
+            "A new smn: name needs a declaration in ontology/modules/, and an individual needs owl:NamedIndividual."
         )
     owners = {prefixes: owner for prefixes, (owner, _) in FAMILIES.items()} | {SMN_PREFIXES: "smn"}
     counts = {owner: sum(name.startswith(prefixes) for name in used) for prefixes, owner in owners.items()}
