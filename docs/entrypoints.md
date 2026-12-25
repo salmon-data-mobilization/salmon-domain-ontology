@@ -11,7 +11,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 ## Build
 
 - Install the Python packages of the checks and the docs build, in the versions that CI uses: `pip install -r scripts/requirements.txt`
-- Canonical release path: `make release VERSION=X.Y.Z`
+- Canonical release path: `make release VERSION=X.Y.Z`. First bring the change note in `docs/migrations/` up to date (`docs/context/widoco.md`)
 - Canonical publication refresh: `make docs-refresh`
 - Compose split case-study fragments: `make compose-case-study-modules`
 - Rebuild flattened master TTL: `make compose-flat-ttl`

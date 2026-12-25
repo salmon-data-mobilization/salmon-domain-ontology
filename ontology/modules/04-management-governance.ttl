@@ -23,8 +23,8 @@ smn:FishingType a owl:Class ;
   rdfs:comment "Applies whatever the catch is for, such as harvest, test fishing, sampling of juveniles or spawners, or broodstock collection. It is not a fishery category: the sector, area and purpose of a fishery are recorded separately."@en ;
   rdfs:subClassOf smn:EventType ;
   rdfs:isDefinedBy <https://w3id.org/smn> ;
-  iao:0000119 "Composed. It follows the definition of smn:EventType and that of fishing in the Fisheries Act (R.S.C. 1985, c. F-14), section 2(1), which includes attempts and sets no purpose."@en ;
-  dcterms:source <https://laws-lois.justice.gc.ca/eng/acts/f-14/page-1.html> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fishing-type-and-seining-event.md> .
+  iao:0000119 "Composed. It follows the definition of smn:EventType and that of fishing in the Fisheries Act (R.S.C. 1985, c. F-14), section 2(1), which includes attempts and sets no purpose. The reasons are in the card fishing-type-and-seining-event of the Salmon Knowledge Commons."@en ;
+  dcterms:source <https://laws-lois.justice.gc.ca/eng/acts/f-14/page-1.html> .
 
 # smn:seiningEvent was an owl:Class under smn:FishingType. It is a value that
 # smn:hasEventType points at, so on 2026-12-24 it became a SKOS concept in
