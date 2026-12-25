@@ -6,6 +6,12 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, edited]
 
+# A push to a pull request and an edit of its text can both start a run for one commit. The
+# newer run stops the older one. A push to main has a group of its own, so nothing stops it.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   validation:
     name: Validate committed ontology artifacts
@@ -21,7 +27,7 @@ jobs:
 
       - name: Install Python deps
         run: |
-          pip install rdflib pyshacl
+          pip install -r scripts/requirements.txt
 
       - name: Run validation bundle
         run: |
@@ -62,6 +68,37 @@ jobs:
           fi
           python3 -I scripts/check_register_pin.py ontology/profile-register.sha .profile-register "${base_args[@]}"
           make verify-profile-rules PROFILE_QUESTIONS=.profile-register/competency/questions
+
+      # verify_release_checksums.py compares a release file with a list in the same folder, and one
+      # change can write both. This step compares them with the base tip, which the step above fetched.
+      # A new file passes, and so does a change of index.html.
+      - name: Reject a change to a released file
+        if: github.event_name == 'pull_request'
+        run: |
+          base=$(git rev-parse --verify "$GITHUB_SHA^1")
+          # --no-renames shows a renamed file as deleted, under its old name.
+          changed() {
+            git diff --name-only --no-renames --diff-filter=MDT "$base" "$1" -- 'docs/releases/*/smn.*' 'docs/releases/*/MANIFEST.sha256'
+          }
+          files=$(git ls-tree -r --name-only "$base" docs/releases/ | grep -cE '^docs/releases/.*/(smn\..*|MANIFEST\.sha256)$' || true)
+          # Two wrong examples first: one without any file, and one where each file has other content.
+          deleted=$(git hash-object -t tree /dev/null)
+          export GIT_INDEX_FILE="$RUNNER_TEMP/wrong-example.index"
+          git ls-tree -r "$base" | sed -E "s/[0-9a-f]{40}/$(git rev-parse "$base:Makefile")/" | git update-index --index-info
+          edited=$(git write-tree)
+          unset GIT_INDEX_FILE
+          if [[ "$files" == 0 || $(changed "$deleted" | wc -l) != "$files" || $(changed "$edited" | wc -l) != "$files" ]]; then
+            echo "The base has $files release files, and this check does not see a change in each of them. It does not work."
+            exit 1
+          fi
+          hits=$(changed "$GITHUB_SHA")
+          if [[ -n "$hits" ]]; then
+            echo "This pull request changes, renames or deletes a file of a release that the base already has:"
+            echo "$hits"
+            echo "Restore it with: git checkout $base -- <file>. Publish a change as a new version."
+            exit 1
+          fi
+          echo "Released files verified: none of the $files files in docs/releases/ on the base changed."
 
       - name: Check passing profile and reject each mutant
         run: make test-profile-rules
@@ -113,7 +150,7 @@ jobs:
 
       - name: Install Python deps
         run: |
-          pip install rdflib pyshacl
+          pip install -r scripts/requirements.txt
 
       - name: Install docs build tools
         run: |

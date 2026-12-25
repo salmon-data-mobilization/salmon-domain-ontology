@@ -47,6 +47,7 @@ The separate `../salmon-domain-ontology-integration-harness.ttl` entrypoint impo
 ## Alignment modules (phase 2 migration)
 
 - `alignment-main.ttl` — conservative merge-safe upper-level alignment bridges.
+- `alignment-upper.ttl` — imports the W3C alignment of SOSA to PROV-O and the Darwin Core documents for `dwc:Event` and `dwc:Organism`; it states no alignment of its own.
 - `alignment-research.ttl` — exploratory alignment candidates with stronger axioms.
 
 ## Optional metamodel views
@@ -58,7 +59,7 @@ These do **not** live in `modules/` because they are not part of the normative s
 
 ## Import behavior
 
-- `../salmon-domain-ontology.ttl` imports modules 01–07 + `alignment-main.ttl`.
+- `../salmon-domain-ontology.ttl` imports modules 01–07 + `alignment-main.ttl` + `alignment-upper.ttl`.
 - `../salmon-domain-ontology-research.ttl` imports the conservative build and then adds `alignment-research.ttl`.
 - `../salmon-domain-ontology-rda-case-study.ttl` imports the conservative build and then adds `08-rda-case-study-profile-bridges.ttl` and `09-rda-neville-decomposition-profile-bridges.ttl`.
 - `../views/salmon-data-metamodel.ttl` is intentionally **not** imported by any of the above entrypoints.
@@ -67,7 +68,7 @@ These do **not** live in `modules/` because they are not part of the normative s
 
 - If your goal is a simpler onboarding draft, keep the build surface to `smn`, `02`, `07` initially and layer in other shared modules by need.
 - If review pressure spikes, merge additional semantics from modules 08/09 into shared core only after cross-dataset reuse is demonstrated.
-- Prefer adding explicit term definitions (`iao:0000115` for OWL terms, `skos:definition` for SKOS terms) plus `rdfs:isDefinedBy`; attach provenance when authoritative wording exists. Use `rdfs:comment` only for editorial mapping rationale or scope notes, not as the primary definition field.
+- Give each term a definition (`iao:0000115` for OWL terms, `skos:definition` for SKOS terms) and `rdfs:isDefinedBy`, and give a new term the source of its definition (`../../CONVENTIONS.md` section 10). Use `rdfs:comment` only for editorial mapping rationale or scope notes, not as the primary definition field.
 - Track unresolved definition/provenance gaps in `../../docs/annotation-gap-ledger.md` rather than inventing new wording during migration cleanup.
 
 ## Guardrails
