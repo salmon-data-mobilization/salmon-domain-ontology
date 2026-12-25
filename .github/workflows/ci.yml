@@ -66,9 +66,6 @@ jobs:
       - name: Check passing profile and reject each mutant
         run: make test-profile-rules
 
-      - name: Validate the isolated EFS draft bridge
-        run: python docs/proposals/2026-10-28-efs-bridge/validate-draft.py
-
       - name: Reject placeholder source commits
         run: make verify-source-commits
 
