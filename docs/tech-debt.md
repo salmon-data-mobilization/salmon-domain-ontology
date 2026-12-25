@@ -13,7 +13,7 @@ This file tracks technical debt with rationale, impact, and remediation notes. K
 | `obo:IAO_0000104` | `rdfs:range` in `alignment-research.ttl` | not in superclass position |
 | `dwc:MaterialEntity` | `rdfs:domain` in `alignment-research.ttl` | not in superclass position |
 
-**Update 2026-12-25**: module 06 now declares the other two, `iadopt:Entity` and `time:Instant`, so every outside class that an axiom of the default build uses has a declaration. The two that are left are only in the research build.
+**Update 2026-12-25**: module 06 now declares the other two, `iadopt:Entity` and `time:Instant`. The two that are left are only in the research build. `skos:Concept`, the range of four `smn:` properties in every build, also has no declaration in `ontology/`. Nobody has decided if it needs one.
 
 **Impact**: Low. A consumer resolving one of the two gets no declaration back.
 
