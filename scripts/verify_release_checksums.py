@@ -7,7 +7,9 @@ digits, a space, a space or *, and the plain file name. `make snapshot-release` 
 file. The page index.html, which no program reads, and hidden files are not listed.
 
 A wrong checksum means that a release file changed after its release. Restore the file, and
-do not write a new list.
+do not write a new list. This check cannot see a change that writes the file and its line
+together, as `make snapshot-release FORCE=1` does. The CI step "Reject a change to a released
+file" sees it, because it compares a pull request with its base commit.
 
 Before it reads the releases, the check runs on built-in wrong lists, and it must report
 each of them.

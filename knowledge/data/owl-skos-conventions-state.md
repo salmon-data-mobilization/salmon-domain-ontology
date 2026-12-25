@@ -43,6 +43,7 @@ step 1 of `metasalmon/knowledge/plans/2026-08-12-ontology-alignment-pass.md`.
   Brett ruled, and the other four are deprecated with a notice and no
   definition. The exemptions file went with its last row, and
   `docs/annotation-gap-ledger.md` lists the meanings that still have no term.)*
+  *(Updated 2026-12-25: §10 now requires a definition for SKOS terms too, which the gate already did, and the source of the definition for each new term. No check requires the source of a shared term. The same ledger lists the older terms that have none.)*
 
 ## Verified divergences (adversarial verdicts, 2026-08-12)
 
@@ -125,7 +126,7 @@ each of those six subjects two English labels, upstream's and ours. Confirmed
 with `robot merge --catalog` over both build roots: **6 duplicated subjects in
 the research closure, 0 in the default closure** — which is why no published
 artifact ever showed it and no gate caught it. Five parallel I-ADOPT stubs were
-latent rather than live only because I-ADOPT is not vendored.
+latent rather than live only because I-ADOPT was not vendored then. Since 2026-12-25 `ontology/imports/iadopt.ttl` is a copy of I-ADOPT 1.1.0 for the name check. No build imports it, and the five stubs have no label now.
 
 Fixed 2026-08-16 by dropping the labels and keeping the bare `owl:Class`
 declaration stubs. Because `alignment-research` is outside the default build,
