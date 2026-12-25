@@ -67,4 +67,5 @@ The meaning of these terms is the same. A search that follows the hierarchy give
 
 - `smn:AgeBasis`, `smn:AgeDimension` and `smn:AgeNotation` point to the gcdfo concepts of the same name with `skos:exactMatch`; before, it was `skos:closeMatch`.
 - `smn:BroodYearBasis` points to the DataONE brood year with `rdfs:seeAlso`; before, it was `skos:closeMatch`. The DataONE term is a class.
+- `iadopt:Property` points to `sosa:ObservableProperty`, `sosa:Procedure` to `dwc:Protocol` and `dwc:samplingProtocol`, with `rdfs:seeAlso`; before, they pointed to `sosa:Property` and to another Darwin Core address. `sosa:ObservingProcedure` no longer points to a Darwin Core term.
 - `smn:Stock` and `smn:ReportingOrManagementStratum` no longer point to `sosa:FeatureOfInterest` with `rdfs:seeAlso`.
