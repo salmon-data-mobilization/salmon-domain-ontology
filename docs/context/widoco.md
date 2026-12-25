@@ -28,6 +28,7 @@ Immutable version snapshots:
 - `docs/releases/<version>/smn.ttl`
 - `docs/releases/<version>/smn.owl`
 - `docs/releases/<version>/smn.jsonld`
+- `docs/releases/<version>/MANIFEST.sha256` - checksums of the three data files
 
 ## Commands
 
