@@ -24,10 +24,19 @@ Six checks, all CI-fatal:
 5. Label unambiguity across each build closure: at most one rdfs:label and
    one skos:prefLabel per subject per language tag, and no rdfs:label that
    disagrees with its subject's skos:prefLabel by case or whitespace alone.
-6. No SKOS semantic relation in the published default closure may have a
-   declared class (owl:Class or rdfs:Class) at either end. All twelve predicates below entail skos:Concept
+6. No SKOS semantic relation may have a declared class (owl:Class or
+   rdfs:Class) at either end. All twelve predicates below entail skos:Concept
    typing through skos:semanticRelation (SKOS Reference S19-S22, S39-S42).
-   The research and case-study overlays are separate editorial surfaces.
+   The check reads the default build, each other build file in ontology/ (the
+   research, case-study and integration-harness builds) and every file in
+   ontology/views/, with all that they import. It reads them all as one graph,
+   because a link in one file can end on a class that only another file
+   declares: the views do not import the default build, and a build can declare
+   a class that no other build has. No build imports the case-study walkthrough
+   (10-rda-integrated-metamodel-walkthrough.ttl) or the files in
+   ontology/examples/, so the check does not read them. It knows a class only
+   from a declaration in the files that it reads, so a link to an outside class
+   that none of them declares still passes.
 
 Checks 4 and 5 were added 2026-08-16. A label-consuming renderer given two
 equally-valid English labels for one subject picks one arbitrarily, so its
@@ -44,10 +53,9 @@ this repo-local restatement is redundant rather than load-bearing. Until then
 they stay: this repo publishes terms other repos re-serialize, and it is the
 only place the invariant is checked at the source.
 
-Retirement condition for check 6's default-only scope: expand it once the
-research and case-study rows have been reviewed and repaired. Retire the local
-check itself only when a shared ecosystem gate enforces the same invariant on
-all published ontology builds and verifies their import closure.
+Retirement condition for check 6: retire it only when a shared ecosystem gate
+enforces the same invariant on all published ontology builds and verifies their
+import closure.
 """
 
 import re
@@ -64,7 +72,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SMN = "https://w3id.org/smn"
 CATALOG = ROOT / "ontology" / "catalog-v001.xml"
 CATALOG_NS = "{urn:oasis:names:tc:entity:xmlns:xml:catalog}"
-# The two published build entrypoints. Both are checked: alignment-research
+# The two published build entrypoints. Check 5 reads both: alignment-research
 # is not in the default build, so a defect confined to it is invisible in the
 # flat artifact — which is exactly where the 2026-08-16 SOSA label duplicates
 # had been hiding since the 46a4a51 bootstrap.
@@ -225,35 +233,65 @@ def check_dual_typing() -> list:
     ]
 
 
-def _class_semantic_relation_failures(graph: Graph, source: str) -> list[str]:
-    """Find asserted SKOS relations that imply a declared class is a concept.
-
-    rdfs:Class counts too: Darwin Core types its classes only that way.
-    """
-    classes = {
+def _declared_classes(graph: Graph) -> set:
+    """rdfs:Class counts too: Darwin Core types its classes only that way."""
+    return {
         term
         for class_type in (OWL.Class, RDFS.Class)
         for term in graph.subjects(RDF.type, class_type)
     }
+
+
+def _class_semantic_relations(graph: Graph) -> list[tuple]:
+    """Find asserted SKOS relations that imply a declared class is a concept."""
+    classes = _declared_classes(graph)
     return [
-        f"{source}: SKOS semantic relation on a declared class: "
-        f"{subject} {predicate} {obj}"
+        (subject, predicate, obj)
         for subject, predicate, obj in sorted(graph, key=lambda triple: tuple(map(str, triple)))
         if predicate in SKOS_SEMANTIC_RELATIONS
         and (subject in classes or obj in classes)
     ]
 
 
-def check_class_semantic_relations() -> list[str]:
-    # Only the default root is the published shared ontology. The research
-    # and case-study overlays carry additional unresolved mappings and are
-    # outside this B-147 guard until their separate alignment review.
-    root = DEFAULT_BUILD_ROOT
+def check_class_semantic_relations(base: Path = ROOT) -> tuple[list[str], str]:
+    """Return the failures of check 6, and a sentence that says what it read."""
+    default = base / DEFAULT_BUILD_ROOT
+    overlays = sorted(set(default.parent.glob("*.ttl")) - {default})
+    views = sorted((default.parent / "views").glob("*.ttl"))
+    failures = []
+    if not overlays:
+        failures.append(f"check 6 found no build file beside {DEFAULT_BUILD_ROOT}")
+    if not views:
+        failures.append(f"check 6 found no view in {DEFAULT_BUILD_ROOT.parent / 'views'}")
+    parsed = {}
+    graph = Graph()
     try:
-        graph = _import_closure(ROOT / root, require_resolved_imports=True)
+        graph = _import_closure(
+            default, *overlays, *views, require_resolved_imports=True, parsed=parsed
+        )
     except (FileNotFoundError, ValueError) as error:
-        return [f"{root}: {error}"]
-    return _class_semantic_relation_failures(graph, str(root))
+        failures.append(f"check 6 cannot read all the files: {error}")
+    links = [triple for triple in graph if triple[1] in SKOS_SEMANTIC_RELATIONS]
+    classes = [term for term in _declared_classes(graph) if isinstance(term, URIRef)]
+    for triple in _class_semantic_relations(graph):
+        subject, predicate, obj = triple
+        files = ", ".join(
+            str(path.relative_to(base)) for path, local in parsed.items() if triple in local
+        )
+        failures.append(
+            f"{files}: SKOS semantic relation on a declared class: "
+            f"{subject} {predicate} {obj}"
+        )
+    if not links or not classes:
+        failures.append(
+            f"check 6 found {len(links)} SKOS links and {len(classes)} declared "
+            "classes, so it tested nothing"
+        )
+    return failures, (
+        f"Check 6 tested {len(links)} SKOS links against {len(classes)} declared classes, "
+        f"in {len(overlays) + 1} build files and {len(views)} view files "
+        f"({len(parsed)} files with their imports)."
+    )
 
 
 def self_test_class_semantic_relations() -> None:
@@ -268,13 +306,12 @@ def self_test_class_semantic_relations() -> None:
         graph.add((concept_iri, RDF.type, SKOS.Concept))
         graph.add((class_iri, predicate, concept_iri))
         graph.add((concept_iri, predicate, class_iri))
-        failures = _class_semantic_relation_failures(graph, "self-test")
-        if len(failures) != 2:
+        if len(_class_semantic_relations(graph)) != 2:
             raise AssertionError(f"SKOS pun detector missed {predicate} on {class_type}")
         graph.remove((class_iri, predicate, concept_iri))
         graph.remove((concept_iri, predicate, class_iri))
         graph.add((concept_iri, predicate, concept_iri))
-        if _class_semantic_relation_failures(graph, "self-test"):
+        if _class_semantic_relations(graph):
             raise AssertionError(f"SKOS pun detector rejected concept relation {predicate}")
     # A missing import can hide the class declaration that makes a relation
     # unsafe, so a clean result requires proving that the catalog reached it.
@@ -291,6 +328,50 @@ def self_test_class_semantic_relations() -> None:
             pass
         else:
             raise AssertionError("SKOS pun detector ignored an unresolved import")
+    self_test_class_link_files()
+
+
+def self_test_class_link_files() -> None:
+    """Check 6 must report a wrong link in each kind of file that it reads.
+
+    Each file of this small ontology declares a class of its own, and no file
+    imports another. The check reports a link in one file to the class of
+    another only if it tests all links against the classes of all files.
+    """
+    prefixes = (
+        "@prefix ex: <https://example.org/> . "
+        "@prefix owl: <http://www.w3.org/2002/07/owl#> . "
+        "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> . "
+        "@prefix skos: <http://www.w3.org/2004/02/skos/core#> . "
+    )
+    good = {
+        DEFAULT_BUILD_ROOT: "ex:Main a owl:Class . ex:A skos:closeMatch ex:B .",
+        Path("ontology") / "overlay.ttl": "ex:Overlay a owl:Class . ex:A skos:relatedMatch ex:B .",
+        Path("ontology") / "views" / "view.ttl":
+            "ex:View a owl:Class . ex:A rdfs:seeAlso ex:Main .",
+    }
+
+    def failures(files: dict) -> list[str]:
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory).resolve()
+            for name, text in files.items():
+                (base / name).parent.mkdir(parents=True, exist_ok=True)
+                (base / name).write_text(prefixes + text, encoding="utf-8")
+            return check_class_semantic_relations(base)[0]
+
+    if found := failures(good):
+        raise AssertionError(f"check 6 rejected its good example: {found}")
+    for name, text in good.items():
+        for class_name in ("ex:Main", "ex:Overlay", "ex:View"):
+            found = failures({**good, name: f"{text} ex:A skos:closeMatch {class_name} ."})
+            if len(found) != 1 or not found[0].startswith(f"{name}: SKOS semantic relation"):
+                raise AssertionError(
+                    f"check 6 did not report a link from {name} to {class_name} once: {found}"
+                )
+        if not failures({other: good[other] for other in good if other != name}):
+            raise AssertionError(f"check 6 passed with no {name}")
+    if not failures({name: "ex:Main a owl:Class ." for name in good}):
+        raise AssertionError("check 6 passed with no SKOS link to test")
 
 
 def check_foreign_subject_labels() -> list:
@@ -335,7 +416,17 @@ def _catalog_index() -> dict:
     return index
 
 
-def _import_closure(root_path: Path, *, require_resolved_imports: bool = False) -> Graph:
+def _import_closure(
+    *root_paths: Path,
+    require_resolved_imports: bool = False,
+    parsed: dict[Path, Graph] | None = None,
+) -> Graph:
+    """Merge the files at root_paths and all that they import.
+
+    Pass the same parsed dictionary to several calls to read each file only
+    once, and to see afterwards which files were read.
+    """
+    parsed = {} if parsed is None else parsed
     index = _catalog_index()
     graph = Graph()
     seen = set()
@@ -349,8 +440,9 @@ def _import_closure(root_path: Path, *, require_resolved_imports: bool = False) 
                 raise FileNotFoundError(f"ontology import file does not exist: {path}")
             return
         seen.add(path)
-        local = Graph()
-        local.parse(path, format="turtle")
+        if path not in parsed:
+            parsed[path] = Graph().parse(path, format="turtle")
+        local = parsed[path]
         for triple in local:
             graph.add(triple)
         for imported in sorted(local.objects(None, OWL.imports), key=str):
@@ -361,7 +453,8 @@ def _import_closure(root_path: Path, *, require_resolved_imports: bool = False) 
                 continue
             visit(target)
 
-    visit(root_path)
+    for root_path in root_paths:
+        visit(root_path)
     return graph
 
 
@@ -410,14 +503,16 @@ def check_label_unambiguity() -> list:
 
 def main() -> None:
     self_test_class_semantic_relations()
+    class_link_failures, class_link_scope = check_class_semantic_relations()
     failures = (
         check_foreign_subjects()
         + check_tier_mixing()
         + check_dual_typing()
         + check_foreign_subject_labels()
         + check_label_unambiguity()
-        + check_class_semantic_relations()
+        + class_link_failures
     )
+    print(class_link_scope)
     if failures:
         for failure in failures:
             print(failure)
@@ -426,7 +521,7 @@ def main() -> None:
           "modules, no tier-mixed pairs in the default spine, no dual-typed IRIs, "
           "no labels on foreign-namespace subjects, one label per subject per "
           "language in every build closure, no SKOS semantic relation on a "
-          "declared class in the default closure.")
+          "declared class in any build file or view.")
 
 
 if __name__ == "__main__":
