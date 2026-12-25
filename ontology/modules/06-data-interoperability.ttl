@@ -29,11 +29,13 @@
 sosa:Procedure rdfs:comment "Documentation-level bridge only: in salmon data exchange this usually points to a Darwin Core Protocol record or a sampling protocol value, not to an OWL-equivalent class."@en ;
   rdfs:seeAlso dwc:Protocol, dwc:samplingProtocol .
 
-# Declaration stubs so I-ADOPT terms can be referenced without importing
-# the full I-ADOPT ontology; they add no axioms of smn's own.
+# Declaration stubs so I-ADOPT and OWL-Time terms can be referenced without
+# importing the full ontologies; they add no axioms of smn's own.
 iadopt:Variable a owl:Class .
 iadopt:Constraint a owl:Class .
 iadopt:StatisticalModifier a owl:Class .
+iadopt:Entity a owl:Class .
+time:Instant a owl:Class .
 
 # The same for the OBO and GeoSPARQL terms that modules 01, 02, 03 and 05 name
 # as superclasses. Stubbed rather than vendored because smn does not rely on
