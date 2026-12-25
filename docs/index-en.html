@@ -1842,6 +1842,9 @@ This section provides details for each class and property defined by Salmon Doma
  <div class="entity" id="http://www.w3.org/ns/sosa/Procedure">
   <h3>Procedure<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/Procedure</p>
+  <div class="comment">
+   <span class="markdown">Documentation-level bridge only: in salmon data exchange this usually points to a Darwin Core Protocol record or a sampling protocol value, not to an OWL-equivalent class.</span>
+  </div>
   <dl class="description">
    <dt>
     is in range of
@@ -7359,7 +7362,17 @@ This section provides details for each class and property defined by Salmon Doma
 <h2 id="changes" class="list">Changes from last version</h2>
 <h3 id="changeClass" class="list">Classes</h3>
 <details><summary><u>Modified classes</u></summary>
-<ul><li><a href="#/Life-HistoryCharacteristic">https://w3id.org/smn/Life-HistoryCharacteristic</a>
+<ul><li><a href="#http://www.w3.org/ns/sosa/Procedure">http://www.w3.org/ns/sosa/Procedure</a>
+<ul>
+<li>Added: rdfs:comment "Documentation-level bridge only: in salmon data exchange this usually points to a Darwin Core Protocol record or a sampling protocol value, not to an OWL-equivalent class."@en</li>
+<li>Added: rdfs:seeAlso http://rs.tdwg.org/dwc/terms/Protocol</li>
+<li>Added: rdfs:seeAlso http://rs.tdwg.org/dwc/terms/samplingProtocol</li>
+</ul>
+<ul>
+<li>Deleted: rdfs:seeAlso https://rs.tdwg.org/dwc/dp/terms/Protocol</li>
+</ul>
+</li>
+<li><a href="#/Life-HistoryCharacteristic">https://w3id.org/smn/Life-HistoryCharacteristic</a>
 <ul>
 <li>Added: rdfs:comment "A characteristic that can be observed, not a controlled value. Do not use this IRI as the vocabulary identifier for a coded life-history column: the values belong to module 07's smn:LifeHistoryTypeScheme and its two axis schemes, smn:JuvenileFreshwaterResidenceDurationScheme and smn:JuvenileRearingHabitatScheme, and a code list needs a skos:ConceptScheme, not an owl:Class (CONVENTIONS sections 3 and 4)."@en</li>
 </ul>

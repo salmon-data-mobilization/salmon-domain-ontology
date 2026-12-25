@@ -36,5 +36,5 @@ smnv:procedureDocumentedBy a owl:ObjectProperty ;
   rdfs:range smn:MethodDocumentation ;
   rdfs:isDefinedBy <https://w3id.org/smn/views/salmon-data-metamodel> .
 
-sosa:ObservingProcedure rdfs:comment "Documentation-only bridge: in salmon data exchange this usually points to a referenced protocol description rather than an OWL-equivalent class."@en ;
-  rdfs:seeAlso dwc:samplingProtocol .
+sosa:Procedure rdfs:comment "Documentation-only bridge: in salmon data exchange this usually points to a referenced protocol description rather than an OWL-equivalent class."@en ;
+  rdfs:seeAlso dwc:Protocol, dwc:samplingProtocol .

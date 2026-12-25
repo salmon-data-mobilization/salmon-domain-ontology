@@ -17,6 +17,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Build the root-ontology-only WIDOCO input: `make docs-widoco-input`
 - Verify flat TTL is up-to-date: `make verify-flat-ttl`
 - Verify ontology Turtle parses cleanly: `make verify-ontology-parse`
+- Verify every SOSA, PROV-O and Darwin Core name in use is one that its owner publishes: `make verify-foreign-names`
 - Verify year/age/abundance semantic contracts and the mixed-grain example: `make verify-year-age-semantic-contract`
 - Verify every local term has a definition, or a row in `ontology/definition-exemptions.csv` naming the item that will define or delete it: `make verify-term-definitions`
 - Verify no released term is gone or changed kind without a row in `ontology/released-term-changes.csv`: `make verify-released-terms`
@@ -50,6 +51,10 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
   - Parse all ontology Turtle files:
     ```bash
     make verify-ontology-parse
+    ```
+  - Verify every SOSA, PROV-O and Darwin Core name in use exists in the vendored copy of its owner's file:
+    ```bash
+    make verify-foreign-names
     ```
   - Rebuild and verify the flat master artifact does not drift:
     ```bash

@@ -22,6 +22,7 @@ help:
 	@echo "  compose-flat-ttl  Build flattened read-only root TTL from source imports"
 	@echo "  docs-widoco-input Build the root-ontology-only input used by WIDOCO"
 	@echo "  verify-ontology-parse  Parse all ontology Turtle files with rdflib"
+	@echo "  verify-foreign-names  Fail on a SOSA, PROV-O or Darwin Core name that its owner does not publish"
 	@echo "  verify-profile-rules  Check harness modules (PROFILE_QUESTIONS: pinned graph question directory)"
 	@echo "  test-profile-rules  Exercise the profile verifier's invented fixtures"
 	@echo "  verify-year-age-semantic-contract  Verify year, age, abundance, and example semantics"
@@ -104,6 +105,12 @@ docs-widoco-input: compose-flat-ttl
 
 verify-ontology-parse:
 	@python3 scripts/verify_ontology_parse.py
+
+.PHONY: verify-foreign-names
+verify-foreign-names:
+	@python3 scripts/verify_foreign_names.py
+
+test: verify-foreign-names
 
 verify-profile-rules:
 	@python3 -I scripts/verify_profile_rules.py --questions "$(PROFILE_QUESTIONS)"

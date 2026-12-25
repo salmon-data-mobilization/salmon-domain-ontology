@@ -57,6 +57,7 @@ This file tracks technical debt with rationale, impact, and remediation notes. K
 
 **Resolved Date**: 2026-03-15
 **Resolution**: replaced the `sosa:ObservingProcedure owl:equivalentClass dwc:Protocol` axiom in `ontology/modules/06-data-interoperability.ttl` with a documentation-level bridge (`rdfs:comment` + `rdfs:seeAlso` to `dwc:protocol` and `dwcdp:Protocol`). `make docs-refresh` now completes without the previous ROBOT conversion warning.
+**Update 2026-12-24**: neither target and not even the subject was a term that its owner publishes. The bridge now goes from `sosa:Procedure` to `dwc:Protocol`, a Darwin Core class since 2026-05-26, and `dwc:samplingProtocol`. `make verify-foreign-names` checks this.
 **Lessons Learned**: publication-oriented interoperability hints belong in documentation-level or annotation-level bridges unless both sides are clean OWL classes with compatible semantics.
 
 ### 2026-03-15 — Migration scaffolding for build/verify docs path is in place
