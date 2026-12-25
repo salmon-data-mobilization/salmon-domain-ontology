@@ -10,21 +10,26 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 
 ## Build
 
-- Canonical release path: `make release VERSION=X.Y.Z`
+- Install the Python packages of the checks and the docs build, in the versions that CI uses: `pip install -r scripts/requirements.txt`
+- Canonical release path: `make release VERSION=X.Y.Z`. First bring the change note in `docs/migrations/` up to date (`docs/context/widoco.md`)
 - Canonical publication refresh: `make docs-refresh`
 - Compose split case-study fragments: `make compose-case-study-modules`
 - Rebuild flattened master TTL: `make compose-flat-ttl`
 - Build the root-ontology-only WIDOCO input: `make docs-widoco-input`
 - Verify flat TTL is up-to-date: `make verify-flat-ttl`
 - Verify ontology Turtle parses cleanly: `make verify-ontology-parse`
-- Verify every SOSA, PROV-O and Darwin Core name in use is one that its owner publishes: `make verify-foreign-names`
+- Verify every SOSA, PROV-O, Darwin Core, I-ADOPT and gcdfo name in use is one that its owner publishes, and every `smn:` name is declared, except the module, profile, view and example addresses, which are not looked up: `make verify-foreign-names`
 - Verify year/age/abundance semantic contracts and the mixed-grain example: `make verify-year-age-semantic-contract`
-- Verify every local term has a definition, is retired with a notice, or has a row in `ontology/definition-exemptions.csv` (a file that exists only while it has rows) naming the item that will define or retire it: `make verify-term-definitions`
+- Verify every local term has a definition, is retired with a notice, or has a row in `ontology/definition-exemptions.csv` (a file that exists only while it has rows) naming the item that will define or retire it, and that each retired term has `dcterms:isReplacedBy` or `rdfs:seeAlso` and none that ends on a retired `smn:` term: `make verify-term-definitions`
 - Verify no released term is gone or changed kind without a row in `ontology/released-term-changes.csv`: `make verify-released-terms`
+- Verify each release folder has a `MANIFEST.sha256` that agrees with its files: `make verify-release-checksums`
+- Released files stay as they are: a step in `.github/workflows/ci.yml` rejects a pull request that changes, renames or deletes an `smn.*` file or `MANIFEST.sha256` in a release folder that the base commit has. It has no make target. A new folder passes, and so does a change of `index.html`.
+- Verify the mapping rules in `CONVENTIONS.md` section 5b: where statements about outside terms are, one mapping strength for each pair, no term that is both a class or property and a SKOS concept, one label for each term, no label that two shared `smn:` terms have, and no SKOS link on a class: `make verify-mapping-policy`
 - Verify each property that names one concept scheme takes its values from it, with the SHACL shapes in `ontology/shapes/value-list-shapes.ttl`: `make verify-value-list-shapes`
-- Verify WIDOCO term anchors stay stable: `make verify-doc-term-anchors`
+- Verify no class that is defined as a quantity (a number, a rate, a proportion) sits under a process: `make verify-quantity-parents`
+- Verify WIDOCO term anchors stay stable, and that both pages have the unknown-term message: `make verify-doc-term-anchors`
 - Verify every term has at most one definition per language, one domain and one range, and that no parent link makes a loop or leaves its scheme: `make verify-term-structure`
-- Verify WIDOCO version metadata renders from source: `make verify-doc-version-metadata`
+- Verify `owl:priorVersion` names the newest release below the version, and WIDOCO version metadata renders from source: `make verify-doc-version-metadata`
 - Verify every asserted superclass IRI is declared or vendored: `make verify-superclass-declarations`
 - Verify no source link still has the all-zero placeholder commit (its own step in CI, and needed by both release targets, but not in `make test`): `make verify-source-commits`
 - Verify the default build has no contradiction, after ROBOT reports the three known-bad classes in `scripts/reasoner-known-bad.ttl` (a CI job of its own, not in `make test`; needs Java and `make install-robot`): `make verify-reasoner`
@@ -43,7 +48,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
   - `salmon-domain-ontology.ttl` - generated flattened, import-free master TTL artifact for one-file consumers
   - `docs/index.html` - latest generated HTML docs
   - `docs/smn.ttl` / `docs/smn.owl` / `docs/smn.jsonld` - latest downloadable serializations
-  - `docs/releases/<version>/` - immutable release snapshot surface
+  - `docs/releases/<version>/` - immutable release snapshot surface, with the checksums of its three data files in `MANIFEST.sha256`; a data package cites a release and not the latest files (`README.md`, "Which file to use")
   - `ontology/views/salmon-data-metamodel.ttl` - optional non-normative metamodel view (not part of default imports)
   - `ontology/examples/fraser-stock-recruit-year-age.ttl` - non-normative Data Cube/SOSA competency example (not part of default imports)
 
@@ -54,7 +59,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
     ```bash
     make verify-ontology-parse
     ```
-  - Verify every SOSA, PROV-O and Darwin Core name in use exists in the vendored copy of its owner's file:
+  - Verify every SOSA, PROV-O, Darwin Core, I-ADOPT and gcdfo name in use exists in the vendored copy or list of its owner's names, and every `smn:` name under `ontology/` is declared, except the module, profile, view and example addresses:
     ```bash
     make verify-foreign-names
     ```
@@ -66,7 +71,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
     ```bash
     make verify-year-age-semantic-contract
     ```
-  - Verify every local `smn:` term has a definition, a notice that retires it, or an exemption row that is not stale:
+  - Verify every local `smn:` term has a definition, a notice that retires it, or an exemption row that is not stale, and that each retired term has `dcterms:isReplacedBy` or `rdfs:seeAlso` and none that ends on a retired `smn:` term:
     ```bash
     make verify-term-definitions
     ```
@@ -74,11 +79,23 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
     ```bash
     make verify-released-terms
     ```
+  - Verify each folder in `docs/releases/` has a `MANIFEST.sha256` that lists its files with their checksums:
+    ```bash
+    make verify-release-checksums
+    ```
+  - Verify the mapping, kind and label rules of `CONVENTIONS.md` section 5b:
+    ```bash
+    make verify-mapping-policy
+    ```
   - Verify the value list shapes report every value from the wrong scheme, and run them over the ontology's own statements:
     ```bash
     make verify-value-list-shapes
     ```
-  - Verify documented `smn:` terms still expose stable WIDOCO `#/Term` anchors:
+  - Verify no class that is defined as a quantity sits under a process:
+    ```bash
+    make verify-quantity-parents
+    ```
+  - Verify documented `smn:` terms still expose stable WIDOCO `#/Term` anchors, and that both pages have the message for a name that is not a term:
     ```bash
     make verify-doc-term-anchors
     ```
@@ -86,7 +103,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
     ```bash
     make verify-term-structure
     ```
-  - Verify the generated WIDOCO HTML still exposes ontology release metadata:
+  - Verify `owl:priorVersion` names the newest release in `docs/releases/` below the version, and the generated WIDOCO HTML still exposes ontology release metadata:
     ```bash
     make verify-doc-version-metadata
     ```
@@ -133,7 +150,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 
 ## Canonical Implementations (Per Feature)
 
-- Shared ontology core -> `ontology/salmon-domain-ontology.ttl` importing modules `01`-`07` plus `ontology/modules/alignment-main.ttl`
+- Shared ontology core -> `ontology/salmon-domain-ontology.ttl` importing modules `01`-`07` plus `ontology/modules/alignment-main.ttl` and `ontology/modules/alignment-upper.ttl`
 - Flattened one-file build artifact -> `salmon-domain-ontology.ttl` (auto-generated from the canonical core source)
 - WIDOCO docs input -> `release/tmp/widoco-input.ttl` (auto-generated from the flattened artifact with only the root ontology declaration retained)
 - Research alignment overlay -> `ontology/salmon-domain-ontology-research.ttl` + `ontology/modules/alignment-research.ttl`
