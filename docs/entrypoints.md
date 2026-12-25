@@ -45,7 +45,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
   - `salmon-domain-ontology.ttl` - generated flattened, import-free master TTL artifact for one-file consumers
   - `docs/index.html` - latest generated HTML docs
   - `docs/smn.ttl` / `docs/smn.owl` / `docs/smn.jsonld` - latest downloadable serializations
-  - `docs/releases/<version>/` - immutable release snapshot surface, with the checksums of its files in `MANIFEST.sha256`
+  - `docs/releases/<version>/` - immutable release snapshot surface, with the checksums of its three data files in `MANIFEST.sha256`; a data package cites a release and not the latest files (`README.md`, "Which file to use")
   - `ontology/views/salmon-data-metamodel.ttl` - optional non-normative metamodel view (not part of default imports)
   - `ontology/examples/fraser-stock-recruit-year-age.ttl` - non-normative Data Cube/SOSA competency example (not part of default imports)
 
