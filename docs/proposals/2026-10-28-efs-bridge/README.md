@@ -1,9 +1,19 @@
-# Draft shared terms and bridge for PSC-CV-000035
+# Proposal of two shared terms and a bridge for PSC-CV-000035
 
-Prepared 2026-10-28 at Brett's request. This is an unapproved proposal, outside
-every ontology import spine, flattened artifact, documentation build and
-release. The `smn:` identifiers below are proposed names, not minted terms.
-The original PSC definition is retained verbatim in the bridge.
+## Decision (waits for the owner's yes)
+
+This decision is prepared and not made. The owner, Brett Johnson, makes it. On his yes, put the date in both rows and delete this paragraph and the words "(waits for the owner's yes)" in the heading.
+
+| Proposed term | Decision | Date |
+|---|---|---|
+| `smn:SpawnerAbundance` | Not accepted now. For a spawner count, use the DFO term `gcdfo:SpawnerAbundance` as the term and `smn:Abundance` as its property, as the owner ruled on 2026-12-23. | waits for the owner's yes |
+| `smn:UnspawnedEggAdjustment` | Not accepted now. The correction for eggs that were not spawned stays in the PSC vocabulary, in the definition of `PSC-CV-000035`. | waits for the owner's yes |
+
+**What would change it:** data from a second agency that needs the term. Propose it again then, with the evidence of both agencies.
+
+Neither IRI was minted. No file under `ontology/` and no release has one of them.
+
+The other files of this folder were deleted with this decision, and CI no longer runs the check `validate-draft.py`. All of them are in [the folder at commit `3efeb85`](https://github.com/salmon-data-mobilization/salmon-domain-ontology/tree/3efeb85662622e77e7627559501ea6d53e63d8ef/docs/proposals/2026-10-28-efs-bridge). The text below is the proposal of 2026-10-28. Its title and first paragraph are replaced by this section, and its links and its section on validation have changed.
 
 ## Recommendation
 
@@ -37,7 +47,7 @@ assertion of equivalence published by NERC. The
 [S10 collection](https://vocab.nerc.ac.uk/collection/S10/current/) is maintained
 by BODC, published by NERC and licensed CC BY 4.0. Version 2 is dated
 2013-11-12. The preserved Turtle receipt is
-[`evidence/nerc-s10-s102-v2.ttl`](evidence/nerc-s10-s102-v2.ttl), SHA-256
+[`evidence/nerc-s10-s102-v2.ttl`](https://github.com/salmon-data-mobilization/salmon-domain-ontology/blob/3efeb85662622e77e7627559501ea6d53e63d8ef/docs/proposals/2026-10-28-efs-bridge/evidence/nerc-s10-s102-v2.ttl), SHA-256
 `b0e884a4593d9791df61f8f1c7dacbe650c90a30637f9e3dbfc1fac6087d35ff`,
 retrieved at 2026-10-29T03:38:09Z (2026-10-28 Pacific time).
 
@@ -118,7 +128,7 @@ synonym between escapement and spawner abundance.
 
 ## The PSC bridge
 
-[`psc-cv-000035-bridge.ttl`](psc-cv-000035-bridge.ttl) preserves the PSC
+[`psc-cv-000035-bridge.ttl`](https://github.com/salmon-data-mobilization/salmon-domain-ontology/blob/3efeb85662622e77e7627559501ea6d53e63d8ef/docs/proposals/2026-10-28-efs-bridge/psc-cv-000035-bridge.ttl) preserves the PSC
 definition supplied by Brett exactly, including its EFS prefix. The bridge
 adds I-ADOPT variable-instance typing to the PSC SKOS concept in an agency
 overlay; it does not turn that identifier into an OWL class or change the
@@ -136,7 +146,7 @@ SKOS-only PSC authoring/release contract.
 | Result category | `smn:SpawnerAbundance` on the result, with the precise variable still linked from the observation |
 | Units | Individual/female-equivalent abundance, recorded on results, outside I-ADOPT's component list |
 
-[`example-observations.ttl`](example-observations.ttl) is explicitly synthetic.
+[`example-observations.ttl`](https://github.com/salmon-data-mobilization/salmon-domain-ontology/blob/3efeb85662622e77e7627559501ea6d53e63d8ef/docs/proposals/2026-10-28-efs-bridge/example-observations.ttl) is explicitly synthetic.
 It separates an unadjusted female result of 100 from an EFS result of 50 when
 the estimated proportion of eggs spawned is 0.5. Both results use the proposed
 spawner-abundance result class and the same general characteristic; their
@@ -145,22 +155,6 @@ reconstruction or validation of any PSC stock-year row.
 
 ## Validation and review
 
-Run `python validate-draft.py` from this directory in an environment containing
-`rdflib`. The check parses the draft and the pinned NERC receipt, compares the
-PSC literal with Brett's supplied text and, when a sibling PSC checkout is
-available, its authoring CSV. CI reports whether that additional authoring
-comparison was available. The check also
-checks component roles and the result/procedure distinction, checks the
-synthetic derivation, and rejects cross-kind SKOS matching or class/concept
-punning. It also checks that the normative core import closure cannot reach
-these proposal files. Mutation controls demonstrate that literal drift,
-class/concept punning and replacing EFS with the raw count are rejected.
+The draft had its own check, [`validate-draft.py`](https://github.com/salmon-data-mobilization/salmon-domain-ontology/blob/3efeb85662622e77e7627559501ea6d53e63d8ef/docs/proposals/2026-10-28-efs-bridge/validate-draft.py). It tested the structure of the draft files and of the synthetic example, and that no import of the core reached them. It gave no biological approval.
 
-These are structural and synthetic checks. They are not biological approval,
-an exhaustive OWL consistency proof or a release gate. Domain review still
-needs to accept the NERC sample-to-population-component interpretation, the
-shared procedure's reuse scope, and the proposed result class's boundary.
-Only after domain review should the two shared terms enter their owning
-modules or the bridge be adopted for production. Merging these proposal
-files retains their draft status; it does not admit the terms, assert
-biological approval, or add them to the published ontology core.
+If a term is proposed again, domain review still needs to accept the NERC sample-to-population-component interpretation, the shared procedure's reuse scope, and the proposed result class's boundary.
