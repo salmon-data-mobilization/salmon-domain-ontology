@@ -28,12 +28,13 @@ help:
 	@echo "  verify-year-age-semantic-contract  Verify year, age, abundance, and example semantics"
 	@echo "  verify-term-definitions  Fail on a local term with no definition and no exemption row"
 	@echo "  verify-released-terms  Fail on a released term that is gone or changed kind and has no recorded change"
+	@echo "  verify-release-checksums  Fail on a release folder whose MANIFEST.sha256 is missing or disagrees with its files"
 	@echo "  verify-value-list-shapes  Fail on a value from outside the concept scheme that its property names"
 	@echo "  verify-quantity-parents  Fail on a class that is defined as a quantity and sits under a process"
 	@echo "  verify-flat-ttl  Verify committed flat TTL is in sync with source"
 	@echo "  verify-term-structure  Fail on a second definition, domain or range, a loop, or a broader link into another scheme"
-	@echo "  verify-doc-term-anchors  Verify WIDOCO HTML exposes stable #/Term anchors"
-	@echo "  verify-doc-version-metadata  Verify WIDOCO HTML exposes ontology version metadata"
+	@echo "  verify-doc-term-anchors  Verify WIDOCO HTML exposes stable #/Term anchors and the unknown-term message"
+	@echo "  verify-doc-version-metadata  Verify the prior version, and that WIDOCO HTML exposes ontology version metadata"
 	@echo "  verify-superclass-declarations  Fail on an asserted superclass IRI that nothing declares"
 	@echo "  test            Run the fast validation bundle"
 	@echo "  ci              Run the full local CI bundle (docs refresh + validation)"
@@ -128,6 +129,12 @@ verify-term-definitions:
 
 verify-released-terms:
 	@python3 scripts/verify_released_terms.py
+
+.PHONY: verify-release-checksums
+verify-release-checksums:
+	@python3 scripts/verify_release_checksums.py
+
+test: verify-release-checksums
 
 verify-case-study-modules:
 	@python3 scripts/build_rda_case_study_modules.py --check
@@ -278,7 +285,9 @@ snapshot-release:
 		'</body>' \
 		'</html>' \
 		> "$$DEST/index.html"
-	@echo "Wrote snapshot: docs/releases/$(VERSION)/ (index.html + smn.{ttl,owl,jsonld})"
+	@if command -v sha256sum >/dev/null 2>&1; then sum="sha256sum"; else sum="shasum -a 256"; fi; \
+	cd "docs/releases/$(VERSION)" && $$sum smn.ttl smn.owl smn.jsonld > MANIFEST.sha256
+	@echo "Wrote snapshot: docs/releases/$(VERSION)/ (index.html + smn.{ttl,owl,jsonld} + MANIFEST.sha256)"
 
 release-snapshot: docs-refresh snapshot-release
 
