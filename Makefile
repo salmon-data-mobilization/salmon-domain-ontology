@@ -28,6 +28,7 @@ help:
 	@echo "  verify-term-definitions  Fail on a local term with no definition and no exemption row"
 	@echo "  verify-released-terms  Fail on a released term that is gone or changed kind and has no recorded change"
 	@echo "  verify-value-list-shapes  Fail on a value from outside the concept scheme that its property names"
+	@echo "  verify-quantity-parents  Fail on a class that is defined as a quantity and sits under a process"
 	@echo "  verify-flat-ttl  Verify committed flat TTL is in sync with source"
 	@echo "  verify-doc-term-anchors  Verify WIDOCO HTML exposes stable #/Term anchors"
 	@echo "  verify-doc-version-metadata  Verify WIDOCO HTML exposes ontology version metadata"
@@ -131,6 +132,12 @@ verify-method-shapes:
 
 verify-value-list-shapes:
 	@python3 scripts/verify_value_list_shapes.py
+
+.PHONY: verify-quantity-parents
+verify-quantity-parents:
+	@python3 scripts/verify_quantity_parents.py
+
+test: verify-quantity-parents
 
 verify-reasoner: check-robot
 	@echo "Running ELK reasoner over the modular build (catalog-resolved imports)..."
