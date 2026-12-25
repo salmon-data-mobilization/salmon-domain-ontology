@@ -29,6 +29,7 @@ help:
 	@echo "  verify-term-definitions  Fail on a local term with no definition, unless it is retired with a notice or has an exemption row, and on a retired term with no pointer to a term in use"
 	@echo "  verify-released-terms  Fail on a released term that is gone or changed kind and has no recorded change"
 	@echo "  verify-release-checksums  Fail on a release folder whose MANIFEST.sha256 is missing or disagrees with its files"
+	@echo "  verify-mapping-policy  Fail on a misplaced or double mapping, a term of two kinds, a label on an outside term, or a label that two terms share"
 	@echo "  verify-value-list-shapes  Fail on a value from outside the concept scheme that its property names"
 	@echo "  verify-quantity-parents  Fail on a class that is defined as a quantity and sits under a process"
 	@echo "  verify-flat-ttl  Verify committed flat TTL is in sync with source"
