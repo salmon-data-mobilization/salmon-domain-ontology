@@ -215,6 +215,8 @@ stops.
 
 <!-- commons-evidence E04 end -->
 
+> **Note, 2026-12-24, not part of the original text (ruled by Brett; it answers the hub question Q48).** A record names the species or family that was observed by linking to that record in an outside list, with `smn:observedTaxonSpecies` or `smn:observedTaxonFamily`. The terms of `smn` use WoRMS and the scientific name as text, as above. A data set may use any named list, such as WoRMS or NCBI Taxonomy. `smn` still mints no species entry. Records coded as steelhead refer to *Oncorhynchus mykiss*.
+
 The reasons the species *scheme* was withdrawn are unchanged and still hold,
 so they are kept rather than rewritten:
 

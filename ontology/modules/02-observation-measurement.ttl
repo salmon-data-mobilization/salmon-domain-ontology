@@ -341,13 +341,20 @@ smn:hasMeasurement a owl:ObjectProperty ;
 
 smn:observedTaxonFamily a owl:ObjectProperty ;
   rdfs:label "observed taxon family"@en ;
+  iao:0000115 "Relates an observation to the family in which the taxon assigned to the observed organism or organisms is classified, given as a reference to that family in a named taxonomic authority; the value refers to the taxon and is not an instance of it."@en ;
   rdfs:domain sosa:Observation ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Composed from the Darwin Core List of Terms (TDWG), the Darwin Core RDF guide and the Darwin Core Conceptual Model, and from the observation of Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017."@en ;
+  dcterms:source <https://dwc.tdwg.org/list/> , <https://dwc.tdwg.org/rdf/> , <https://dwc.tdwg.org/cm/> , <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observed-taxon-family-and-species.md> .
 
 smn:observedTaxonSpecies a owl:ObjectProperty ;
   rdfs:label "observed taxon species"@en ;
+  iao:0000115 "Relates an observation to the species-rank taxon assigned to the observed organism or organisms, given as a reference to that species in a named taxonomic authority; the value refers to the taxon and is not an instance of it."@en ;
+  rdfs:comment "Records coded as steelhead refer to Oncorhynchus mykiss."@en ;
   rdfs:domain sosa:Observation ;
-  rdfs:isDefinedBy <https://w3id.org/smn> .
+  rdfs:isDefinedBy <https://w3id.org/smn> ;
+  iao:0000119 "Composed from the Darwin Core List of Terms (TDWG), the Darwin Core RDF guide and the Darwin Core Conceptual Model, and from the observation of Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017."@en ;
+  dcterms:source <https://dwc.tdwg.org/list/> , <https://dwc.tdwg.org/rdf/> , <https://dwc.tdwg.org/cm/> , <https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/> , <https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observed-taxon-family-and-species.md> .
 
 smn:hasEventType a owl:ObjectProperty ;
   rdfs:label "has event type"@en ;
