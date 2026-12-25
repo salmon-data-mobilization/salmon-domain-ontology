@@ -1008,8 +1008,8 @@ smn:AgeNotation a skos:Concept ;
     dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl> ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> ;
-    skos:closeMatch <https://w3id.org/gcdfo/salmon#AgeNotation> ;
     skos:definition "A notation system used to encode salmon age values in stock-assessment data."@en ;
+    skos:exactMatch <https://w3id.org/gcdfo/salmon#AgeNotation> ;
     skos:inScheme smn:AgeNotationScheme ;
     skos:prefLabel "Age notation"@en .
 
@@ -1148,8 +1148,8 @@ smn:AgeBasis a skos:Concept ;
     dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl> ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> ;
-    skos:closeMatch <https://w3id.org/gcdfo/salmon#AgeBasis> ;
     skos:definition "The reference event or life-history point at which a salmon age value applies."@en ;
+    skos:exactMatch <https://w3id.org/gcdfo/salmon#AgeBasis> ;
     skos:inScheme smn:AgeBasisScheme ;
     skos:prefLabel "Age basis"@en .
 
@@ -1167,8 +1167,8 @@ smn:AgeDimension a skos:Concept ;
     dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl> ;
     rdfs:isDefinedBy <https://w3id.org/smn> ;
     rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> ;
-    skos:closeMatch <https://w3id.org/gcdfo/salmon#AgeDimension> ;
     skos:definition "The component of salmon age represented by a value."@en ;
+    skos:exactMatch <https://w3id.org/gcdfo/salmon#AgeDimension> ;
     skos:inScheme smn:AgeDimensionScheme ;
     skos:prefLabel "Age dimension"@en .
 

@@ -47,16 +47,16 @@ smn:BroodYearBasis skos:closeMatch gcdfo:BroodYear, odo:SALMON_00000520 .
 smn:ReturnYearBasis skos:closeMatch gcdfo:ReturnYear .
 smn:CatchYearBasis skos:closeMatch gcdfo:CatchYear .
 
-smn:AgeNotation skos:closeMatch gcdfo:AgeNotation .
+smn:AgeNotation skos:exactMatch gcdfo:AgeNotation .
 smn:GilbertRichAgeNotation skos:closeMatch gcdfo:GilbertRichAgeNotation .
 smn:EuropeanAgeNotation skos:closeMatch gcdfo:EuropeanAgeNotation .
 
-smn:AgeBasis skos:closeMatch gcdfo:AgeBasis .
+smn:AgeBasis skos:exactMatch gcdfo:AgeBasis .
 smn:AgeAtReturnBasis skos:closeMatch gcdfo:AgeAtReturnBasis .
 smn:AgeAtMaturityBasis skos:closeMatch gcdfo:AgeAtMaturityBasis .
 smn:AgeAtSamplingBasis skos:closeMatch gcdfo:AgeAtSamplingBasis .
 
-smn:AgeDimension skos:closeMatch gcdfo:AgeDimension .
+smn:AgeDimension skos:exactMatch gcdfo:AgeDimension .
 smn:TotalAgeDimension skos:closeMatch gcdfo:TotalAgeDimension .
 smn:FreshwaterAgeDimension skos:closeMatch gcdfo:FreshwaterAgeDimension .
 smn:OceanAgeDimension skos:closeMatch gcdfo:OceanAgeDimension .

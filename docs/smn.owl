@@ -118,6 +118,12 @@
 
 
 
+    <!-- http://www.w3.org/2004/02/skos/core#exactMatch -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#exactMatch"/>
+
+
+
     <!-- http://www.w3.org/2004/02/skos/core#hasTopConcept -->
 
     <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#hasTopConcept"/>
@@ -1373,8 +1379,8 @@
         <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:seeAlso rdf:resource="https://w3id.org/iadopt/ont/Constraint"/>
-        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#AgeBasis"/>
         <skos:definition xml:lang="en">The reference event or life-history point at which a salmon age value applies.</skos:definition>
+        <skos:exactMatch rdf:resource="https://w3id.org/gcdfo/salmon#AgeBasis"/>
         <skos:inScheme rdf:resource="https://w3id.org/smn/AgeBasisScheme"/>
         <skos:prefLabel xml:lang="en">Age basis</skos:prefLabel>
     </owl:NamedIndividual>
@@ -1556,8 +1562,8 @@
         <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:seeAlso rdf:resource="https://w3id.org/iadopt/ont/Constraint"/>
-        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#AgeDimension"/>
         <skos:definition xml:lang="en">The component of salmon age represented by a value.</skos:definition>
+        <skos:exactMatch rdf:resource="https://w3id.org/gcdfo/salmon#AgeDimension"/>
         <skos:inScheme rdf:resource="https://w3id.org/smn/AgeDimensionScheme"/>
         <skos:prefLabel xml:lang="en">Age dimension</skos:prefLabel>
     </owl:NamedIndividual>
@@ -1587,8 +1593,8 @@
         <dcterms:source rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:seeAlso rdf:resource="https://w3id.org/iadopt/ont/Constraint"/>
-        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#AgeNotation"/>
         <skos:definition xml:lang="en">A notation system used to encode salmon age values in stock-assessment data.</skos:definition>
+        <skos:exactMatch rdf:resource="https://w3id.org/gcdfo/salmon#AgeNotation"/>
         <skos:inScheme rdf:resource="https://w3id.org/smn/AgeNotationScheme"/>
         <skos:prefLabel xml:lang="en">Age notation</skos:prefLabel>
     </owl:NamedIndividual>
