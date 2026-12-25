@@ -8,11 +8,12 @@ import datetime as dt
 import re
 from pathlib import Path
 
+from verify_widoco_version_metadata import newest_release_below, released_versions
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "ontology" / "salmon-domain-ontology.ttl"
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
-VERSION_INFO = re.compile(r'owl:versionInfo "([^"]+)"')
 
 
 def parse_args() -> argparse.Namespace:
@@ -20,7 +21,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--version", required=True, help="New ontology version, e.g. 0.0.1")
     parser.add_argument(
         "--prior-version",
-        help="Previous ontology version. Defaults to current versionInfo or latest docs/releases snapshot.",
+        help="Previous ontology version. It must be the newest release in docs/releases/ below the new one, "
+        "which is the default.",
     )
     parser.add_argument(
         "--modified",
@@ -36,19 +38,13 @@ def require_semver(value: str, label: str) -> str:
     return value
 
 
-def infer_prior_version(text: str) -> str | None:
-    current = VERSION_INFO.search(text)
-    if current:
-        return current.group(1)
-
-    release_root = ROOT / "docs" / "releases"
-    if not release_root.exists():
-        return None
-
-    versions = sorted(
-        path.name for path in release_root.iterdir() if path.is_dir() and SEMVER.match(path.name)
-    )
-    return versions[-1] if versions else None
+def find_prior_version(version: str, given: str | None) -> str:
+    newest = newest_release_below(version, released_versions())
+    if newest is None:
+        raise SystemExit(f"docs/releases/ has no release below {version}, so there is no prior version.")
+    if given not in (None, newest):
+        raise SystemExit(f"prior-version must be {newest}, the newest release below {version}, got: {given}")
+    return newest
 
 
 def update_prefix_block(lines: list[str]) -> list[str]:
@@ -127,19 +123,12 @@ def update_ontology_block(lines: list[str], version: str, prior_version: str, mo
 def main() -> int:
     args = parse_args()
     version = require_semver(args.version, "version")
-    prior_version = require_semver(args.prior_version, "prior-version") if args.prior_version else None
-
-    text = SOURCE.read_text(encoding="utf-8")
-    inferred_prior = infer_prior_version(text)
-    if prior_version is None:
-        if inferred_prior is None:
-            raise SystemExit("Could not infer prior version; pass --prior-version explicitly.")
-        prior_version = require_semver(inferred_prior, "prior-version")
+    prior_version = find_prior_version(version, args.prior_version)
 
     if not re.match(r"^\d{4}-\d{2}-\d{2}$", args.modified):
         raise SystemExit(f"modified must be YYYY-MM-DD, got: {args.modified}")
 
-    lines = text.splitlines()
+    lines = SOURCE.read_text(encoding="utf-8").splitlines()
     lines = update_prefix_block(lines)
     lines = update_ontology_block(lines, version=version, prior_version=prior_version, modified=args.modified)
     SOURCE.write_text("\n".join(lines) + "\n", encoding="utf-8")
