@@ -310,7 +310,7 @@ Current posture:
 
 ### When a meaning changes
 
-An address keeps its meaning. A new meaning gets a new address, and the old term stays, marked as replaced. If a definition described the intended meaning wrongly, correct it at the same address and say in the pull request and in `knowledge/log.md` what was wrong. A corrected parent, domain or range for the same meaning keeps the address and is listed in the release.
+An address keeps its meaning. A new meaning gets a new address, and the old term stays, marked as replaced. If a definition described the intended meaning wrongly, correct it at the same address and say in the pull request and in `knowledge/log.md` what was wrong. A corrected parent, domain or range for the same meaning keeps the address and is listed in the release. That list is in the migration notes of the release (point 3 above).
 
 Mark the old term as the pattern below says. Its pointer to the new term is `rdfs:seeAlso`, because the meaning is not the same. For the same reason, leave `new_iri` empty in its row of `docs/migrations/smn-internal-renames.csv`, and name the new term in the notes.
 
@@ -354,7 +354,7 @@ A new term has one of these two, or both:
 - `dcterms:source <https://example.org/source>`, with an address that contains the meaning. `iao:0000119 "Citation text here."@en` can give the citation beside it.
 - `iao:0000119` that says that the definition was written here and names the decision record, for example `iao:0000119 "Definition written for the Salmon Domain Ontology; see docs/adr/0005."@en`.
 
-A copy of the term in smn or gcdfo is not a source. A term that was here before this rule gets a source when one is found.
+A copy of the term in smn or gcdfo is not a source. If neither form is possible, for example for a book with no address or for a definition that only gcdfo has, do not add the term yet and ask in the pull request. A term that was here before this rule gets a source when one is found.
 
 A retired term is the one exception to the lists above: with its notice it may have no definition (section 9).
 
@@ -366,10 +366,12 @@ A term has at most one definition per language, counting `obo:IAO_0000115` and `
 
 ### Backfilling migrated terms
 
-These rules are for shared `smn:` terms that were migrated from another ontology or profile before. A term that moves here now is a new term, so it needs the source of its definition.
+When a shared `smn:` term comes from another ontology or profile, now or before:
 1. reuse the existing definition/provenance text exactly where possible
 2. do **not** invent new IRIs, sources, or definitions during migration cleanup
 3. if a field cannot be filled from existing written material, leave the term unresolved and track it in `docs/annotation-gap-ledger.md` for follow-up
+
+A term that moves here now is also a new term. Rule 3 is not enough for it: it needs the source of its definition.
 
 ### Rendering rule of thumb
 
