@@ -49,7 +49,8 @@ smn:CatchYearBasis skos:closeMatch gcdfo:CatchYear .
 
 # "Brood year" in the DataONE salmon ontology, which types it as a class, so
 # the pointer above is rdfs:seeAlso and not a SKOS match (CONVENTIONS section
-# 5). The declaration lets verify_mapping_policy.py see that it is a class.
+# 5). The declaration lets verify_mapping_policy.py see that it is a class, and
+# verify_year_age_semantic_contract.py fails without it.
 odo:SALMON_00000520 a owl:Class .
 
 smn:AgeNotation skos:exactMatch gcdfo:AgeNotation .

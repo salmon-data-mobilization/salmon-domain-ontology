@@ -166,6 +166,11 @@ def check_contract(graph: Graph, migrations: dict) -> None:
         (SMN.BroodYearBasis, RDFS.seeAlso, ODO.SALMON_00000520),
         "brood-year basis must point to the NCEAS/DataONE brood year with rdfs:seeAlso, because that term is a class",
     )
+    require(
+        graph,
+        (ODO.SALMON_00000520, RDF.type, OWL.Class),
+        "the NCEAS/DataONE brood year must stay declared as a class, so that verify_mapping_policy.py sees a SKOS link to it",
+    )
 
     # The four independent age axes remain independent SKOS schemes.
     age_schemes = {
