@@ -8,7 +8,7 @@ This folder is the canonical ontology source for the Salmon Domain Ontology. Eve
 
 - `salmon-domain-ontology.ttl`
   - Primary canonical local entrypoint for the shared ontology.
-  - Imports all core modules `01`–`07` plus `alignment-main`.
+  - Imports all core modules `01`–`07` plus `alignment-main` and `alignment-upper`.
   - This is the default artifact for shared-term reuse and day-to-day consumption.
 
 - `salmon-domain-ontology-research.ttl`
@@ -71,6 +71,9 @@ This folder is the canonical ontology source for the Salmon Domain Ontology. Eve
 
 - **`modules/alignment-main.ttl`**
   - Conservative bridges already considered stable enough for baseline inclusion.
+
+- **`modules/alignment-upper.ttl`**
+  - Imports the W3C alignment of SOSA to PROV-O and the Darwin Core documents for `dwc:Event` and `dwc:Organism`, and states no alignment of its own. Part of the main build.
 
 - **`modules/alignment-research.ttl`**
   - Exploratory, stronger-style alignments held out from baseline.

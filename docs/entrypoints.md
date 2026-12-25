@@ -131,7 +131,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 
 ## Canonical Implementations (Per Feature)
 
-- Shared ontology core -> `ontology/salmon-domain-ontology.ttl` importing modules `01`-`07` plus `ontology/modules/alignment-main.ttl`
+- Shared ontology core -> `ontology/salmon-domain-ontology.ttl` importing modules `01`-`07` plus `ontology/modules/alignment-main.ttl` and `ontology/modules/alignment-upper.ttl`
 - Flattened one-file build artifact -> `salmon-domain-ontology.ttl` (auto-generated from the canonical core source)
 - WIDOCO docs input -> `release/tmp/widoco-input.ttl` (auto-generated from the flattened artifact with only the root ontology declaration retained)
 - Research alignment overlay -> `ontology/salmon-domain-ontology-research.ttl` + `ontology/modules/alignment-research.ttl`
