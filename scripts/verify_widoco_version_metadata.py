@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Verify the version metadata of the ontology, in its header and on the WIDOCO pages.
 
-owl:priorVersion must name the newest release in docs/releases/ below owl:versionInfo.
+The header must have one owl:versionInfo, which is not older than a release in
+docs/releases/. owl:priorVersion must be the IRI of the newest release below it.
 Release 0.0.3 named itself, and every check passed. Versions compare as numbers, so
 0.0.10 is newer than 0.0.9.
 
@@ -18,7 +19,7 @@ from pathlib import Path
 
 from rdflib import Graph
 from rdflib.namespace import DCTERMS, OWL, RDF
-from rdflib.term import Node
+from rdflib.term import Node, URIRef
 
 from verify_released_terms import ONTOLOGY, RELEASES, VERSION, version_key
 
@@ -37,10 +38,20 @@ def newest_release_below(version: str, releases: Iterable[str]) -> str | None:
     return max(below, key=version_key, default=None)
 
 
-def prior_version_problem(version: str, priors: list[str], releases: Iterable[str]) -> str | None:
-    """What is wrong with the owl:priorVersion values of this version, or None."""
-    if not VERSION.fullmatch(version):
-        return f"owl:versionInfo is {version!r}, which is not a version such as 0.0.5"
+def newer_release(version: str, releases: Iterable[str]) -> str | None:
+    """The newest release, if this version is older than it. A version that goes back is an error."""
+    newest = max(releases, key=version_key, default=version)
+    return newest if version_key(version) < version_key(newest) else None
+
+
+def version_problem(versions: list[str], priors: list[str], releases: Iterable[str]) -> str | None:
+    """What is wrong with the owl:versionInfo and owl:priorVersion values of the header, or None."""
+    if len(versions) != 1 or not VERSION.fullmatch(versions[0]):
+        return f"owl:versionInfo is {' and '.join(versions) or 'missing'}, which is not one version such as 0.0.5"
+    version = versions[0]
+    newer = newer_release(version, releases)
+    if newer:
+        return f"owl:versionInfo is {version}, but docs/releases/ already has {newer}"
     newest = newest_release_below(version, releases)
     if newest is None:
         return f"docs/releases/ has no release below {version}, so owl:priorVersion cannot be checked"
@@ -52,16 +63,24 @@ def prior_version_problem(version: str, priors: list[str], releases: Iterable[st
 
 def self_test() -> bool:
     def reports(version: str, priors: list[str], releases: list[str]) -> bool:
-        return prior_version_problem(version, [f"{ONTOLOGY}/{prior}" for prior in priors], releases) is not None
+        return version_problem(version.split(), [f"{ONTOLOGY}/{prior}" for prior in priors], releases) is not None
 
     return (
         reports("0.0.3", ["0.0.3"], ["0.0.1", "0.0.2", "0.0.3"])  # what release 0.0.3 says
         and reports("0.0.11", ["0.0.9"], ["0.0.10", "0.0.9"])  # the newest when versions compare as text
         and reports("0.0.11", [], ["0.0.10", "0.0.9"])
         and reports("0.0.11", ["0.0.10"], [])
+        and reports("0.0.9", ["0.0.8"], ["0.0.10", "0.0.8"])  # goes back below a release
+        and reports("0.0.10 0.0.11", ["0.0.9"], ["0.0.9"])  # two versions in one header
+        and prior_versions(Graph().parse(data=f'<{ONTOLOGY}> <{OWL.priorVersion}> "text" .', format="turtle")) == ['"text"']
         and not reports("0.0.11", ["0.0.10"], ["0.0.10", "0.0.9"])
         and not reports("0.0.10", ["0.0.9"], ["0.0.10", "0.0.9"])
     )
+
+
+def prior_versions(graph: Graph) -> list[str]:
+    """The owl:priorVersion values. A text in place of an IRI keeps its quotes, so it is never the expected IRI."""
+    return sorted(str(prior) if isinstance(prior, URIRef) else prior.n3() for prior in graph.objects(None, OWL.priorVersion))
 
 
 def load_header() -> tuple[Graph, Node]:
@@ -100,14 +119,13 @@ def main() -> int:
         return 1
 
     graph, ontology = load_header()
-    version = str(graph.value(ontology, OWL.versionInfo))
-    priors = sorted(str(prior) for prior in graph.objects(ontology, OWL.priorVersion))
+    versions, priors = sorted(map(str, graph.objects(ontology, OWL.versionInfo))), prior_versions(graph)
     releases = released_versions()
-    problem = prior_version_problem(version, priors, releases)
+    problem = version_problem(versions, priors, releases)
     if problem:
         print(f"FAIL {SOURCE.relative_to(ROOT).as_posix()}: {problem}")
     else:
-        print(f"OK prior version: {priors[0]} is the release before {version}, of {len(releases)} releases")
+        print(f"OK prior version: {priors[0]} is the release before {versions[0]}, of {len(releases)} releases")
 
     expected = load_expected_values(graph, ontology)
     failures = []
