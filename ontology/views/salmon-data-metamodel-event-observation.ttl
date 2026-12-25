@@ -14,10 +14,10 @@
   rdfs:comment "Simple observation/event slice: when and where the work happened. The SOSA-to-PROV class axioms formerly asserted here come, since 2026-08-13, from the imported W3C alignment (module alignment-upper); the SOSA-to-Darwin-Core bridges live in alignment-main."@en ;
   rdfs:seeAlso <https://w3id.org/smn/modules/alignment-upper> .
 
-smn:Measurement skos:closeMatch sosa:Observation .
-smn:SamplingEvent skos:closeMatch sosa:Sampling .
-smn:SurveyEvent skos:closeMatch sosa:Sampling, dwc:Event .
-smn:EscapementSurveyEvent skos:closeMatch sosa:Sampling .
+smn:Measurement rdfs:seeAlso sosa:Observation .
+smn:SamplingEvent rdfs:seeAlso sosa:Sampling .
+smn:SurveyEvent rdfs:seeAlso sosa:Sampling, dwc:Event .
+smn:EscapementSurveyEvent rdfs:seeAlso sosa:Sampling .
 
 smn:ReportingOrManagementStratum rdfs:comment "In salmon practice this is often the practical feature of interest for assessment and survey reporting."@en .
 

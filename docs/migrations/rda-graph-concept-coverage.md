@@ -41,6 +41,8 @@ Mapped Hakai source terms to shared `smn:` terms using conservative `skos:closeM
 4. `hakai:Fork_Length_Field_Measurement` -> `smn:ForkLengthMeasurement`
 5. `hakai:Fork_Length_Lab_Measurement` -> `smn:ForkLengthMeasurement`
 
+Update, 2026-12-25: links 4 and 5 end on a class, so they are now `rdfs:seeAlso`.
+
 Added Neville decomposition bridge concepts (19 unique term concepts) with conservative mappings to shared anchors, including:
 
 1. `neville:StandardSurvey`

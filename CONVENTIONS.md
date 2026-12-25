@@ -140,9 +140,7 @@ These close the policy gaps the alignment pass found (findings F1/F2/F5/F7).
    annotation while `alignment-research` holds a stronger class candidate for
    the same pair; concept mappings may stage only between concepts. Nothing
    else may duplicate a pair across tiers, and
-   never within one module. The research and case-study overlays still have
-   class-on-SKOS candidates requiring their own editorial review; the B-147
-   CI pun detector covers the published default build only.
+   never within one module. The overlays, the views and the case-study files follow section 5 as the default build does: a link to a class is `rdfs:seeAlso`, and a SKOS mapping joins two concepts. The first comment in `scripts/verify_mapping_policy.py` says which of these files CI checks.
 2. **Foreign-subject axioms live only in alignment modules.** Logical axioms
    (`rdfs:subClassOf`, `rdfs:subPropertyOf`, `owl:equivalent*`, instance-level
    property assertions) whose **subject** is a term smn does not own are
