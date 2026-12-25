@@ -2,7 +2,6 @@
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
 @prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
 @prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
-@prefix time: <http://www.w3.org/2006/time#> .
 @prefix obo: <http://purl.obolibrary.org/obo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -278,9 +277,14 @@ smn:SamplingEvent a owl:Class ;
       owl:someValuesFrom sosa:Sample ],
     [ a owl:Restriction ;
       owl:onProperty sosa:resultTime ;
-      owl:someValuesFrom time:Instant ] ;
+      owl:someValuesFrom xsd:dateTime ] ;
   iao:0000115 "A sampling activity that targets a geographic feature, yields a sample, and records a time."@en ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
+
+# W3C defines sosa:resultTime as a datatype property with range xsd:dateTime
+# (ontology/imports/sosa.ttl). It is declared here because the flat file does
+# not import that copy, and without this line a tool has to guess its kind.
+sosa:resultTime a owl:DatatypeProperty .
 
 # The two class-level property assertions that used to sit here
 # (sosa:FeatureOfInterest sosa:hasSample sosa:Sample; sosa:Sample

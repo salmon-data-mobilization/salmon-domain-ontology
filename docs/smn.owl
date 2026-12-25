@@ -244,12 +244,6 @@
 
 
 
-    <!-- http://www.w3.org/ns/sosa/resultTime -->
-
-    <owl:ObjectProperty rdf:about="http://www.w3.org/ns/sosa/resultTime"/>
-
-
-
     <!-- http://www.w3.org/ns/sosa/usedProcedure -->
 
     <owl:ObjectProperty rdf:about="http://www.w3.org/ns/sosa/usedProcedure"/>
@@ -483,6 +477,12 @@
 
 
 
+    <!-- http://www.w3.org/ns/sosa/resultTime -->
+
+    <owl:DatatypeProperty rdf:about="http://www.w3.org/ns/sosa/resultTime"/>
+
+
+
     <!-- https://w3id.org/smn/broodYear -->
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/smn/broodYear">
@@ -515,6 +515,12 @@
     ///////////////////////////////////////////////////////////////////////////////////////
      -->
 
+
+
+
+    <!-- http://purl.dataone.org/odo/SALMON_00000520 -->
+
+    <owl:Class rdf:about="http://purl.dataone.org/odo/SALMON_00000520"/>
 
 
 
@@ -1354,7 +1360,7 @@
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="http://www.w3.org/ns/sosa/resultTime"/>
-                <owl:someValuesFrom rdf:resource="http://www.w3.org/2006/time#Instant"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <obo:IAO_0000115 xml:lang="en">A sampling activity that targets a geographic feature, yields a sample, and records a time.</obo:IAO_0000115>
@@ -1862,8 +1868,8 @@
         <obo:IAO_0000119 xml:lang="en">Adapted from the Government of Canada Pacific Salmon Glossary definition of brood year.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
+        <rdfs:seeAlso rdf:resource="http://purl.dataone.org/odo/SALMON_00000520"/>
         <skos:broader rdf:resource="https://w3id.org/smn/YearBasis"/>
-        <skos:closeMatch rdf:resource="http://purl.dataone.org/odo/SALMON_00000520"/>
         <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#BroodYear"/>
         <skos:definition xml:lang="en">A year-reference basis in which a calendar year identifies a salmon cohort by the spawning year of its parents.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/smn/YearBasisScheme"/>
