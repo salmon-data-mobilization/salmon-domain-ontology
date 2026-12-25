@@ -1959,21 +1959,22 @@ smn:RunContext rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/smn/SalmonOrigin
 smn:SalmonOrigin rdf:type owl:NamedIndividual ,
                           skos:Concept ;
-                 obo:IAO_0000119 "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."@en ;
+                 obo:IAO_0000119 "Adapted from GC DFO Salmon Ontology release 0.0.8, which also names a mixed origin and gives no outside source."@en ;
                  dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl> ;
                  rdfs:isDefinedBy <https://w3id.org/smn> ;
-                 skos:definition "Origin category describing whether salmon are naturally produced, hatchery produced, or mixed-origin."@en ;
+                 skos:definition "Origin category describing whether salmon are naturally produced or hatchery produced."@en ;
                  skos:inScheme smn:SalmonOriginScheme ;
-                 skos:prefLabel "Salmon origin"@en .
+                 skos:prefLabel "Salmon origin"@en ;
+                 skos:scopeNote "An individual fish has one origin. For a group, give the proportion of hatchery-origin fish."@en .
 
 
 ###  https://w3id.org/smn/SalmonOriginScheme
 smn:SalmonOriginScheme rdf:type owl:NamedIndividual ,
                                 skos:ConceptScheme ;
-                       obo:IAO_0000119 "GC DFO Salmon Ontology release 0.0.2, term gcdfo:SalmonOriginScheme."@en ;
+                       obo:IAO_0000119 "Adapted from GC DFO Salmon Ontology release 0.0.2, term gcdfo:SalmonOriginScheme, which also names a mixed origin as an example."@en ;
                        dcterms:source <https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl> ;
                        rdfs:isDefinedBy <https://w3id.org/smn> ;
-                       skos:definition "Controlled vocabulary for describing the origin of individual salmon (e.g., natural-origin, hatchery-origin, mixed-origin)."@en ;
+                       skos:definition "Controlled vocabulary for describing the origin of individual salmon (e.g., natural-origin, hatchery-origin)."@en ;
                        skos:hasTopConcept smn:SalmonOrigin ;
                        skos:prefLabel "Salmon origin scheme"@en .
 

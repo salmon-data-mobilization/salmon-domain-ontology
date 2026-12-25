@@ -5269,7 +5269,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source."
+        "@value": "Adapted from GC DFO Salmon Ontology release 0.0.8, which also names a mixed origin and gives no outside source."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -5285,7 +5285,7 @@
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
         "@language": "en",
-        "@value": "Origin category describing whether salmon are naturally produced, hatchery produced, or mixed-origin."
+        "@value": "Origin category describing whether salmon are naturally produced or hatchery produced."
       }
     ],
     "http://www.w3.org/2004/02/skos/core#inScheme": [
@@ -5298,6 +5298,12 @@
         "@language": "en",
         "@value": "Salmon origin"
       }
+    ],
+    "http://www.w3.org/2004/02/skos/core#scopeNote": [
+      {
+        "@language": "en",
+        "@value": "An individual fish has one origin. For a group, give the proportion of hatchery-origin fish."
+      }
     ]
   },
   {
@@ -5308,7 +5314,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
         "@language": "en",
-        "@value": "GC DFO Salmon Ontology release 0.0.2, term gcdfo:SalmonOriginScheme."
+        "@value": "Adapted from GC DFO Salmon Ontology release 0.0.2, term gcdfo:SalmonOriginScheme, which also names a mixed origin as an example."
       }
     ],
     "http://purl.org/dc/terms/source": [
@@ -5324,7 +5330,7 @@
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
         "@language": "en",
-        "@value": "Controlled vocabulary for describing the origin of individual salmon (e.g., natural-origin, hatchery-origin, mixed-origin)."
+        "@value": "Controlled vocabulary for describing the origin of individual salmon (e.g., natural-origin, hatchery-origin)."
       }
     ],
     "http://www.w3.org/2004/02/skos/core#hasTopConcept": [
