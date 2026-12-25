@@ -337,7 +337,7 @@ Additional expectations:
 
 ### At most one of each
 
-A term has at most one definition per language, one `rdfs:domain` and one `rdfs:range`. Two ranges do not mean "one or the other": they mean that every value is both. To allow either, name one parent class or one `owl:unionOf`. No parent link makes a loop, and `skos:broader` stays inside one scheme. `make verify-term-structure`, in `make test`, checks this.
+A term has at most one definition per language, counting `obo:IAO_0000115` and `skos:definition` together, one `rdfs:domain` and one `rdfs:range`. Two ranges do not mean "one or the other": they mean that every value is both. To allow either, name one parent class or one `owl:unionOf`. No parent link makes a loop, and `skos:broader` stays inside one scheme. `make verify-term-structure`, in `make test`, checks this.
 
 ### Backfilling migrated terms
 

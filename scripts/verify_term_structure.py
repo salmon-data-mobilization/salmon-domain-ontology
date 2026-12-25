@@ -5,7 +5,9 @@ Each of these mistakes passed the whole of make test, and the reasoner gate too,
 it was planted on 2026-12-24. The check fails on:
 
 1. a second definition of a term in the same language, for example one that a merge
-   left behind;
+   left behind. obo:IAO_0000115 (classes and properties) and skos:definition (concepts)
+   count together, because a class that becomes a concept can keep its old definition.
+   A definition without a language tag counts in every language, and en-CA counts as en;
 2. a second rdfs:domain or rdfs:range on a property. In OWL two ranges do not mean
    "one or the other". They mean that every value is both. To allow either, name one
    parent class or one owl:unionOf;
@@ -39,12 +41,8 @@ MODULES = ROOT / "ontology" / "modules"
 IMPORTS = ROOT / "ontology" / "imports"
 PROFILES = SMN + "profile/"
 
-SINGLE = {
-    IAO_DEFINITION: "definition (obo:IAO_0000115)",
-    SKOS.definition: "definition (skos:definition)",
-    RDFS.domain: "rdfs:domain",
-    RDFS.range: "rdfs:range",
-}
+DEFINITIONS = (IAO_DEFINITION, SKOS.definition)
+SINGLE = {RDFS.domain: "rdfs:domain", RDFS.range: "rdfs:range"}
 HIERARCHIES = {
     RDFS.subClassOf: "rdfs:subClassOf",
     RDFS.subPropertyOf: "rdfs:subPropertyOf",
@@ -56,23 +54,37 @@ def is_smn(term: object) -> bool:
     return isinstance(term, URIRef) and str(term).startswith(SMN)
 
 
-def second_statements(graph: Graph) -> list[str]:
+def smn_subjects(graph: Graph, *predicates: URIRef) -> list[URIRef]:
+    terms = {term for predicate in predicates for term in graph.subjects(predicate, None)}
+    return sorted(filter(is_smn, terms), key=str)
+
+
+def second_definitions(graph: Graph) -> list[str]:
+    problems = []
+    for term in smn_subjects(graph, *DEFINITIONS):
+        definitions = {value for predicate in DEFINITIONS for value in graph.objects(term, predicate)}
+        languages = Counter((getattr(value, "language", None) or "").split("-")[0] for value in definitions)
+        untagged = languages.pop("", 0)
+        if untagged + max(languages.values(), default=0) > 1:
+            texts = " | ".join(sorted(value.n3() for value in definitions))
+            problems.append(f"{curie(term)} has more than one definition in a language: {texts}")
+    return problems
+
+
+def second_domains_or_ranges(graph: Graph) -> list[str]:
     problems = []
     for predicate, name in SINGLE.items():
-        for term in sorted(filter(is_smn, set(graph.subjects(predicate, None))), key=str):
-            # A definition may be repeated in another language. A domain or range has no language.
-            languages = Counter(getattr(value, "language", None) for value in graph.objects(term, predicate))
-            for language, count in languages.items():
-                if count > 1:
-                    where = f" in {language}" if language else ""
-                    problems.append(f"{curie(term)} has {count} values of {name}{where}")
+        for term in smn_subjects(graph, predicate):
+            count = len(set(graph.objects(term, predicate)))
+            if count > 1:
+                problems.append(f"{curie(term)} has {count} values of {name}")
     return problems
 
 
 def loops(graph: Graph) -> list[str]:
     problems = []
     for predicate, name in HIERARCHIES.items():
-        for term in sorted(filter(is_smn, set(graph.subjects(predicate, None))), key=str):
+        for term in smn_subjects(graph, predicate):
             if any(term in graph.transitive_objects(parent, predicate) for parent in graph.objects(term, predicate)):
                 problems.append(f"{curie(term)} is above itself through {name}")
     return problems
@@ -90,7 +102,12 @@ def links_across_schemes(graph: Graph) -> list[str]:
 
 
 def find_problems(modules: Graph, imports: Graph) -> list[str]:
-    return second_statements(modules) + loops(modules + imports) + links_across_schemes(modules)
+    return (
+        second_definitions(modules)
+        + second_domains_or_ranges(modules)
+        + loops(modules + imports)
+        + links_across_schemes(modules)
+    )
 
 
 FIXTURE = """
@@ -109,9 +126,13 @@ smn:GoodTop a skos:Concept ; skos:inScheme smn:ListA .
 smn:GoodValue a skos:Concept ; skos:inScheme smn:ListA ; skos:broader smn:GoodTop .
 smn:GoodNoList a skos:Concept ; skos:broader smn:GoodTop .
 
-# Bad: two definitions in one language, for each of the two definition properties.
+# Bad: two definitions in one language: in each definition property, one in each of them,
+# one without a language tag, and one with a regional tag.
 smn:TwoMeanings a owl:Class ; obo:IAO_0000115 "A stock."@en , "A clear soup made from bones."@en .
 smn:TwoNotes a skos:Concept ; skos:definition "Natural."@en , "From a hatchery."@en .
+smn:OneInEach a skos:Concept ; skos:definition "Natural."@en ; obo:IAO_0000115 "From a hatchery."@en .
+smn:NoTag a owl:Class ; obo:IAO_0000115 "A stock."@en , "Un stock."@fr , "A clear soup made from bones." .
+smn:RegionalTag a owl:Class ; obo:IAO_0000115 "A stock."@en , "A clear soup made from bones."@en-CA .
 # Bad: two ranges, and two domains.
 smn:twoRanges a owl:ObjectProperty ; rdfs:range smn:Good , smn:GoodParent .
 smn:twoDomains a owl:ObjectProperty ; rdfs:domain smn:Good , smn:GoodParent .
@@ -126,7 +147,10 @@ smn:Strayed a skos:Concept ; skos:inScheme smn:ListB ; skos:broader smn:GoodTop 
 """
 FIXTURE_REPORTED = {
     f"smn:{name}"
-    for name in "TwoMeanings TwoNotes twoRanges twoDomains LoopA LoopB SelfLoop loopC loopD OuterLoop Strayed".split()
+    for name in (
+        "TwoMeanings TwoNotes OneInEach NoTag RegionalTag twoRanges twoDomains "
+        "LoopA LoopB SelfLoop loopC loopD OuterLoop Strayed"
+    ).split()
 }
 
 
