@@ -24,7 +24,7 @@
     <script>
 function loadHash() {
   jQuery(".markdown").each(function(el){jQuery(this).after(marked.parse(jQuery(this).text())).remove()});
-	var hash = location.hash;
+	var hash = document.getElementById(location.hash.slice(1));
 	if($(hash).offset()!=null){
 	  $('html, body').animate({scrollTop: $(hash).offset().top}, 0);
 }
@@ -62,6 +62,34 @@ $(function(){
   </head>
 
 <body>
+<!-- unknown-term message -->
+<style>
+#unknown-term:not(:empty) {
+  position: sticky; top: 0; z-index: 1; margin-bottom: 1em; padding: 0.8em 1em;
+  border: 2px solid #8a5a00; background: #fff3cd; color: #4d3200;
+  font-weight: bold; text-align: left; overflow-wrap: anywhere;
+}
+</style>
+<div id="unknown-term" role="alert" data-version="0.0.5"></div>
+<script>
+(function () {
+  function showUnknownTerm() {
+    var box = document.getElementById('unknown-term');
+    var id = location.hash.slice(1);
+    // A broken percent code stays as it is.
+    try { id = decodeURIComponent(id); } catch (error) {}
+    var name = id.slice(1);
+    // Only #/Name is the address of a term. A section id has no slash in front.
+    var unknown = id.charAt(0) === '/' && name && !document.getElementById(id);
+    if (name.length > 100) { name = name.slice(0, 100) + '...'; }
+    // The name comes from the address, so it must go in as text and never as HTML.
+    box.textContent = unknown ? 'smn has no term ' + name + ' in version ' + box.dataset.version : '';
+  }
+  document.addEventListener('DOMContentLoaded', showUnknownTerm);
+  window.addEventListener('hashchange', showUnknownTerm);
+}());
+</script>
+<!-- end of unknown-term message -->
 <div class="container">
 <div class="head">
 <div style="float:right">language <a href="index-en.html"><b>en</b></a> </div>
@@ -749,6 +777,12 @@ This section provides details for each class and property defined by Salmon Doma
    <dd>
     <a href="http://www.w3.org/ns/sosa/ObservableProperty" target="_blank" title="http://www.w3.org/ns/sosa/ObservableProperty">Observable Property</a> <sup class="type-c" title="class">c</sup>
    </dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#/Escapement" title="https://w3id.org/smn/Escapement">Escapement</a> <sup class="type-c" title="class">c</sup>
+   </dd>
   </dl>
  </div>
  <div class="entity" id="/AggregatedMeasurement">
@@ -776,7 +810,7 @@ This section provides details for each class and property defined by Salmon Doma
     Composed. The usage is that of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026), chapter 2, release fields 25 and 26, where one value gives the average weight or length of a release group.
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md</a>
    </dd>
    <dd>
     <a href="https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf">https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf</a>
@@ -828,7 +862,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="https://doi.org/10.1371/journal.pone.0112732">https://doi.org/10.1371/journal.pone.0112732</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/body-shape-and-fusiform.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/body-shape-and-fusiform.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/body-shape-and-fusiform.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/body-shape-and-fusiform.md</a>
    </dd>
   </dl>
   <dl class="description">
@@ -905,7 +939,7 @@ This section provides details for each class and property defined by Salmon Doma
     Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.3.2.1, exact wording.
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/characteristic-the-observed-property.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/characteristic-the-observed-property.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/characteristic-the-observed-property.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/characteristic-the-observed-property.md</a>
    </dd>
    <dd>
     <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a>
@@ -1034,7 +1068,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="https://docs.ogc.org/as/20-082r4/20-082r4.html">https://docs.ogc.org/as/20-082r4/20-082r4.html</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/entity-individual-and-group.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/entity-individual-and-group.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md</a>
    </dd>
    <dd>
     <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a>
@@ -1061,6 +1095,9 @@ This section provides details for each class and property defined by Salmon Doma
   <div class="comment">
    <span class="markdown">The number of mature salmon that pass through (or escape) fisheries and return to fresh water to spawn.</span>
   </div>
+  <div class="comment">
+   <span class="markdown">The quantity itself. It is not an activity: the field activity is smn:EscapementSurveyEvent. It is not a recorded value: a measured or estimated value of escapement is smn:EscapementEstimate.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
@@ -1085,7 +1122,7 @@ This section provides details for each class and property defined by Salmon Doma
     has super-classes
    </dt>
    <dd>
-    <a href="http://purl.obolibrary.org/obo/BFO_0000015" target="_blank" title="http://purl.obolibrary.org/obo/BFO_0000015">B F O 0000015</a> <sup class="type-c" title="class">c</sup>
+    <a href="#/Abundance" title="https://w3id.org/smn/Abundance">Abundance</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -1323,7 +1360,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="http://purl.obolibrary.org/obo/VT_0001256">http://purl.obolibrary.org/obo/VT_0001256</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md</a>
    </dd>
    <dd>
     <a href="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf">https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf</a>
@@ -1372,7 +1409,7 @@ This section provides details for each class and property defined by Salmon Doma
     Composed from the parent class and the observed-property restriction of this class. The act, its procedure and the property that it observes are as in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, sections 4.3.2.2 and 4.3.2.3.
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md</a>
    </dd>
    <dd>
     <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a>
@@ -1424,7 +1461,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="http://purl.obolibrary.org/obo/VT_0001259">http://purl.obolibrary.org/obo/VT_0001259</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-weight-and-morphological-characteristics.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-weight-and-morphological-characteristics.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-weight-and-morphological-characteristics.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-weight-and-morphological-characteristics.md</a>
    </dd>
    <dd>
     <a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8">https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8</a>
@@ -1464,7 +1501,7 @@ This section provides details for each class and property defined by Salmon Doma
     Composed. It follows the definition of smn:EventType and that of fishing in the Fisheries Act (R.S.C. 1985, c. F-14), section 2(1), which includes attempts and sets no purpose.
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fishing-type-and-seining-event.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fishing-type-and-seining-event.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fishing-type-and-seining-event.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fishing-type-and-seining-event.md</a>
    </dd>
    <dd>
     <a href="https://laws-lois.justice.gc.ca/eng/acts/f-14/page-1.html">https://laws-lois.justice.gc.ca/eng/acts/f-14/page-1.html</a>
@@ -1507,7 +1544,7 @@ This section provides details for each class and property defined by Salmon Doma
     Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, and from SALMON_00000128 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0).
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md</a>
    </dd>
    <dd>
     <a href="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf">https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf</a>
@@ -1550,7 +1587,7 @@ This section provides details for each class and property defined by Salmon Doma
     Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:forkLength.
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md</a>
    </dd>
   </dl>
   <dl class="description">
@@ -1590,7 +1627,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="http://purl.obolibrary.org/obo/PATO_0002400">http://purl.obolibrary.org/obo/PATO_0002400</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/body-shape-and-fusiform.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/body-shape-and-fusiform.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/body-shape-and-fusiform.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/body-shape-and-fusiform.md</a>
    </dd>
   </dl>
   <dl>
@@ -1638,7 +1675,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="https://docs.ogc.org/is/22-047r1/22-047r1.html">https://docs.ogc.org/is/22-047r1/22-047r1.html</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/geographic-feature.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/geographic-feature.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/geographic-feature.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/geographic-feature.md</a>
    </dd>
    <dd>
     <a href="https://www.w3.org/TR/sdw-bp/">https://www.w3.org/TR/sdw-bp/</a>
@@ -1681,7 +1718,7 @@ This section provides details for each class and property defined by Salmon Doma
     Composed. Adapted from Oregon Department of Fish and Wildlife 2023, Aquatic Inventories Program: Methods for Stream Habitat and Snorkel Surveys, page 13, and from Johnston, N.T. and Slaney, P.A. 1996, Fish Habitat Assessment Procedures, Watershed Restoration Technical Circular No. 8, British Columbia, page 39.
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/habitat-unit.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/habitat-unit.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/habitat-unit.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/habitat-unit.md</a>
    </dd>
    <dd>
     <a href="https://odfw-aqi.forestry.oregonstate.edu/sites/default/files/2023-03/hmethd23_2023%20Manual.pdf">https://odfw-aqi.forestry.oregonstate.edu/sites/default/files/2023-03/hmethd23_2023%20Manual.pdf</a>
@@ -1755,7 +1792,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl">http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md</a>
    </dd>
   </dl>
   <dl class="description">
@@ -1798,7 +1835,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="http://purl.obolibrary.org/obo/ECOCORE_00000018">http://purl.obolibrary.org/obo/ECOCORE_00000018</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/life-history-characteristic.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/life-history-characteristic.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/life-history-characteristic.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/life-history-characteristic.md</a>
    </dd>
    <dd>
     <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/334860.pdf">https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/334860.pdf</a>
@@ -1982,7 +2019,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/4501fe2f5df62b07afcc5db5f5074f8d9bb1305c/ontology/dfo-salmon.ttl">https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/4501fe2f5df62b07afcc5db5f5074f8d9bb1305c/ontology/dfo-salmon.ttl</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md</a>
    </dd>
   </dl>
   <dl class="description">
@@ -2022,7 +2059,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="http://purl.obolibrary.org/obo/PATO_0000051">http://purl.obolibrary.org/obo/PATO_0000051</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-weight-and-morphological-characteristics.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-weight-and-morphological-characteristics.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-weight-and-morphological-characteristics.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-weight-and-morphological-characteristics.md</a>
    </dd>
   </dl>
   <dl class="description">
@@ -2083,7 +2120,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="https://docs.ogc.org/as/20-082r4/20-082r4.html">https://docs.ogc.org/as/20-082r4/20-082r4.html</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observation-in-the-salmon-domain-ontology.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observation-in-the-salmon-domain-ontology.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observation-in-the-salmon-domain-ontology.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observation-in-the-salmon-domain-ontology.md</a>
    </dd>
    <dd>
     <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a>
@@ -2427,7 +2464,7 @@ This section provides details for each class and property defined by Salmon Doma
     Adapted from Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070, section 8.7, page 50, from the field Run in the enhancement data dictionary of Fisheries and Oceans Canada (Salmonid Enhancement Program, IFMP Post Season Report 2024, field definitions), and from National Marine Fisheries Service 1996, Federal Register 61:41541-41561, page 41542.
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/run.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/run.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/run.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/run.md</a>
    </dd>
    <dd>
     <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/334860.pdf">https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/334860.pdf</a>
@@ -2476,7 +2513,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="https://docs.ogc.org/as/20-082r4/20-082r4.html">https://docs.ogc.org/as/20-082r4/20-082r4.html</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/entity-individual-and-group.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/entity-individual-and-group.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md</a>
    </dd>
    <dd>
     <a href="https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf">https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf</a>
@@ -2525,7 +2562,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="https://dwc.tdwg.org/list/">https://dwc.tdwg.org/list/</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/entity-individual-and-group.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/entity-individual-and-group.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md</a>
    </dd>
    <dd>
     <a href="https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf">https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf</a>
@@ -2562,13 +2599,13 @@ This section provides details for each class and property defined by Salmon Doma
     Source
    </dt>
    <dd>
-    Adapted from Stalberg, H.C., Lauzier, R.B., MacIsaac, E.A., Porter, M. and Murray, C. 2009, Canada's Policy for Conservation of Wild Pacific Salmon: Stream, Lake, and Estuarine Habitat Indicators, Can. Manuscr. Rep. Fish. Aquat. Sci. 2859, page xi, and from dwc:lifeStage in the Darwin Core List of Terms (TDWG).
+    Adapted from Stalberg, H.C., Lauzier, R.B., MacIsaac, E.A., Porter, M. and Murray, C. 2009, Canada's Policy for Conservation of Wild Pacific Salmon: Stream, Lake, and Estuarine Habitat Indicators, Can. Manuscr. Rep. Fish. Aquat. Sci. 2859, page xii, and from dwc:lifeStage in the Darwin Core List of Terms (TDWG).
    </dd>
    <dd>
     <a href="https://dwc.tdwg.org/list/">https://dwc.tdwg.org/list/</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/salmon-life-stage.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/salmon-life-stage.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/salmon-life-stage.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/salmon-life-stage.md</a>
    </dd>
    <dd>
     <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/338996.pdf">https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/338996.pdf</a>
@@ -2605,7 +2642,7 @@ This section provides details for each class and property defined by Salmon Doma
     Composed from Fisheries and Oceans Canada 2005, Canada's Policy for Conservation of Wild Pacific Salmon, pages 10 and 12, from McElhany, P., Ruckelshaus, M.H., Ford, M.J., Wainwright, T.C. and Bjorkstedt, E.P. 2000, Viable salmonid populations and the recovery of evolutionarily significant units, NOAA Tech. Memo. NMFS-NWFSC-42, and from National Marine Fisheries Service 1991, Policy on Applying the Definition of Species Under the Endangered Species Act to Pacific Salmon, Federal Register 56:58612.
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/population-groups-and-stock-units.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/population-groups-and-stock-units.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/population-groups-and-stock-units.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/population-groups-and-stock-units.md</a>
    </dd>
    <dd>
     <a href="https://media.fisheries.noaa.gov/dam-migration/02-102.pdf">https://media.fisheries.noaa.gov/dam-migration/02-102.pdf</a>
@@ -2718,13 +2755,13 @@ This section provides details for each class and property defined by Salmon Doma
     Source
    </dt>
    <dd>
-    Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, with the hypural plate as UBERON:2000364 describes it.
+    Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, with a hypural bone as UBERON:2000364 describes it.
    </dd>
    <dd>
     <a href="http://purl.obolibrary.org/obo/UBERON_2000364">http://purl.obolibrary.org/obo/UBERON_2000364</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md</a>
    </dd>
    <dd>
     <a href="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf">https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf</a>
@@ -2764,7 +2801,7 @@ This section provides details for each class and property defined by Salmon Doma
     Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:standardLength.
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md</a>
    </dd>
   </dl>
   <dl class="description">
@@ -2977,7 +3014,7 @@ This section provides details for each class and property defined by Salmon Doma
     Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, from SALMON_00000134 and SALMON_00000638 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0), and from Pahlke, K.A. 1989, Length conversion equations for sockeye, chinook, chum, and coho salmon in Southeast Alaska, ADF&amp;G Fishery Research Bulletin 89-02.
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md</a>
    </dd>
    <dd>
     <a href="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf">https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf</a>
@@ -3023,7 +3060,7 @@ This section provides details for each class and property defined by Salmon Doma
     Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:totalLength.
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md</a>
    </dd>
   </dl>
   <dl class="description">
@@ -3082,7 +3119,7 @@ This section provides details for each class and property defined by Salmon Doma
     Composed. It is modelled on sosa:usedProcedure in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.8.2.2, and repeats the definition of smn:EnumerationMethod, which is from GC DFO Salmon Ontology release 0.0.2, term gcdfo:EnumerationMethod.
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md</a>
    </dd>
    <dd>
     <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a>
@@ -3138,7 +3175,7 @@ This section provides details for each class and property defined by Salmon Doma
     Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.6, exact wording.
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/characteristic-the-observed-property.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/characteristic-the-observed-property.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/characteristic-the-observed-property.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/characteristic-the-observed-property.md</a>
    </dd>
    <dd>
     <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a>
@@ -3332,7 +3369,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="https://dwc.tdwg.org/list/">https://dwc.tdwg.org/list/</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/sampling-event-has-event-type.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/sampling-event-has-event-type.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/sampling-event-has-event-type.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/sampling-event-has-event-type.md</a>
    </dd>
   </dl>
   <div class="description">
@@ -3488,7 +3525,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl">http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observation-in-the-salmon-domain-ontology.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observation-in-the-salmon-domain-ontology.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observation-in-the-salmon-domain-ontology.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observation-in-the-salmon-domain-ontology.md</a>
    </dd>
    <dd>
     <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a>
@@ -3591,7 +3628,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="https://dwc.tdwg.org/rdf/">https://dwc.tdwg.org/rdf/</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observed-taxon-family-and-species.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observed-taxon-family-and-species.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observed-taxon-family-and-species.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observed-taxon-family-and-species.md</a>
    </dd>
    <dd>
     <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a>
@@ -3642,7 +3679,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="https://dwc.tdwg.org/rdf/">https://dwc.tdwg.org/rdf/</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observed-taxon-family-and-species.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observed-taxon-family-and-species.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observed-taxon-family-and-species.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observed-taxon-family-and-species.md</a>
    </dd>
    <dd>
     <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a>
@@ -4909,7 +4946,7 @@ This section provides details for each class and property defined by Salmon Doma
     Adapted from the Northwest Power and Conservation Council, Fish and Wildlife Glossary and Acronyms (paraphrased; its licence was not established), from National Marine Fisheries Service 1996, Federal Register 61:41541-41561, page 41542, and from Fisheries and Oceans Canada, Pacific salmonid life cycle.
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/alevin.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/alevin.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/alevin.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/alevin.md</a>
    </dd>
    <dd>
     <a href="https://www.govinfo.gov/content/pkg/FR-1996-08-09/html/96-20030.htm">https://www.govinfo.gov/content/pkg/FR-1996-08-09/html/96-20030.htm</a>
@@ -4935,7 +4972,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="http://purl.obolibrary.org/obo/IAO_0000119" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000119">I A O 0000119</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Adapted from the Northwest Power and Conservation Council, Fish and Wildlife Glossary and Acronyms (paraphrased; its licence was not established), from National Marine Fisheries Service 1996, Federal Register 61:41541-41561, page 41542, and from Fisheries and Oceans Canada, Pacific salmonid life cycle."@en</span>
    </dd>
    <dd>
-    <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/alevin.md" target="_blank" title="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/alevin.md">alevin.md</a> <sup class="type-ep" title="external property">ep</sup>
+    <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/alevin.md" target="_blank" title="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/alevin.md">alevin.md</a> <sup class="type-ep" title="external property">ep</sup>
    </dd>
    <dd>
     <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://www.govinfo.gov/content/pkg/FR-1996-08-09/html/96-20030.htm" target="_blank" title="https://www.govinfo.gov/content/pkg/FR-1996-08-09/html/96-20030.htm">96 20030.htm</a> <sup class="type-ep" title="external property">ep</sup>
@@ -5015,9 +5052,6 @@ This section provides details for each class and property defined by Salmon Doma
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#broader" target="_blank" title="http://www.w3.org/2004/02/skos/core#broader">broader</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="#/YearBasis" title="https://w3id.org/smn/YearBasis">Year basis</a> <sup class="type-ni" title="named individual">ni</sup>
-   </dd>
-   <dd>
-    <a href="http://www.w3.org/2004/02/skos/core#closeMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#closeMatch">close Match</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="http://purl.dataone.org/odo/SALMON_00000520" target="_blank" title="http://purl.dataone.org/odo/SALMON_00000520">S A L M O N 00000520</a> <sup class="type-ep" title="external property">ep</sup>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#closeMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#closeMatch">close Match</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://w3id.org/gcdfo/salmon#BroodYear" target="_blank" title="https://w3id.org/gcdfo/salmon#BroodYear">Brood Year</a> <sup class="type-ep" title="external property">ep</sup>
@@ -5532,7 +5566,7 @@ This section provides details for each class and property defined by Salmon Doma
     Adapted from SALMON_00000631 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0), from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2.
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md</a>
    </dd>
    <dd>
     <a href="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf">https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf</a>
@@ -5561,7 +5595,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="http://purl.obolibrary.org/obo/IAO_0000119" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000119">I A O 0000119</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Adapted from SALMON_00000631 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0), from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2."@en</span>
    </dd>
    <dd>
-    <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md" target="_blank" title="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md">fish length measurement methods.md</a> <sup class="type-ep" title="external property">ep</sup>
+    <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md" target="_blank" title="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md">fish length measurement methods.md</a> <sup class="type-ep" title="external property">ep</sup>
    </dd>
    <dd>
     <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf" target="_blank" title="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf">Fs97 6 1998 eng.pdf</a> <sup class="type-ep" title="external property">ep</sup>
@@ -5611,7 +5645,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="https://docs.ogc.org/as/20-082r4/20-082r4.html">https://docs.ogc.org/as/20-082r4/20-082r4.html</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md</a>
    </dd>
    <dd>
     <a href="https://www.fao.org/4/F0752E/F0752E03.htm">https://www.fao.org/4/F0752E/F0752E03.htm</a>
@@ -5640,7 +5674,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://docs.ogc.org/as/20-082r4/20-082r4.html" target="_blank" title="https://docs.ogc.org/as/20-082r4/20-082r4.html">20 082r4.html</a> <sup class="type-ep" title="external property">ep</sup>
    </dd>
    <dd>
-    <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md" target="_blank" title="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md">fish length measurement methods.md</a> <sup class="type-ep" title="external property">ep</sup>
+    <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md" target="_blank" title="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md">fish length measurement methods.md</a> <sup class="type-ep" title="external property">ep</sup>
    </dd>
    <dd>
     <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://www.fao.org/4/F0752E/F0752E03.htm" target="_blank" title="https://www.fao.org/4/F0752E/F0752E03.htm">F0752 E03.htm</a> <sup class="type-ep" title="external property">ep</sup>
@@ -5684,7 +5718,7 @@ This section provides details for each class and property defined by Salmon Doma
     Composed. No source read defines a field method for fish length as a term. Related practice, measuring live fish, is in Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and in Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2.
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md</a>
    </dd>
    <dd>
     <a href="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf">https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf</a>
@@ -5710,7 +5744,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="http://purl.obolibrary.org/obo/IAO_0000119" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000119">I A O 0000119</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Composed. No source read defines a field method for fish length as a term. Related practice, measuring live fish, is in Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and in Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2."@en</span>
    </dd>
    <dd>
-    <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md" target="_blank" title="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md">fish length measurement methods.md</a> <sup class="type-ep" title="external property">ep</sup>
+    <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md" target="_blank" title="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md">fish length measurement methods.md</a> <sup class="type-ep" title="external property">ep</sup>
    </dd>
    <dd>
     <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf" target="_blank" title="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf">Fs97 6 1998 eng.pdf</a> <sup class="type-ep" title="external property">ep</sup>
@@ -5757,7 +5791,7 @@ This section provides details for each class and property defined by Salmon Doma
     Composed. No source read defines a laboratory method for fish length as a term. The practice, fish taken away and measured later, is in Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2, and in the data dictionary of the Hakai Institute Juvenile Salmon Program.
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md</a>
    </dd>
    <dd>
     <a href="https://raw.githubusercontent.com/HakaiInstitute/jsp-data/master/data_dictionary.csv">https://raw.githubusercontent.com/HakaiInstitute/jsp-data/master/data_dictionary.csv</a>
@@ -5783,7 +5817,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="http://purl.obolibrary.org/obo/IAO_0000119" target="_blank" title="http://purl.obolibrary.org/obo/IAO_0000119">I A O 0000119</a> <sup class="type-ap" title="annotation property">ap</sup> <span class="literal">"Composed. No source read defines a laboratory method for fish length as a term. The practice, fish taken away and measured later, is in Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2, and in the data dictionary of the Hakai Institute Juvenile Salmon Program."@en</span>
    </dd>
    <dd>
-    <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md" target="_blank" title="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-methods.md">fish length measurement methods.md</a> <sup class="type-ep" title="external property">ep</sup>
+    <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md" target="_blank" title="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md">fish length measurement methods.md</a> <sup class="type-ep" title="external property">ep</sup>
    </dd>
    <dd>
     <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://raw.githubusercontent.com/HakaiInstitute/jsp-data/master/data_dictionary.csv" target="_blank" title="https://raw.githubusercontent.com/HakaiInstitute/jsp-data/master/data_dictionary.csv">data dictionary.csv</a> <sup class="type-ep" title="external property">ep</sup>
@@ -7837,7 +7871,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="https://doi.org/10.4060/cb4966en">https://doi.org/10.4060/cb4966en</a>
    </dd>
    <dd>
-    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fishing-type-and-seining-event.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fishing-type-and-seining-event.md</a>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fishing-type-and-seining-event.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fishing-type-and-seining-event.md</a>
    </dd>
    <dd>
     <a href="https://laws-lois.justice.gc.ca/eng/acts/f-14/page-1.html">https://laws-lois.justice.gc.ca/eng/acts/f-14/page-1.html</a>
@@ -7869,7 +7903,7 @@ This section provides details for each class and property defined by Salmon Doma
     <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://doi.org/10.4060/cb4966en" target="_blank" title="https://doi.org/10.4060/cb4966en">cb4966en</a> <sup class="type-ep" title="external property">ep</sup>
    </dd>
    <dd>
-    <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fishing-type-and-seining-event.md" target="_blank" title="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fishing-type-and-seining-event.md">fishing type and seining event.md</a> <sup class="type-ep" title="external property">ep</sup>
+    <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fishing-type-and-seining-event.md" target="_blank" title="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fishing-type-and-seining-event.md">fishing type and seining event.md</a> <sup class="type-ep" title="external property">ep</sup>
    </dd>
    <dd>
     <a href="http://purl.org/dc/terms/source" target="_blank" title="http://purl.org/dc/terms/source">source</a> <sup class="type-ap" title="annotation property">ap</sup> <a href="https://laws-lois.justice.gc.ca/eng/acts/f-14/page-1.html" target="_blank" title="https://laws-lois.justice.gc.ca/eng/acts/f-14/page-1.html">page 1.html</a> <sup class="type-ep" title="external property">ep</sup>
@@ -8489,11 +8523,11 @@ This section provides details for each class and property defined by Salmon Doma
 </li>
 <li><a href="#/AggregatedMeasurement">https://w3id.org/smn/AggregatedMeasurement</a>
 <ul>
+<li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A measurement whose feature of interest is a group, stratum or sample of individuals, such as a release group, a catch stratum or a population, so that its result, such as a count, total, mean or proportion, summarizes that group."@en</li>
+<li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed. The usage is that of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026), chapter 2, release fields 25 and 26, where one value gives the average weight or length of a release group."@en</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf</li>
 <li>Added: rdfs:comment "The restriction says only that some procedure was used, because someValuesFrom cannot range over the method concepts. ontology/shapes/method-shapes.ttl tests which values are methods: any value typed sosa:Procedure, or below one that is by skos:broader, in any agency's list. It need not be a counting method (Brett Johnson, 2026-12-24)."@en</li>
-<li>Added: <http://purl.org/dc/terms/source> https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf</li>
-<li>Added: <http://purl.org/dc/terms/source> https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md</li>
-<li>Added: <http://purl.obolibrary.org/obo/IAO_0000119> "Composed. The usage is that of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026), chapter 2, release fields 25 and 26, where one value gives the average weight or length of a release group."@en</li>
-<li><li>Added: <http://purl.obolibrary.org/obo/IAO_0000115> "A measurement whose feature of interest is a group, stratum or sample of individuals, such as a release group, a catch stratum or a population, so that its result, such as a count, total, mean or proportion, summarizes that group."@en</li>
 </ul>
 <ul>
 <li>Deleted: rdfs:comment "The based-on restriction targets sosa:Procedure since the 2026-08-13 methods-as-SKOS migration. The specific constraint — values must be method concepts at or below smn:EnumerationMethod in smn:MethodScheme — is normative and lives in ontology/shapes/method-shapes.ttl (smn:AggregatedMeasurementShape), expressed as a skos:broader* path, since someValuesFrom cannot range over concept individuals."@en</li>
@@ -8505,7 +8539,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Adapted, with the wording changed, from PATO:0000052 (shape) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), and from Claverie, T. and Wainwright, P.C. 2014, A morphospace for reef fishes: elongation is the dominant axis of body shape evolution, PLoS ONE 9(11):e112732 (CC BY 4.0)."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; http://purl.obolibrary.org/obo/PATO_0000052</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://doi.org/10.1371/journal.pone.0112732</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/body-shape-and-fusiform.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/body-shape-and-fusiform.md</li>
 <li>Added: SubClass of https://w3id.org/smn/MorphologicalCharacteristic</li>
 <li>Added: rdfs:comment "Body shape changes as salmon mature, so a value holds for a fish at the time it was observed."@en</li>
 </ul>
@@ -8518,7 +8552,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "An observable quality (property, characteristic) of a FeatureOfInterest."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.3.2.1, exact wording."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/isReplacedBy&gt; http://www.w3.org/ns/sosa/ObservableProperty</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/characteristic-the-observed-property.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/characteristic-the-observed-property.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</li>
 <li>Added: owl:deprecated "true"^^xsd:boolean</li>
 <li>Added: rdfs:comment "Deprecated. Use sosa:ObservableProperty, the W3C term for an observable property."@en</li>
@@ -8538,8 +8572,17 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A feature of interest in the salmon domain, such as an individual salmon, a group of salmon, a habitat unit, a river or other place, or a stock or other reporting or management unit, whose characteristics are observed, measured or estimated."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed. Adapted from Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.1, and from OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 3.8. The examples are the kinds of entity in smn."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://docs.ogc.org/as/20-082r4/20-082r4.html</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/entity-individual-and-group.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</li>
+</ul>
+</li>
+<li><a href="#/Escapement">https://w3id.org/smn/Escapement</a>
+<ul>
+<li>Added: SubClass of https://w3id.org/smn/Abundance</li>
+<li>Added: rdfs:comment "The quantity itself. It is not an activity: the field activity is smn:EscapementSurveyEvent. It is not a recorded value: a measured or estimated value of escapement is smn:EscapementEstimate."@en</li>
+</ul>
+<ul>
+<li>Deleted: SubClass of http://purl.obolibrary.org/obo/BFO_0000015</li>
 </ul>
 </li>
 <li><a href="#/ExploitationRate">https://w3id.org/smn/ExploitationRate</a>
@@ -8556,7 +8599,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed from PATO:0000122 (length) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), from VT:0001256 (body length) in the Vertebrate Trait Ontology, release 2026-09-09, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, and from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, pages 62 to 65."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; http://purl.obolibrary.org/obo/PATO_0000122</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; http://purl.obolibrary.org/obo/VT_0001256</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.fao.org/4/F0752E/F0752E03.htm</li>
 <li>Added: rdfs:comment "A length of the whole body, so head length and eye diameter are not included."@en</li>
@@ -8566,7 +8609,7 @@ This section provides details for each class and property defined by Salmon Doma
 <ul>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A measurement whose observed property is a kind of fish length, such as fork, standard or total length, whether of one fish or summarized over a group of fish."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed from the parent class and the observed-property restriction of this class. The act, its procedure and the property that it observes are as in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, sections 4.3.2.2 and 4.3.2.3."@en</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</li>
 <li>Added: rdfs:label "Fish length measurement"@en</li>
 </ul>
@@ -8580,7 +8623,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed. The characteristic is mass: PATO:0000125 (mass) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), and VT:0001259 (body mass) in the Vertebrate Trait Ontology, release 2026-09-09. That a mass is reported as a weight in everyday use is from the NIST Guide to the SI (NIST Special Publication 811), section 8.3."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; http://purl.obolibrary.org/obo/PATO_0000125</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; http://purl.obolibrary.org/obo/VT_0001259</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-weight-and-morphological-characteristics.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-weight-and-morphological-characteristics.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8</li>
 <li>Added: SubClass of http://www.w3.org/ns/sosa/ObservableProperty</li>
 <li>Added: rdfs:comment "Covers one fish, or several fish weighed together. Record beside the weight whether the fish was whole or dressed."@en</li>
@@ -8593,7 +8636,7 @@ This section provides details for each class and property defined by Salmon Doma
 <ul>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "An event type used to categorize events in which fish are caught, or an attempt is made to catch them, by the fishing method or gear used, such as seining."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed. It follows the definition of smn:EventType and that of fishing in the Fisheries Act (R.S.C. 1985, c. F-14), section 2(1), which includes attempts and sets no purpose."@en</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fishing-type-and-seining-event.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fishing-type-and-seining-event.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://laws-lois.justice.gc.ca/eng/acts/f-14/page-1.html</li>
 <li>Added: rdfs:comment "Applies whatever the catch is for, such as harvest, test fishing, sampling of juveniles or spawners, or broodstock collection. It is not a fishery category: the sector, area and purpose of a fishery are recorded separately."@en</li>
 </ul>
@@ -8602,7 +8645,7 @@ This section provides details for each class and property defined by Salmon Doma
 <ul>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A fish length measurement whose observed property is fork length."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:forkLength."@en</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md</li>
 </ul>
 </li>
 <li><a href="#/GeographicFeature">https://w3id.org/smn/GeographicFeature</a>
@@ -8610,7 +8653,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A discrete spatial phenomenon associated with a location relative to the Earth, whose boundary may be physical, declared or vague, such as a river, stream, lake, estuary, ocean area, hatchery site or survey area: the place itself, as distinct from a reporting or aggregation stratum defined over places."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed. The first part is from OGC GeoSPARQL version 1.1, OGC 22-047r1, section 8.2.2, and from ISO 19101-1:2014 as quoted in the glossary of Spatial Data on the Web Best Practices, W3C Group Draft Note 19 September 2023. The last clause, which separates the place from a stratum, is written for smn."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://docs.ogc.org/is/22-047r1/22-047r1.html</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/geographic-feature.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/geographic-feature.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.w3.org/TR/sdw-bp/</li>
 <li>Added: SubClass of https://w3id.org/smn/Entity</li>
 <li>Added: rdfs:comment "One area may be both a place and a reporting unit, such as a Pacific Fishery Management Area. Give it both types; do not choose one."@en</li>
@@ -8620,7 +8663,7 @@ This section provides details for each class and property defined by Salmon Doma
 <ul>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A geographic feature that is a relatively homogeneous part of a stream channel, classified by bed form, flow and water-surface slope, such as a pool, riffle, glide or cascade, used as a unit of stream habitat survey."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed. Adapted from Oregon Department of Fish and Wildlife 2023, Aquatic Inventories Program: Methods for Stream Habitat and Snorkel Surveys, page 13, and from Johnston, N.T. and Slaney, P.A. 1996, Fish Habitat Assessment Procedures, Watershed Restoration Technical Circular No. 8, British Columbia, page 39."@en</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/habitat-unit.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/habitat-unit.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://odfw-aqi.forestry.oregonstate.edu/sites/default/files/2023-03/hmethd23_2023%20Manual.pdf</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.friendsofkootenaylake.ca/wp-content/uploads/2012/12/fishHabitatassessmentprocedures_1996.pdf</li>
 <li>Added: SubClass of https://w3id.org/smn/GeographicFeature</li>
@@ -8634,7 +8677,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A measurement whose feature of interest is one individual organism, such as a sampled fish, or another single object that is not a group, stratum or sample of individuals, such as one habitat unit."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed. It uses the contrast between one entity and many in the individual characteristic of OBOE, the Extensible Observation Ontology, version 1.1, and between smn:SalmonIndividual and smn:SalmonGroup."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md</li>
 </ul>
 </li>
 <li><a href="#/Life-HistoryCharacteristic">https://w3id.org/smn/Life-HistoryCharacteristic</a>
@@ -8643,7 +8686,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed from ECOCORE:00000018 (life history), from the Medical Subject Heading D000071421 (Life History Traits), from Healey, M.C. 1991, Life history of chinook salmon (Oncorhynchus tshawytscha), in Groot, C. and Margolis, L. (eds.), Pacific Salmon Life Histories, UBC Press, pages 311-393, Figure 1, and from Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070, section 4.2.4."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; http://id.nlm.nih.gov/mesh/D000071421</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; http://purl.obolibrary.org/obo/ECOCORE_00000018</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/life-history-characteristic.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/life-history-characteristic.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/334860.pdf</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/deltaflow/docs/exhibits/nmfs/spprt_docs/nmfs_exh4_healey_1991.pdf</li>
 <li>Added: SubClass of http://www.w3.org/ns/sosa/ObservableProperty</li>
@@ -8674,7 +8717,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed. OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), sections 3.15 and 8.2.2, allows an algorithm as the observer and counts a forecast or simulation as an observation, and it draws no line between them and other observations (Annex D.2.4), so the line is a choice made here. The comment is composed from the DFO Salmon Ontology definitions of gcdfo:ExpansionMathematicalOperations and gcdfo:CalibratedTimeSeries."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://docs.ogc.org/as/20-082r4/20-082r4.html</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/4501fe2f5df62b07afcc5db5f5074f8d9bb1305c/ontology/dfo-salmon.ttl</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md</li>
 <li>Added: rdfs:comment "A count raised by a supplied expansion factor is not a model measurement. If the factor or the total is itself estimated by fitting a model, as in mark-recapture or trap-efficiency analysis, it is. One measurement can be both aggregated and modelled."@en</li>
 </ul>
 </li>
@@ -8683,7 +8726,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A characteristic that an organism or one of its parts has by virtue of its size, shape or structure, such as the fork length or the body shape of a fish."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Adapted, with the wording changed, from PATO:0000051 (morphology) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; http://purl.obolibrary.org/obo/PATO_0000051</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-weight-and-morphological-characteristics.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-weight-and-morphological-characteristics.md</li>
 <li>Added: SubClass of http://www.w3.org/ns/sosa/ObservableProperty</li>
 <li>Added: rdfs:comment "Size, shape and structure only. Weight is not included: smn:FishWeight is a separate characteristic."@en</li>
 </ul>
@@ -8703,7 +8746,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "An act of carrying out a procedure to estimate or calculate the value of a property of a feature of interest, performed in salmon monitoring, assessment or research."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Adapted from Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.3.2.2, and from OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 3.13."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://docs.ogc.org/as/20-082r4/20-082r4.html</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observation-in-the-salmon-domain-ontology.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observation-in-the-salmon-domain-ontology.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</li>
 </ul>
 </li>
@@ -8728,7 +8771,7 @@ This section provides details for each class and property defined by Salmon Doma
 <ul>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A life-history characteristic: the time of year during which adult salmon enter fresh water on their spawning migration, conventionally named by season (spring, summer, fall or winter)."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Adapted from Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070, section 8.7, page 50, from the field Run in the enhancement data dictionary of Fisheries and Oceans Canada (Salmonid Enhancement Program, IFMP Post Season Report 2024, field definitions), and from National Marine Fisheries Service 1996, Federal Register 61:41541-41561, page 41542."@en</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/run.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/run.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/334860.pdf</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.govinfo.gov/content/pkg/FR-1996-08-09/html/96-20030.htm</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.pac.dfo-mpo.gc.ca/sep-pmvs/data-donnees/SCNC-IFMP-PSR-2024-eng_files/sheet001.htm</li>
@@ -8744,7 +8787,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "An entity that is a set of salmon considered together as one subject of observation, whatever the basis of membership, such as a release group, the juvenile salmon of one area and period, or the fish of a population or of a stock."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed. One subject of observation is the feature of interest of OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 3.8. The species in the comment are those of release field 12 of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026); that steelhead is Oncorhynchus mykiss is from ADR-0005 of the Salmon Domain Ontology."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://docs.ogc.org/as/20-082r4/20-082r4.html</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/entity-individual-and-group.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf</li>
 <li>Added: rdfs:comment "A group defined by place, period or origin is still a group when the number of fish found is zero or one. A set of fish taken as a sample is also a salmon group. When it was taken to represent a larger group, type it sosa:Sample as well and link it with sosa:isSampleOf."@en</li>
 <li>Added: rdfs:comment "Salmon here means the species coded in the PSC coded-wire-tag format: Chinook, coho, steelhead (Oncorhynchus mykiss), sockeye, chum, pink, masu, cutthroat and Atlantic salmon. The species link for steelhead is Oncorhynchus mykiss."@en</li>
@@ -8755,7 +8798,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "An entity that is a single organism, one individual member of a salmon species, at any stage from the fertilized egg onward and living or dead, such as a fish that is caught, tagged, measured, sampled or recovered, as distinct from a group of salmon or from a sample (such as a scale, tissue or snout) taken from one."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed, with dwc:Organism in the Darwin Core List of Terms (TDWG) and with the release stages and recoveries of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026), chapters 2 and 3. No source read draws the line at the fertilized egg. The species in the comment are those of release field 12 of the same format; that steelhead is Oncorhynchus mykiss is from ADR-0005 of the Salmon Domain Ontology."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://dwc.tdwg.org/list/</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/entity-individual-and-group.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf</li>
 <li>Added: SubClass of http://rs.tdwg.org/dwc/terms/Organism</li>
 <li>Added: rdfs:comment "Salmon here means the species coded in the PSC coded-wire-tag format: Chinook, coho, steelhead (Oncorhynchus mykiss), sockeye, chum, pink, masu, cutthroat and Atlantic salmon. The species link for steelhead is Oncorhynchus mykiss."@en</li>
@@ -8764,9 +8807,9 @@ This section provides details for each class and property defined by Salmon Doma
 <li><a href="#/SalmonLifeStage">https://w3id.org/smn/SalmonLifeStage</a>
 <ul>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A characteristic of a salmon or group of salmon, as observed at a given time, that assigns it to one of the conventional categories into which the salmon life cycle is divided by body form, development, reproductive potential or age, such as egg, alevin, fry, yearling or adult."@en</li>
-<li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Adapted from Stalberg, H.C., Lauzier, R.B., MacIsaac, E.A., Porter, M. and Murray, C. 2009, Canada's Policy for Conservation of Wild Pacific Salmon: Stream, Lake, and Estuarine Habitat Indicators, Can. Manuscr. Rep. Fish. Aquat. Sci. 2859, page xi, and from dwc:lifeStage in the Darwin Core List of Terms (TDWG)."@en</li>
+<li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Adapted from Stalberg, H.C., Lauzier, R.B., MacIsaac, E.A., Porter, M. and Murray, C. 2009, Canada's Policy for Conservation of Wild Pacific Salmon: Stream, Lake, and Estuarine Habitat Indicators, Can. Manuscr. Rep. Fish. Aquat. Sci. 2859, page xii, and from dwc:lifeStage in the Darwin Core List of Terms (TDWG)."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://dwc.tdwg.org/list/</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/salmon-life-stage.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/salmon-life-stage.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/338996.pdf</li>
 <li>Added: SubClass of http://www.w3.org/ns/sosa/ObservableProperty</li>
 <li>Added: rdfs:comment "Life stage does not include maturity classes based on years at sea, such as jack. The values are SKOS concepts, such as smn:alevin, and not subclasses of this class."@en</li>
@@ -8779,7 +8822,7 @@ This section provides details for each class and property defined by Salmon Doma
 <ul>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A salmon group whose membership follows biological population structure, such as reproductive isolation, shared spawning place and season, or genetic and phenotypic similarity: the fish of a deme, of a population, or of an aggregate of one or more populations that an agency has delineated on biological criteria, such as a conservation unit or evolutionarily significant unit."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed from Fisheries and Oceans Canada 2005, Canada's Policy for Conservation of Wild Pacific Salmon, pages 10 and 12, from McElhany, P., Ruckelshaus, M.H., Ford, M.J., Wainwright, T.C. and Bjorkstedt, E.P. 2000, Viable salmonid populations and the recovery of evolutionarily significant units, NOAA Tech. Memo. NMFS-NWFSC-42, and from National Marine Fisheries Service 1991, Policy on Applying the Definition of Species Under the Endangered Species Act to Pacific Salmon, Federal Register 56:58612."@en</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/population-groups-and-stock-units.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/population-groups-and-stock-units.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://media.fisheries.noaa.gov/dam-migration/02-102.pdf</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://repository.library.noaa.gov/view/noaa/3139</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/315577.pdf</li>
@@ -8793,11 +8836,17 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: rdfs:seeAlso https://w3id.org/smn/Stock</li>
 </ul>
 </li>
+<li><a href="#/SamplingEvent">https://w3id.org/smn/SamplingEvent</a>
+<ul>
+<li></ul>
+<ul>
+<li></ul>
+</li>
 <li><a href="#/StandardLengthMeasurement">https://w3id.org/smn/StandardLengthMeasurement</a>
 <ul>
-<li>Added: <http://purl.org/dc/terms/source> https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md</li>
-<li><li>Added: <http://purl.obolibrary.org/obo/IAO_0000115> "A fish length measurement whose observed property is standard length."@en</li>
-<li>Added: <http://purl.obolibrary.org/obo/IAO_0000119> "Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:standardLength."@en</li>
+<li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A fish length measurement whose observed property is standard length."@en</li>
+<li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:standardLength."@en</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md</li>
 </ul>
 </li>
 <li><a href="#/Stock">https://w3id.org/smn/Stock</a>
@@ -8819,14 +8868,14 @@ This section provides details for each class and property defined by Salmon Doma
 <ul>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A fish length measurement whose observed property is total length."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:totalLength."@en</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-measurement-types.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md</li>
 </ul>
 </li>
 <li><a href="#/forkLength">https://w3id.org/smn/forkLength</a>
 <ul>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A fish length measured in a straight line from the tip of the snout (upper jaw), with the mouth closed, to the posterior edge of the median caudal fin rays at the centre of the tail fork."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, and from SALMON_00000128 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0)."@en</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.fao.org/4/F0752E/F0752E03.htm</li>
@@ -8838,7 +8887,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Adapted, with the wording changed, from PATO:0002400 (fusiform) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/isReplacedBy&gt; http://purl.obolibrary.org/obo/PATO_0002400</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; http://purl.obolibrary.org/obo/PATO_0002400</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/body-shape-and-fusiform.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/body-shape-and-fusiform.md</li>
 <li>Added: owl:deprecated "true"^^xsd:boolean</li>
 <li>Added: rdfs:comment "Deprecated. Use obo:PATO_0002400 (fusiform), the same shape in PATO, the Phenotype And Trait Ontology."@en</li>
 </ul>
@@ -8853,9 +8902,9 @@ This section provides details for each class and property defined by Salmon Doma
 <li><a href="#/standardLength">https://w3id.org/smn/standardLength</a>
 <ul>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A fish length measured in a straight line from the anterior tip of the snout to the posterior end of the vertebral column at the hypural plate, so excluding the caudal fin."@en</li>
-<li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, with the hypural plate as UBERON:2000364 describes it."@en</li>
+<li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, with a hypural bone as UBERON:2000364 describes it."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; http://purl.obolibrary.org/obo/UBERON_2000364</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.fao.org/4/F0752E/F0752E03.htm</li>
 </ul>
@@ -8864,7 +8913,7 @@ This section provides details for each class and property defined by Salmon Doma
 <ul>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "A fish length measured in a straight line from the anterior tip of the snout to the tips of the longest caudal fin rays."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, from SALMON_00000134 and SALMON_00000638 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0), and from Pahlke, K.A. 1989, Length conversion equations for sockeye, chinook, chum, and coho salmon in Southeast Alaska, ADF&G Fishery Research Bulletin 89-02."@en</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/fish-length-landmarks.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.adfg.alaska.gov/fedaidpdfs/frb.1989.02.pdf</li>
@@ -8873,7 +8922,9 @@ This section provides details for each class and property defined by Salmon Doma
 </ul>
 </li>
 </ul></details><details><summary><u>Added classes</u></summary>
-<ul><li><a href="#/EscapementMeasurement">https://w3id.org/smn/EscapementMeasurement</a>
+<ul><li><a href="#http://purl.dataone.org/odo/SALMON_00000520">http://purl.dataone.org/odo/SALMON_00000520</a>
+</li>
+<li><a href="#/EscapementMeasurement">https://w3id.org/smn/EscapementMeasurement</a>
 <ul>
 <li>Added: SubClass of http://purl.obolibrary.org/obo/IAO_0000109</li>
 </ul>
@@ -8892,7 +8943,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "Relates an aggregated measurement to the procedure used to derive its summarized value, such as an enumeration method, a method used to enumerate or count salmon in the field."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed. It is modelled on sosa:usedProcedure in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.8.2.2, and repeats the definition of smn:EnumerationMethod, which is from GC DFO Salmon Ontology release 0.0.2, term gcdfo:EnumerationMethod."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/isReplacedBy&gt; http://www.w3.org/ns/sosa/usedProcedure</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/individual-aggregated-and-model-measurements.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</li>
 <li>Added: owl:deprecated "true"^^xsd:boolean</li>
 <li>Added: rdfs:comment "Deprecated. Use sosa:usedProcedure, the W3C term for the procedure used in making an observation."@en</li>
@@ -8903,7 +8954,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "Relation between a Property and the entity it belongs to."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.6, exact wording."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/isReplacedBy&gt; http://www.w3.org/ns/ssn/isPropertyOf</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/characteristic-the-observed-property.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/characteristic-the-observed-property.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</li>
 <li>Added: owl:deprecated "true"^^xsd:boolean</li>
 <li>Added: rdfs:comment "Deprecated. Use ssn:isPropertyOf, the W3C term for the relation from a property to the entity it belongs to."@en</li>
@@ -8930,7 +8981,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "Relates an event, such as a sampling, survey or fishery event, to the event type that categorizes it by operational type, for example seining."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Composed from the definition of smn:EventType. The pattern is that of dwciri:eventType in the Darwin Core List of Terms (TDWG)."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://dwc.tdwg.org/list/</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/sampling-event-has-event-type.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/sampling-event-has-event-type.md</li>
 <li>Added: domain http://rs.tdwg.org/dwc/terms/Event</li>
 </ul>
 <ul>
@@ -8942,7 +8993,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000115&gt; "Relates an entity that is a feature of interest, such as a fish, a group of fish or a habitat unit, to a measurement made of one of its characteristics."@en</li>
 <li>Added: &lt;http://purl.obolibrary.org/obo/IAO_0000119&gt; "Adapted from sosa:isFeatureOfInterestOf in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.3, narrowed to measurements. The comment is about OBOE, the Extensible Observation Ontology, version 1.1."@en</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observation-in-the-salmon-domain-ontology.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observation-in-the-salmon-domain-ontology.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</li>
 <li>Added: SubProperty of http://www.w3.org/ns/sosa/isFeatureOfInterestOf</li>
 <li>Added: rdfs:comment "OBOE, the Extensible Observation Ontology, has a different property of the same name. Its hasMeasurement starts from an observation; this one starts from the entity that was measured."@en</li>
@@ -8955,7 +9006,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://dwc.tdwg.org/cm/</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://dwc.tdwg.org/list/</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://dwc.tdwg.org/rdf/</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observed-taxon-family-and-species.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observed-taxon-family-and-species.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</li>
 </ul>
 </li>
@@ -8966,7 +9017,7 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://dwc.tdwg.org/cm/</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://dwc.tdwg.org/list/</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://dwc.tdwg.org/rdf/</li>
-<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/0000000000000000000000000000000000000000/concepts/observed-taxon-family-and-species.md</li>
+<li>Added: &lt;http://purl.org/dc/terms/source&gt; https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observed-taxon-family-and-species.md</li>
 <li>Added: &lt;http://purl.org/dc/terms/source&gt; https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</li>
 <li>Added: rdfs:comment "Records coded as steelhead refer to Oncorhynchus mykiss."@en</li>
 </ul>
@@ -8994,8 +9045,14 @@ This section provides details for each class and property defined by Salmon Doma
 <li>Added: Range http://www.w3.org/2004/02/skos/core#Concept</li>
 </ul>
 </li>
+</ul></details><details><summary><u>Deleted object properties</u></summary>
+<ul><li><a href="#http://www.w3.org/ns/sosa/resultTime">http://www.w3.org/ns/sosa/resultTime</a>
+</li>
 </ul></details><h3 id="changeDataProp" class="list">Data Properties</h3>
-</div>
+<details><summary><u>Added data properties</u></summary>
+<ul><li><a href="#http://www.w3.org/ns/sosa/resultTime">http://www.w3.org/ns/sosa/resultTime</a>
+</li>
+</ul></details></div>
 </div>
 <div id="acknowledgments">
 <h2 id="ack" class="list">Acknowledgments <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
