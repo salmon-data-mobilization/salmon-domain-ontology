@@ -23,8 +23,10 @@ and takes the kinds from the copies. It fails when a file here:
     rdfs:subPropertyOf or a step of a SHACL path, or an outside property where a class must
     be, such as the object of rdf:type, rdfs:subClassOf or owl:someValuesFrom. PLACES and
     LISTS name every position that it reads;
-(d) puts a property under an outside property of another kind, also through other
-    properties, or calls the two equivalent, inverse or disjoint.
+(d) puts a property under an outside property of another kind, or calls the two equivalent,
+    inverse or disjoint. A property of this repository that has such a link must have a
+    declaration as an object, datatype or annotation property. So no property between two
+    others can hide a wrong kind.
 
 A type that nothing declares counts as a class when it is the object of owl:someValuesFrom,
 owl:allValuesFrom or rdfs:range. time:Instant had no declaration here in release 0.0.5, so a
@@ -35,8 +37,9 @@ check prints how many such types it met.
 
 These forms are not read, so a wrong kind passes there: sh:not, sh:languageIn, sh:equals and
 the other SHACL words that are not in this script, owl:onProperties, a value that a shape asks
-for at the end of a path expression, a shape that contains itself, and qb:concept and the SKOS
-links, which need a concept. A kind that only follows from another statement, such as the one of
+for at the end of a path expression, the place where a shape contains itself, two properties of
+different kinds in one owl:AllDisjointProperties list, and qb:concept and the SKOS links, which
+need a concept. Two properties of this repository are not compared with each other. A kind that only follows from another statement, such as the one of
 a property that has no type and an owl:inverseOf, is not read either.
 A class or a property that is an instance of another class, such as sosa:Sensor a
 sosa:Procedure, passes too: only the types in KINDS declare a kind.
@@ -74,7 +77,7 @@ from rdflib import BNode, Graph, Literal, URIRef
 from rdflib.namespace import OWL, QB, RDF, RDFS, SH, SKOS, XSD
 from rdflib.term import Node
 
-from verify_foreign_names import FAMILIES, IMPORTS, ROOT, SMN_PREFIXES
+from verify_foreign_names import FAMILIES, IMPORTS, OWN_ADDRESSES, ROOT, SMN_PREFIXES
 from verify_released_terms import KINDS as RELEASED_KINDS
 
 # (file, fault) pairs that may stay for now, each with a comment that says what removes it.
@@ -152,7 +155,7 @@ LISTS = {
     OWL.propertyChainAxiom: {"object property"},
     SH.path: PROPERTIES,
 } | {link: PROPERTIES for link in PATHS}
-# Links between two properties that must have the same kind.
+# Links between two properties that must have the same kind. PLACES gives the same kinds for both.
 JOINS = {RDFS.subPropertyOf, OWL.equivalentProperty, OWL.inverseOf, OWL.propertyDisjointWith}
 
 # Links to the type of a value, which is a class, a datatype or an expression of them.
@@ -231,19 +234,21 @@ def members(graph: Graph, head: Node) -> Iterator[Node]:
             yield member
 
 
-def asked_values(graph: Graph, everything: Graph) -> Iterator[tuple[Node, Node, Node]]:
-    """(property, link, value) for each restriction, shape or range that says what the property has as its value."""
+def asked_values(graph: Graph, everything: Graph) -> Iterator[tuple[Node, bool, Node, Node]]:
+    """Each restriction, shape or range that says what a property has as its value: (property, False, link, value).
+
+    With True it says what the inverse of the property has as its value.
+    """
     for name, value in graph.subject_objects(RDFS.range):
-        yield name, RDFS.range, value
+        yield name, False, RDFS.range, value
     for shape, name in graph.subject_objects(SH.targetObjectsOf):
-        yield name, SH.targetObjectsOf, shape
+        yield name, False, SH.targetObjectsOf, shape
     for link_to_property in (OWL.onProperty, SH.path):
         for holder, name in graph.subject_objects(link_to_property):
-            # The inverse of a property for links is one too, and that of another property is a fault by PLACES.
             inverse = everything.value(name, OWL.inverseOf) if isinstance(name, BNode) else None
             for link, value in everything.predicate_objects(holder):
                 if link in ASKS:
-                    yield inverse or name, link, value
+                    yield inverse or name, inverse is not None, link, value
 
 
 def allows(literal: bool, link: Node, value: Node, known: Known, seen: frozenset[tuple[Node, Node]] = frozenset()) -> bool:
@@ -278,17 +283,6 @@ def allows(literal: bool, link: Node, value: Node, known: Known, seen: frozenset
     return all(allows(literal, *part, known, seen) for part in parts) if parts else not literal
 
 
-def above(graph: Graph, name: Node) -> set[Node]:
-    """The property, and each property that holds every value of it: those above it, and those equivalent to one of these."""
-
-    def next_ones(name: Node, graph: Graph) -> Iterator[Node]:
-        yield from graph.objects(name, RDFS.subPropertyOf)
-        yield from graph.objects(name, OWL.equivalentProperty)
-        yield from graph.subjects(OWL.equivalentProperty, name)
-
-    return {name, *graph.transitiveClosure(next_ones, name)}
-
-
 def undeclared_types(graph: Graph, known: Known) -> Iterator[set[Node]]:
     """For each type that the value of an outside property must have: the names in it that nothing declares as a type."""
 
@@ -300,7 +294,7 @@ def undeclared_types(graph: Graph, known: Known) -> Iterator[set[Node]]:
                 for member in known.everything.items(head):
                     yield from names_in(member)
 
-    for name, link, value in asked_values(graph, known.everything):
+    for name, _, link, value in asked_values(graph, known.everything):
         if link in TYPE_LINKS and name in known.owner:
             yield {part for part in names_in(value) if not starts_with(part, LANGUAGE) and not known.kinds_of(part) & CLASSES}
 
@@ -324,21 +318,27 @@ def uses(graph: Graph, known: Known) -> Iterator[tuple[Node, set[str], str]]:
             for member in members(graph, obj) if key in LISTS else ():
                 yield member, LISTS[key], f"is in the list of {link}"
         if predicate in JOINS:
-            # The three links that are not rdfs:subPropertyOf say the same from the object to the subject.
-            for one, next_one in ((subject, obj), (obj, subject))[: 1 if predicate == RDFS.subPropertyOf else 2]:
-                for end in above(known.everything, next_one):
-                    # The same words for a pair from both sides, also when both names have an owner.
-                    term, other = (end, one) if end in known.owner else (one, end)
-                    if known.owner.get(term, set()) & PROPERTIES and (kinds := known.kinds_of(other)):
-                        way = link if end == next_one else f"{link} and other links"
-                        yield term, kinds, f"is joined by {way} to {other.n3(NAMES)}, which is {words_for(kinds)}"
-    for name, link, value in asked_values(graph, known.everything):
-        if known.owner.get(name, set()) & PROPERTIES:
+            # Begin with the same name of two outside ones, so that one statement gives one fault.
+            outside = [name for name in (subject, obj) if name in known.owner]
+            # PLACES reports an outside name that cannot stand here.
+            if outside and all(agree(PLACES[predicate][0], known.owner[name]) for name in outside):
+                name = max(outside)
+                other = subject if name == obj else obj
+                kinds = known.kinds_of(other) - {"property"}
+                if kinds or starts_with(other, SMN_PREFIXES) or OWN_ADDRESSES.match(other):
+                    yield name, kinds, (
+                        f"is joined by {link} to {other.n3(NAMES)}, which is "
+                        f"{words_for(kinds) or 'not declared here as an object, a datatype or an annotation property'}"
+                    )
+    for name, of_inverse, link, value in asked_values(graph, known.everything):
+        kinds = known.owner.get(name, set())
+        # Only a property for links has an inverse, and PLACES reports the inverse of another property.
+        if kinds & PROPERTIES and not (of_inverse and "object property" not in kinds):
             literal, other = (allows(is_literal, link, value, known) for is_literal in (True, False))
             asked = " or ".join(["a literal"] * literal + ["an IRI or a blank node"] * other)
-            yield name, (TAKES_LITERAL if literal else set()) | (TAKES_LINK if other else set()), (
-                f"must have {asked or 'something that is and is not a literal'} as its value by {link.n3(NAMES)}"
-                f"{f' {value.n3(NAMES)}' if isinstance(value, URIRef) else ''}"
+            yield name, (TAKES_LITERAL if literal and not of_inverse else set()) | (TAKES_LINK if other else set()), (
+                f"must have {'an inverse with ' * of_inverse}{asked or 'something that is and is not a literal'} as its value "
+                f"by {link.n3(NAMES)}{f' {value.n3(NAMES)}' if isinstance(value, URIRef) else ''}"
             )
 
 
@@ -383,13 +383,13 @@ FIXTURE_PREFIXES = """
 """
 FIXTURE_OWNER = """
 own:Class a owl:Class . own:Other a rdfs:Class . own:entry a skos:Concept . own:person a owl:NamedIndividual .
-own:link a owl:ObjectProperty . own:data a owl:DatatypeProperty , rdf:Property . own:note a owl:AnnotationProperty .
+own:link a owl:ObjectProperty . own:data a owl:DatatypeProperty , rdf:Property . own:text a owl:DatatypeProperty . own:note a owl:AnnotationProperty .
 own:linkOrNote a owl:ObjectProperty , owl:AnnotationProperty . own:plain a rdf:Property . own:Type a rdfs:Datatype .
 """
 # What another file under ontology/ says. Nothing declares ex:Unknown.
 FIXTURE_ELSEWHERE = """
 ex:C a owl:Class . ex:D a rdfs:Datatype . ex:E a owl:DataRange . ex:LinkShape sh:class ex:C . ex:LiteralShape sh:nodeKind sh:Literal .
-ex:PathShape sh:class ex:C . ex:Term a skos:Concept . ex:far rdfs:subPropertyOf own:data .
+ex:PathShape sh:class ex:C . ex:Term a skos:Concept . ex:x a owl:ObjectProperty .
 ex:Loop sh:node ex:Loop . ex:OrLoop sh:or ( ex:OrLoop [ sh:class ex:C ] ) .
 """
 # Statements that ask for an IRI or a blank node as the value of {}, and statements that ask for a literal.
@@ -490,6 +490,8 @@ FIXTURE = [
     ("own:Class a owl:DataRange .", "own:Type a owl:DataRange ."),
     ("own:link a owl:OntologyProperty .", "own:plain a owl:OntologyProperty ."),
     ("own:Class a skos:Concept .", "own:entry a skos:Concept , owl:NamedIndividual ."),
+    ("own:entry a skos:ConceptScheme .", "own:person a skos:ConceptScheme ."),
+    ("own:person a rdf:Property .", "own:plain a rdf:Property ."),
     *(
         (f"own:link a {kind} .", f"own:Class a {kind} . own:Other a {kind} .")
         for kind in "owl:Class rdfs:Class owl:DeprecatedClass owl:Restriction".split()
@@ -523,6 +525,18 @@ FIXTURE = [
         "[] owl:onProperty [ owl:inverseOf own:link ] ; owl:someValuesFrom xsd:date .",
         "[] owl:onProperty [ owl:inverseOf own:link ] ; owl:someValuesFrom ex:C .",
     ),
+    (  # An inverse is always a property for links, also of a property that is an annotation property too.
+        "[] owl:onProperty [ owl:inverseOf own:linkOrNote ] ; owl:someValuesFrom xsd:date .",
+        "[] owl:onProperty [ owl:inverseOf own:linkOrNote ] ; owl:someValuesFrom ex:C .",
+    ),
+    (  # The wrong part is the inverse, and not the value.
+        "[] owl:onProperty [ owl:inverseOf own:data ] ; owl:someValuesFrom ex:C .",
+        "[] owl:onProperty [ owl:inverseOf own:plain ] ; owl:someValuesFrom ex:C .",
+    ),
+    (
+        "[] owl:onProperty own:link ; owl:someValuesFrom xsd:date . own:link owl:inverseOf ex:x .",
+        "[] owl:onProperty own:link ; owl:someValuesFrom ex:C . own:link owl:inverseOf ex:x .",
+    ),
     (  # A shape that contains itself says nothing about the value, but the rest of it does.
         "[] sh:path own:data ; sh:class ex:C ; sh:or ( ex:Loop ex:Loop ) ; sh:node ex:OrLoop .",
         "[] sh:path own:data , own:link ; sh:or ( [ sh:class ex:C ] ex:Loop ) ; sh:node ex:OrLoop ; sh:and ( ex:AndLoop ) . "
@@ -545,8 +559,8 @@ FIXTURE = [
     # (c) A class in the place of a property, and a property in the place of a class.
     ("ex:x own:Class ex:y .", "ex:x own:link ex:y ."),
     ("ex:p rdfs:domain own:plain .", "ex:p rdfs:domain own:Other ."),
-    ("ex:p owl:inverseOf own:data .", "ex:p owl:inverseOf own:plain ."),
-    ("own:data owl:inverseOf ex:p .", "own:plain owl:inverseOf ex:p ."),
+    ("ex:x owl:inverseOf own:data .", "ex:x owl:inverseOf own:plain ."),
+    ("own:data owl:inverseOf ex:x .", "own:plain owl:inverseOf ex:x ."),
     *(
         (f"ex:x {link} own:Class .", f"ex:x {link} own:Type .")
         for link in "owl:onDataRange owl:onDatatype owl:datatypeComplementOf sh:datatype".split()
@@ -571,7 +585,7 @@ FIXTURE = [
         ).split()
     ),
     *(
-        (f"own:Class {link} ex:Unknown .", f"own:link {link} ex:Unknown .")
+        (f"own:Class {link} ex:x .", f"own:link {link} ex:x .")
         for link in (
             "rdfs:domain rdfs:range rdfs:subPropertyOf owl:equivalentProperty owl:propertyDisjointWith owl:inverseOf"
         ).split()
@@ -619,26 +633,45 @@ FIXTURE = [
         "own:data rdfs:subPropertyOf ex:p . ex:p a owl:ObjectProperty .",
         "own:link rdfs:subPropertyOf ex:p . ex:p a owl:ObjectProperty .",
     ),
-    *(  # ex:q has no kind of its own, or one that does not say enough.
-        (f"ex:p a owl:ObjectProperty ; {way} own:data .", f"ex:p a owl:DatatypeProperty ; {way} own:data .")
-        for way in (
-            "rdfs:subPropertyOf ex:q . ex:q rdfs:subPropertyOf",
-            "rdfs:subPropertyOf ex:q . ex:q a owl:FunctionalProperty ; rdfs:subPropertyOf ex:r . ex:r rdfs:subPropertyOf",
-            "rdfs:subPropertyOf ex:q . ex:q owl:equivalentProperty",
-            "rdfs:subPropertyOf ex:q . ex:r owl:equivalentProperty ex:q ; rdfs:subPropertyOf",
-            "owl:equivalentProperty ex:q . ex:q rdfs:subPropertyOf",
-            ". ex:q owl:equivalentProperty ex:p ; rdfs:subPropertyOf",
-            "owl:propertyDisjointWith ex:q . ex:q rdfs:subPropertyOf",
-        )
+    *(
+        (f"own:data {link} own:link . own:link {link} own:data .", f"own:link {link} own:linkOrNote .")
+        for link in ("owl:equivalentProperty", "owl:propertyDisjointWith")
+    ),
+    *(  # A property of this repository with no declaration, or with one that does not say enough.
+        (f"{ours} rdfs:subPropertyOf own:data .", f"{ours} a owl:DatatypeProperty ; rdfs:subPropertyOf own:data .")
+        for ours in ("ex:q", "<https://w3id.org/smn/q>", "<https://w3id.org/smn/views/v#q>")
     ),
     (
-        "ex:p a owl:ObjectProperty ; rdfs:subPropertyOf ex:far .",  # The other file puts ex:far under own:data.
-        "ex:p a owl:DatatypeProperty ; rdfs:subPropertyOf ex:far .",
+        "ex:q a owl:FunctionalProperty ; rdfs:subPropertyOf own:data .",
+        "ex:q a owl:FunctionalProperty , owl:DatatypeProperty ; rdfs:subPropertyOf own:data .",
+    ),
+    # Nobody here says which kind of property a name of another vocabulary is.
+    ("own:data owl:inverseOf dwc:noKind .", "own:link owl:inverseOf dwc:noKind . dwc:noKind rdfs:subPropertyOf own:data ."),
+    (
+        "ex:p a owl:ObjectProperty ; rdfs:subPropertyOf ex:q . ex:q rdfs:subPropertyOf own:data .",
+        "ex:p a owl:ObjectProperty ; rdfs:subPropertyOf ex:q . ex:q a owl:ObjectProperty ; rdfs:subPropertyOf own:link .",
+    ),
+    (  # Only the wrong link is a fault, and not the other links of the two names.
+        "ex:p a owl:ObjectProperty ; rdfs:subPropertyOf own:linkOrNote . own:linkOrNote rdfs:subPropertyOf own:data .",
+        "ex:p a owl:ObjectProperty ; owl:inverseOf own:linkOrNote . own:linkOrNote rdfs:subPropertyOf own:note .",
+    ),
+]
+# (a wrong statement, the words of the fault between the outside name and the kind that its owner gives it).
+FIXTURE_WORDS = [
+    (
+        "ex:p a owl:ObjectProperty ; rdfs:subPropertyOf own:data .",
+        "is joined by rdfs:subPropertyOf to <http://example.org/p>, which is an object property",
     ),
     (
-        "own:data rdfs:subPropertyOf ex:q . ex:q rdfs:subPropertyOf ex:p . ex:p a owl:ObjectProperty .",
-        "own:data rdfs:subPropertyOf ex:q . ex:p rdfs:subPropertyOf ex:q ; a owl:ObjectProperty .",
+        "ex:q rdfs:subPropertyOf own:data .",
+        "is joined by rdfs:subPropertyOf to <http://example.org/q>, which is not declared here as an object, a datatype or an annotation property",
     ),
+    (
+        "[] owl:onProperty [ owl:inverseOf own:link ] ; owl:someValuesFrom xsd:date .",
+        "must have an inverse with a literal as its value by owl:someValuesFrom xsd:date",
+    ),
+    ("ex:x own:link 5 .", "is a predicate with a literal as its value"),
+    ("[] owl:onProperty own:data ; owl:onClass ex:C .", "must have an IRI or a blank node as its value by owl:onClass <http://example.org/C>"),
 ]
 
 
@@ -660,14 +693,19 @@ def self_test() -> list[str]:
 
     mistakes = [f"passed or reported twice: {wrong}" for wrong, _ in FIXTURE if len(faults(wrong)) != 1]
     mistakes += [f"reported by mistake: {good}" for _, good in FIXTURE if faults(good)]
+    mistakes += [f"reported in other words: {wrong}" for wrong, words in FIXTURE_WORDS if words not in "".join(faults(wrong))]
     types = read(
-        "[] owl:onProperty own:link ; owl:someValuesFrom ex:C , ex:D , ex:1 , [ owl:unionOf ( own:Class ex:2 ) ] ; "
+        "[] owl:onProperty own:link ; owl:someValuesFrom ex:C , ex:D , ex:1 , [ owl:unionOf ( own:Class ex:2 ) ] , [ owl:intersectionOf ( ex:4 ) ] ; "
         "owl:allValuesFrom owl:Thing , ex:3 . own:link rdfs:range own:Class , ex:Term . ex:p rdfs:range ex:Unknown ."
     )
     found = set().union(*undeclared_types(types, with_others(types)))
     undeclared = sorted(name.n3(types.namespace_manager) for name in found)
-    if undeclared != ["ex:1", "ex:2", "ex:3", "ex:Term"]:
+    if undeclared != ["ex:1", "ex:2", "ex:3", "ex:4", "ex:Term"]:
         mistakes.append(f"the types of a value that nothing declares: {undeclared}")
+    names = read("ex:x dwc:noKind 1 ; <https://w3id.org/smn/p> 1 ; rdf:value 1 ; rdfs:label 1 ; owl:versionInfo 1 ; a xsd:date .")
+    unknown = sorted(name.n3(names.namespace_manager) for name in compare(names, with_others(names))[2])
+    if unknown != ["dwc:noKind"]:
+        mistakes.append(f"the names with no kind to compare: {unknown}")
     return mistakes
 
 
