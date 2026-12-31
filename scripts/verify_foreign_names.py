@@ -9,8 +9,8 @@ answered 404. make verify-superclass-declarations could not see it, because it r
 only the objects of rdfs:subClassOf.
 
 The check reads every Turtle file under ontology/ except the copies in ontology/imports/.
-It compares every IRI in these families, as subject, predicate or object, with the names
-that the owner publishes:
+It compares every IRI in these families, as subject, predicate, object or datatype of a
+literal, with the names that the owner publishes:
 
 - SOSA: sosa.ttl, the 2017 Recommendation, which smn follows (hub item B-107);
 - PROV-O: prov-o.ttl;
@@ -29,6 +29,9 @@ that the owner publishes:
   smn:broodYear, which module 02 declares, a second type, and a misspelled name there must
   fail. The addresses below smn/modules/, smn/profile/, smn/views/ and smn/example/ are not
   looked up, so a wrong name there passes.
+
+A namespace is a name like any other. So gcdfo: with the name left off fails, and sosa: passes,
+because sosa.ttl describes that address as its ontology.
 
 The object of owl:imports, dcterms:source, owl:versionIRI or owl:priorVersion is a document
 and not a term, so it is left out. When an owner publishes a new term that smn wants,
@@ -61,6 +64,7 @@ from pathlib import Path
 from rdflib import Graph, URIRef
 from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SH, SKOS
 
+from verify_mapping_policy import SCHEMA_KINDS
 from verify_term_definitions import LOCAL_KINDS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,7 +90,7 @@ SMN_PREFIXES = ("https://w3id.org/smn/", "https://w3id.org/smn#", "http://w3id.o
 # The address of a module, profile, view or example, or a name below it, such as smn/modules/07-....
 SMN_BELOW = re.compile(r"https://w3id\.org/smn/(modules|profile|views|example)/")
 # The types that declare an smn: name in ontology/modules/.
-SMN_KINDS = LOCAL_KINDS | {SKOS.Collection, SKOS.OrderedCollection, RDFS.Datatype, OWL.NamedIndividual}
+SMN_KINDS = LOCAL_KINDS | SCHEMA_KINDS | {SKOS.Collection, SKOS.OrderedCollection, OWL.NamedIndividual}
 
 # The copies with a pinned checksum.
 CHECKSUMS = {
@@ -134,7 +138,7 @@ def names_used(graph: Graph) -> set[str]:
     return {
         str(term)
         for subject, predicate, obj in graph
-        for term in ((subject, predicate) if predicate in DOCUMENT_LINKS else (subject, predicate, obj))
+        for term in (subject, predicate, getattr(obj, "datatype", None), None if predicate in DOCUMENT_LINKS else obj)
         if isinstance(term, URIRef) and not SMN_BELOW.match(term)
     }
 
@@ -158,16 +162,11 @@ def owners_file(name: str) -> str:
 
 
 def split_names(used: set[str], published: dict[tuple[str, ...], set[str]]) -> tuple[set[str], set[str]]:
-    """Return (the names that their owner publishes, the names that it does not), for these families only.
-
-    A namespace, such as http://www.w3.org/ns/sosa/, is in neither: it ends with / or #, and
-    the owner's names start with it.
-    """
+    """Return (the names that their owner publishes, the names that it does not), for these families only."""
     good, bad = set(), set()
     for name in used:
         for prefixes, known in published.items():
-            is_namespace = name.endswith(("/", "#")) and any(other.startswith(name) for other in known)
-            if name.startswith(prefixes) and not is_namespace:
+            if name.startswith(prefixes):
                 (good if name in known else bad).add(name)
     return good, bad
 
@@ -176,6 +175,7 @@ FIXTURE = """
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ex: <http://example.org/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
@@ -187,7 +187,7 @@ FIXTURE = """
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix smn: <https://w3id.org/smn/> .
 
-# Good names, an import that is a document, namespaces, and version, module, profile, view and
+# Good names, an import that is a document, ontologies, and version, module, profile, view and
 # example addresses.
 <http://example.org/file> owl:imports <http://rs.tdwg.org/dwc/terms/Event.ttl> , <http://www.w3.org/ns/sosa/prov> .
 sosa:Procedure rdfs:seeAlso dwc:Protocol , dwc:samplingProtocol .
@@ -196,7 +196,9 @@ smn:Good a owl:Class ; rdfs:seeAlso gcdfo:AgeAtReturnBasis , iadopt:Property .
 smn:GoodShape a sh:NodeShape ; sh:targetClass smn:Good .
 smn:GoodCollection a skos:Collection . smn:GoodList a skos:OrderedCollection .
 smn:GoodDatatype a rdfs:Datatype . smn:GoodIndividual a smn:Good , owl:NamedIndividual .
-smn:Good rdfs:isDefinedBy smn: , sosa: , gcdfo: .
+smn:GoodRdfsClass a rdfs:Class . smn:GoodOldClass a owl:DeprecatedClass . smn:GoodLink a rdf:Property .
+smn:GoodSymmetricLink a owl:SymmetricProperty . ex:row ex:field "3"^^smn:GoodDatatype .
+smn:Good rdfs:isDefinedBy <https://w3id.org/smn> , sosa: , <https://w3id.org/gcdfo/salmon> .
 <https://w3id.org/smn> owl:versionIRI smn:0.0.5 ; owl:priorVersion smn:0.0.4 .
 <https://w3id.org/smn/modules/01> owl:imports <https://w3id.org/smn/modules/02> .
 <https://w3id.org/smn/profile/ex/Term> rdfs:seeAlso <https://w3id.org/smn/views/ex#Term> , <https://w3id.org/smn/example/ex#row> .
@@ -215,6 +217,10 @@ smn:SourceOnly dcterms:source ex:source .
 smn:goood a qb:DimensionProperty .
 smn:Good rdfs:seeAlso <https://w3id.org/smn/profil/ex/Term> , <https://w3id.org/smn/#Good> ,
   <https://w3id.org/smn/Good/> , <https://w3id.org/smn/Good#x> .
+# Datatypes that nobody publishes, also in a source, and links with the name left off.
+ex:row ex:field "3"^^smn:NoSuchDatatype , "3"^^gcdfo:NoSuchDatatype .
+ex:row dcterms:source "3"^^iadopt:NoSuchDatatype .
+smn:Good dcterms:isReplacedBy smn: ; skos:closeMatch gcdfo: , iadopt: .
 """
 FIXTURE_GOOD = {
     "http://www.w3.org/ns/sosa/Procedure",
@@ -224,12 +230,18 @@ FIXTURE_GOOD = {
     "http://rs.tdwg.org/dwc/terms/samplingProtocol",
     "https://w3id.org/iadopt/ont/Property",
     "https://w3id.org/gcdfo/salmon#AgeAtReturnBasis",
+    "https://w3id.org/gcdfo/salmon",
+    "http://www.w3.org/ns/sosa/",
     "https://w3id.org/smn/Good",
     "https://w3id.org/smn/GoodShape",
     "https://w3id.org/smn/GoodCollection",
     "https://w3id.org/smn/GoodList",
     "https://w3id.org/smn/GoodDatatype",
     "https://w3id.org/smn/GoodIndividual",
+    "https://w3id.org/smn/GoodRdfsClass",
+    "https://w3id.org/smn/GoodOldClass",
+    "https://w3id.org/smn/GoodLink",
+    "https://w3id.org/smn/GoodSymmetricLink",
 }
 FIXTURE_BAD = {
     "http://www.w3.org/ns/sosa/ObservingProcedure",
@@ -250,6 +262,12 @@ FIXTURE_BAD = {
     "https://w3id.org/smn/#Good",
     "https://w3id.org/smn/Good/",
     "https://w3id.org/smn/Good#x",
+    "https://w3id.org/smn/NoSuchDatatype",
+    "https://w3id.org/gcdfo/salmon#NoSuchDatatype",
+    "https://w3id.org/iadopt/ont/NoSuchDatatype",
+    "https://w3id.org/smn/",
+    "https://w3id.org/gcdfo/salmon#",
+    "https://w3id.org/iadopt/ont/",
 }
 
 
