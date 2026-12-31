@@ -55,6 +55,8 @@ Immutable version snapshots:
 - W3ID sends every name to the page, also a misspelled or invented one. When the address has `#/Name` and the page has no such term, the page says "smn has no term Name in version X" at the top. A small script that `scripts/postprocess_widoco_html.py` adds does this in the browser. A machine that asks for Turtle, RDF/XML or JSON-LD still gets the whole file for any name, and must look for the term in it.
 - WIDOCO's own script gave `#/Name` to jQuery as a selector, which jQuery refuses, so the table of contents stayed empty for each reader who came from a term address. `scripts/postprocess_widoco_html.py` changes that one line, and stops when WIDOCO writes it in another form.
 - WIDOCO does not print `rdfs:seeAlso` in the entry of a term. A pointer of that kind, such as the one from `smn:BroodYearBasis` to the DataONE brood year, is only in the Turtle, RDF/XML and JSON-LD files.
+- WIDOCO writes an empty item under "Changes from last version" when an OWL restriction changes. `scripts/postprocess_widoco_html.py` removes these items, so the entry of a term can have only its name, as `smn:Measurement` and `smn:SamplingEvent` have in the list of changes since 0.0.4. Compare the Turtle files to see what changed.
+- WIDOCO links each term in that list to an entry on the page, also when the page has none, as for `sosa:resultTime`. `scripts/postprocess_widoco_html.py` links such a term to its own address.
 - Module / research / case-study / profile secondary surfaces remain Turtle-first.
 - Ontology header metadata now carries `owl:versionInfo`, `owl:versionIRI`, `owl:priorVersion`, and `dcterms:modified` so WIDOCO can render release metadata directly from the canonical source ontology.
 
