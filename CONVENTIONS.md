@@ -337,7 +337,7 @@ Required:
 - for a new term, the source of its definition: `dcterms:source` or `iao:0000119`, as [Source of a definition](#source-of-a-definition) says
 - `rdfs:isDefinedBy <https://w3id.org/smn>`
 
-Use `rdfs:comment` only for editorial notes, migration notes, scope notes, or maintainer guidance. Do **not** use `rdfs:comment` as the primary definition field for OWL terms.
+Use `rdfs:comment` only for editorial notes, migration notes, scope notes, maintainer guidance, or the notice of a retired term (section 9). Do **not** use `rdfs:comment` as the primary definition field for OWL terms.
 
 ### Shared SKOS concepts and schemes
 

@@ -7,7 +7,7 @@ Purpose: track unresolved annotation-completeness gaps in the Salmon Domain Onto
 - Do **not** invent definitions or provenance just to satisfy a checklist.
 - For migrated/shared terms, reuse existing wording exactly when authoritative text already exists.
 - For imported external terms, prefer source-owned annotations or explicit exclusion from local completeness checks rather than hand-authoring local wording.
-- `rdfs:comment` is for editorial scope notes / mapping rationale, not the primary definition field.
+- `rdfs:comment` is for editorial scope notes, mapping rationale and the notice of a retired OWL term, not the primary definition field.
 
 ## Scope of this ledger
 
@@ -38,7 +38,7 @@ There are none. The 43 terms that had no definition were closed on 2026-12-24. 3
 
 `make verify-term-definitions`, part of `make test` and of CI, keeps it so. It fails on a local term that has no definition, unless the term is marked `owl:deprecated true` with a note that begins with "Deprecated", or has a row in `ontology/definition-exemptions.csv`. It also fails on a term, defined or not, that has only the mark or only the note, and on a retired term with no `dcterms:isReplacedBy` or `rdfs:seeAlso`, or with one that ends on another retired `smn:` term. The definition must be in the property that CONVENTIONS section 10 names for the term's kind: `skos:definition` for a SKOS concept or scheme, `iao:0000115` for an OWL class or property.
 
-The exemptions file exists only while it has rows, so it does not exist now. A new gap that cannot be closed at once brings it back: one row per term under the header `term,retired_by`, naming the item in the [metasalmon hub queue](https://github.com/salmon-data-mobilization/metasalmon/tree/main/queue/items) that will write the definition or retire the term. The check also fails on a row whose term now has a definition, is retired with a notice, or is no longer a local term, so a row cannot outlive its gap.
+The exemptions file exists only while it has rows, so it does not exist now. A new gap that cannot be closed at once brings it back: one row per term under the header `term,retired_by`, naming the item in the [metasalmon hub queue](https://github.com/salmon-data-mobilization/metasalmon/tree/main/queue/items) that will write the definition or retire the term. A new term gets no row: it needs its definition, and the source of it, before it is added (CONVENTIONS section 10). The check also fails on a row whose term now has a definition, is retired with a notice, or is no longer a local term, so a row cannot outlive its gap.
 
 The ground rules above still govern how a gap is closed.
 
