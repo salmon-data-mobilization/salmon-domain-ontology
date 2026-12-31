@@ -18,11 +18,11 @@ assignees: []
 
 ## Replace-by term(s)
 
-<!-- Full IRI(s) and labels. Leave blank if none -->
+<!-- Full IRI(s) and labels, only for a term with the same meaning (CONVENTIONS.md section 9). Leave blank if none -->
 
 ## Consider term(s)
 
-<!-- Candidate alternatives for reannotation -->
+<!-- Candidate alternatives for reannotation that do not have the same meaning, for example a more specific term -->
 
 ## Impact assessment
 
