@@ -19,6 +19,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Verify flat TTL is up-to-date: `make verify-flat-ttl`
 - Verify ontology Turtle parses cleanly: `make verify-ontology-parse`
 - Verify every SOSA, PROV-O, Darwin Core, I-ADOPT and gcdfo name in use is one that its owner publishes, and every `smn:` name is declared, except the module, profile, view and example addresses, which are not looked up: `make verify-foreign-names`
+- Verify every SOSA, PROV-O and I-ADOPT name in use, and `dwc:Event` and `dwc:Organism`, is used as the kind of term that its owner publishes (a class, a property for links, a property for literal values): `make verify-foreign-kinds`
 - Verify year/age/abundance semantic contracts and the mixed-grain example: `make verify-year-age-semantic-contract`
 - Verify every local term has a definition, is retired with a notice, or has a row in `ontology/definition-exemptions.csv` (a file that exists only while it has rows) naming the item that will define or retire it, and that each retired term has `dcterms:isReplacedBy` or `rdfs:seeAlso` and none that ends on a retired `smn:` term: `make verify-term-definitions`
 - Verify no released term is gone or changed kind without a row in `ontology/released-term-changes.csv`: `make verify-released-terms`
@@ -29,7 +30,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Verify no class that is defined as a quantity (a number, a rate, a proportion) sits under a process: `make verify-quantity-parents`
 - Verify WIDOCO term anchors stay stable, and that both pages have the unknown-term message: `make verify-doc-term-anchors`
 - Verify every term has at most one definition per language, one domain and one range, and that no parent link makes a loop or leaves its scheme: `make verify-term-structure`
-- Verify `owl:priorVersion` names the newest release below the version, and WIDOCO version metadata renders from source: `make verify-doc-version-metadata`
+- Verify `owl:versionIRI` ends with the version and `owl:priorVersion` names the newest release below it, in the source and in `docs/smn.ttl`, and WIDOCO version metadata renders from source: `make verify-doc-version-metadata`
 - Verify every asserted superclass IRI is declared or vendored: `make verify-superclass-declarations`
 - Verify no source link still has the all-zero placeholder commit (its own step in CI, and needed by both release targets, but not in `make test`): `make verify-source-commits`
 - Run the fast validation bundle: `make test`
@@ -61,6 +62,10 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
   - Verify every SOSA, PROV-O, Darwin Core, I-ADOPT and gcdfo name in use exists in the vendored copy or list of its owner's names, and every `smn:` name under `ontology/` is declared, except the module, profile, view and example addresses:
     ```bash
     make verify-foreign-names
+    ```
+  - Verify no SOSA, PROV-O, Darwin Core or I-ADOPT name is used as another kind of term than the vendored copy of its owner's file says. It prints how many names have no kind there:
+    ```bash
+    make verify-foreign-kinds
     ```
   - Rebuild and verify the flat master artifact does not drift:
     ```bash
@@ -102,7 +107,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
     ```bash
     make verify-term-structure
     ```
-  - Verify `owl:priorVersion` names the newest release in `docs/releases/` below the version, and the generated WIDOCO HTML still exposes ontology release metadata:
+  - Verify `owl:versionIRI` is `https://w3id.org/smn/` and the version, and `owl:priorVersion` names the newest release in `docs/releases/` below it, in the source and in `docs/smn.ttl`, and the generated WIDOCO HTML still exposes ontology release metadata:
     ```bash
     make verify-doc-version-metadata
     ```
