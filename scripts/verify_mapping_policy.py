@@ -65,7 +65,11 @@ Checks 2, 5 and 6 find an import in ontology/catalog-v001.xml, as the reasoner
 gate does. scripts/build_flat_smn_ttl.py does not read the catalog: it takes the
 file that declares the ontology. So these checks fail when the catalog does not
 name that file, or when a second file declares the same ontology. A wrong path
-could otherwise hide a mistake that is in the flat file.
+could otherwise hide a mistake that is in the flat file. The import of a module
+must have its exact address, because the flat file leaves the module out when the
+import has the version address. The flat file never has the outside copies in
+ontology/imports/, so the import of a copy may have the version address too, and
+there a # at the end makes no difference.
 
 Before they read the ontology, the six checks run on a small built-in ontology
 that they must accept, and on copies of it with one error each, which they must
@@ -377,7 +381,8 @@ def self_test_class_semantic_relations() -> None:
 
 
 # A small ontology that every check accepts. The default build imports a module that no list
-# names and a document that declares no ontology, as a Darwin Core one does. The pair of
+# names, a document that declares no ontology, as a Darwin Core one does, and an outside ontology
+# by its address with no # and by its version address with a # too many. The pair of
 # alignment-research is the documented staging exception. Terms of two profiles have the label
 # of the shared term.
 EXAMPLE_PREFIXES = """
@@ -394,7 +399,8 @@ OVERLAY = Path("ontology") / "overlay.ttl"
 MODULE = MODULES / "11-new.ttl"
 VIEW = VIEWS / "view.ttl"
 EXAMPLE = {
-    DEFAULT_BUILD_ROOT: "ex:build owl:imports ex:module , ex:alignment , ex:document . "
+    DEFAULT_BUILD_ROOT: "ex:build owl:imports ex:module , ex:alignment , ex:document , ex:outside , "
+                        "<https://example.org/outside-v1#> . "
                         "ex:Main a owl:Class . ex:A skos:closeMatch ex:B .",
     OVERLAY: "ex:Overlay a owl:Class . ex:A skos:relatedMatch ex:B .",
     MODULE: 'ex:module a owl:Ontology . smn:Stock a owl:Class ; rdfs:label "Stock"@en . '
@@ -408,11 +414,16 @@ EXAMPLE = {
     MODULES / "alignment-research.ttl": "smn:Basis skos:closeMatch ex:Basis .",
     VIEW: "ex:View a owl:Class . ex:Stub rdfs:seeAlso ex:Main .",
     Path("ontology") / "imports" / "document.ttl": "ex:document rdfs:seeAlso ex:Term .",
+    Path("ontology") / "imports" / "outside.ttl": "<https://example.org/outside#> a owl:Ontology ; "
+                                                  "owl:versionIRI ex:outside-v1 .",
 }
 EXAMPLE_CATALOG = f"""<catalog xmlns="{CATALOG_NS[1:-1]}">
 <uri name="https://example.org/module" uri="modules/11-new.ttl"/>
 <uri name="https://example.org/alignment" uri="modules/alignment-main.ttl"/>
 <uri name="https://example.org/document" uri="imports/document.ttl"/>
+<uri name="https://example.org/outside" uri="imports/outside.ttl"/>
+<uri name="https://example.org/outside-v1#" uri="imports/outside.ttl"/>
+<uri name="https://example.org/module-v1" uri="modules/11-new.ttl"/>
 </catalog>"""
 
 
@@ -509,11 +520,16 @@ def self_test_checks() -> None:
             rest = {name: text for name, text in EXAMPLE.items() if place not in (name, *name.parents)}
             if not _failures_on(check, rest):
                 raise AssertionError(f"{check.__name__} passed with no {place}")
-    # The catalog names another file for the module or for the document, or two files are the same module.
+    # The catalog names another file for the module, the document or the version of the outside ontology,
+    # two files are the same module, or an import has the version address of a module.
     wrong_imports = [
         (EXAMPLE, EXAMPLE_CATALOG.replace("modules/11-new.ttl", "modules/alignment-main.ttl"), "module"),
         (EXAMPLE, EXAMPLE_CATALOG.replace("imports/document.ttl", "modules/alignment-main.ttl"), "document"),
+        (EXAMPLE, EXAMPLE_CATALOG.replace('v1#" uri="imports/outside', 'v1#" uri="imports/document'), "outside-v1#"),
         ({**EXAMPLE, MODULES / "12-copy.ttl": "ex:module a owl:Ontology ."}, EXAMPLE_CATALOG, "module"),
+        ({**EXAMPLE, MODULE: f"{EXAMPLE[MODULE]} ex:module owl:versionIRI ex:module-v1 .",
+          DEFAULT_BUILD_ROOT: f"{EXAMPLE[DEFAULT_BUILD_ROOT]} ex:build owl:imports ex:module-v1 ."},
+         EXAMPLE_CATALOG, "module-v1"),
     ]
     for check in (check_tier_mixing, check_label_unambiguity, check_class_semantic_relations):
         for files, catalog, name in wrong_imports:
@@ -571,15 +587,18 @@ def _catalog_index(base: Path) -> dict:
 def _ontology_files(base: Path) -> dict:
     """Map ontology IRI -> the files under ontology/ that declare it.
 
-    build_flat_smn_ttl.py finds a module this way. A Darwin Core document in
-    ontology/imports/ declares no ontology, so there every subject counts.
+    build_flat_smn_ttl.py finds a module this way, by its exact address. It leaves
+    out ontology/imports/, so there the version address counts too, and a # at the
+    end makes no difference. A Darwin Core document there declares no ontology, so
+    every subject counts.
     """
     files = defaultdict(list)
     for path in sorted((base / "ontology").rglob("*.ttl")):
         graph = Graph().parse(path, format="turtle")
         declared = set(graph.subjects(RDF.type, OWL.Ontology))
-        if not declared and path.parent.name == "imports":
-            declared = set(graph.subjects())
+        if path.parent.name == "imports":
+            declared = (declared | set(graph.objects(None, OWL.versionIRI))) or set(graph.subjects())
+            declared = {iri.rstrip("#") + end for iri in declared for end in ("", "#")}
         for iri in declared:
             files[str(iri)].append(path.resolve())
     return files

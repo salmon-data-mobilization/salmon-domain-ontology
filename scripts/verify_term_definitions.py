@@ -36,11 +36,16 @@ term,retired_by and one row.
 A marked term must also have a pointer to the term to use now, in
 dcterms:isReplacedBy or rdfs:seeAlso, and no pointer to an smn term may end on
 a term that is retired too. A program follows the pointer and cannot read the
-note. dcterms:isReplacedBy may not name an address that is no term: a namespace
-(smn: with the name left off), an ontology, a module, or a file (<>). An
-rdfs:seeAlso to such an address of smn, or to a file, does not count. Any other
-rdfs:seeAlso counts, also a link to a web page that the term had before it was
-retired, so read the pointer yourself when you retire a term.
+note. dcterms:isReplacedBy may not name an address that is no term: a file (<>),
+an smn address that ontology/modules/ does not declare as a term, a namespace or
+an ontology. An outside address is refused as a namespace or an ontology when a
+file under ontology/ has a prefix for it or declares it as an owl:Ontology, when
+it ends with #, or when a module uses a name below it. A type for it in an
+alignment module says that it is a term, such as a list of an outside vocabulary.
+Any other outside address passes. An rdfs:seeAlso to an smn address that is no
+term, or to a file, does not count. Any other rdfs:seeAlso counts, also a link to
+a web page that the term had before it was retired, so read the pointer yourself
+when you retire a term.
 verify_foreign_names.py finds a pointer to an smn term that does not exist. Today
 each retired term has a pointer, so there is no exception for a term that nothing
 replaces. When the first one comes, its row with an empty new_iri in
@@ -128,24 +133,38 @@ def curie(term: URIRef) -> str:
     return "smn:" + str(term)[len(SMN):] if str(term).startswith(SMN) else f"<{term}>"
 
 
-def is_no_term(graph: Graph, address: URIRef) -> bool:
-    """Whether the address is a file (<>), an ontology or module, or a namespace, which has names below it."""
+def namespaces_and_ontologies(graph: Graph) -> set[str]:
+    """The addresses that the graph has a prefix for or declares as an ontology, with no / or # at the end.
+
+    Read the graph with bind_namespaces="none", or it also has the prefixes that rdflib knows.
+    """
+    addresses = [name for _, name in graph.namespaces()] + list(graph.subjects(RDF.type, OWL.Ontology))
+    return {str(address).rstrip("/#") for address in addresses}
+
+
+def is_no_term(graph: Graph, address: URIRef, no_terms: set[str]) -> bool:
+    """Whether the address is a file (<>), an smn address that the graph does not declare, a namespace or an ontology.
+
+    no_terms has the namespaces_and_ontologies() of every file under ontology/.
+    """
     if (address, RDF.type, None) in graph:
         return (address, RDF.type, OWL.Ontology) in graph
-    text = str(address)
-    below = (text.rstrip("/#") + "/", text.rstrip("/#") + "#")
-    names = (str(name) for name in graph.all_nodes() if isinstance(name, URIRef) and name != address)
-    return not text.startswith(("http://", "https://")) or text.endswith("#") or any(n.startswith(below) for n in names)
+    if not OUTSIDE.match(address) or address.endswith("#"):
+        return True
+    text = address.rstrip("/#")
+    names = (str(name) for triple in graph for name in triple if isinstance(name, URIRef) and name != address)
+    return text in no_terms or any(name.startswith((text + "/", text + "#")) for name in names)
 
 
-def pointer_problem(graph: Graph, term: URIRef) -> str | None:
+def pointer_problem(graph: Graph, term: URIRef, no_terms: set[str]) -> str | None:
     """Why a retired term does not lead to a term that is in use, or None when it does."""
     replaced = {target for target in graph.objects(term, DCTERMS.isReplacedBy) if isinstance(target, URIRef)}
-    if wrong := sorted(curie(target) for target in replaced if is_no_term(graph, target)):
-        return f"has dcterms:isReplacedBy {', '.join(wrong)}, which is a namespace, an ontology or a file and not a term"
+    if wrong := sorted(curie(target) for target in replaced if is_no_term(graph, target, no_terms)):
+        return (f"has dcterms:isReplacedBy {', '.join(wrong)}, which is no term: it is a namespace, an ontology, "
+                "a file or an smn address that no module declares")
     targets = replaced | {
         target for target in graph.objects(term, RDFS.seeAlso)
-        if isinstance(target, URIRef) and (OUTSIDE.match(target) or not is_no_term(graph, target))
+        if isinstance(target, URIRef) and (OUTSIDE.match(target) or not is_no_term(graph, target, no_terms))
     }
     if not targets:
         return "is marked, but has no dcterms:isReplacedBy and no rdfs:seeAlso to a term"
@@ -194,7 +213,7 @@ def read_exemptions(path: Path) -> tuple[dict[URIRef, tuple[int, str]], list[str
     return rows, problems
 
 
-def find_problems(graph: Graph, rows: dict[URIRef, tuple[int, str]]) -> tuple[
+def find_problems(graph: Graph, rows: dict[URIRef, tuple[int, str]], no_terms: set[str]) -> tuple[
     dict[URIRef, bool], list[URIRef], list[tuple[URIRef, str]], list[tuple[URIRef, str]]
 ]:
     """Return the local terms, the open gaps with no row, and with its reason each
@@ -223,7 +242,7 @@ def find_problems(graph: Graph, rows: dict[URIRef, tuple[int, str]]) -> tuple[
             half_retired.append((term, "has a deprecated type, but is not marked and has no notice"))
         elif term not in rows and not has_definition(graph, term, skos_term=terms[term]):
             missing.append(term)
-        if marked and (reason := pointer_problem(graph, term)):
+        if marked and (reason := pointer_problem(graph, term, no_terms)):
             half_retired.append((term, reason))
     stale: list[tuple[URIRef, str]] = []
     for term in sorted(rows, key=str):
@@ -250,6 +269,7 @@ smn:Defined a owl:Class ; obo:IAO_0000115 "A defined class." .
 smn:Planted a owl:Class .
 smn:PlantedRdfsClass a rdfs:Class .
 smn:PlantedLink a rdf:Property .
+smn:Datatype a rdfs:Datatype .
 smn:WrongProperty a skos:Concept ; obo:IAO_0000115 "Defined in the OWL property." .
 smn:Exempted a owl:ObjectProperty .
 smn:ExemptedButDefined a skos:ConceptScheme ; skos:definition "A defined scheme." .
@@ -264,6 +284,7 @@ smn:DefinedNoNotice a owl:Class ; obo:IAO_0000115 "A defined class." ; owl:depre
 smn:DefinedNoMark a skos:Concept ; skos:definition "A defined concept." ;
   skos:note "Deprecated. Use another." .
 smn:DeprecatedType a owl:DeprecatedClass ; obo:IAO_0000115 "A defined class." .
+smn:DeprecatedLink a owl:DeprecatedProperty ; obo:IAO_0000115 "A defined property." .
 smn:NoPointer a owl:Class ; owl:deprecated true ; rdfs:comment "Deprecated. Use smn:Defined." .
 smn:TextPointer a owl:Class ; owl:deprecated true ; rdfs:comment "Deprecated. Use smn:Defined." ;
   dcterms:isReplacedBy "smn:Defined" .
@@ -288,7 +309,7 @@ smn:ReplacedByOutsideNamespace a owl:Class ; owl:deprecated true ; rdfs:comment 
 smn:ReplacedByOutsideOntology a owl:Class ; owl:deprecated true ; rdfs:comment "Deprecated. Use smn:Defined." ;
   dcterms:isReplacedBy <https://example.org/terms> .
 smn:SeeAlsoNamespace a owl:Class ; owl:deprecated true ; rdfs:comment "Deprecated. Use smn:Defined." ;
-  rdfs:seeAlso smn: , <> , <https://w3id.org/smn/modules/02> .
+  rdfs:seeAlso smn: , <> , <https://w3id.org/smn/modules/02> , <https://w3id.org/smn/views/other> .
 
 # The pointers of the other retired terms are good. A term can have an address below it, one outside
 # smn can end with / or be the first part of a longer name, a link to a namespace does no harm beside
@@ -301,23 +322,59 @@ smn:ExemptedButRetired rdfs:seeAlso <https://example.org/terms> .
 smn:RetiredNoNotice dcterms:isReplacedBy smn:Defined .
 smn:DefinedRetired dcterms:isReplacedBy smn:Defined .
 smn:DefinedNoNotice dcterms:isReplacedBy smn:Defined .
+
+# A name below an address that has no prefix here, and a list with a type and a member below it.
+smn:Defined <https://example.org/links/by> <https://example.org/list/a> .
+<https://example.org/list/> a skos:Collection .
 """
+
+# Another file under ontology/, which is no module.
+FIXTURE_OTHER = """
+@prefix iao: <http://purl.obolibrary.org/obo/IAO_> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+<https://w3id.org/smn/views/other> a owl:Ontology .
+<https://example.org/other-ontology> a owl:Ontology .
+<https://example.org/hash#> a owl:Ontology .
+<https://w3id.org/smn/views/other#Term> a owl:Class .
+"""
+# An address -> whether dcterms:isReplacedBy may name it.
+FIXTURE_ADDRESSES = {
+    "https://w3id.org/smn/Defined": True,
+    "http://purl.obolibrary.org/obo/IAO_0000109": True,
+    "http://purl.org/dc/terms/title": True,
+    "https://example.org/list/": True,
+    "https://example.org/other-ontology-2": True,
+    "http://purl.obolibrary.org/obo/IAO_": False,
+    "http://purl.org/dc/terms/": False,
+    "http://purl.org/dc/terms": False,
+    "https://example.org/links/": False,
+    "https://example.org/nothing-below#": False,
+    "https://example.org/other-ontology": False,
+    "https://example.org/hash": False,
+    "https://w3id.org/smn/views/other": False,
+    "https://w3id.org/smn/views/other#Term": False,
+    "https://w3id.org/smn/modules/99-none": False,
+    "https://w3id.org/smn/profile/x/Misspelled": False,
+}
 
 
 def self_test() -> list[str]:
     """Run the check on FIXTURE and return what it got wrong, which is nothing when it works."""
-    graph = Graph().parse(data=FIXTURE, format="turtle")
+    graph = Graph(bind_namespaces="none").parse(data=FIXTURE, format="turtle")
+    other = Graph(bind_namespaces="none").parse(data=FIXTURE_OTHER, format="turtle")
+    no_terms = namespaces_and_ontologies(graph) | namespaces_and_ontologies(other)
     smn = {name: URIRef(SMN + name) for name in (
         "Planted", "PlantedRdfsClass", "PlantedLink", "WrongProperty", "Exempted", "ExemptedButDefined", "Gone",
         "ExemptedButRetired", "RetiredNoNotice", "NoticeNoMark", "DefinedNoNotice",
         "DefinedNoMark", "NoPointer", "TextPointer", "ReplacedByRetired", "SeeAlsoRetired",
-        "Defined", "Retired", "DeprecatedType", "ReplacedByNamespace", "ReplacedByFile", "ReplacedByOntology",
-        "ReplacedByModule", "ReplacedByOutsideNamespace", "ReplacedByOutsideOntology", "SeeAlsoNamespace",
+        "Defined", "Retired", "DeprecatedType", "DeprecatedLink", "ReplacedByNamespace", "ReplacedByFile",
+        "ReplacedByOntology", "ReplacedByModule", "ReplacedByOutsideNamespace", "ReplacedByOutsideOntology",
+        "SeeAlsoNamespace",
     )}
     undefined = {smn[n] for n in ("Planted", "PlantedRdfsClass", "PlantedLink", "WrongProperty")}
     half = {smn[n] for n in (
         "RetiredNoNotice", "NoticeNoMark", "DefinedNoNotice", "DefinedNoMark",
-        "NoPointer", "TextPointer", "ReplacedByRetired", "SeeAlsoRetired", "DeprecatedType",
+        "NoPointer", "TextPointer", "ReplacedByRetired", "SeeAlsoRetired", "DeprecatedType", "DeprecatedLink",
         "ReplacedByNamespace", "ReplacedByFile", "ReplacedByOntology", "ReplacedByModule",
         "ReplacedByOutsideNamespace", "ReplacedByOutsideOntology", "SeeAlsoNamespace",
     )}
@@ -325,8 +382,11 @@ def self_test() -> list[str]:
     rows = {term: (line, "B-1") for line, term in enumerate(
         [smn["Exempted"], *sorted(outdated)], start=2
     )}
-    errors = []
-    _, missing, half_retired, stale = find_problems(graph, rows)
+    errors = [
+        f"took {address} for {'no term' if is_term else 'a term'}" for address, is_term in FIXTURE_ADDRESSES.items()
+        if is_no_term(graph, URIRef(address), no_terms) == is_term
+    ]
+    _, missing, half_retired, stale = find_problems(graph, rows, no_terms)
     if set(missing) != undefined:
         errors.append(f"reported {sorted(map(curie, missing))} as undefined, "
                       f"expected {sorted(map(curie, undefined))}")
@@ -339,9 +399,9 @@ def self_test() -> list[str]:
     for name in ("Planted", "PlantedRdfsClass", "PlantedLink"):
         graph.add((smn[name], IAO_DEFINITION, Literal("Now defined.")))
     graph.add((smn["WrongProperty"], SKOS.definition, Literal("Now defined.")))
-    for name in ("RetiredNoNotice", "DefinedNoNotice", "DeprecatedType"):
+    for name in ("RetiredNoNotice", "DefinedNoNotice", "DeprecatedType", "DeprecatedLink"):
         graph.add((smn[name], RDFS.comment, Literal("Deprecated. Use smn:Defined.")))
-    for name in ("NoticeNoMark", "DefinedNoMark", "DeprecatedType"):
+    for name in ("NoticeNoMark", "DefinedNoMark", "DeprecatedType", "DeprecatedLink"):
         graph.set((smn[name], OWL.deprecated, Literal(True)))
         graph.add((smn[name], RDFS.seeAlso, smn["Defined"]))
     for name in ("NoPointer", "TextPointer", "ReplacedByRetired", "ReplacedByNamespace", "ReplacedByFile",
@@ -351,7 +411,7 @@ def self_test() -> list[str]:
     graph.remove((smn["SeeAlsoRetired"], RDFS.seeAlso, smn["Retired"]))
     for term in outdated:
         del rows[term]
-    _, missing, half_retired, stale = find_problems(graph, rows)
+    _, missing, half_retired, stale = find_problems(graph, rows, no_terms)
     if missing or half_retired or stale:
         errors.append("still reported problems after the fixture's terms were defined "
                       "or retired and its stale rows deleted")
@@ -369,15 +429,19 @@ def main() -> int:
 
     graph = Graph()
     typed_in: dict[URIRef, list[str]] = {}
-    for path in sorted(MODULES.glob("*.ttl")):
-        module = Graph().parse(path, format="turtle")
-        for term in local_terms(module):
+    no_terms: set[str] = set()
+    for path in sorted((ROOT / "ontology").rglob("*.ttl")):
+        part = Graph(bind_namespaces="none").parse(path, format="turtle")
+        no_terms |= namespaces_and_ontologies(part)
+        if path.parent != MODULES:
+            continue
+        for term in local_terms(part):
             typed_in.setdefault(term, []).append(path.name)
-        graph += module
+        graph += part
 
     exemptions = EXEMPTIONS.relative_to(ROOT).as_posix()
     rows, malformed = read_exemptions(EXEMPTIONS)
-    terms, missing, half_retired, stale = find_problems(graph, rows)
+    terms, missing, half_retired, stale = find_problems(graph, rows, no_terms)
 
     if not terms:
         print(f"Found no local terms in {MODULES.relative_to(ROOT).as_posix()}/. "
@@ -405,7 +469,8 @@ def main() -> int:
             print(f"\nTerms that are only half retired: {len(half_retired)}")
             print("A retired term needs owl:deprecated true, a note that begins with "
                   "\"Deprecated\", and a pointer to the term to use now in dcterms:isReplacedBy "
-                  "or rdfs:seeAlso (CONVENTIONS section 9). A term in use has no mark and no such note.")
+                  "or rdfs:seeAlso (CONVENTIONS section 9). A term in use has no mark and no such note. "
+                  "If a refused outside address is a term, give it a type in an alignment module.")
             for term, reason in half_retired:
                 print(f"  {curie(term)} ({', '.join(typed_in[term])}) {reason}")
         if stale:
