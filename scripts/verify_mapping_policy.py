@@ -32,19 +32,37 @@ Six checks, all CI-fatal:
    different. A retired term may keep the label of its replacement. A profile
    term may have the label of any other term, because it keeps the words of its
    agency. The check reads each build file in ontology/ with its imports.
-6. No SKOS semantic relation may have a declared class (a term with a type in
-   CLASS_KINDS) at either end. All twelve predicates below entail skos:Concept
-   typing through skos:semanticRelation (SKOS Reference S19-S22, S39-S42).
+6. No SKOS link may have a class at either end. The links are the twelve
+   predicates below, which entail skos:Concept typing at both ends through
+   skos:semanticRelation (SKOS Reference S19-S22, S39-S42), and
+   skos:hasTopConcept and skos:topConceptOf, which entail a concept at one end
+   and a concept scheme at the other (S5, S6, S8). The dual-representation rule
+   keeps a class apart from a concept, and this check applies the same rule to a
+   concept scheme. A property that a file declares as an rdfs:subPropertyOf one
+   of these counts too.
+   A class is a name with a type in CLASS_KINDS, or a name that an axiom shows
+   to be a class: it stands at an end of rdfs:subClassOf, owl:equivalentClass or
+   owl:disjointWith, or it is the object of rdfs:domain or rdfs:range and is not
+   a datatype.
    The check reads the default build, each other build file in ontology/ (the
-   research, case-study and integration-harness builds) and every file in
-   ontology/views/, with all that they import. It reads them all as one graph,
-   because a link in one file can end on a class that only another file
-   declares: the views do not import the default build, and a build can declare
-   a class that no other build has. No build imports the case-study walkthrough
-   (10-rda-integrated-metamodel-walkthrough.ttl) or the files in
-   ontology/examples/, so the check does not read them. It knows a class only
-   from a declaration in the files that it reads, so a link to an outside class
-   that none of them declares still passes.
+   research, case-study and integration-harness builds), and every module and
+   view in ontology/modules/, ontology/views/ and their sub-folders, with all
+   that they import. It finds these files by the extension .ttl. A module counts
+   before any build imports it. The check reads them all as one graph, because a
+   link in one file can end on a class that only another file declares: the
+   views do not import the default build, and a build can declare a class that no
+   other build has.
+   The check does not cover the following. It does not read a build file, module
+   or view with another extension, or a file in another folder of ontology/,
+   such as the case-study walkthrough
+   (10-rda-integrated-metamodel-walkthrough.ttl) or the files in examples/ and
+   shapes/, unless a file that it reads imports it. A link to an outside class
+   passes when none of the files that it reads shows that the name is a class.
+   A name does not count as a class when it is only used as a type, or stands
+   only in another class axiom, such as owl:disjointUnionOf, or inside a class
+   expression, for example as the value of owl:someValuesFrom. A property that a
+   file ties to a SKOS property in another way than rdfs:subPropertyOf, for
+   example with owl:inverseOf, does not count as a SKOS link.
 
 Checks 4 and 5 were added 2026-08-16. A label-consuming renderer given two
 equally-valid English labels for one subject picks one arbitrarily, so its
@@ -90,7 +108,8 @@ from itertools import product
 from pathlib import Path
 
 from rdflib import Graph, Literal, RDF, RDFS, OWL, URIRef
-from rdflib.namespace import SKOS
+from rdflib.namespace import SKOS, XSD
+from rdflib.util import guess_format
 
 ROOT = Path(__file__).resolve().parents[1]
 SMN = "https://w3id.org/smn"
@@ -291,54 +310,101 @@ def _declared_classes(graph: Graph) -> set:
     return {term for class_type in CLASS_KINDS for term in graph.subjects(RDF.type, class_type)}
 
 
+# The datatypes that OWL 2 and RDF define outside the XSD namespace.
+OTHER_DATATYPES = frozenset({
+    RDFS.Literal, RDF.PlainLiteral, RDF.XMLLiteral, RDF.HTML, RDF.JSON, RDF.langString, OWL.real, OWL.rational,
+})
+
+
+def _axiom_classes(graph: Graph) -> set:
+    """The names that no file declares as a class, but that an axiom shows to be one.
+
+    A datatype can stand in the same places, so it is left out, also when only a
+    datatype property shows that it is one.
+    """
+    named = {
+        term
+        for axiom in (RDFS.subClassOf, OWL.equivalentClass, OWL.disjointWith)
+        for pair in graph.subject_objects(axiom)
+        for term in pair
+    }
+    named |= {term for axiom in (RDFS.domain, RDFS.range) for term in graph.objects(None, axiom)}
+    datatypes = OTHER_DATATYPES | {
+        term for kind in (RDFS.Datatype, OWL.DataRange) for term in graph.subjects(RDF.type, kind)
+    } | {
+        term for data_property in graph.subjects(RDF.type, OWL.DatatypeProperty)
+        for term in graph.objects(data_property, RDFS.range)
+    }
+    return {
+        term
+        for term in named - datatypes - _declared_classes(graph)
+        if isinstance(term, URIRef) and not term.startswith(str(XSD))
+    }
+
+
+def _skos_links(graph: Graph) -> list[tuple]:
+    """The statements that make a SKOS concept, or a concept scheme, of both their ends."""
+    predicates = {
+        below
+        for predicate in SKOS_SEMANTIC_RELATIONS | {SKOS.hasTopConcept, SKOS.topConceptOf}
+        for below in graph.transitive_subjects(RDFS.subPropertyOf, predicate)
+    }
+    return [triple for triple in graph if triple[1] in predicates]
+
+
 def _class_semantic_relations(graph: Graph) -> list[tuple]:
-    """Find asserted SKOS relations that imply a declared class is a concept."""
-    classes = _declared_classes(graph)
+    """Find asserted SKOS relations that imply a class is a concept."""
+    classes = _declared_classes(graph) | _axiom_classes(graph)
     return [
         (subject, predicate, obj)
-        for subject, predicate, obj in sorted(graph, key=lambda triple: tuple(map(str, triple)))
-        if predicate in SKOS_SEMANTIC_RELATIONS
-        and (subject in classes or obj in classes)
+        for subject, predicate, obj in sorted(_skos_links(graph), key=lambda triple: tuple(map(str, triple)))
+        if subject in classes or obj in classes
     ]
 
 
 def check_class_semantic_relations(base: Path = ROOT) -> tuple[list[str], str]:
     """Return the failures of check 6, and a sentence that says what it read."""
+    base = base.resolve()
     default = base / DEFAULT_BUILD_ROOT
     overlays = sorted(set(default.parent.glob("*.ttl")) - {default})
-    views = sorted((default.parent / "views").glob("*.ttl"))
+    modules = sorted((default.parent / "modules").rglob("*.ttl"))
+    views = sorted((default.parent / "views").rglob("*.ttl"))
     failures = []
     if not overlays:
         failures.append(f"check 6 found no build file beside {DEFAULT_BUILD_ROOT}")
+    if not modules:
+        failures.append(f"check 6 found no module in {DEFAULT_BUILD_ROOT.parent / 'modules'}")
     if not views:
         failures.append(f"check 6 found no view in {DEFAULT_BUILD_ROOT.parent / 'views'}")
     parsed = {}
     graph = Graph()
     try:
         graph = _import_closure(
-            default, *overlays, *views, base=base, require_resolved_imports=True, parsed=parsed
+            default, *overlays, *modules, *views, base=base, require_resolved_imports=True, parsed=parsed
         )
     except (FileNotFoundError, ValueError) as error:
         failures.append(f"check 6 cannot read all the files: {error}")
-    links = [triple for triple in graph if triple[1] in SKOS_SEMANTIC_RELATIONS]
-    classes = [term for term in _declared_classes(graph) if isinstance(term, URIRef)]
+    links = _skos_links(graph)
+    declared = [term for term in _declared_classes(graph) if isinstance(term, URIRef)]
+    shown = _axiom_classes(graph)
     for triple in _class_semantic_relations(graph):
         subject, predicate, obj = triple
         files = ", ".join(
             str(path.relative_to(base)) for path, local in parsed.items() if triple in local
         )
         failures.append(
-            f"{files}: SKOS semantic relation on a declared class: "
+            f"{files}: SKOS link on a class: "
             f"{subject} {predicate} {obj}"
         )
-    if not links or not classes:
+    if not links or not (declared or shown):
         failures.append(
-            f"check 6 found {len(links)} SKOS links and {len(classes)} declared "
+            f"check 6 found {len(links)} SKOS links and {len(declared) + len(shown)} "
             "classes, so it tested nothing"
         )
     return failures, (
-        f"Check 6 tested {len(links)} SKOS links against {len(classes)} declared classes, "
-        f"in {len(overlays) + 1} build files and {len(views)} view files "
+        f"Check 6 tested {len(links)} SKOS links against {len(declared) + len(shown)} classes "
+        f"({len(declared)} declared, {len(shown)} shown by an axiom only), "
+        f"in {len(overlays) + 1} build files, {len(modules)} module files and {len(views)} view files "
         f"({len(parsed)} files with their imports)."
     )
 
@@ -378,6 +444,131 @@ def self_test_class_semantic_relations() -> None:
             pass
         else:
             raise AssertionError("SKOS pun detector ignored an unresolved import")
+    self_test_class_axioms()
+    self_test_class_link_files()
+
+
+CLASS_LINK_PREFIXES = """
+@prefix ex: <https://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+"""
+
+
+def self_test_class_axioms() -> None:
+    """Check 6 must know a class from an axiom, and a SKOS link from its parent property."""
+    wrong = (
+        "ex:C rdfs:subClassOf ex:D . ex:A skos:closeMatch ex:C .",
+        "ex:D rdfs:subClassOf ex:C . ex:A skos:closeMatch ex:C .",
+        "ex:C owl:equivalentClass ex:D . ex:A skos:closeMatch ex:C .",
+        "ex:D owl:equivalentClass ex:C . ex:A skos:closeMatch ex:C .",
+        "ex:C owl:disjointWith ex:D . ex:A skos:closeMatch ex:C .",
+        "ex:D owl:disjointWith ex:C . ex:A skos:closeMatch ex:C .",
+        "ex:p rdfs:domain ex:C . ex:A skos:closeMatch ex:C .",
+        "ex:p rdfs:range ex:C . ex:A skos:closeMatch ex:C .",
+        "ex:p a owl:ObjectProperty ; rdfs:range ex:C . ex:A skos:closeMatch ex:C .",
+        "ex:C a owl:Class . ex:Scheme skos:hasTopConcept ex:C .",
+        "ex:C a owl:Class . ex:C skos:topConceptOf ex:Scheme .",
+        "ex:C a owl:Class . ex:C skos:hasTopConcept ex:A .",
+        "ex:C a owl:Class . ex:A skos:topConceptOf ex:C .",
+        "ex:C a owl:Class . ex:near rdfs:subPropertyOf skos:closeMatch . ex:A ex:near ex:C .",
+        "ex:C a owl:Class . ex:near rdfs:subPropertyOf ex:mid . ex:mid rdfs:subPropertyOf skos:related . "
+        "ex:A ex:near ex:C .",
+    )
+    # A property and a datatype are not classes, and rdfs:seeAlso is not a SKOS link.
+    right = (
+        "ex:p rdfs:domain ex:C ; rdfs:range xsd:gYear . ex:A skos:closeMatch ex:p , xsd:gYear .",
+        *(
+            f"ex:p rdfs:range {datatype} . ex:A skos:closeMatch {datatype} ."
+            for datatype in (
+                "rdfs:Literal", "rdf:PlainLiteral", "rdf:XMLLiteral", "rdf:HTML", "rdf:JSON", "rdf:langString",
+                "owl:real", "owl:rational",
+            )
+        ),
+        "ex:p rdfs:range ex:Code . ex:Code a rdfs:Datatype ; owl:equivalentClass xsd:string . "
+        "ex:A skos:closeMatch ex:Code .",
+        "ex:p rdfs:range ex:Code . ex:Code a owl:DataRange . ex:A skos:closeMatch ex:Code .",
+        "ex:p a owl:DatatypeProperty ; rdfs:range ex:Code . ex:A skos:closeMatch ex:Code .",
+        "ex:Scheme skos:hasTopConcept ex:A . ex:A skos:topConceptOf ex:Scheme . ex:C a owl:Class .",
+        "ex:near rdfs:subPropertyOf skos:closeMatch . ex:A ex:near ex:B . ex:C a owl:Class .",
+        "ex:near rdfs:subPropertyOf rdfs:seeAlso . ex:A ex:near ex:C . ex:C a owl:Class .",
+    )
+    for text, count in [(text, 1) for text in wrong] + [(text, 0) for text in right]:
+        found = _class_semantic_relations(Graph().parse(data=CLASS_LINK_PREFIXES + text, format="turtle"))
+        if len(found) != count:
+            raise AssertionError(f"check 6 found {len(found)} wrong links and not {count} in: {text}")
+
+
+def self_test_class_link_files() -> None:
+    """Check 6 must report a wrong link in each kind of file that it reads.
+
+    Each file of this small ontology has a class of its own. The default build
+    imports three files through the catalog of the small ontology, and no other
+    file imports another. Two of the three have the extension .owl: one is in
+    RDF/XML and one in Turtle. The check reports a link in one file to the class
+    of another only if it tests all links against the classes of all files. The
+    folder is a relative path, which the check must accept.
+    """
+    ontology = DEFAULT_BUILD_ROOT.parent
+    good = {
+        # The two classes with no name must not add to the number of classes that the check prints.
+        DEFAULT_BUILD_ROOT: "ex:build owl:imports ex:turtle , ex:xml , ex:other . "
+                            "ex:Main a owl:Class ; rdfs:subClassOf [ a owl:Class ] , [ ] . "
+                            "ex:A skos:closeMatch ex:B .",
+        ontology / "overlay.ttl": "ex:Overlay a owl:Class . ex:A skos:relatedMatch ex:B .",
+        ontology / "modules" / "module.ttl": "ex:Module rdfs:subClassOf ex:Main .",
+        ontology / "modules" / "part" / "nested.ttl": "ex:Part a owl:Class .",
+        ontology / "views" / "view.ttl": "ex:View a owl:Class . ex:A rdfs:seeAlso ex:Main .",
+        ontology / "views" / "part" / "nested.ttl": "ex:Nested a owl:Class .",
+        ontology / "imports" / "imported.ttl": "ex:turtle a owl:Ontology . ex:Imported a owl:Class .",
+        ontology / "imports" / "rdfxml.owl": "ex:xml a owl:Ontology . ex:Xml a owl:Class .",
+        ontology / "imports" / "turtle.owl": "ex:other a owl:Ontology . ex:Other a owl:Class .",
+    }
+    class_names = (
+        "ex:Main", "ex:Overlay", "ex:Module", "ex:Part", "ex:View", "ex:Nested", "ex:Imported", "ex:Xml", "ex:Other",
+    )
+    catalog = (
+        f'<catalog xmlns="{CATALOG_NS[1:-1]}">'
+        '<uri name="https://example.org/turtle" uri="imports/imported.ttl"/>'
+        '<uri name="https://example.org/xml" uri="imports/rdfxml.owl"/>'
+        '<uri name="https://example.org/other" uri="imports/turtle.owl"/></catalog>'
+    )
+
+    def run(files: dict) -> tuple[list[str], str]:
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            for name, text in files.items():
+                data = CLASS_LINK_PREFIXES + text
+                if name.name == "rdfxml.owl":
+                    data = Graph().parse(data=data, format="turtle").serialize(format="xml")
+                (base / name).parent.mkdir(parents=True, exist_ok=True)
+                (base / name).write_text(data, encoding="utf-8")
+            (base / ontology / "catalog-v001.xml").write_text(catalog, encoding="utf-8")
+            return check_class_semantic_relations(Path(os.path.relpath(base)))
+
+    if run(good) != ([], (
+        "Check 6 tested 2 SKOS links against 9 classes (8 declared, 1 shown by an axiom only), "
+        "in 2 build files, 2 module files and 2 view files (9 files with their imports)."
+    )):
+        raise AssertionError(f"check 6 rejected its good example, or miscounted: {run(good)}")
+    for name, text in good.items():
+        for class_name in class_names:
+            links = f"ex:A skos:closeMatch {class_name} . {class_name} skos:closeMatch ex:A ."
+            found = run({**good, name: f"{text} {links}"})[0]
+            if len(found) != 2 or not all(line.startswith(f"{name}: SKOS link on a class") for line in found):
+                raise AssertionError(
+                    f"check 6 did not report the links from {name} to and from {class_name} once each: {found}"
+                )
+    for part in (DEFAULT_BUILD_ROOT.name, "overlay.ttl", "modules", "views", "imports"):
+        place = ontology / part
+        if not run({name: text for name, text in good.items() if place not in (name, *name.parents)})[0]:
+            raise AssertionError(f"check 6 passed with no {place}")
+    for text, what in (("ex:Main a owl:Class .", "SKOS link"), ("ex:A skos:closeMatch ex:B .", "class")):
+        if not any("tested nothing" in line for line in run(dict.fromkeys(good, text))[0]):
+            raise AssertionError(f"check 6 passed with no {what} to test")
 
 
 # A small ontology that every check accepts. The default build imports a module that no list
@@ -495,7 +686,7 @@ def self_test_checks() -> None:
         # reports a link in one file to the class of another only if it tests all links
         # against the classes of all files.
         check_class_semantic_relations: [
-            (name, f"ex:A skos:closeMatch {class_name} .", f"{name}: SKOS semantic relation")
+            (name, f"ex:A skos:closeMatch {class_name} .", f"{name}: SKOS link on a class")
             for name in (DEFAULT_BUILD_ROOT, OVERLAY, VIEW)
             for class_name in ("ex:Main", "ex:Overlay", "ex:View")
         ],
@@ -507,7 +698,7 @@ def self_test_checks() -> None:
         check_tier_mixing: (MODULES, VIEWS, DEFAULT_BUILD_ROOT),
         check_dual_typing: (Path("ontology"),),
         check_label_unambiguity: (Path("ontology"),),
-        check_class_semantic_relations: (OVERLAY, VIEWS, DEFAULT_BUILD_ROOT),
+        check_class_semantic_relations: (OVERLAY, MODULES, VIEWS, DEFAULT_BUILD_ROOT),
     }
     for check, examples in wrong.items():
         if found := _failures_on(check, EXAMPLE):
@@ -584,6 +775,22 @@ def _catalog_index(base: Path) -> dict:
     return index
 
 
+def _read_rdf(path: Path) -> Graph:
+    """Read a file in the format of its extension, or else as Turtle.
+
+    The extension .owl means RDF/XML to rdflib, but ROBOT also accepts Turtle
+    in such a file.
+    """
+    try:
+        return Graph().parse(path, format=guess_format(str(path)) or "turtle")
+    except Exception:  # each parser of rdflib raises its own kind of error
+        try:
+            return Graph().parse(path, format="turtle")
+        except Exception:
+            pass
+        raise  # the first error, which is about the format of the extension
+
+
 def _ontology_files(base: Path) -> dict:
     """Map ontology IRI -> the files under ontology/ that declare it.
 
@@ -593,8 +800,8 @@ def _ontology_files(base: Path) -> dict:
     every subject counts.
     """
     files = defaultdict(list)
-    for path in sorted((base / "ontology").rglob("*.ttl")):
-        graph = Graph().parse(path, format="turtle")
+    for path in sorted(file for end in ("ttl", "owl") for file in (base / "ontology").rglob(f"*.{end}")):
+        graph = _read_rdf(path)
         declared = set(graph.subjects(RDF.type, OWL.Ontology))
         if path.parent.name == "imports":
             declared = (declared | set(graph.objects(None, OWL.versionIRI))) or set(graph.subjects())
@@ -631,7 +838,7 @@ def _import_closure(
             return
         seen.add(path)
         if path not in parsed:
-            parsed[path] = Graph().parse(path, format="turtle")
+            parsed[path] = _read_rdf(path)
         local = parsed[path]
         for triple in local:
             graph.add(triple)
@@ -737,7 +944,7 @@ def main() -> None:
           "class or property and a SKOS concept, "
           "no labels on foreign-namespace subjects, one label per subject per "
           "language and one shared smn term per label in every build closure, no SKOS "
-          "semantic relation on a declared class in any build file or view.")
+          "link on a class in any build file, module or view.")
 
 
 if __name__ == "__main__":
