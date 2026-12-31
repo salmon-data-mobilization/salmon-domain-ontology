@@ -107,7 +107,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
     ```bash
     make verify-term-structure
     ```
-  - Verify `owl:versionIRI` is `https://w3id.org/smn/` and the version, and `owl:priorVersion` names the newest release in `docs/releases/` below it, in the source and in `docs/smn.ttl`, and the generated WIDOCO HTML still exposes ontology release metadata:
+  - Verify `owl:versionIRI` is `https://w3id.org/smn/` and the version, and `owl:priorVersion` names the newest release in `docs/releases/` below it, in the source and in `docs/smn.ttl`, with the same version in both, and the generated WIDOCO HTML still exposes ontology release metadata:
     ```bash
     make verify-doc-version-metadata
     ```

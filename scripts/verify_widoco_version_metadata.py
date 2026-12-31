@@ -6,7 +6,8 @@ docs/releases/. owl:versionIRI must be https://w3id.org/smn/ and that version, a
 owl:priorVersion must be the IRI of the newest release below it. Release 0.0.3 named
 itself as its prior version, and every check passed. Versions compare as numbers, so
 0.0.10 is newer than 0.0.9. The same rules hold for the header of docs/smn.ttl, the file
-that a release copies.
+that a release copies, and its three values must be those of the source. Each of the two
+files must have one header, the one of https://w3id.org/smn.
 
 The WIDOCO HTML must show the version values of the header.
 
@@ -78,8 +79,14 @@ def self_test() -> bool:
         addresses = iris(versions[:1]) if addresses is None else addresses
         return version_problem(versions, addresses, iris(priors), releases) is not None
 
+    def read(turtle: str) -> Graph:
+        return Graph().parse(data=turtle, format="turtle")
+
     def header(turtle: str, link: URIRef) -> list[str]:
-        return header_iris(Graph().parse(data=turtle, format="turtle"), URIRef(ONTOLOGY), link)
+        return header_iris(read(turtle), URIRef(ONTOLOGY), link)
+
+    def headers(*names: str) -> str | None:
+        return header_problem(read("".join(f"<{name}> a <{OWL.Ontology}> . " for name in names)))
 
     return (
         reports("0.0.3", ["0.0.3"], ["0.0.1", "0.0.2", "0.0.3"])  # what release 0.0.3 says
@@ -95,6 +102,8 @@ def self_test() -> bool:
         and header(f'<{ONTOLOGY}> <{OWL.versionIRI}> "text" .', OWL.versionIRI) == ['"text"']
         and header(f'<{ONTOLOGY}> <{OWL.priorVersion}> "text" .', OWL.priorVersion) == ['"text"']
         and header(f"<{ONTOLOGY}/0.0.11> <{OWL.priorVersion}> <{ONTOLOGY}/0.0.10> .", OWL.priorVersion) == []  # not in the header
+        and headers() and headers("https://example.org/wrong") and headers(ONTOLOGY, f"{ONTOLOGY}/modules/01")
+        and not headers(ONTOLOGY)
         and not reports("0.0.11", ["0.0.10"], ["0.0.10", "0.0.9"])
         and not reports("0.0.10", ["0.0.9"], ["0.0.10", "0.0.9"])
     )
@@ -105,20 +114,29 @@ def header_iris(graph: Graph, ontology: Node, link: URIRef) -> list[str]:
     return sorted(str(value) if isinstance(value, URIRef) else value.n3() for value in graph.objects(ontology, link))
 
 
+def header_problem(graph: Graph) -> str | None:
+    """What is wrong with the names that are typed owl:Ontology, or None."""
+    names = sorted(graph.subjects(RDF.type, OWL.Ontology))
+    return None if names == [ONTOLOGY] else f"the owl:Ontology is {' and '.join(names) or 'missing'}, and not only {ONTOLOGY}"
+
+
 def load_header(path: Path = SOURCE) -> tuple[Graph, Node]:
-    graph = Graph()
-    graph.parse(path, format="turtle")
-    ontology = next(graph.subjects(RDF.type, OWL.Ontology), None)
-    if ontology is None:
-        raise SystemExit(f"No owl:Ontology declaration found in {path}")
-    return graph, ontology
+    graph = Graph().parse(path, format="turtle")
+    if problem := header_problem(graph):
+        raise SystemExit(f"FAIL {path.relative_to(ROOT).as_posix()}: {problem}")
+    return graph, ONTOLOGY
+
+
+def version_values(path: Path) -> tuple[list[str], list[str], list[str]]:
+    """The owl:versionInfo, owl:versionIRI and owl:priorVersion values of the header."""
+    graph, ontology = load_header(path)
+    versions = sorted(map(str, graph.objects(ontology, OWL.versionInfo)))
+    return versions, header_iris(graph, ontology, OWL.versionIRI), header_iris(graph, ontology, OWL.priorVersion)
 
 
 def check_header(path: Path, releases: list[str]) -> bool:
     """Print the result of the version rules for one file, and return whether it agrees with them."""
-    graph, ontology = load_header(path)
-    versions = sorted(map(str, graph.objects(ontology, OWL.versionInfo)))
-    addresses, priors = (header_iris(graph, ontology, link) for link in (OWL.versionIRI, OWL.priorVersion))
+    versions, addresses, priors = version_values(path)
     problem = version_problem(versions, addresses, priors, releases)
     file = path.relative_to(ROOT).as_posix()
     if problem:
@@ -159,6 +177,10 @@ def main() -> int:
 
     releases = released_versions()
     headers_agree = all([check_header(path, releases) for path in (SOURCE, PUBLISHED)])
+    if version_values(SOURCE) != version_values(PUBLISHED):
+        headers_agree = False
+        files = " and ".join(path.relative_to(ROOT).as_posix() for path in (SOURCE, PUBLISHED))
+        print(f"FAIL {files} give different versions. Run 'make docs-refresh'.")
 
     expected = load_expected_values(*load_header())
     failures = []
