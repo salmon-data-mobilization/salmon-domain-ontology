@@ -74,7 +74,7 @@ No term is under `smn:Characteristic` now. In 0.0.5, 14 terms were, directly or 
 - `smn:Run` is now labelled "Run timing" and has a definition. It is the season in which adults enter fresh water, not the fish that return.
 - `smn:FishLengthMeasurementType` is now labelled "Fish length measurement".
 - 39 terms that had no definition have one; four of them are retired. No definition of 0.0.5 changed.
-- 128 terms have a source link (`dcterms:source`); before, it was 88. In 0.0.5 no term had more than one, and now 36 have, so a query that reads the link can return more than one row for a term. The text of the source (`obo:IAO_0000119`) changed for 17 terms.
+- 128 terms have a source link (`dcterms:source`); before, it was 88. In 0.0.5 no term had more than one, and now 36 have, so a query that reads the link can return more than one row for a term. The text of the source (`obo:IAO_0000119`) changed for 17 terms, and 43 terms of 0.0.5 have one now for the first time.
 
 ## Links to other vocabularies
 
