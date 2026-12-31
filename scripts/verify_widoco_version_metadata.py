@@ -2,9 +2,11 @@
 """Verify the version metadata of the ontology, in its header and on the WIDOCO pages.
 
 The header must have one owl:versionInfo, which is not older than a release in
-docs/releases/. owl:priorVersion must be the IRI of the newest release below it.
-Release 0.0.3 named itself, and every check passed. Versions compare as numbers, so
-0.0.10 is newer than 0.0.9.
+docs/releases/. owl:versionIRI must be https://w3id.org/smn/ and that version, and
+owl:priorVersion must be the IRI of the newest release below it. Release 0.0.3 named
+itself as its prior version, and every check passed. Versions compare as numbers, so
+0.0.10 is newer than 0.0.9. The same rules hold for the header of docs/smn.ttl, the file
+that a release copies.
 
 The WIDOCO HTML must show the version values of the header.
 
@@ -26,6 +28,7 @@ from verify_released_terms import ONTOLOGY, RELEASES, VERSION, version_key
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "ontology" / "salmon-domain-ontology.ttl"
+PUBLISHED = ROOT / "docs" / "smn.ttl"
 PAGES = ("docs/index.html", "docs/index-en.html")
 
 
@@ -44,11 +47,16 @@ def newer_release(version: str, releases: Iterable[str]) -> str | None:
     return newest if version_key(version) < version_key(newest) else None
 
 
-def version_problem(versions: list[str], priors: list[str], releases: Iterable[str]) -> str | None:
-    """What is wrong with the owl:versionInfo and owl:priorVersion values of the header, or None."""
+def version_problem(
+    versions: list[str], addresses: list[str], priors: list[str], releases: Iterable[str]
+) -> str | None:
+    """What is wrong with the owl:versionInfo, owl:versionIRI and owl:priorVersion values of the header, or None."""
     if len(versions) != 1 or not VERSION.fullmatch(versions[0]):
         return f"owl:versionInfo is {' and '.join(versions) or 'missing'}, which is not one version such as 0.0.5"
     version = versions[0]
+    address = f"{ONTOLOGY}/{version}"
+    if addresses != [address]:
+        return f"owl:versionIRI is {' and '.join(addresses) or 'missing'}, but the address of version {version} is {address}"
     newer = newer_release(version, releases)
     if newer:
         return f"owl:versionInfo is {version}, but docs/releases/ already has {newer}"
@@ -62,11 +70,16 @@ def version_problem(versions: list[str], priors: list[str], releases: Iterable[s
 
 
 def self_test() -> bool:
-    def reports(version: str, priors: list[str], releases: list[str]) -> bool:
-        return version_problem(version.split(), [f"{ONTOLOGY}/{prior}" for prior in priors], releases) is not None
+    def iris(versions: list[str]) -> list[str]:
+        return [f"{ONTOLOGY}/{version}" for version in versions]
 
-    def header_priors(turtle: str) -> list[str]:
-        return prior_versions(Graph().parse(data=turtle, format="turtle"), URIRef(ONTOLOGY))
+    def reports(version: str, priors: list[str], releases: list[str], addresses: list[str] | None = None) -> bool:
+        versions = version.split()
+        addresses = iris(versions[:1]) if addresses is None else addresses
+        return version_problem(versions, addresses, iris(priors), releases) is not None
+
+    def header(turtle: str, link: URIRef) -> list[str]:
+        return header_iris(Graph().parse(data=turtle, format="turtle"), URIRef(ONTOLOGY), link)
 
     return (
         reports("0.0.3", ["0.0.3"], ["0.0.1", "0.0.2", "0.0.3"])  # what release 0.0.3 says
@@ -75,25 +88,47 @@ def self_test() -> bool:
         and reports("0.0.11", ["0.0.10"], [])
         and reports("0.0.9", ["0.0.8"], ["0.0.10", "0.0.8"])  # goes back below a release
         and reports("0.0.10 0.0.11", ["0.0.9"], ["0.0.9"])  # two versions in one header
-        and header_priors(f'<{ONTOLOGY}> <{OWL.priorVersion}> "text" .') == ['"text"']
-        and header_priors(f"<{ONTOLOGY}/0.0.11> <{OWL.priorVersion}> <{ONTOLOGY}/0.0.10> .") == []  # not in the header
+        and reports("0.0.11", ["0.0.10"], ["0.0.10"], iris(["0.0.10"]))  # the address of the release before it
+        and reports("0.0.11", ["0.0.10"], ["0.0.10"], [])  # no address
+        and reports("0.0.11", ["0.0.10"], ["0.0.10"], iris(["0.0.10", "0.0.11"]))
+        and reports("0.0.11", ["0.0.10"], ["0.0.10"], [f"{ONTOLOGY}#0.0.11"])
+        and header(f'<{ONTOLOGY}> <{OWL.versionIRI}> "text" .', OWL.versionIRI) == ['"text"']
+        and header(f'<{ONTOLOGY}> <{OWL.priorVersion}> "text" .', OWL.priorVersion) == ['"text"']
+        and header(f"<{ONTOLOGY}/0.0.11> <{OWL.priorVersion}> <{ONTOLOGY}/0.0.10> .", OWL.priorVersion) == []  # not in the header
         and not reports("0.0.11", ["0.0.10"], ["0.0.10", "0.0.9"])
         and not reports("0.0.10", ["0.0.9"], ["0.0.10", "0.0.9"])
     )
 
 
-def prior_versions(graph: Graph, ontology: Node) -> list[str]:
-    """The owl:priorVersion values of the header. A text in place of an IRI keeps its quotes, so it is never the expected IRI."""
-    return sorted(str(prior) if isinstance(prior, URIRef) else prior.n3() for prior in graph.objects(ontology, OWL.priorVersion))
+def header_iris(graph: Graph, ontology: Node, link: URIRef) -> list[str]:
+    """The values of one link of the header. A text in place of an IRI keeps its quotes, so it is never the expected IRI."""
+    return sorted(str(value) if isinstance(value, URIRef) else value.n3() for value in graph.objects(ontology, link))
 
 
-def load_header() -> tuple[Graph, Node]:
+def load_header(path: Path = SOURCE) -> tuple[Graph, Node]:
     graph = Graph()
-    graph.parse(SOURCE, format="turtle")
+    graph.parse(path, format="turtle")
     ontology = next(graph.subjects(RDF.type, OWL.Ontology), None)
     if ontology is None:
-        raise SystemExit(f"No owl:Ontology declaration found in {SOURCE}")
+        raise SystemExit(f"No owl:Ontology declaration found in {path}")
     return graph, ontology
+
+
+def check_header(path: Path, releases: list[str]) -> bool:
+    """Print the result of the version rules for one file, and return whether it agrees with them."""
+    graph, ontology = load_header(path)
+    versions = sorted(map(str, graph.objects(ontology, OWL.versionInfo)))
+    addresses, priors = (header_iris(graph, ontology, link) for link in (OWL.versionIRI, OWL.priorVersion))
+    problem = version_problem(versions, addresses, priors, releases)
+    file = path.relative_to(ROOT).as_posix()
+    if problem:
+        print(f"FAIL {file}: {problem}")
+    else:
+        print(
+            f"OK {file}: {addresses[0]} is the address of version {versions[0]}, "
+            f"and {priors[0]} is the release before it, of {len(releases)} releases"
+        )
+    return not problem
 
 
 def load_expected_values(graph: Graph, ontology: Node) -> list[tuple[str, str]]:
@@ -122,16 +157,10 @@ def main() -> int:
         print("The check failed its own fixture, so its result cannot be trusted.")
         return 1
 
-    graph, ontology = load_header()
-    versions, priors = sorted(map(str, graph.objects(ontology, OWL.versionInfo))), prior_versions(graph, ontology)
     releases = released_versions()
-    problem = version_problem(versions, priors, releases)
-    if problem:
-        print(f"FAIL {SOURCE.relative_to(ROOT).as_posix()}: {problem}")
-    else:
-        print(f"OK prior version: {priors[0]} is the release before {versions[0]}, of {len(releases)} releases")
+    headers_agree = all([check_header(path, releases) for path in (SOURCE, PUBLISHED)])
 
-    expected = load_expected_values(graph, ontology)
+    expected = load_expected_values(*load_header())
     failures = []
 
     for rel in PAGES:
@@ -147,7 +176,7 @@ def main() -> int:
         for rel, missing in failures:
             print(f"FAIL {rel}: missing {', '.join(missing)}")
 
-    return int(bool(problem or failures))
+    return int(bool(failures) or not headers_agree)
 
 
 if __name__ == "__main__":
