@@ -95,7 +95,7 @@ def self_test() -> bool:
         )
 
     def wrong_files(source: str, published: str) -> list[tuple[Path, bool]]:
-        """The files with a problem, and whether the text says that a rebuild repairs it."""
+        """The files with a problem, and whether the text says to build the file again."""
         found = problems(read(source), read(published), ["0.0.9", "0.0.10"])
         return [(file, "docs-refresh" in problem) for file, problem in found]
 
@@ -114,6 +114,7 @@ def self_test() -> bool:
         and reports("0.0.11", ["0.0.10"], [])
         and reports("0.0.9", ["0.0.8"], ["0.0.10", "0.0.8"])  # goes back below a release
         and reports("0.0.10 0.0.11", ["0.0.9"], ["0.0.9"])  # two versions in one header
+        and reports("", ["0.0.10"], ["0.0.10"]) and reports("draft", ["0.0.10"], ["0.0.10"])
         and reports("0.0.11", ["0.0.10"], ["0.0.10"], iris(["0.0.10"]))  # the address of the release before it
         and reports("0.0.11", ["0.0.10"], ["0.0.10"], [])  # no address
         and reports("0.0.11", ["0.0.10"], ["0.0.10"], iris(["0.0.10", "0.0.11"]))
@@ -153,8 +154,10 @@ def problems(source: Graph, published: Graph, releases: list[str]) -> Iterator[t
     if in_source:
         yield SOURCE, in_source
     elif in_published or version_values(source) != version_values(published):
-        # The source is right, so a rebuild repairs the copy.
-        in_published = f"{in_published or 'the version is not the one of the source'}. Run 'make docs-refresh'"
+        in_published = (
+            f"{in_published or 'the version is not the one of the source'}. Run 'make docs-refresh'. "
+            f"If that does not repair it, a file in ontology/modules/ gives {ONTOLOGY} a version too"
+        )
     if in_published:
         yield PUBLISHED, in_published
 

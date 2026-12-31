@@ -100,8 +100,17 @@ SMN_PREFIXES = ("https://w3id.org/smn", "http://w3id.org/smn")
 # The address of a module, profile, view or example, or a name below it, such as smn/modules/07-....
 SMN_BELOW = re.compile(r"https://w3id\.org/smn/(modules|profile|views|example)/")
 # Addresses of one file or page, and not of a vocabulary that files share.
-OWN_ADDRESSES = re.compile(SMN_BELOW.pattern + r"|https://github\.com/|https?://(www\.)?example\.(org|com)/")
-PREFIX_LINE = re.compile(r"\bprefix\s+([^\s:]*):\s*<([^>]*)>", re.IGNORECASE)
+OWN_ADDRESSES = re.compile(
+    SMN_BELOW.pattern + r"|https://w3id\.org/smn/shapes/|https://github\.com/|https?://(www\.)?example\.(org|com)/|#"
+)
+# A prefix line in its two groups. The other parts take the strings, IRIs and comments, so that no
+# prefix line is found in one of these.
+PREFIX_LINE = re.compile(
+    r'''"""(?:\\.|[^\\])*?"""|"(?:\\.|[^"\\])*"|<[^>]*>|#.*|'''
+    r"""'''(?:\\.|[^\\])*?'''|'(?:\\.|[^'\\])*'|"""
+    r"prefix(?:\s|#.*\n)+([^\s:]*):(?:\s|#.*\n)*<([^>]*)>",
+    re.IGNORECASE,
+)
 # The types that declare an smn: name in ontology/modules/.
 SMN_KINDS = LOCAL_KINDS | SCHEMA_KINDS | {SKOS.Collection, SKOS.OrderedCollection, OWL.NamedIndividual}
 
@@ -188,12 +197,14 @@ def address_faults(texts: dict[str, str]) -> tuple[set[str], int]:
     """The prefixes with two addresses and the addresses with two spellings, and the number of prefixes."""
     prefixes, spellings = defaultdict(lambda: defaultdict(set)), defaultdict(lambda: defaultdict(set))
     for file, text in texts.items():
-        for prefix, address in PREFIX_LINE.findall(re.sub(r"^\s*#.*", "", text, flags=re.MULTILINE)):
-            if address.startswith("http") and not OWN_ADDRESSES.match(address):
-                spelling = re.sub(r"^https?://(www\.)?", "", address).rstrip("/#")
+        for prefix, address in PREFIX_LINE.findall(text):  # Two empty texts for a string, an IRI or a comment.
+            spelling = re.sub(r"^https?://(www\.)?", "", address, flags=re.IGNORECASE).rstrip("/#")
+            if prefix:
+                prefixes[prefix][spelling, address].add(file)
+            if not OWN_ADDRESSES.match(address):
                 spellings[spelling][address].add(file)
-                if prefix:
-                    prefixes[prefix][spelling, address].add(file)
+    # Two files can use one prefix, such as ex:, each for an address of its own.
+    prefixes = {prefix: found for prefix, found in prefixes.items() if not all(OWN_ADDRESSES.match(address) for _, address in found)}
 
     def listed(addresses: dict[str, set[str]]) -> str:
         return " and ".join(
@@ -320,24 +331,33 @@ FIXTURE_BAD = {
     "https://w3id.org/iadopt/ont/",
 }
 
-# Four files of prefix lines. Good: a second prefix for one address, a prefix with no name, an address
-# in a comment, addresses with no http, and one prefix for two OWN_ADDRESSES of each kind.
+# A comment and each kind of string. A prefix line in one of them is only a text.
+FIXTURE_TEXTS = ("# {}\n", r'"\" {}"', r"'\' {}'", r'''"""a " {0} \""" {0}"""''', r"""'''a ' {0} \''' {0}'''""")
+# Five files of prefix lines. Good: a second prefix for one address, a prefix with no name, a wrong
+# address in FIXTURE_TEXTS, and one prefix for two OWN_ADDRESSES of each kind.
 FIXTURE_PREFIXES = {
     "a": "@prefix smn: <https://w3id.org/smn/> . @prefix dcterms: <http://purl.org/dc/terms/> .\n"
     "@prefix : <http://purl.org/dc/terms/> . @prefix ex: <https://w3id.org/smn/example/a#> .\n"
-    "@prefix time: <http://www.w3.org/2006/time#> . @prefix here: <#a> .\n"
-    "@prefix q: <https://github.com/a/b/blob/main/> . @prefix eg: <http://example.org/a#> .",
+    "@prefix time: <http://www.w3.org/2006/time#> . @prefix here: <#a> . @prefix s: <https://w3id.org/smn/shapes/a#> .\n"
+    "@prefix q: <https://github.com/a/b/blob/main/> . @prefix eg: <http://example.org/a#> .\n"
+    "@prefix prov: <http://www.w3.org/ns/prov#> . @prefix sosa: <http://www.w3.org/ns/sosa/> . @prefix qb: <http://purl.org/linked-data/cube#> .",
     "b": "@prefix smn: <https://w3id.org/smn/> .\n@prefix dct:<http://purl.org/dc/terms/> .\n"
-    "@prefix : <https://w3id.org/smn/> .\n  # @prefix smn: <https://w3id.org/smn> .\n"
-    "@prefix ex: <https://w3id.org/smn/example/b#> . @prefix here: <#b> .\n"
-    "@prefix q: <https://github.com/a/b/blob/4e2/> . @prefix eg: <https://www.example.com/b#> .",
-    "c": "@prefix smn: <https://w3id.org/smn> .\n@prefix t: <https://w3.org/2006/time/> .",
-    "d": "PREFIX dcterms: <http://purl.org/dc/term/>\nprefix smn:<https://w3id.org/smn/> prefix eg: <http://example.com/c#>",
+    "@prefix : <https://w3id.org/smn/> .\n"
+    "@prefix ex: <https://w3id.org/smn/example/b#> . @prefix here: <#b> . @prefix s: <https://w3id.org/smn/shapes/b#> .\n"
+    "@prefix q: <https://github.com/a/b/blob/4e2/> . @prefix eg: <https://www.example.com/b#> .\n"
+    "ex:n ex:text " + " , ".join(text.format("@prefix smn: <https://w3id.org/smn> .") for text in FIXTURE_TEXTS),
+    "c": "<http://example.org/c#x> a <http://example.org/c#y> . @prefix smn: <https://w3id.org/smn> .\n@prefix t: <https://w3.org/2006/time/> .",
+    "d": "PREFIX # a comment\n dcterms: # another\n <http://purl.org/dc/term/>\nprefix smn:<https://w3id.org/smn/> prefix eg: <http://example.com/c#>",
+    "e": "@prefix p: <HTTPS://www.w3.org/ns/prov#> . @prefix sosa: <htps://www.w3.org/ns/sosa/> . @prefix qb: <https://w3id.org/smn/modules/01/> .\n"
+    "@prefix eg: <https://example.org/a/> .",
 }
 FIXTURE_PREFIX_FAULTS = {
     "One address has 2 spellings: <https://w3id.org/smn/> in a and 2 other files and <https://w3id.org/smn> in c",
     "One address has 2 spellings: <http://www.w3.org/2006/time#> in a and <https://w3.org/2006/time/> in c",
+    "One address has 2 spellings: <HTTPS://www.w3.org/ns/prov#> in e and <http://www.w3.org/ns/prov#> in a",
     "The prefix dcterms: has 2 addresses: <http://purl.org/dc/term/> in d and <http://purl.org/dc/terms/> in a",
+    "The prefix sosa: has 2 addresses: <htps://www.w3.org/ns/sosa/> in e and <http://www.w3.org/ns/sosa/> in a",
+    "The prefix qb: has 2 addresses: <http://purl.org/linked-data/cube#> in a and <https://w3id.org/smn/modules/01/> in e",
 }
 
 
