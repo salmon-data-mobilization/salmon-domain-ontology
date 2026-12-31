@@ -29,7 +29,9 @@ gap must therefore delete its row as well, so no row outlives its gap. The file
 exists only while it has rows. The first 43 gaps closed on 2026-12-24 and the
 file went with them, so today every local term has a definition or a notice. A
 new gap that cannot be closed at once brings the file back, with the header
-term,retired_by and one row.
+term,retired_by and one row. A new term gets no row: it needs its definition, and
+the source of it, before it is added (CONVENTIONS section 10). The check cannot see
+that a term is new and accepts such a row, so look for one when you review.
 
 A marked term must also have a pointer to the term to use now, in
 dcterms:isReplacedBy or rdfs:seeAlso, and no pointer to an smn term may end on
@@ -344,7 +346,9 @@ def main() -> int:
         print("Term definition check failed.")
         if missing:
             print(f"\nLocal terms with no definition and no row in {exemptions}: {len(missing)}")
-            print("Write the definition. If it cannot be written yet, add a row naming "
+            print("Write the definition. A new term gets no row: do not add it before it has "
+                  "its definition and the source of it (CONVENTIONS section 10). If the term was "
+                  "here before your change and its definition cannot be written yet, add a row naming "
                   "the queue item that will write it, under the header term,retired_by "
                   "if the file does not exist. A retired term may instead carry "
                   "owl:deprecated true and a note that begins with \"Deprecated\", in "
