@@ -1,8 +1,10 @@
 # Changes since release 0.0.5
 
-This note lists what changed for a user of the `smn:` terms between release 0.0.5 and the live file. When the next release is made, rename the file after it and check the lists again. `smn-internal-renames.csv` has the same retired and retyped terms in a form that a program can read.
+This note lists what changed for a user of the `smn:` terms between release 0.0.5 and the live file. When the next release is made, rename the file after it and check the lists again. `smn-internal-renames.csv` has the same retired and retyped terms in a form that a program can read. No check compares this note with the files.
 
 No published term is gone. Release 0.0.5 has 151 terms, and the live file has the same 151 and one that came back.
+
+Not listed here: new or changed comments and notes, the title, description, licence and creator of the file, and new declarations of annotation properties.
 
 ## Retired terms
 
@@ -29,6 +31,10 @@ Each one keeps its address, label and parents, and is marked `owl:deprecated tru
 
 Data that has an individual of the type `smn:alevin` or `smn:seiningEvent` must now point to the concept as a value.
 
+Both labels moved from `rdfs:label` to `skos:prefLabel`, the property that every concept in the file uses. A query that reads only `rdfs:label` no longer finds these two terms, so read `skos:prefLabel` too. `smn:seiningEvent` keeps its old label, "Seining event", as `skos:altLabel`.
+
+A query for the classes under `smn:SalmonLifeStage` or `smn:FishingType` no longer finds them either. `smn:alevin` points to `smn:SalmonLifeStage` with `rdfs:seeAlso`. Neither concept is in a concept scheme.
+
 ## Corrected parents
 
 The meaning of these terms is the same. A search that follows the hierarchy gives a different answer.
@@ -43,6 +49,11 @@ The meaning of these terms is the same. A search that follows the hierarchy give
 | `smn:Population`, `smn:Deme`, `smn:ReportingOrManagementStratum`, `smn:GeographicFeature` | not under `smn:Entity` | also under `smn:Entity` |
 | `smn:SalmonIndividual` | not under `dwc:Organism` | also under `dwc:Organism` |
 | `smn:ForkLengthMeasurementFieldMethod`, `smn:ForkLengthMeasurementLabMethod` | `smn:ForkLengthMeasurementMethod` (`skos:broader`) | `smn:FishForkLengthMeasurementMethod` (`skos:broader`) |
+| `obo:NCBITaxon_8018` (chum salmon) | `obo:NCBITaxon_8015` (Salmonidae, the salmon family) | none; the file no longer has `obo:NCBITaxon_8015` |
+
+The terms below these terms move with them. For example, `smn:Stock` and `smn:IndicatorRiver` are now also under `smn:Entity`, and `smn:NCBITaxon_8018` is no longer under the salmon family. For the groups above a species, use the NCBI taxonomy itself.
+
+No term is under `smn:Characteristic` now. In 0.0.5, 14 terms were, directly or through another term. Ask for the terms under `sosa:ObservableProperty` instead: 13 of the 14 are there, and the other one is `smn:alevin`, which is no longer a class.
 
 `smn:Escapement` is no longer a process. A record that treats an escapement as an event, with a start and an end, does not agree with the term.
 
@@ -51,17 +62,19 @@ The meaning of these terms is the same. A search that follows the hierarchy give
 | Term | In 0.0.5 | Now |
 | --- | --- | --- |
 | `smn:SamplingEvent` | its `sosa:resultTime` is a `time:Instant` | its `sosa:resultTime` is an `xsd:dateTime`, as W3C defines it |
+| `sosa:resultTime` | declared as an object property | declared as a datatype property |
 | `smn:hasEventType` | domain `smn:SamplingEvent` | domain `dwc:Event` |
 | `smn:hasMeasurement` | no parent property | under `sosa:isFeatureOfInterestOf` |
 | `smn:Measurement` | observes an `smn:Characteristic` | observes a `sosa:ObservableProperty` |
 | `smn:AggregatedMeasurement` | is `smn:basedOn` a procedure | has the procedure in `sosa:usedProcedure` |
-| `smn:StandardLengthMeasurement`, `smn:TotalLengthMeasurement` | no statement about what they observe | observe `smn:standardLength` and `smn:totalLength` |
+| `smn:StandardLengthMeasurement`, `smn:TotalLengthMeasurement` | observe an `smn:FishLength`, with no specific length required | observe `smn:standardLength` and `smn:totalLength` |
 
 ## Labels and definitions
 
 - `smn:Run` is now labelled "Run timing" and has a definition. It is the season in which adults enter fresh water, not the fish that return.
 - `smn:FishLengthMeasurementType` is now labelled "Fish length measurement".
 - 39 terms that had no definition have one; four of them are retired. No definition of 0.0.5 changed.
+- 128 terms have a source link (`dcterms:source`); before, it was 88. In 0.0.5 no term had more than one, and now 36 have, so a query that reads the link can return more than one row for a term. The text of the source (`obo:IAO_0000119`) changed for 17 terms.
 
 ## Links to other vocabularies
 
@@ -69,3 +82,4 @@ The meaning of these terms is the same. A search that follows the hierarchy give
 - `smn:BroodYearBasis` points to the DataONE brood year with `rdfs:seeAlso`; before, it was `skos:closeMatch`. The DataONE term is a class.
 - `iadopt:Property` points to `sosa:ObservableProperty`, `sosa:Procedure` to `dwc:Protocol` and `dwc:samplingProtocol`, with `rdfs:seeAlso`; before, they pointed to `sosa:Property` and to another Darwin Core address. `sosa:ObservingProcedure` no longer points to a Darwin Core term.
 - `smn:Stock` and `smn:ReportingOrManagementStratum` no longer point to `sosa:FeatureOfInterest` with `rdfs:seeAlso`.
+- The file now declares two more outside terms: the DataONE brood year as a class, and `sosa:isFeatureOfInterestOf` as an object property. A query for all classes or all object properties returns them too.
