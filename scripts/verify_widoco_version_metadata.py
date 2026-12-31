@@ -11,13 +11,13 @@ files must have one header, the one of https://w3id.org/smn.
 
 The WIDOCO HTML must show the version values of the header.
 
-Before it reads the ontology, the check runs the first rule on the header of release
-0.0.3 and on other wrong ones, and it must report each of them.
+Before it reads the ontology, the check runs the rules for the two files on the header of
+release 0.0.3 and on other wrong ones, and it must report each of them.
 """
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from pathlib import Path
 
 from rdflib import Graph
@@ -88,8 +88,27 @@ def self_test() -> bool:
     def headers(*names: str) -> str | None:
         return header_problem(read("".join(f"<{name}> a <{OWL.Ontology}> . " for name in names)))
 
+    def text(version: str, prior: str) -> str:
+        return (
+            f'<{ONTOLOGY}> a <{OWL.Ontology}> ; <{OWL.versionInfo}> "{version}" ; '
+            f"<{OWL.versionIRI}> <{ONTOLOGY}/{version}> ; <{OWL.priorVersion}> <{ONTOLOGY}/{prior}> . "
+        )
+
+    def wrong_files(source: str, published: str) -> list[tuple[Path, bool]]:
+        """The files with a problem, and whether the text says that a rebuild repairs it."""
+        found = problems(read(source), read(published), ["0.0.9", "0.0.10"])
+        return [(file, "docs-refresh" in problem) for file, problem in found]
+
+    good, older, wrong = text("0.0.11", "0.0.10"), text("0.0.10", "0.0.9"), text("0.0.11", "0.0.9")
+    two_headers = f"{good} <{ONTOLOGY}/modules/01> a <{OWL.Ontology}> ."
+
     return (
-        reports("0.0.3", ["0.0.3"], ["0.0.1", "0.0.2", "0.0.3"])  # what release 0.0.3 says
+        wrong_files(good, good) == wrong_files(older, older) == []
+        and wrong_files(good, older) == wrong_files(older, good) == [(PUBLISHED, True)]  # two correct headers that differ
+        and wrong_files(good, wrong) == wrong_files(good, two_headers) == [(PUBLISHED, True)]
+        and wrong_files(wrong, good) == wrong_files(two_headers, good) == [(SOURCE, False)]
+        and wrong_files(wrong, wrong) == wrong_files(two_headers, two_headers) == [(SOURCE, False), (PUBLISHED, False)]
+        and reports("0.0.3", ["0.0.3"], ["0.0.1", "0.0.2", "0.0.3"])  # what release 0.0.3 says
         and reports("0.0.11", ["0.0.9"], ["0.0.10", "0.0.9"])  # the newest when versions compare as text
         and reports("0.0.11", [], ["0.0.10", "0.0.9"])
         and reports("0.0.11", ["0.0.10"], [])
@@ -117,44 +136,35 @@ def header_iris(graph: Graph, ontology: Node, link: URIRef) -> list[str]:
 def header_problem(graph: Graph) -> str | None:
     """What is wrong with the names that are typed owl:Ontology, or None."""
     names = sorted(graph.subjects(RDF.type, OWL.Ontology))
-    return None if names == [ONTOLOGY] else f"the owl:Ontology is {' and '.join(names) or 'missing'}, and not only {ONTOLOGY}"
+    return None if names == [ONTOLOGY] else f"the owl:Ontology is {' and '.join(names) or 'missing'}, but it must be {ONTOLOGY} only"
 
 
-def load_header(path: Path = SOURCE) -> tuple[Graph, Node]:
-    graph = Graph().parse(path, format="turtle")
-    if problem := header_problem(graph):
-        raise SystemExit(f"FAIL {path.relative_to(ROOT).as_posix()}: {problem}")
-    return graph, ONTOLOGY
-
-
-def version_values(path: Path) -> tuple[list[str], list[str], list[str]]:
+def version_values(graph: Graph) -> tuple[list[str], list[str], list[str]]:
     """The owl:versionInfo, owl:versionIRI and owl:priorVersion values of the header."""
-    graph, ontology = load_header(path)
-    versions = sorted(map(str, graph.objects(ontology, OWL.versionInfo)))
-    return versions, header_iris(graph, ontology, OWL.versionIRI), header_iris(graph, ontology, OWL.priorVersion)
+    versions = sorted(map(str, graph.objects(ONTOLOGY, OWL.versionInfo)))
+    return versions, header_iris(graph, ONTOLOGY, OWL.versionIRI), header_iris(graph, ONTOLOGY, OWL.priorVersion)
 
 
-def check_header(path: Path, releases: list[str]) -> bool:
-    """Print the result of the version rules for one file, and return whether it agrees with them."""
-    versions, addresses, priors = version_values(path)
-    problem = version_problem(versions, addresses, priors, releases)
-    file = path.relative_to(ROOT).as_posix()
-    if problem:
-        print(f"FAIL {file}: {problem}")
-    else:
-        print(
-            f"OK {file}: {addresses[0]} is the address of version {versions[0]}, "
-            f"and {priors[0]} is the release before it, of {len(releases)} releases"
-        )
-    return not problem
+def problems(source: Graph, published: Graph, releases: list[str]) -> Iterator[tuple[Path, str]]:
+    """(file, what is wrong) for the header of the source and of docs/smn.ttl, which the build makes from the source."""
+    in_source, in_published = (
+        header_problem(graph) or version_problem(*version_values(graph), releases) for graph in (source, published)
+    )
+    if in_source:
+        yield SOURCE, in_source
+    elif in_published or version_values(source) != version_values(published):
+        # The source is right, so a rebuild repairs the copy.
+        in_published = f"{in_published or 'the version is not the one of the source'}. Run 'make docs-refresh'"
+    if in_published:
+        yield PUBLISHED, in_published
 
 
-def load_expected_values(graph: Graph, ontology: Node) -> list[tuple[str, str]]:
+def load_expected_values(graph: Graph) -> list[tuple[str, str]]:
     expected = []
-    version_info = graph.value(ontology, OWL.versionInfo)
-    version_iri = graph.value(ontology, OWL.versionIRI)
-    prior_version = graph.value(ontology, OWL.priorVersion)
-    modified = graph.value(ontology, DCTERMS.modified)
+    version_info = graph.value(ONTOLOGY, OWL.versionInfo)
+    version_iri = graph.value(ONTOLOGY, OWL.versionIRI)
+    prior_version = graph.value(ONTOLOGY, OWL.priorVersion)
+    modified = graph.value(ONTOLOGY, DCTERMS.modified)
 
     if version_info is not None:
         expected.append(("versionInfo", str(version_info)))
@@ -176,13 +186,17 @@ def main() -> int:
         return 1
 
     releases = released_versions()
-    headers_agree = all([check_header(path, releases) for path in (SOURCE, PUBLISHED)])
-    if version_values(SOURCE) != version_values(PUBLISHED):
-        headers_agree = False
-        files = " and ".join(path.relative_to(ROOT).as_posix() for path in (SOURCE, PUBLISHED))
-        print(f"FAIL {files} give different versions. Run 'make docs-refresh'.")
+    source, published = (Graph().parse(path, format="turtle") for path in (SOURCE, PUBLISHED))
+    wrong = dict(problems(source, published, releases))
+    for path, graph in ((SOURCE, source), (PUBLISHED, published)):
+        file = path.relative_to(ROOT).as_posix()
+        if path in wrong:
+            print(f"FAIL {file}: {wrong[path]}")
+        else:
+            _, [address], [prior] = version_values(graph)
+            print(f"OK {file}: {address} is the address of the version, and {prior} is the release before it, of {len(releases)} releases")
 
-    expected = load_expected_values(*load_header())
+    expected = load_expected_values(source)
     failures = []
 
     for rel in PAGES:
@@ -198,7 +212,7 @@ def main() -> int:
         for rel, missing in failures:
             print(f"FAIL {rel}: missing {', '.join(missing)}")
 
-    return int(bool(failures) or not headers_agree)
+    return int(bool(failures or wrong))
 
 
 if __name__ == "__main__":
