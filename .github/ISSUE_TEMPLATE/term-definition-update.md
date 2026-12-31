@@ -16,7 +16,7 @@ assignees: []
 
 ## Definition source (required)
 
-<!-- Citation / URL / policy / glossary -->
+<!-- Citation / URL / policy / glossary. A copy of the term in smn or gcdfo is not a source. -->
 
 ## Why this change is needed (required)
 
