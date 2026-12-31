@@ -22,7 +22,7 @@ help:
 	@echo "  compose-flat-ttl  Build flattened read-only root TTL from source imports"
 	@echo "  docs-widoco-input Build the root-ontology-only input used by WIDOCO"
 	@echo "  verify-ontology-parse  Parse all ontology Turtle files with rdflib"
-	@echo "  verify-foreign-names  Fail on an undeclared smn name, or a SOSA, PROV-O, Darwin Core, I-ADOPT or gcdfo name that its owner does not publish"
+	@echo "  verify-foreign-names  Fail on an undeclared smn name, a SOSA, PROV-O, Darwin Core, I-ADOPT or gcdfo name that its owner does not publish, or a prefix with two addresses"
 	@echo "  verify-foreign-kinds  Fail on a SOSA, PROV-O, Darwin Core or I-ADOPT name that is used as another kind of term than its owner publishes, such as a class as a property, or a literal as the value of an object property"
 	@echo "  verify-profile-rules  Check harness modules (PROFILE_QUESTIONS: pinned graph question directory)"
 	@echo "  test-profile-rules  Exercise the profile verifier's invented fixtures"
