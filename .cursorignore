@@ -6,7 +6,6 @@
 # Copy this file to your project root as `.cursorignore` and customize as needed.
 
 # Useful documentation and agent context
-!docs/adr/0001.md
 !docs/notes/
 !docs/notes/**/*
 !docs/entrypoints.md

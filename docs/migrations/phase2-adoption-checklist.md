@@ -9,7 +9,7 @@ that cleared the original phase-2 gate.
 ## A) Ontology maintainers (repo-level)
 
 - [ ] Confirm canonical namespace usage matches `docs/publishing/namespace-decision.md` (`https://w3id.org/smn/` as `smn:`; W3ID path live)
-- [ ] Confirm shared build imports modules `01`-`07` + `alignment-main`
+- [ ] Confirm shared build imports modules `01`-`07` + `alignment-main` + `alignment-upper`
 - [ ] Confirm case-study build imports modules `08` and `09` only as profile bridges
 - [ ] Verify migration map (`gcdfo-to-salmon-wave1.csv`) is up to date for migrated/deferred terms
 - [ ] Verify boundary contract aligns with `phase2-boundary-rules.md`

@@ -10,6 +10,8 @@ Current policy for this repo:
 - restore stable `#/Term` anchors for `smn:` terms
 - inject the version IRI into the rendered metadata block
 - show each creator's name from CITATION.cff instead of the bare ORCID IRI
+- say "smn has no term Name in version X" when the address names no term
+- build the table of contents also when the page opens at `#/Term`
 - strip trailing whitespace from generated publication artifacts
 """
 
@@ -35,6 +37,51 @@ SMN_LINK_PATTERN = re.compile(r'href="#https://w3id\.org/smn/([A-Za-z0-9._-]+)"'
 # WIDOCO writes deleted predicate IRIs as raw `<http://...>` in changelog
 # items. Browsers treat those as tags and hide the predicate from readers.
 CHANGE_IRI_PATTERN = re.compile(r"<(https?://[^<>\s]+)>")
+REVISION_PATTERN = re.compile(r'<dt>Revision:</dt>\s*<dd>([^<"]+)</dd>')
+
+# w3id.org sends each https://w3id.org/smn/Name to this page at #/Name, also when
+# smn has no such term. The empty box is always on the page, because a screen reader
+# announces text that is added to an alert that it knows. The box is sticky, so that
+# a reader who is far down the page sees it too when the address changes.
+UNKNOWN_TERM_MESSAGE = """<!-- unknown-term message -->
+<style>
+#unknown-term:not(:empty) {
+  position: sticky; top: 0; z-index: 1; margin-bottom: 1em; padding: 0.8em 1em;
+  border: 2px solid #8a5a00; background: #fff3cd; color: #4d3200;
+  font-weight: bold; text-align: left; overflow-wrap: anywhere;
+}
+</style>
+<div id="unknown-term" role="alert" data-version="@VERSION@"></div>
+<script>
+(function () {
+  function showUnknownTerm() {
+    var box = document.getElementById('unknown-term');
+    var id = location.hash.slice(1);
+    // A broken percent code stays as it is.
+    try { id = decodeURIComponent(id); } catch (error) {}
+    var name = id.slice(1);
+    // Only #/Name is the address of a term. A section id has no slash in front.
+    var unknown = id.charAt(0) === '/' && name && !document.getElementById(id);
+    if (name.length > 100) { name = name.slice(0, 100) + '...'; }
+    // The name comes from the address, so it must go in as text and never as HTML.
+    box.textContent = unknown ? 'smn has no term ' + name + ' in version ' + box.dataset.version : '';
+  }
+  document.addEventListener('DOMContentLoaded', showUnknownTerm);
+  window.addEventListener('hashchange', showUnknownTerm);
+}());
+</script>
+<!-- end of unknown-term message -->
+"""
+UNKNOWN_TERM_PATTERN = re.compile(
+    r"<!-- unknown-term message -->.*?<!-- end of unknown-term message -->\n", flags=re.S
+)
+
+
+# WIDOCO gives the address to jQuery as a selector. jQuery refuses "#/Name", so its
+# script stopped before it built the table of contents, for each reader who came
+# from https://w3id.org/smn/Name. The browser finds the element by its id instead.
+WIDOCO_HASH_LINE = "\tvar hash = location.hash;\n"
+SAFE_HASH_LINE = "\tvar hash = document.getElementById(location.hash.slice(1));\n"
 
 
 GENERATED_ARTIFACTS = (
@@ -165,6 +212,39 @@ def _name_creators(content: str, names: dict[str, str]) -> str:
     return content
 
 
+def page_version(content: str) -> str | None:
+    """The version that this page shows, or None if it shows none."""
+    revision = REVISION_PATTERN.search(content)
+    return revision.group(1).strip() or None if revision else None
+
+
+def unknown_term_message(content: str) -> str | None:
+    """The message block with the version that this page shows, or None if it shows none."""
+    version = page_version(content)
+    return UNKNOWN_TERM_MESSAGE.replace("@VERSION@", version) if version else None
+
+
+def _inject_unknown_term_message(content: str) -> str:
+    content = UNKNOWN_TERM_PATTERN.sub("", content)
+    message = unknown_term_message(content)
+    if message is None or content.count("<body>\n") != 1:
+        raise SystemExit("The page has no Revision or no <body> line, so the unknown-term message has no place.")
+    return content.replace("<body>\n", "<body>\n" + message)
+
+
+def has_safe_hash_lookup(content: str) -> bool:
+    """Whether the page finds the element of its address by id, one time, and never by a selector."""
+    lines = content.splitlines(keepends=True)
+    return lines.count(SAFE_HASH_LINE) == 1 and WIDOCO_HASH_LINE.strip() not in content
+
+
+def _find_hash_target_by_id(content: str) -> str:
+    content = content.replace(WIDOCO_HASH_LINE, SAFE_HASH_LINE)
+    if not has_safe_hash_lookup(content):
+        raise SystemExit("The WIDOCO script that reads the address has another form, so the table of contents can stay empty.")
+    return content
+
+
 def _strip_trailing_whitespace(path: Path) -> None:
     content = path.read_text(encoding="utf-8")
     stripped = "\n".join(line.rstrip() for line in content.splitlines()).rstrip("\n") + "\n"
@@ -185,6 +265,8 @@ def patch_html(path: Path) -> None:
     content = _restore_smn_term_anchors(content)
     content = _inject_version_iri(content, version_iri)
     content = _name_creators(content, _load_author_names())
+    content = _inject_unknown_term_message(content)
+    content = _find_hash_target_by_id(content)
 
     if content != original:
         path.write_text(content, encoding="utf-8")

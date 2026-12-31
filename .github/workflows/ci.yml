@@ -6,6 +6,12 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, edited]
 
+# A push to a pull request and an edit of its text can both start a run for one commit. The
+# newer run stops the older one. A push to main has a group of its own, so nothing stops it.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   validation:
     name: Validate committed ontology artifacts
@@ -21,7 +27,7 @@ jobs:
 
       - name: Install Python deps
         run: |
-          pip install rdflib pyshacl
+          pip install -r scripts/requirements.txt
 
       - name: Run validation bundle
         run: |
@@ -110,7 +116,7 @@ jobs:
 
       - name: Install Python deps
         run: |
-          pip install rdflib pyshacl
+          pip install -r scripts/requirements.txt
 
       - name: Install docs build tools
         run: |
