@@ -18,7 +18,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Build the root-ontology-only WIDOCO input: `make docs-widoco-input`
 - Verify flat TTL is up-to-date: `make verify-flat-ttl`
 - Verify ontology Turtle parses cleanly: `make verify-ontology-parse`
-- Verify every SOSA, PROV-O, Darwin Core, I-ADOPT and gcdfo name in use is one that its owner publishes, and every `smn:` name is declared, except the module, profile, view and example addresses, which are not looked up: `make verify-foreign-names`
+- Verify every SOSA, PROV-O, Darwin Core, I-ADOPT and gcdfo name in use is one that its owner publishes, and every `smn:` name is declared, except the module, profile, view and example addresses, which are not looked up. It also verifies that each prefix has one address in all the files, and that no address has two spellings, such as `http` and `https`: `make verify-foreign-names`
 - Verify no SOSA, PROV-O or I-ADOPT name, and neither `dwc:Event` nor `dwc:Organism`, is used as another kind of term than its owner publishes (a class, a property for links, a property for literal values), in the positions that the script names: `make verify-foreign-kinds`
 - Verify year/age/abundance semantic contracts and the mixed-grain example: `make verify-year-age-semantic-contract`
 - Verify every local term has a definition, is retired with a notice, or has a row in `ontology/definition-exemptions.csv` (a file that exists only while it has rows) naming the item that will define or retire it, and that each retired term has `dcterms:isReplacedBy` or `rdfs:seeAlso` and none that ends on a retired `smn:` term, and no `dcterms:isReplacedBy` to an address that is no term: `make verify-term-definitions`

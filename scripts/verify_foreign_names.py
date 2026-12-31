@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Fail on a name that its owner does not publish: SOSA, PROV-O, Darwin Core, I-ADOPT, gcdfo and smn.
+"""Fail on a name that its owner does not publish, and on a prefix with two addresses.
+
+The owners are SOSA, PROV-O, Darwin Core, I-ADOPT, gcdfo and smn.
 
 Until 2026-12-24 module 06 had a cross-reference from sosa:ObservingProcedure to
 dwc:protocol and to a Protocol term of the Darwin Core Data Package, and
@@ -46,6 +48,13 @@ Then write the new checksum in CHECKSUMS. The checksum stops a change of a copy 
 OBO, QUDT and every other outside name are for later: they have no list here, so a wrong
 one still passes.
 
+A wrong address in a prefix line moves every name of that prefix to a place where nothing is
+looked up. So the check also compares the prefix lines of the same files. A prefix must have the
+same address in all of them, and two addresses must not differ only in http or https, in www, or
+in the / or # at the end. It cannot see a wrong address when no other line has that prefix or
+nearly that address. OWN_ADDRESSES are left out, because two files may use one prefix, such as
+ex:, for two of them.
+
 Before it reads the ontology, the check runs on a built-in fixture that has the four
 old names, more wrong names and some good ones.
 
@@ -79,16 +88,20 @@ DOCUMENT_LINKS = {OWL.imports, DCTERMS.source, OWL.versionIRI, OWL.priorVersion}
 
 # Address prefixes of one owner -> its name, and the copy of its names in ontology/imports/.
 FAMILIES = {
-    ("http://www.w3.org/ns/sosa/",): ("SOSA", "sosa.ttl"),
-    ("http://www.w3.org/ns/prov#",): ("PROV-O", "prov-o.ttl"),
+    ("http://www.w3.org/ns/sosa/", "https://www.w3.org/ns/sosa/"): ("SOSA", "sosa.ttl"),
+    ("http://www.w3.org/ns/prov#", "https://www.w3.org/ns/prov#"): ("PROV-O", "prov-o.ttl"),
     ("http://rs.tdwg.org/", "https://rs.tdwg.org/"): ("Darwin Core", "dwc-terms.ttl"),
     ("https://w3id.org/iadopt/", "http://w3id.org/iadopt/"): ("I-ADOPT", "iadopt.ttl"),
     ("https://w3id.org/gcdfo/", "http://w3id.org/gcdfo/"): ("gcdfo", "gcdfo-names.txt"),
 }
 GCDFO = "https://w3id.org/gcdfo/"
-SMN_PREFIXES = ("https://w3id.org/smn/", "https://w3id.org/smn#", "http://w3id.org/smn")
+# With no / at the end, so that https://w3id.org/smnStock, from a prefix that lost its /, is an smn name too.
+SMN_PREFIXES = ("https://w3id.org/smn", "http://w3id.org/smn")
 # The address of a module, profile, view or example, or a name below it, such as smn/modules/07-....
 SMN_BELOW = re.compile(r"https://w3id\.org/smn/(modules|profile|views|example)/")
+# Addresses of one file or page, and not of a vocabulary that files share.
+OWN_ADDRESSES = re.compile(SMN_BELOW.pattern + r"|https://github\.com/|https?://(www\.)?example\.(org|com)/")
+PREFIX_LINE = re.compile(r"\bprefix\s+([^\s:]*):\s*<([^>]*)>", re.IGNORECASE)
 # The types that declare an smn: name in ontology/modules/.
 SMN_KINDS = LOCAL_KINDS | SCHEMA_KINDS | {SKOS.Collection, SKOS.OrderedCollection, OWL.NamedIndividual}
 
@@ -171,6 +184,36 @@ def split_names(used: set[str], published: dict[tuple[str, ...], set[str]]) -> t
     return good, bad
 
 
+def address_faults(texts: dict[str, str]) -> tuple[set[str], int]:
+    """The prefixes with two addresses and the addresses with two spellings, and the number of prefixes."""
+    prefixes, spellings = defaultdict(lambda: defaultdict(set)), defaultdict(lambda: defaultdict(set))
+    for file, text in texts.items():
+        for prefix, address in PREFIX_LINE.findall(re.sub(r"^\s*#.*", "", text, flags=re.MULTILINE)):
+            if address.startswith("http") and not OWN_ADDRESSES.match(address):
+                spelling = re.sub(r"^https?://(www\.)?", "", address).rstrip("/#")
+                spellings[spelling][address].add(file)
+                if prefix:
+                    prefixes[prefix][spelling, address].add(file)
+
+    def listed(addresses: dict[str, set[str]]) -> str:
+        return " and ".join(
+            f"<{address}> in {min(files)}" + f" and {len(files) - 1} other files" * (len(files) > 1)
+            for address, files in sorted(addresses.items(), key=lambda pair: (-len(pair[1]), pair[0]))
+        )
+
+    faults = {
+        f"One address has {len(addresses)} spellings: {listed(addresses)}"
+        for addresses in spellings.values()
+        if len(addresses) > 1
+    } | {
+        f"The prefix {prefix}: has {len(found)} addresses: "
+        + listed({address: files for (_, address), files in found.items()})
+        for prefix, found in prefixes.items()
+        if len({spelling for spelling, _ in found}) > 1
+    }
+    return faults, len(prefixes)
+
+
 FIXTURE = """
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ex: <http://example.org/> .
@@ -199,7 +242,7 @@ smn:GoodDatatype a rdfs:Datatype . smn:GoodIndividual a smn:Good , owl:NamedIndi
 smn:GoodRdfsClass a rdfs:Class . smn:GoodOldClass a owl:DeprecatedClass . smn:GoodLink a rdf:Property .
 smn:GoodSymmetricLink a owl:SymmetricProperty . ex:row ex:field "3"^^smn:GoodDatatype .
 smn:Good rdfs:isDefinedBy <https://w3id.org/smn> , sosa: , <https://w3id.org/gcdfo/salmon> .
-<https://w3id.org/smn> owl:versionIRI smn:0.0.5 ; owl:priorVersion smn:0.0.4 .
+<https://w3id.org/smn> a owl:Ontology ; owl:versionIRI smn:0.0.5 ; owl:priorVersion smn:0.0.4 .
 <https://w3id.org/smn/modules/01> owl:imports <https://w3id.org/smn/modules/02> .
 <https://w3id.org/smn/profile/ex/Term> rdfs:seeAlso <https://w3id.org/smn/views/ex#Term> , <https://w3id.org/smn/example/ex#row> .
 
@@ -209,6 +252,9 @@ ex:other a sosa:Property ; prov:noSuchLink ex:source .
 # A misspelled mapping, cross-reference, pointer, class of a row, property of a row and target of
 # a shape, a term that has a source and no type, a term with a type that declares nothing, an
 # address with http, a wrong folder, and three addresses with a / or # that does not belong there.
+# An address that lost its /, and SOSA and PROV-O names with https.
+smn:Good rdfs:seeAlso <https://w3id.org/smnGood> , <https://www.w3.org/ns/sosa/Procedure> .
+ex:other <https://www.w3.org/ns/prov#wasDerivedFrom> ex:source .
 smn:Good rdfs:seeAlso gcdfo:AgeAtRetrunBasis , iadopt:Propertie , <http://w3id.org/smn/Good> .
 smn:Good dcterms:isReplacedBy smn:Goood .
 ex:row a smn:NoSuchMeasurement ; smn:broodYeer "2000" .
@@ -242,6 +288,7 @@ FIXTURE_GOOD = {
     "https://w3id.org/smn/GoodOldClass",
     "https://w3id.org/smn/GoodLink",
     "https://w3id.org/smn/GoodSymmetricLink",
+    "https://w3id.org/smn",
 }
 FIXTURE_BAD = {
     "http://www.w3.org/ns/sosa/ObservingProcedure",
@@ -252,6 +299,9 @@ FIXTURE_BAD = {
     "https://w3id.org/iadopt/ont/Propertie",
     "https://w3id.org/gcdfo/salmon#AgeAtRetrunBasis",
     "http://w3id.org/smn/Good",
+    "https://w3id.org/smnGood",
+    "https://www.w3.org/ns/sosa/Procedure",
+    "https://www.w3.org/ns/prov#wasDerivedFrom",
     "https://w3id.org/smn/Goood",
     "https://w3id.org/smn/NoSuchMeasurement",
     "https://w3id.org/smn/broodYeer",
@@ -270,17 +320,39 @@ FIXTURE_BAD = {
     "https://w3id.org/iadopt/ont/",
 }
 
+# Four files of prefix lines. Good: a second prefix for one address, a prefix with no name, an address
+# in a comment, addresses with no http, and one prefix for two OWN_ADDRESSES of each kind.
+FIXTURE_PREFIXES = {
+    "a": "@prefix smn: <https://w3id.org/smn/> . @prefix dcterms: <http://purl.org/dc/terms/> .\n"
+    "@prefix : <http://purl.org/dc/terms/> . @prefix ex: <https://w3id.org/smn/example/a#> .\n"
+    "@prefix time: <http://www.w3.org/2006/time#> . @prefix here: <#a> .\n"
+    "@prefix q: <https://github.com/a/b/blob/main/> . @prefix eg: <http://example.org/a#> .",
+    "b": "@prefix smn: <https://w3id.org/smn/> .\n@prefix dct:<http://purl.org/dc/terms/> .\n"
+    "@prefix : <https://w3id.org/smn/> .\n  # @prefix smn: <https://w3id.org/smn> .\n"
+    "@prefix ex: <https://w3id.org/smn/example/b#> . @prefix here: <#b> .\n"
+    "@prefix q: <https://github.com/a/b/blob/4e2/> . @prefix eg: <https://www.example.com/b#> .",
+    "c": "@prefix smn: <https://w3id.org/smn> .\n@prefix t: <https://w3.org/2006/time/> .",
+    "d": "PREFIX dcterms: <http://purl.org/dc/term/>\nprefix smn:<https://w3id.org/smn/> prefix eg: <http://example.com/c#>",
+}
+FIXTURE_PREFIX_FAULTS = {
+    "One address has 2 spellings: <https://w3id.org/smn/> in a and 2 other files and <https://w3id.org/smn> in c",
+    "One address has 2 spellings: <http://www.w3.org/2006/time#> in a and <https://w3.org/2006/time/> in c",
+    "The prefix dcterms: has 2 addresses: <http://purl.org/dc/term/> in d and <http://purl.org/dc/terms/> in a",
+}
+
 
 def main() -> None:
     published = published_names()
     fixture = Graph().parse(data=FIXTURE, format="turtle")
     good, bad = split_names(names_used(fixture), published | {SMN_PREFIXES: smn_names(fixture, fixture)})
+    faults, _ = address_faults(FIXTURE_PREFIXES)
     changed = [name for name in CHECKSUMS if has_wrong_checksum(name, b"a changed copy")]
-    if good != FIXTURE_GOOD or bad != FIXTURE_BAD or changed != list(CHECKSUMS):
+    if good != FIXTURE_GOOD or bad != FIXTURE_BAD or faults != FIXTURE_PREFIX_FAULTS or changed != list(CHECKSUMS):
         raise SystemExit(
             "The built-in fixture failed, so the check does not work.\n"
             f"  passed by mistake: {sorted(FIXTURE_BAD - bad)}\n"
             f"  reported by mistake: {sorted(bad - FIXTURE_BAD)}\n"
+            f"  prefix faults that differ: {sorted(faults ^ FIXTURE_PREFIX_FAULTS)}\n"
             f"  copies where a change is not seen: {sorted(set(CHECKSUMS) - set(changed))}"
         )
 
@@ -289,6 +361,13 @@ def main() -> None:
         for path in sorted((ROOT / "ontology").rglob("*.ttl"))
         if IMPORTS not in path.parents
     }
+    texts = {path.relative_to(ROOT).as_posix(): path.read_text(encoding="utf-8") for path in graphs}
+    faults, prefixes = address_faults(texts)
+    if faults:
+        raise SystemExit("\n".join(sorted(faults)) + "\nUse the address that the owner publishes, in every file.")
+    if not prefixes:
+        raise SystemExit("Read no prefix line, so there is nothing to compare.")
+
     modules, everything = Graph(), Graph()
     for path, graph in graphs.items():
         everything += graph
@@ -324,7 +403,8 @@ def main() -> None:
         )
     print(
         f"Names verified: {len(used)} names in {len(graphs)} files under ontology/ are names that their owners publish "
-        f"({', '.join(f'{owner} {count}' for owner, count in counts.items())}); known exceptions: {len(known)}."
+        f"({', '.join(f'{owner} {count}' for owner, count in counts.items())}); known exceptions: {len(known)}. "
+        f"{prefixes} prefixes have one address each."
     )
     for file, name in sorted(set(KNOWN) - known):
         print(f"  Remove the entry for {file} from KNOWN: the file no longer names {name}.")
