@@ -270,7 +270,8 @@ OTHER_DATATYPES = frozenset({
 def _axiom_classes(graph: Graph) -> set:
     """The names that no file declares as a class, but that an axiom shows to be one.
 
-    A datatype can stand in the same places, so it is left out.
+    A datatype can stand in the same places, so it is left out, also when only a
+    datatype property shows that it is one.
     """
     named = {
         term
@@ -279,7 +280,12 @@ def _axiom_classes(graph: Graph) -> set:
         for term in pair
     }
     named |= {term for axiom in (RDFS.domain, RDFS.range) for term in graph.objects(None, axiom)}
-    datatypes = OTHER_DATATYPES | set(graph.subjects(RDF.type, RDFS.Datatype))
+    datatypes = OTHER_DATATYPES | {
+        term for kind in (RDFS.Datatype, OWL.DataRange) for term in graph.subjects(RDF.type, kind)
+    } | {
+        term for data_property in graph.subjects(RDF.type, OWL.DatatypeProperty)
+        for term in graph.objects(data_property, RDFS.range)
+    }
     return {
         term
         for term in named - datatypes - _declared_classes(graph)
@@ -338,12 +344,12 @@ def check_class_semantic_relations(base: Path = ROOT) -> tuple[list[str], str]:
             str(path.relative_to(base)) for path, local in parsed.items() if triple in local
         )
         failures.append(
-            f"{files}: SKOS semantic relation on a class: "
+            f"{files}: SKOS link on a class: "
             f"{subject} {predicate} {obj}"
         )
-    if not links or not declared:
+    if not links or not (declared or shown):
         failures.append(
-            f"check 6 found {len(links)} SKOS links and {len(declared)} declared "
+            f"check 6 found {len(links)} SKOS links and {len(declared) + len(shown)} "
             "classes, so it tested nothing"
         )
     return failures, (
@@ -413,6 +419,7 @@ def self_test_class_axioms() -> None:
         "ex:D owl:disjointWith ex:C . ex:A skos:closeMatch ex:C .",
         "ex:p rdfs:domain ex:C . ex:A skos:closeMatch ex:C .",
         "ex:p rdfs:range ex:C . ex:A skos:closeMatch ex:C .",
+        "ex:p a owl:ObjectProperty ; rdfs:range ex:C . ex:A skos:closeMatch ex:C .",
         "ex:C a owl:Class . ex:Scheme skos:hasTopConcept ex:C .",
         "ex:C a owl:Class . ex:C skos:topConceptOf ex:Scheme .",
         "ex:C a owl:Class . ex:C skos:hasTopConcept ex:A .",
@@ -433,6 +440,8 @@ def self_test_class_axioms() -> None:
         ),
         "ex:p rdfs:range ex:Code . ex:Code a rdfs:Datatype ; owl:equivalentClass xsd:string . "
         "ex:A skos:closeMatch ex:Code .",
+        "ex:p rdfs:range ex:Code . ex:Code a owl:DataRange . ex:A skos:closeMatch ex:Code .",
+        "ex:p a owl:DatatypeProperty ; rdfs:range ex:Code . ex:A skos:closeMatch ex:Code .",
         "ex:Scheme skos:hasTopConcept ex:A . ex:A skos:topConceptOf ex:Scheme . ex:C a owl:Class .",
         "ex:near rdfs:subPropertyOf skos:closeMatch . ex:A ex:near ex:B . ex:C a owl:Class .",
         "ex:near rdfs:subPropertyOf rdfs:seeAlso . ex:A ex:near ex:C . ex:C a owl:Class .",
@@ -499,7 +508,7 @@ def self_test_class_link_files() -> None:
         for class_name in class_names:
             links = f"ex:A skos:closeMatch {class_name} . {class_name} skos:closeMatch ex:A ."
             found = run({**good, name: f"{text} {links}"})[0]
-            if len(found) != 2 or not all(line.startswith(f"{name}: SKOS semantic relation") for line in found):
+            if len(found) != 2 or not all(line.startswith(f"{name}: SKOS link on a class") for line in found):
                 raise AssertionError(
                     f"check 6 did not report the links from {name} to and from {class_name} once each: {found}"
                 )
