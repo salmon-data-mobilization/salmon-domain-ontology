@@ -23,6 +23,7 @@ help:
 	@echo "  docs-widoco-input Build the root-ontology-only input used by WIDOCO"
 	@echo "  verify-ontology-parse  Parse all ontology Turtle files with rdflib"
 	@echo "  verify-foreign-names  Fail on an undeclared smn name, or a SOSA, PROV-O, Darwin Core, I-ADOPT or gcdfo name that its owner does not publish"
+	@echo "  verify-foreign-kinds  Fail on a SOSA, PROV-O, Darwin Core or I-ADOPT name that is used as another kind of term than its owner publishes, such as a class as a property, or a literal as the value of an object property"
 	@echo "  verify-profile-rules  Check harness modules (PROFILE_QUESTIONS: pinned graph question directory)"
 	@echo "  test-profile-rules  Exercise the profile verifier's invented fixtures"
 	@echo "  verify-year-age-semantic-contract  Verify year, age, abundance, and example semantics"
@@ -35,7 +36,7 @@ help:
 	@echo "  verify-flat-ttl  Verify committed flat TTL is in sync with source"
 	@echo "  verify-term-structure  Fail on a second definition, domain or range, a loop, or a broader link into another scheme"
 	@echo "  verify-doc-term-anchors  Verify WIDOCO HTML exposes stable #/Term anchors and the unknown-term message"
-	@echo "  verify-doc-version-metadata  Verify the prior version, and that WIDOCO HTML exposes ontology version metadata"
+	@echo "  verify-doc-version-metadata  Verify the prior version and the version address, and that WIDOCO HTML exposes ontology version metadata"
 	@echo "  verify-superclass-declarations  Fail on an asserted superclass IRI that nothing declares"
 	@echo "  verify-source-commits  Fail on a source link that still has the all-zero placeholder commit"
 	@echo "  test            Run the fast validation bundle"
@@ -115,6 +116,12 @@ verify-foreign-names:
 	@python3 scripts/verify_foreign_names.py
 
 test: verify-foreign-names
+
+.PHONY: verify-foreign-kinds
+verify-foreign-kinds:
+	@python3 scripts/verify_foreign_kinds.py
+
+test: verify-foreign-kinds
 
 verify-profile-rules:
 	@python3 -I scripts/verify_profile_rules.py --questions "$(PROFILE_QUESTIONS)"
