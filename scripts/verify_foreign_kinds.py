@@ -13,13 +13,30 @@ and takes the kinds from the copies. It fails when a file here:
 
 (a) declares an outside name as a kind that its owner does not give it;
 (b) gives a literal value to an outside object property, or an IRI or a blank node to an
-    outside datatype property. A restriction, a shape or an rdfs:range that asks for such
-    a value fails too;
-(c) puts an outside class where a property must be, such as a predicate or the object of
-    rdfs:subPropertyOf, or an outside property where a class must be, such as the object
-    of rdf:type, rdfs:subClassOf or owl:someValuesFrom;
+    outside datatype property. It also fails on a restriction, an rdfs:range or a shape that
+    asks for such a value: owl:someValuesFrom, owl:allValuesFrom, owl:onClass, owl:onDataRange
+    and owl:hasValue, and sh:class, sh:datatype, sh:nodeKind, sh:in and sh:hasValue beside
+    sh:path or sh:targetObjectsOf, or in a shape that sh:node, sh:property,
+    sh:qualifiedValueShape, sh:and, sh:or or sh:xone names there;
+(c) puts an outside class where a property must be, such as a predicate, the object of
+    rdfs:subPropertyOf or a step of a SHACL path, or an outside property where a class must
+    be, such as the object of rdf:type, rdfs:subClassOf or owl:someValuesFrom. PLACES and
+    LISTS name every position that it reads;
 (d) puts a property under an outside property of another kind, or calls the two
-    equivalent.
+    equivalent, inverse or disjoint.
+
+A type that nothing declares counts as a class when it is the object of owl:someValuesFrom,
+owl:allValuesFrom or rdfs:range. time:Instant had no declaration here in release 0.0.5, so a
+check that said nothing about such a type would pass that release. An outside datatype, such as
+geo:wktLiteral, thus needs a declaration as rdfs:Datatype here: without it, an outside datatype
+property that asks for it fails, and an outside object property that asks for it passes. The
+check prints how many such types it met.
+
+These forms are not read, so a wrong kind passes there: sh:not, sh:languageIn, sh:equals and
+the other SHACL words that are not in this script, owl:onProperties, a value that a shape asks
+for at the end of a path expression, and qb:concept and the SKOS links, which need a concept.
+A class or a property that is an instance of another class, such as sosa:Sensor a
+sosa:Procedure, passes too: only the types in KINDS declare a kind.
 
 It knows the kinds of SOSA, PROV-O and I-ADOPT names, and of dwc:Event and dwc:Organism.
 It says nothing about these names, because a guess can be wrong:
@@ -34,7 +51,8 @@ It says nothing about these names, because a guess can be wrong:
 
 It prints how many such names stand in a place that needs a kind, for each vocabulary. A name
 that is only the object of rdfs:seeAlso, dcterms:source or a SKOS mapping needs no kind here,
-so it is not counted. The words of RDF, RDFS, OWL and XSD are not counted either.
+so it is not counted. The words of RDF, RDFS, OWL and XSD are not counted either. A SOSA,
+PROV-O or I-ADOPT name in such a place must have a kind in the copy, or the check fails.
 
 Before it reads the ontology, the check runs on a built-in list of wrong statements, each
 with a good version of it.
@@ -47,9 +65,10 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from collections.abc import Iterator
+from typing import NamedTuple
 
-from rdflib import Graph, Literal, URIRef
-from rdflib.namespace import OWL, RDF, RDFS, SH, XSD
+from rdflib import BNode, Graph, Literal, URIRef
+from rdflib.namespace import OWL, QB, RDF, RDFS, SH, SKOS, XSD
 from rdflib.term import Node
 
 from verify_foreign_names import FAMILIES, IMPORTS, ROOT, SMN_PREFIXES
@@ -71,6 +90,10 @@ KINDS = RELEASED_KINDS | {
     OWL.InverseFunctionalProperty: "object property",
     OWL.SymmetricProperty: "object property",
     OWL.TransitiveProperty: "object property",
+    OWL.AsymmetricProperty: "object property",
+    OWL.ReflexiveProperty: "object property",
+    OWL.IrreflexiveProperty: "object property",
+    SKOS.OrderedCollection: "collection",
 }
 CLASSES = {"class", "datatype"}
 PROPERTIES = {"property", "object property", "datatype property", "annotation property"}
@@ -78,6 +101,8 @@ INDIVIDUALS = {"individual", "concept", "scheme", "collection"}
 TAKES_LITERAL = {"datatype property", "annotation property"}
 TAKES_LINK = {"object property", "annotation property"}
 
+# The links of a SHACL path expression to the property, or the list of properties, in it.
+PATHS = {SH.inversePath, SH.alternativePath, SH.zeroOrMorePath, SH.oneOrMorePath, SH.zeroOrOnePath}
 # Predicate -> the kinds that can be its subject and its object. None: the check does not ask.
 PLACES = {
     RDF.type: (None, CLASSES),
@@ -88,27 +113,78 @@ PLACES = {
     OWL.someValuesFrom: (None, CLASSES),
     OWL.allValuesFrom: (None, CLASSES),
     OWL.onClass: (None, CLASSES),
+    OWL.onDataRange: (None, {"datatype"}),
     SH["class"]: (None, CLASSES),
+    SH.datatype: (None, {"datatype"}),
     SH.targetClass: (None, CLASSES),
     RDFS.domain: (PROPERTIES, CLASSES),
     RDFS.range: (PROPERTIES, CLASSES),
     RDFS.subPropertyOf: (PROPERTIES, PROPERTIES),
     OWL.equivalentProperty: (PROPERTIES, PROPERTIES),
+    OWL.propertyDisjointWith: (PROPERTIES, PROPERTIES),
     OWL.inverseOf: ({"object property"}, {"object property"}),
     OWL.onProperty: (None, PROPERTIES),
     SH.path: (None, PROPERTIES),
     SH.targetSubjectsOf: (None, PROPERTIES),
     SH.targetObjectsOf: (None, PROPERTIES),
-}
-# Predicate -> the kinds that can be a member of the list that is its object.
-LISTS = {OWL.unionOf: CLASSES, OWL.intersectionOf: CLASSES, OWL.propertyChainAxiom: {"object property"}}
-# Links from a restriction or a shape to what it asks for as a value.
-FILLERS = {OWL.someValuesFrom, OWL.allValuesFrom, OWL.onClass, OWL.onDataRange, OWL.hasValue}
-FILLERS |= {SH["class"], SH.datatype, SH.hasValue}
+    QB.dimension: (None, PROPERTIES),
+    QB.measure: (None, PROPERTIES),
+    QB.attribute: (None, PROPERTIES),
+    QB.componentProperty: (None, PROPERTIES),
+    QB.measureType: (None, PROPERTIES),
+} | {link: (None, PROPERTIES) for link in PATHS}
+# Predicate -> the kinds that can be a member of the list that is its object. For owl:members, the type of its subject.
+LISTS = {
+    OWL.unionOf: CLASSES,
+    OWL.intersectionOf: CLASSES,
+    OWL.disjointUnionOf: CLASSES,
+    OWL.AllDisjointClasses: CLASSES,
+    OWL.AllDisjointProperties: PROPERTIES,
+    OWL.hasKey: PROPERTIES,
+    OWL.propertyChainAxiom: {"object property"},
+    SH.path: PROPERTIES,
+} | {link: PROPERTIES for link in PATHS}
+# Links between two properties that must have the same kind.
+JOINS = {RDFS.subPropertyOf, OWL.equivalentProperty, OWL.inverseOf, OWL.propertyDisjointWith}
+
+# Links to the type of a value, which is a class, a datatype or an expression of them.
+TYPE_LINKS = {OWL.someValuesFrom, OWL.allValuesFrom, RDFS.range}
+# Links that say directly whether the value is a literal. True: it is.
+DIRECT = {OWL.onClass: False, SH["class"]: False, OWL.onDataRange: True, SH.datatype: True}
+DIRECT |= {OWL.onDatatype: True, OWL.datatypeComplementOf: True}
+VALUES = {OWL.hasValue, SH.hasValue}
+VALUE_LISTS = {OWL.oneOf, SH["in"]}
+SHAPES = {SH.node, SH.property, SH.qualifiedValueShape, SH.targetObjectsOf}
+# Links to a list: one member must fit, or every member. The value is the link that reads a member.
+ANY = {OWL.unionOf: RDFS.range, SH["or"]: SH.node, SH.xone: SH.node}
+EVERY = {OWL.intersectionOf: RDFS.range, SH["and"]: SH.node}
+# The links that say something about the value itself, in a restriction or a shape, and in a type with no name.
+ASKS = {OWL.someValuesFrom, OWL.allValuesFrom, OWL.onClass, OWL.onDataRange, OWL.hasValue}
+ASKS |= {SH["class"], SH.datatype, SH.hasValue, SH["in"], SH.nodeKind}
+ASKS |= {SH.node, SH.property, SH.qualifiedValueShape, SH["and"], SH["or"], SH.xone}
+EXPRESSIONS = {OWL.unionOf, OWL.intersectionOf, OWL.oneOf, OWL.onDatatype, OWL.datatypeComplementOf}
+# The datatypes of RDF, RDFS and OWL. Every name in XSD is one too.
+DATATYPES = {RDFS.Literal, RDF.langString, RDF.HTML, RDF.XMLLiteral, RDF.PlainLiteral, RDF.JSON, OWL.real, OWL.rational}
+
 LANGUAGE = tuple(map(str, (RDF, RDFS, OWL, XSD)))
+# The owners whose copy must give a kind to each name in use. The other copies are lists of names.
+WITH_KINDS = tuple(
+    prefix for prefixes, (owner, _) in FAMILIES.items() if owner in ("SOSA", "PROV-O", "I-ADOPT") for prefix in prefixes
+)
 
 Kinds = dict[Node, set[str]]
 NAMES = Graph().namespace_manager
+
+
+class Known(NamedTuple):
+    """What the check knows when it reads one file: all the files together, and the kinds that they and the owners give."""
+
+    everything: Graph
+    here: Kinds
+    owner: Kinds
+
+    def kinds_of(self, name: Node) -> set[str]:
+        return self.owner.get(name) or self.here.get(name, set())
 
 
 def kinds_in(graph: Graph) -> Kinds:
@@ -138,30 +214,74 @@ def agree(one: set[str], other: set[str]) -> bool:
     )
 
 
-def asked_values(graph: Graph) -> Iterator[tuple[Node, Node, Node]]:
+def members(graph: Graph, head: Node) -> Iterator[Node]:
+    """The members of a list, and of the lists in it."""
+    for member in graph.items(head):
+        if (member, RDF.first, None) in graph:
+            yield from members(graph, member)
+        else:
+            yield member
+
+
+def asked_values(graph: Graph, everything: Graph) -> Iterator[tuple[Node, Node, Node]]:
     """(property, link, value) for each restriction, shape or range that says what the property has as its value."""
     for name, value in graph.subject_objects(RDFS.range):
         yield name, RDFS.range, value
+    for shape, name in graph.subject_objects(SH.targetObjectsOf):
+        yield name, SH.targetObjectsOf, shape
     for link_to_property in (OWL.onProperty, SH.path):
         for holder, name in graph.subject_objects(link_to_property):
-            for link, value in graph.predicate_objects(holder):
-                if link in FILLERS:
+            for link, value in everything.predicate_objects(holder):
+                if link in ASKS:
                     yield name, link, value
 
 
-def asks_for_literal(link: Node, value: Node, here: Kinds, owner: Kinds) -> bool | None:
-    """Whether the link asks for a literal (True) or for an IRI or a blank node (False). None: nothing says which."""
-    if link in (OWL.hasValue, SH.hasValue):
-        return isinstance(value, Literal)
-    if link in (OWL.onDataRange, SH.datatype) or value in (RDFS.Literal, RDF.langString) or starts_with(value, (str(XSD),)):
+def allows(literal: bool, link: Node, value: Node, known: Known) -> bool:
+    """Whether a literal can be what the link asks for. With literal=False: whether an IRI or a blank node can."""
+    graph = known.everything
+    if link in DIRECT:
+        return DIRECT[link] == literal
+    if link in VALUES:
+        return isinstance(value, Literal) == literal
+    if link in VALUE_LISTS:
+        return any(isinstance(member, Literal) == literal for member in graph.items(value))
+    if link == SH.nodeKind:
+        return "Literal" in value if literal else value != SH.Literal
+    if link in ANY:
+        return any(allows(literal, ANY[link], member, known) for member in graph.items(value))
+    if link in EVERY:
+        return all(allows(literal, EVERY[link], member, known) for member in graph.items(value))
+    if link in SHAPES:
+        if path := graph.value(value, SH.path):
+            # The shape is about a property of the value, and a literal has none. A path expression can lead back to it.
+            return not (literal and isinstance(path, URIRef))
+        return all(allows(literal, *part, known) for part in graph.predicate_objects(value) if part[0] in ASKS)
+    # The value is a type. rdfs:Resource holds the literals too, so it says nothing.
+    if value == RDFS.Resource:
         return True
-    if link in (OWL.onClass, SH["class"]):
-        return False
-    kinds = owner.get(value) or here.get(value, set())
-    return kinds == {"datatype"} if kinds & CLASSES else None
+    if value in DATATYPES or starts_with(value, (str(XSD),)) or "datatype" in known.kinds_of(value):
+        return literal
+    parts = [part for part in graph.predicate_objects(value) if part[0] in EXPRESSIONS] if isinstance(value, BNode) else []
+    return all(allows(literal, *part, known) for part in parts) if parts else not literal
 
 
-def uses(graph: Graph, here: Kinds, owner: Kinds) -> Iterator[tuple[Node, set[str], str]]:
+def undeclared_types(graph: Graph, known: Known) -> Iterator[set[Node]]:
+    """For each type that the value of an outside property must have: the names in it that nothing declares as a type."""
+
+    def names_in(value: Node) -> Iterator[Node]:
+        if isinstance(value, URIRef):
+            yield value
+        for link in (OWL.unionOf, OWL.intersectionOf) if isinstance(value, BNode) else ():
+            for head in known.everything.objects(value, link):
+                for member in known.everything.items(head):
+                    yield from names_in(member)
+
+    for name, link, value in asked_values(graph, known.everything):
+        if link in TYPE_LINKS and name in known.owner:
+            yield {part for part in names_in(value) if not starts_with(part, LANGUAGE) and not known.kinds_of(part) & CLASSES}
+
+
+def uses(graph: Graph, known: Known) -> Iterator[tuple[Node, set[str], str]]:
     """Each use of a name in the graph, as (name, the kinds that the name can have there, the words for it)."""
     for term, kinds in kinds_in(graph).items():
         for kind in sorted(kinds):
@@ -176,31 +296,36 @@ def uses(graph: Graph, here: Kinds, owner: Kinds) -> Iterator[tuple[Node, set[st
         for term, kinds, place in zip((subject, obj), places, ("subject", "object")):
             if kinds:
                 yield term, kinds, f"is the {place} of {link}"
-        if predicate in LISTS:
-            for member in graph.items(obj):
-                yield member, LISTS[predicate], f"is in the list of {link}"
-        if predicate in (RDFS.subPropertyOf, OWL.equivalentProperty):
-            for term, other in ((obj, subject), (subject, obj)):
-                if kinds := owner.get(other) or here.get(other):
-                    yield term, kinds, f"is joined by {link} to {other.n3(NAMES)}, which is {words_for(kinds)}"
-    for name, link, value in asked_values(graph):
-        literal = asks_for_literal(link, value, here, owner)
-        if literal is not None:
-            yield name, TAKES_LITERAL if literal else TAKES_LINK, (
-                f"must have {'a literal' if literal else 'an IRI or a blank node'} as its value by {link.n3(NAMES)}"
+        if kinds := LISTS.get(graph.value(subject, RDF.type) if predicate == OWL.members else predicate):
+            for member in members(graph, obj):
+                yield member, kinds, f"is in the list of {link}"
+        if predicate in JOINS:
+            # One comparison for each statement, also when both names have an owner.
+            term, other = (obj, subject) if obj in known.owner else (subject, obj)
+            if known.owner.get(term, set()) & PROPERTIES and (kinds := known.kinds_of(other)):
+                yield term, kinds, f"is joined by {link} to {other.n3(NAMES)}, which is {words_for(kinds)}"
+    for name, link, value in asked_values(graph, known.everything):
+        if known.owner.get(name, set()) & PROPERTIES:
+            literal, other = (allows(is_literal, link, value, known) for is_literal in (True, False))
+            asked = " or ".join(["a literal"] * literal + ["an IRI or a blank node"] * other)
+            yield name, (TAKES_LITERAL if literal else set()) | (TAKES_LINK if other else set()), (
+                f"must have {asked or 'something that is and is not a literal'} as its value by {link.n3(NAMES)}"
+                f"{f' {value.n3(NAMES)}' if isinstance(value, URIRef) else ''}"
             )
 
 
-def compare(graph: Graph, here: Kinds, owner: Kinds) -> tuple[Counter[Node], set[str], set[Node]]:
+def compare(graph: Graph, known: Known) -> tuple[Counter[Node], set[str], set[Node]]:
     """Return (how often each name was compared with its owner's kind, the faults, the names with no kind to compare)."""
     compared: Counter[Node] = Counter()
     faults, unknown = set(), set()
-    for name, kinds, words in uses(graph, here, owner):
-        if name in owner:
+    for name, kinds, words in uses(graph, known):
+        if name in known.owner:
             compared[name] += 1
-            if not agree(kinds, owner[name]):
+            if not agree(kinds, known.owner[name]):
                 term = name.n3(NAMES)
-                faults.add(f"{term} {words}, but the owner of {term} publishes it as {words_for(owner[name])}")
+                faults.add(f"{term} {words}, but the owner of {term} publishes it as {words_for(known.owner[name])}")
+        elif starts_with(name, WITH_KINDS):
+            faults.add(f"{name.n3(NAMES)} {words}, but the copy of its owner's file gives it no kind")
         elif isinstance(name, URIRef) and not starts_with(name, (*SMN_PREFIXES, *LANGUAGE)):
             unknown.add(name)
     return compared, faults, unknown
@@ -219,62 +344,169 @@ FIXTURE_PREFIXES = """
 @prefix ex: <http://example.org/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix own: <http://owner.example/> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 """
 FIXTURE_OWNER = """
 own:Class a owl:Class . own:Other a rdfs:Class . own:entry a skos:Concept . own:person a owl:NamedIndividual .
 own:link a owl:ObjectProperty . own:data a owl:DatatypeProperty , rdf:Property . own:note a owl:AnnotationProperty .
-own:linkOrNote a owl:ObjectProperty , owl:AnnotationProperty . own:plain a rdf:Property .
+own:linkOrNote a owl:ObjectProperty , owl:AnnotationProperty . own:plain a rdf:Property . own:Type a rdfs:Datatype .
 """
+# What another file under ontology/ says. Nothing declares ex:Unknown.
+FIXTURE_ELSEWHERE = """
+ex:C a owl:Class . ex:D a rdfs:Datatype . ex:LinkShape sh:class ex:C . ex:LiteralShape sh:nodeKind sh:Literal .
+ex:PathShape sh:class ex:C . ex:Term a skos:Concept .
+"""
+# Statements that ask for an IRI or a blank node as the value of {}, and statements that ask for a literal.
+ASKS_FOR_LINK = [
+    "ex:x {} ex:y .",
+    "ex:x {} [] .",
+    "{} rdfs:range own:Class .",
+    "{} rdfs:range ex:Unknown .",
+    "[] owl:onProperty {} ; owl:onClass ex:C .",
+    "[] owl:onProperty {} ; owl:hasValue ex:y .",
+    "[] owl:onProperty {} ; owl:allValuesFrom ex:C .",
+    *(
+        f"[] owl:onProperty {{}} ; owl:someValuesFrom {value} ."
+        for value in (
+            "own:Class",
+            "ex:C",
+            "ex:Unknown",  # as time:Instant was in release 0.0.5
+            "owl:Thing",
+            "[ owl:unionOf ( own:Class ex:Unknown ) ]",
+            "[ owl:intersectionOf ( rdfs:Resource own:Class ) ]",
+            "[ owl:unionOf ( xsd:date ex:C ) ; owl:intersectionOf ( ex:C ) ]",
+            "[ owl:oneOf ( ex:y ex:z ) ]",
+            "[ a owl:Class ; owl:complementOf own:Class ]",
+            "[ owl:onProperty own:note ; owl:someValuesFrom xsd:date ]",
+        )
+    ),
+    *(
+        f"[] sh:path {{}} ; {asks} ."
+        for asks in (
+            "sh:class ex:C",
+            "sh:hasValue ex:y",
+            "sh:in ( ex:y ex:z )",
+            "sh:nodeKind sh:IRI",
+            "sh:nodeKind sh:BlankNode",
+            "sh:nodeKind sh:BlankNodeOrIRI",
+            "sh:node [ sh:class ex:C ]",
+            "sh:node ex:LinkShape",
+            "sh:qualifiedValueShape [ sh:class ex:C ]",
+            "sh:or ( [ sh:class ex:C ] [ sh:nodeKind sh:IRI ] )",
+            "sh:xone ( [ sh:class ex:C ] [ sh:nodeKind sh:IRI ] )",
+            "sh:and ( [ sh:minCount 1 ] [ sh:class ex:C ] )",
+            "sh:property [ sh:path ex:p ; sh:datatype xsd:date ]",
+            "sh:node [ sh:property [ sh:path ex:p ; sh:hasValue 5 ] ]",
+            "sh:or ( [ sh:path ex:p ; sh:datatype xsd:date ] [ sh:path ex:q ; sh:minCount 1 ] )",
+        )
+    ),
+    "ex:PathShape sh:path {} .",
+    "[] sh:targetObjectsOf {} ; sh:class ex:C .",
+]
+ASKS_FOR_LITERAL = [
+    'ex:x {} "text" .',
+    "ex:x {} 5 .",
+    "{} rdfs:range xsd:date .",
+    "[] owl:onProperty {} ; owl:onDataRange ex:Unknown .",
+    "[] owl:onProperty {} ; owl:hasValue 5 .",
+    "[] owl:onProperty {} ; owl:allValuesFrom ex:D .",
+    *(
+        f"[] owl:onProperty {{}} ; owl:someValuesFrom {value} ."
+        for value in (
+            "xsd:dateTime",
+            "ex:D",
+            "own:Type",
+            *"rdfs:Literal rdf:langString rdf:HTML rdf:XMLLiteral rdf:PlainLiteral rdf:JSON owl:real owl:rational".split(),
+            "[ owl:unionOf ( xsd:date xsd:dateTime ) ]",
+            "[ owl:intersectionOf ( rdfs:Resource xsd:date ) ]",
+            '[ owl:oneOf ( "a" "b" ) ]',
+            "[ owl:onDatatype ex:Unknown ]",
+            "[ owl:datatypeComplementOf ex:Unknown ]",
+            "[ a rdfs:Datatype ; owl:unionOf ( ex:Unknown ) ]",
+        )
+    ),
+    *(
+        f"[] sh:path {{}} ; {asks} ."
+        for asks in (
+            "sh:datatype ex:Unknown",
+            "sh:hasValue 5",
+            'sh:in ( "weir" "sonar" )',
+            "sh:nodeKind sh:Literal",
+            "sh:node [ sh:datatype xsd:date ]",
+            "sh:node ex:LiteralShape",
+            "sh:qualifiedValueShape [ sh:datatype xsd:date ]",
+            "sh:or ( [ sh:datatype xsd:date ] [ sh:nodeKind sh:Literal ] )",
+            "sh:xone ( [ sh:datatype xsd:date ] [ sh:nodeKind sh:Literal ] )",
+            "sh:and ( [ sh:minCount 1 ] [ sh:datatype xsd:date ] )",
+        )
+    ),
+    "[] sh:targetObjectsOf {} ; sh:datatype xsd:date .",
+]
 # (a wrong statement, a good version of it). own:plain has a kind that its owner does not say.
 FIXTURE = [
     # (a) A declaration.
     ("own:data a owl:ObjectProperty .", "own:data a owl:DatatypeProperty ."),
     ("own:link a owl:DatatypeProperty .", "own:link a owl:ObjectProperty , owl:FunctionalProperty ."),
     ("own:link a owl:AnnotationProperty .", "own:linkOrNote a owl:AnnotationProperty ."),
-    ("own:Class a owl:ObjectProperty .", "own:Class a owl:Class ."),
-    ("own:link a owl:Class .", "own:Other a owl:Class ."),
+    ("own:Class a rdfs:Datatype .", "own:Type a rdfs:Datatype ."),
     ("own:Class a skos:Concept .", "own:entry a skos:Concept , owl:NamedIndividual ."),
-    ("own:Class a owl:NamedIndividual .", "own:person a owl:NamedIndividual ."),
-    ("own:plain a owl:Class .", "own:plain a owl:DatatypeProperty ."),
-    # (b) A value, and a restriction, a shape or a range that asks for one.
-    ('ex:x own:link "text" .', "ex:x own:link ex:y , [] ."),
-    ("ex:x own:data ex:y .", 'ex:x own:data "text" .'),
-    ("ex:x own:data [] .", 'ex:x own:plain [] , "text" .'),
-    ("ex:x own:link 5 .", 'ex:x own:note ex:y , "text" ; own:linkOrNote "text" .'),
+    *(
+        (f"own:link a {kind} .", f"own:Class a {kind} . own:Other a {kind} .")
+        for kind in "owl:Class rdfs:Class owl:DeprecatedClass owl:Restriction".split()
+    ),
+    *(
+        (f"own:Class a {kind} .", f"own:link a {kind} . own:data a {kind} . own:plain a {kind} .")
+        for kind in "rdf:Property owl:DeprecatedProperty owl:FunctionalProperty".split()
+    ),
+    *(
+        (f"own:data a owl:{kind}Property .", f"own:link a owl:{kind}Property . own:plain a owl:{kind}Property .")
+        for kind in "InverseFunctional Symmetric Transitive Asymmetric Reflexive Irreflexive".split()
+    ),
+    *(
+        (f"own:Class a {kind} .", f"own:person a {kind} .")
+        for kind in "owl:NamedIndividual skos:Concept skos:ConceptScheme skos:Collection skos:OrderedCollection".split()
+    ),
+    # (b) A value, and a restriction, a range or a shape that asks for one.
+    *((asks.format("own:data"), asks.format("own:link")) for asks in ASKS_FOR_LINK),
+    *((asks.format("own:link"), asks.format("own:data")) for asks in ASKS_FOR_LITERAL),
+    ("ex:x own:link 5 .", 'ex:x own:note ex:y , "text" ; own:linkOrNote "text" ; own:plain [] , "text" .'),
+    ("own:data rdfs:range owl:Thing .", "own:data rdfs:range rdfs:Resource . own:link rdfs:range rdfs:Resource ."),
     (
-        "[] owl:onProperty own:data ; owl:someValuesFrom own:Class .",
-        "[] owl:onProperty own:data ; owl:someValuesFrom xsd:dateTime .",
+        "[] owl:onProperty own:link ; owl:someValuesFrom [ owl:intersectionOf ( ex:C xsd:date ) ] .",
+        "[] owl:onProperty own:link , own:data ; owl:someValuesFrom [ owl:unionOf ( ex:C xsd:date ) ] .",
     ),
     (
-        "[] owl:onProperty own:data ; owl:allValuesFrom ex:C . ex:C a owl:Class .",
-        "[] owl:onProperty own:link ; owl:allValuesFrom ex:C . ex:C a owl:Class .",
+        "[] sh:path own:data ; sh:and ( [ sh:class ex:C ] [ sh:datatype xsd:date ] ) .",
+        "[] sh:path own:data , own:link ; sh:or ( [ sh:class ex:C ] [ sh:datatype xsd:date ] ) .",
+    ),
+    ("[] owl:onProperty own:data ; owl:onClass xsd:date .", "[] owl:onProperty own:data ; owl:onDataRange xsd:date ."),
+    ("[] sh:path own:data ; sh:class xsd:date .", "[] sh:path own:data ; sh:datatype xsd:date ."),
+    (
+        "[] sh:path own:data ; sh:node [ sh:minCount 1 ; sh:class ex:C ; sh:nodeKind sh:IRIOrLiteral ] .",
+        "[] sh:path own:data ; sh:node [ sh:minCount 1 ; sh:datatype xsd:date ; sh:nodeKind sh:IRIOrLiteral ] .",
     ),
     (
-        "[] owl:onProperty own:link ; owl:someValuesFrom rdfs:Literal .",
-        "[] owl:onProperty own:plain ; owl:someValuesFrom rdfs:Literal .",
+        "[] sh:path own:data ; sh:nodeKind sh:BlankNode .",
+        "[] sh:path own:data , own:link ; sh:nodeKind sh:BlankNodeOrLiteral , sh:IRIOrLiteral .",
     ),
     (
-        "[] owl:onProperty own:link ; owl:allValuesFrom ex:D . ex:D a rdfs:Datatype .",
-        "[] owl:onProperty own:data ; owl:allValuesFrom ex:D . ex:D a rdfs:Datatype .",
+        "[] sh:path own:data ; sh:property [ sh:path ex:p ; sh:maxCount 1 ] .",
+        "[] sh:path own:data ; sh:property [ sh:path [ sh:inversePath own:data ] ; sh:maxCount 1 ] .",
     ),
-    ("[] owl:onProperty own:link ; owl:hasValue 5 .", "[] owl:onProperty own:link ; owl:hasValue ex:y ."),
-    ("[] sh:path own:data ; sh:class ex:C .", "[] sh:path own:link ; sh:class ex:C ."),
-    ("[] sh:path own:link ; sh:datatype xsd:date .", "[] sh:path own:data ; sh:datatype xsd:date ."),
-    ("own:link rdfs:range xsd:date .", "own:data rdfs:range xsd:date ."),
     # (c) A class in the place of a property, and a property in the place of a class.
     ("ex:x own:Class ex:y .", "ex:x own:link ex:y ."),
-    ("own:Class rdfs:domain ex:C .", "own:link rdfs:domain ex:C ."),
-    ("own:link rdfs:subClassOf ex:C .", "own:Class rdfs:subClassOf ex:C ."),
     ("ex:p rdfs:domain own:plain .", "ex:p rdfs:domain own:Other ."),
     ("ex:p owl:inverseOf own:data .", "ex:p owl:inverseOf own:plain ."),
-    ("ex:p owl:propertyChainAxiom ( own:link own:Class ) .", "ex:p owl:propertyChainAxiom ( own:link own:plain ) ."),
-    ("ex:C owl:unionOf ( own:Class own:link ) .", "ex:C owl:unionOf ( own:Class own:Other ) ."),
-    ("ex:C owl:intersectionOf ( own:data ) .", "ex:C owl:intersectionOf ( own:Class ) ."),
+    ("own:data owl:inverseOf ex:p .", "own:plain owl:inverseOf ex:p ."),
+    ("ex:x owl:onDataRange own:Class .", "ex:x owl:onDataRange own:Type ."),
+    ("ex:x sh:datatype own:Class .", "ex:x sh:datatype own:Type ."),
     *(
         (f"ex:x {link} own:data .", f"ex:x {link} own:Class .")
         for link in (
@@ -283,13 +515,39 @@ FIXTURE = [
         ).split()
     ),
     *(
+        (f"own:link {link} ex:C .", f"own:Class {link} ex:C .")
+        for link in "rdfs:subClassOf owl:equivalentClass owl:disjointWith".split()
+    ),
+    *(
         (f"ex:x {link} own:Class .", f"ex:x {link} own:link .")
         for link in (
-            "rdfs:subPropertyOf owl:equivalentProperty owl:inverseOf owl:onProperty "
-            "sh:path sh:targetSubjectsOf sh:targetObjectsOf"
+            "rdfs:subPropertyOf owl:equivalentProperty owl:propertyDisjointWith owl:inverseOf owl:onProperty "
+            "sh:path sh:targetSubjectsOf sh:targetObjectsOf sh:inversePath sh:alternativePath sh:zeroOrMorePath "
+            "sh:oneOrMorePath sh:zeroOrOnePath qb:dimension qb:measure qb:attribute qb:componentProperty qb:measureType"
         ).split()
     ),
-    # (d) A property under, or equivalent to, an outside property of another kind.
+    *(
+        (f"own:Class {link} ex:Unknown .", f"own:link {link} ex:Unknown .")
+        for link in (
+            "rdfs:domain rdfs:range rdfs:subPropertyOf owl:equivalentProperty owl:propertyDisjointWith owl:inverseOf"
+        ).split()
+    ),
+    *(
+        (f"ex:x {link} ( own:Class own:link ) .", f"ex:x {link} ( own:Class own:Other ) .")
+        for link in ("owl:unionOf", "owl:intersectionOf", "owl:disjointUnionOf", "a owl:AllDisjointClasses ; owl:members")
+    ),
+    *(
+        (f"ex:x {link} ( own:link own:Class ) .", f"ex:x {link} ( own:link own:plain ) .")
+        for link in (
+            *"owl:propertyChainAxiom owl:hasKey sh:path sh:alternativePath sh:inversePath".split(),
+            *"sh:zeroOrMorePath sh:oneOrMorePath sh:zeroOrOnePath".split(),
+            "a owl:AllDisjointProperties ; owl:members",
+        )
+    ),
+    ("ex:p owl:propertyChainAxiom ( own:link own:data ) .", "ex:p owl:hasKey ( own:link own:data ) ."),
+    ("ex:x sh:alternativePath ( ex:p ( ex:q own:Class ) ) .", "ex:x sh:alternativePath ( ex:p ( ex:q own:link ) ) ."),
+    ("ex:x sosa:noKind ex:y .", "ex:x dwc:noKind ex:y ."),
+    # (d) A property that is joined to an outside property of another kind.
     (
         "ex:p a owl:ObjectProperty ; rdfs:subPropertyOf own:data .",
         "ex:p a owl:DatatypeProperty ; rdfs:subPropertyOf own:data , own:plain .",
@@ -302,20 +560,46 @@ FIXTURE = [
         "ex:p a owl:AnnotationProperty ; owl:equivalentProperty own:link .",
         "ex:p a owl:AnnotationProperty ; owl:equivalentProperty own:note .",
     ),
+    *(
+        (f"ex:p a owl:DatatypeProperty ; {link} own:link .", f"ex:p a owl:ObjectProperty ; {link} own:link .")
+        for link in ("owl:inverseOf", "owl:propertyDisjointWith")
+    ),
+    ("own:data rdfs:subPropertyOf own:link .", "own:data rdfs:subPropertyOf own:plain ."),
+    ("own:link rdfs:subPropertyOf own:Class .", "own:link rdfs:subPropertyOf own:linkOrNote ."),
+    (
+        "own:data rdfs:subPropertyOf ex:p . ex:p a owl:ObjectProperty .",
+        "own:link rdfs:subPropertyOf ex:p . ex:p a owl:ObjectProperty .",
+    ),
 ]
 
 
 def self_test() -> list[str]:
     """The statements of the fixture that the check judges wrongly. A wrong one must give exactly one fault."""
-    owner = kinds_in(Graph().parse(data=FIXTURE_PREFIXES + FIXTURE_OWNER, format="turtle"))
+
+    def read(turtle: str) -> Graph:
+        return Graph().parse(data=FIXTURE_PREFIXES + turtle, format="turtle")
+
+    owner, elsewhere = kinds_in(read(FIXTURE_OWNER)), read(FIXTURE_ELSEWHERE)
+
+    def with_others(graph: Graph) -> Known:
+        everything = elsewhere + graph
+        return Known(everything, kinds_in(everything), owner)
 
     def faults(turtle: str) -> set[str]:
-        graph = Graph().parse(data=FIXTURE_PREFIXES + turtle, format="turtle")
-        return compare(graph, kinds_in(graph), owner)[1]
+        graph = read(turtle)
+        return compare(graph, with_others(graph))[1]
 
-    return [f"passed or reported twice: {wrong}" for wrong, _ in FIXTURE if len(faults(wrong)) != 1] + [
-        f"reported by mistake: {good}" for _, good in FIXTURE if faults(good)
-    ]
+    mistakes = [f"passed or reported twice: {wrong}" for wrong, _ in FIXTURE if len(faults(wrong)) != 1]
+    mistakes += [f"reported by mistake: {good}" for _, good in FIXTURE if faults(good)]
+    types = read(
+        "[] owl:onProperty own:link ; owl:someValuesFrom ex:C , ex:D , ex:1 , [ owl:unionOf ( own:Class ex:2 ) ] ; "
+        "owl:allValuesFrom owl:Thing , ex:3 . own:link rdfs:range own:Class , ex:Term . ex:p rdfs:range ex:Unknown ."
+    )
+    found = set().union(*undeclared_types(types, with_others(types)))
+    undeclared = sorted(name.n3(types.namespace_manager) for name in found)
+    if undeclared != ["ex:1", "ex:2", "ex:3", "ex:Term"]:
+        mistakes.append(f"the types of a value that nothing declares: {undeclared}")
+    return mistakes
 
 
 def main() -> None:
@@ -330,20 +614,21 @@ def main() -> None:
     everything = Graph()
     for graph in graphs.values():
         everything += graph
-    here, owner = kinds_in(everything), published_kinds()
+    known = Known(everything, kinds_in(everything), published_kinds())
 
     compared: Counter[Node] = Counter()
     found, unknown = set(), set()
     for file, graph in graphs.items():
-        counts, faults, names = compare(graph, here, owner)
+        counts, faults, names = compare(graph, known)
         compared += counts
         unknown |= names
         found |= {(file, fault) for fault in faults}
     if new := sorted(found - KNOWN):
         raise SystemExit(
             "\n".join(f"{file}: {fault}" for file, fault in new) + "\nUse the name as the kind that its owner publishes "
-            "in ontology/imports/. If that needs a change of meaning, ask a person first, and until then put the line "
-            "in KNOWN in this script, with a comment that says what removes it."
+            "in ontology/imports/. A type of a value that nothing declares counts as a class, so declare it here as "
+            "rdfs:Datatype if its owner publishes a datatype. If the repair needs a change of meaning, ask a person first, "
+            "and until then put the line in KNOWN in this script, with a comment that says what removes it."
         )
     # An owner with a list of names and no copy, such as gcdfo, has no kinds.
     counts = {
@@ -355,8 +640,15 @@ def main() -> None:
         raise SystemExit(f"Compared no {' and no '.join(unused)} name, so the check read nothing or that copy gives no kinds.")
     print(
         f"Kinds verified: {len(compared)} outside names in {len(graphs)} files under ontology/ have the kind that their "
-        f"owners publish, in all {compared.total()} places that need one "
+        f"owners publish, in {compared.total()} comparisons "
         f"({', '.join(f'{owner_name} {count}' for owner_name, count in counts.items())}); known exceptions: {len(found)}."
+    )
+    types = [names for graph in graphs.values() for names in undeclared_types(graph, known)]
+    undeclared = sorted(name.n3(NAMES) for name in set().union(*types))
+    print(
+        f"  Types of values: {len(types)} restrictions and ranges name the type that a value of such a property must have. "
+        f"{sum(map(bool, types))} of them name a type that nothing declares, which counts as a class"
+        f"{': ' * bool(undeclared)}{', '.join(undeclared)}."
     )
     vocabularies = Counter(name[: max(name.rfind("/"), name.rfind("#")) + 1] for name in map(str, unknown))
     print(

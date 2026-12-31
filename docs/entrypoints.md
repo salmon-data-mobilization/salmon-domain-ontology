@@ -19,7 +19,7 @@ Purpose: keep one short, reliable map of what starts the ontology builds, what i
 - Verify flat TTL is up-to-date: `make verify-flat-ttl`
 - Verify ontology Turtle parses cleanly: `make verify-ontology-parse`
 - Verify every SOSA, PROV-O, Darwin Core, I-ADOPT and gcdfo name in use is one that its owner publishes, and every `smn:` name is declared, except the module, profile, view and example addresses, which are not looked up: `make verify-foreign-names`
-- Verify every SOSA, PROV-O and I-ADOPT name in use, and `dwc:Event` and `dwc:Organism`, is used as the kind of term that its owner publishes (a class, a property for links, a property for literal values): `make verify-foreign-kinds`
+- Verify no SOSA, PROV-O or I-ADOPT name, and neither `dwc:Event` nor `dwc:Organism`, is used as another kind of term than its owner publishes (a class, a property for links, a property for literal values), in the positions that the script names: `make verify-foreign-kinds`
 - Verify year/age/abundance semantic contracts and the mixed-grain example: `make verify-year-age-semantic-contract`
 - Verify every local term has a definition, is retired with a notice, or has a row in `ontology/definition-exemptions.csv` (a file that exists only while it has rows) naming the item that will define or retire it, and that each retired term has `dcterms:isReplacedBy` or `rdfs:seeAlso` and none that ends on a retired `smn:` term: `make verify-term-definitions`
 - Verify no released term is gone or changed kind without a row in `ontology/released-term-changes.csv`: `make verify-released-terms`
