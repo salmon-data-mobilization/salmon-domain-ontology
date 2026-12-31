@@ -28,12 +28,12 @@ Six checks, all CI-fatal:
    one skos:prefLabel per subject per language tag, no rdfs:label that
    disagrees with its subject's skos:prefLabel by case or whitespace alone,
    and no two shared smn terms with the same label. Case and spaces do not
-   make two labels different. A retired term may keep the label of its
-   replacement. A profile term may have the label of any other term, because
-   it keeps the words of its agency. The check reads each build file in
-   ontology/ with its imports.
-6. No SKOS semantic relation may have a declared class (owl:Class or
-   rdfs:Class) at either end. All twelve predicates below entail skos:Concept
+   make two labels different, and case does not make two language tags
+   different. A retired term may keep the label of its replacement. A profile
+   term may have the label of any other term, because it keeps the words of its
+   agency. The check reads each build file in ontology/ with its imports.
+6. No SKOS semantic relation may have a declared class (a term with a type in
+   CLASS_KINDS) at either end. All twelve predicates below entail skos:Concept
    typing through skos:semanticRelation (SKOS Reference S19-S22, S39-S42).
    The check reads the default build, each other build file in ontology/ (the
    research, case-study and integration-harness builds) and every file in
@@ -61,6 +61,12 @@ this repo-local restatement is redundant rather than load-bearing. Until then
 they stay: this repo publishes terms other repos re-serialize, and it is the
 only place the invariant is checked at the source.
 
+Checks 2, 5 and 6 find an import in ontology/catalog-v001.xml, as the reasoner
+gate does. scripts/build_flat_smn_ttl.py does not read the catalog: it takes the
+file that declares the ontology. So these checks fail when the catalog does not
+name that file, or when a second file declares the same ontology. A wrong path
+could otherwise hide a mistake that is in the flat file.
+
 Before they read the ontology, the six checks run on a small built-in ontology
 that they must accept, and on copies of it with one error each, which they must
 report. Each check says how much it read, and fails when that is
@@ -71,6 +77,7 @@ enforces the same invariant on all published ontology builds and verifies their
 import closure.
 """
 
+import os
 import re
 import tempfile
 import xml.etree.ElementTree as ET
@@ -104,23 +111,34 @@ TIER1 = {
 }
 TIER2 = {SKOS.exactMatch}
 TIER3 = {SKOS.closeMatch, SKOS.broadMatch, SKOS.narrowMatch, SKOS.relatedMatch}
-# The two sides of the dual-representation rule, for check 3.
+# The two sides of the dual-representation rule, for check 3. The first has every type whose members
+# are classes, datatypes or properties: those in table 5.2 of the OWL 2 RDF-Based Semantics, and
+# rdfs:ContainerMembershipProperty. The definition check and the foreign name check use it too.
 SCHEMA_KINDS = frozenset({
     OWL.Class,
     RDFS.Class,
     OWL.DeprecatedClass,
+    OWL.Restriction,
     RDFS.Datatype,
+    OWL.DataRange,
     OWL.ObjectProperty,
     OWL.DatatypeProperty,
     OWL.AnnotationProperty,
+    OWL.OntologyProperty,
     OWL.DeprecatedProperty,
     OWL.FunctionalProperty,
     OWL.InverseFunctionalProperty,
     OWL.SymmetricProperty,
+    OWL.AsymmetricProperty,
+    OWL.ReflexiveProperty,
+    OWL.IrreflexiveProperty,
     OWL.TransitiveProperty,
     RDF.Property,
+    RDFS.ContainerMembershipProperty,
 })
 CONCEPT_KINDS = frozenset({SKOS.Concept, SKOS.ConceptScheme})
+# The types that declare a class, for check 6. Darwin Core types its classes only as rdfs:Class.
+CLASS_KINDS = (OWL.Class, RDFS.Class, OWL.DeprecatedClass, OWL.Restriction)
 # The transitive sub-property closure of skos:semanticRelation, including the
 # root property itself. This set is about SKOS typing, not mapping strength:
 # skos:broader on an owl:Class is the same kind of pun as skos:closeMatch.
@@ -266,12 +284,7 @@ def check_dual_typing(base: Path = ROOT) -> tuple[list[str], str]:
 
 
 def _declared_classes(graph: Graph) -> set:
-    """rdfs:Class counts too: Darwin Core types its classes only that way."""
-    return {
-        term
-        for class_type in (OWL.Class, RDFS.Class)
-        for term in graph.subjects(RDF.type, class_type)
-    }
+    return {term for class_type in CLASS_KINDS for term in graph.subjects(RDF.type, class_type)}
 
 
 def _class_semantic_relations(graph: Graph) -> list[tuple]:
@@ -332,7 +345,8 @@ def self_test_class_semantic_relations() -> None:
         raise AssertionError("SKOS pun detector does not cover twelve relations")
     class_iri = URIRef("https://example.org/Class")
     concept_iri = URIRef("https://example.org/Concept")
-    for predicate, class_type in product(SKOS_SEMANTIC_RELATIONS, (OWL.Class, RDFS.Class)):
+    class_types = (OWL.Class, RDFS.Class, OWL.DeprecatedClass, OWL.Restriction)
+    for predicate, class_type in product(SKOS_SEMANTIC_RELATIONS, class_types):
         graph = Graph()
         graph.add((class_iri, RDF.type, class_type))
         graph.add((concept_iri, RDF.type, SKOS.Concept))
@@ -363,8 +377,9 @@ def self_test_class_semantic_relations() -> None:
 
 
 # A small ontology that every check accepts. The default build imports a module that no list
-# names, and the pair of alignment-research is the documented staging exception. Terms of two
-# profiles have the label of the shared term.
+# names and a document that declares no ontology, as a Darwin Core one does. The pair of
+# alignment-research is the documented staging exception. Terms of two profiles have the label
+# of the shared term.
 EXAMPLE_PREFIXES = """
 @prefix ex: <https://example.org/> .
 @prefix smn: <https://w3id.org/smn/> .
@@ -379,22 +394,25 @@ OVERLAY = Path("ontology") / "overlay.ttl"
 MODULE = MODULES / "11-new.ttl"
 VIEW = VIEWS / "view.ttl"
 EXAMPLE = {
-    DEFAULT_BUILD_ROOT: "ex:build owl:imports ex:module , ex:alignment . "
+    DEFAULT_BUILD_ROOT: "ex:build owl:imports ex:module , ex:alignment , ex:document . "
                         "ex:Main a owl:Class . ex:A skos:closeMatch ex:B .",
     OVERLAY: "ex:Overlay a owl:Class . ex:A skos:relatedMatch ex:B .",
-    MODULE: 'smn:Stock a owl:Class ; rdfs:label "Stock"@en . '
+    MODULE: 'ex:module a owl:Ontology . smn:Stock a owl:Class ; rdfs:label "Stock"@en . '
             'smn:OldStock a owl:Class ; owl:deprecated true ; rdfs:label "Stock"@en . '
             'smn:Basis a skos:Concept ; skos:prefLabel "Basis"@en . '
             'a:Basis a skos:Concept ; skos:prefLabel "Basis"@en ; skos:exactMatch smn:Basis . '
             'b:basis a skos:Concept ; skos:prefLabel "Basis"@en . '
             'ex:Stub a owl:Class ; rdfs:comment "A declaration stub."@en .',
-    MODULES / "alignment-main.ttl": "smn:Basis skos:exactMatch ex:Basis . ex:Stub rdfs:subClassOf ex:Main .",
+    MODULES / "alignment-main.ttl": "ex:alignment a owl:Ontology . "
+                                    "smn:Basis skos:exactMatch ex:Basis . ex:Stub rdfs:subClassOf ex:Main .",
     MODULES / "alignment-research.ttl": "smn:Basis skos:closeMatch ex:Basis .",
     VIEW: "ex:View a owl:Class . ex:Stub rdfs:seeAlso ex:Main .",
+    Path("ontology") / "imports" / "document.ttl": "ex:document rdfs:seeAlso ex:Term .",
 }
 EXAMPLE_CATALOG = f"""<catalog xmlns="{CATALOG_NS[1:-1]}">
 <uri name="https://example.org/module" uri="modules/11-new.ttl"/>
 <uri name="https://example.org/alignment" uri="modules/alignment-main.ttl"/>
+<uri name="https://example.org/document" uri="imports/document.ttl"/>
 </catalog>"""
 
 
@@ -406,12 +424,12 @@ def _run(check, base: Path = ROOT) -> tuple[list[str], str]:
         return [f"{check.__name__} cannot read all the files: {error}"], f"{check.__name__} did not finish."
 
 
-def _failures_on(check, files: dict[Path, str]) -> list[str]:
+def _failures_on(check, files: dict[Path, str], catalog: str = EXAMPLE_CATALOG) -> list[str]:
     """What a check reports on a small ontology."""
     with tempfile.TemporaryDirectory() as directory:
         base = Path(directory).resolve()
         (base / "ontology").mkdir()
-        (base / "ontology" / "catalog-v001.xml").write_text(EXAMPLE_CATALOG, encoding="utf-8")
+        (base / "ontology" / "catalog-v001.xml").write_text(catalog, encoding="utf-8")
         for name, text in files.items():
             (base / name).parent.mkdir(parents=True, exist_ok=True)
             (base / name).write_text(EXAMPLE_PREFIXES + text, encoding="utf-8")
@@ -423,9 +441,11 @@ def self_test_checks() -> None:
     stock_and_concept = "IRI typed both as a class or property and as a SKOS concept: https://w3id.org/smn/Stock in"
     # Written out, and not read from SCHEMA_KINDS, so that a kind that is lost there is seen.
     schema_kinds = (
-        "owl:Class rdfs:Class owl:DeprecatedClass rdfs:Datatype owl:ObjectProperty owl:DatatypeProperty "
-        "owl:AnnotationProperty owl:DeprecatedProperty owl:FunctionalProperty owl:InverseFunctionalProperty "
-        "owl:SymmetricProperty owl:TransitiveProperty rdf:Property"
+        "owl:Class rdfs:Class owl:DeprecatedClass owl:Restriction rdfs:Datatype owl:DataRange owl:ObjectProperty "
+        "owl:DatatypeProperty owl:AnnotationProperty owl:OntologyProperty owl:DeprecatedProperty "
+        "owl:FunctionalProperty owl:InverseFunctionalProperty owl:SymmetricProperty owl:AsymmetricProperty "
+        "owl:ReflexiveProperty owl:IrreflexiveProperty owl:TransitiveProperty rdf:Property "
+        "rdfs:ContainerMembershipProperty"
     ).split()
     # (the file that gets the error, the error, words that the report must have)
     wrong = {
@@ -451,10 +471,12 @@ def self_test_checks() -> None:
         ],
         check_label_unambiguity: [
             (MODULE, 'smn:Stock rdfs:label "Stock unit"@en .', "smn/Stock has 2 rdfs:label values"),
+            (MODULE, 'smn:Stock rdfs:label "Stock unit"@EN .', "smn/Stock has 2 rdfs:label values"),
             (MODULE, 'smn:Basis rdfs:label "basis"@en .', "differs from skos:prefLabel 'Basis' by case"),
             (MODULE, 'a:Basis skos:prefLabel "Basis of a"@en .', "profile/a/Basis has 2 skos:prefLabel values"),
             (MODULE, 'smn:Deme rdfs:label "Stock"@en .', "2 shared terms have the label 'stock'@en"),
             (MODULE, 'smn:Deme rdfs:label "Stock"@en-CA .', "2 shared terms have the label 'stock'@en"),
+            (MODULE, 'smn:Deme rdfs:label "Stock"@EN-CA .', "2 shared terms have the label 'stock'@en"),
             (MODULE, 'smn:Deme rdfs:label "Stock" .', "2 shared terms have the label 'stock'@en"),
             (OVERLAY, 'smn:Deme rdfs:label "Deme"@en . smn:Run skos:prefLabel " deme"@en .', f"{OVERLAY}: 2 shared terms"),
         ],
@@ -487,6 +509,17 @@ def self_test_checks() -> None:
             rest = {name: text for name, text in EXAMPLE.items() if place not in (name, *name.parents)}
             if not _failures_on(check, rest):
                 raise AssertionError(f"{check.__name__} passed with no {place}")
+    # The catalog names another file for the module or for the document, or two files are the same module.
+    wrong_imports = [
+        (EXAMPLE, EXAMPLE_CATALOG.replace("modules/11-new.ttl", "modules/alignment-main.ttl"), "module"),
+        (EXAMPLE, EXAMPLE_CATALOG.replace("imports/document.ttl", "modules/alignment-main.ttl"), "document"),
+        ({**EXAMPLE, MODULES / "12-copy.ttl": "ex:module a owl:Ontology ."}, EXAMPLE_CATALOG, "module"),
+    ]
+    for check in (check_tier_mixing, check_label_unambiguity, check_class_semantic_relations):
+        for files, catalog, name in wrong_imports:
+            found = _failures_on(check, files, catalog)
+            if not any(f"for https://example.org/{name}, but" in failure for failure in found):
+                raise AssertionError(f"{check.__name__} did not report the wrong file for ex:{name}: {found}")
     no_link = dict.fromkeys((DEFAULT_BUILD_ROOT, OVERLAY, VIEW), "ex:Main a owl:Class .")
     if not _failures_on(check_class_semantic_relations, no_link):
         raise AssertionError("check 6 passed with no SKOS link to test")
@@ -535,6 +568,23 @@ def _catalog_index(base: Path) -> dict:
     return index
 
 
+def _ontology_files(base: Path) -> dict:
+    """Map ontology IRI -> the files under ontology/ that declare it.
+
+    build_flat_smn_ttl.py finds a module this way. A Darwin Core document in
+    ontology/imports/ declares no ontology, so there every subject counts.
+    """
+    files = defaultdict(list)
+    for path in sorted((base / "ontology").rglob("*.ttl")):
+        graph = Graph().parse(path, format="turtle")
+        declared = set(graph.subjects(RDF.type, OWL.Ontology))
+        if not declared and path.parent.name == "imports":
+            declared = set(graph.subjects())
+        for iri in declared:
+            files[str(iri)].append(path.resolve())
+    return files
+
+
 def _import_closure(
     *root_paths: Path,
     base: Path,
@@ -548,6 +598,7 @@ def _import_closure(
     """
     parsed = {} if parsed is None else parsed
     index = _catalog_index(base)
+    files = _ontology_files(base)
     graph = Graph()
     seen = set()
 
@@ -571,6 +622,12 @@ def _import_closure(
                 if require_resolved_imports:
                     raise ValueError(f"unresolved owl:imports {imported} in {path}")
                 continue
+            if files[str(imported)] != [target]:
+                declared = ", ".join(os.path.relpath(file, base) for file in files[str(imported)])
+                raise ValueError(
+                    f"the catalog has {os.path.relpath(target, base)} for {imported}, but the files "
+                    f"that declare this ontology are: {declared or 'none'}"
+                )
             visit(target)
 
     for root_path in root_paths:
@@ -602,7 +659,7 @@ def check_label_unambiguity(base: Path = ROOT) -> tuple[list[str], str]:
         for predicate in (RDFS.label, SKOS.prefLabel):
             by_subject_language = defaultdict(set)
             for subject, _, obj in graph.triples((None, predicate, None)):
-                language = getattr(obj, "language", None)
+                language = (getattr(obj, "language", None) or "").lower() or None  # @EN is @en
                 by_subject_language[(subject, language)].add(str(obj))
                 retired = (subject, OWL.deprecated, Literal(True)) in graph
                 if SHARED_TERM.fullmatch(str(subject)) and not retired:

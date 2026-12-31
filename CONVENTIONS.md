@@ -177,7 +177,7 @@ These close the policy gaps the alignment pass found (findings F1/F2/F5/F7).
    and annotating it with `rdfs:comment` is in scope, renaming it is rule 3's
    restatement problem in lexical form.
 
-   No two shared `smn:` terms in one build have the same label, and a difference in case or spaces, or between `en`, `en-CA` and no language tag, does not count. A retired term may keep the label that its replacement also has. A profile term may have the label of the shared term that it maps to (section 6), or of a term of another profile, because it keeps the words of its agency.
+   No two shared `smn:` terms in one build have the same label, and a difference in case or spaces, in the case of a language tag, or between `en`, `en-CA` and no language tag, does not count. A retired term may keep the label that its replacement also has. A profile term may have the label of the shared term that it maps to (section 6), or of a term of another profile, because it keeps the words of its agency.
 
    The reason is downstream, not aesthetic. Given two equally-valid English
    labels for one subject a renderer must pick one, and nothing obliges it to
@@ -211,7 +211,7 @@ These close the policy gaps the alignment pass found (findings F1/F2/F5/F7).
    `scripts/verify_superclass_declarations.py`, which runs in `make test` and
    carries its own retirement condition.
 
-   SOSA, PROV-O, Darwin Core, I-ADOPT, gcdfo and `smn:` names must exist in every position, not only as a superclass. `scripts/verify_foreign_names.py`, in `make test`, compares the outside names with copies of the owners' files in `ontology/imports/` (for gcdfo, a list of names), and the `smn:` names in every Turtle file under `ontology/` with the names that the modules declare. It does not look up the addresses of modules, profiles, views and examples (`https://w3id.org/smn/profile/` and so on). OBO and QUDT names have no list yet. A wrong name of these kinds passes.
+   SOSA, PROV-O, Darwin Core, I-ADOPT, gcdfo and `smn:` names must exist in every position, also as the datatype of a value, and not only as a superclass. `scripts/verify_foreign_names.py`, in `make test`, compares the outside names with copies of the owners' files in `ontology/imports/` (for gcdfo, a list of names), and the `smn:` names in every Turtle file under `ontology/` with the names that the modules declare. It also fails on `smn:`, `gcdfo:` or `iadopt:` with the name left off. It does not look up the addresses of modules, profiles, views and examples (`https://w3id.org/smn/profile/` and so on). OBO and QUDT names have no list yet. A wrong name of these kinds passes.
 
 ## 6) Profile-to-domain bridge pattern
 
@@ -312,9 +312,9 @@ Current posture:
 ### Pattern for a retired term (ruled by Brett Johnson, 2026-12-24)
 
 1. Keep the term in its module with the same IRI, kind, label and parents, and mark it `owl:deprecated true`.
-2. Point to the term to use now: `dcterms:isReplacedBy` only when the meaning is the same, otherwise `rdfs:seeAlso`.
+2. Point to the term to use now: `dcterms:isReplacedBy` only when the meaning is the same, otherwise `rdfs:seeAlso`. Point to a term, and not to a namespace (`smn:` with the name left off), an ontology, a module or a file (`<>`).
 3. Put the notice in a note, never in the definition: `rdfs:comment` for an OWL term, `skos:note` for a SKOS term. It begins with "Deprecated." and says which term to use, or that there is none.
-4. Keep a sourced definition if the term has one. A term with no recorded meaning gets the notice only: do not write a definition for a term that nobody may use. `make verify-term-definitions` accepts a deprecated term with a notice and no definition, and fails on any term, defined or not, that has only one of the mark and the notice. It also fails on a retired term with neither of the two links of point 2, and on such a link to an `smn:` term that is retired too. Any `rdfs:seeAlso` passes, also an old link to a web page, so check yourself that it leads to the term to use. It has no exception yet for a retired term that nothing replaces, because no such term exists today.
+4. Keep a sourced definition if the term has one. A term with no recorded meaning gets the notice only: do not write a definition for a term that nobody may use. `make verify-term-definitions` accepts a deprecated term with a notice and no definition, and fails on any term, defined or not, that has only one of the mark and the notice. It also fails on a retired term with neither of the two links of point 2, on such a link to an `smn:` term that is retired too, and on a `dcterms:isReplacedBy` to an address that is no term. Any `rdfs:seeAlso` to an outside address passes, also an old link to a web page, so check yourself that it leads to the term to use. It has no exception yet for a retired term that nothing replaces, because no such term exists today.
 5. Add a row to `docs/migrations/smn-internal-renames.csv`, with an empty `new_iri` when no term replaces it.
 
 ## 10) Term annotation completeness and rendering
