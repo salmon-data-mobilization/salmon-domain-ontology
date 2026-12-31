@@ -5,8 +5,10 @@ Current policy for this repo:
 - normalize the displayed ontology title to "Salmon Domain Ontology"
 - remove "Draft" wording from the default WIDOCO subtitle
 - normalize generated schema.org run timestamps to committed ontology metadata
+- remove the empty items and lists from the WIDOCO changelog
 - stabilize WIDOCO changelog list ordering across regenerations
 - keep WIDOCO's raw bracketed predicate IRIs visible in HTML changelog items
+- link a term that has no entry on the page to its own IRI
 - restore stable `#/Term` anchors for `smn:` terms
 - inject the version IRI into the rendered metadata block
 - show each creator's name from CITATION.cff instead of the bare ORCID IRI
@@ -37,6 +39,8 @@ SMN_LINK_PATTERN = re.compile(r'href="#https://w3id\.org/smn/([A-Za-z0-9._-]+)"'
 # WIDOCO writes deleted predicate IRIs as raw `<http://...>` in changelog
 # items. Browsers treat those as tags and hide the predicate from readers.
 CHANGE_IRI_PATTERN = re.compile(r"<(https?://[^<>\s]+)>")
+# Where the list of changes is on the page, for the self tests.
+CHANGE_SECTION = '<div id="changelog">{}</div>\n<div id="acknowledgments">'
 REVISION_PATTERN = re.compile(r'<dt>Revision:</dt>\s*<dd>([^<"]+)</dd>')
 
 # w3id.org sends each https://w3id.org/smn/Name to this page at #/Name, also when
@@ -105,6 +109,20 @@ def _load_ontology_metadata() -> tuple[str | None, str | None]:
     )
 
 
+def _drop_empty_changes(content: str) -> str:
+    """Remove each item with no text, and each list with no item, from the list of changes.
+
+    WIDOCO opens an item for a change of an OWL restriction, and writes no text and no
+    end tag for it. Such an item stands alone in a list or before the next item. There it
+    hides the start of the next item from the function below, which then cannot sort the list.
+    """
+    def _clean(section: re.Match[str]) -> str:
+        items = re.sub(r"<li>\s*(?:</li>\s*|(?=<li>|</ul>))", "", section.group(0))
+        return re.sub(r"<ul>\s*</ul>\s*", "", items)
+
+    return re.sub(r'<div id="changelog">.*?(?=<div id="acknowledgments">)', _clean, content, flags=re.S)
+
+
 def _canonicalize_change_lists(content: str) -> str:
     # Match innermost lists only. WIDOCO nests per-term change lists inside
     # class/property lists, so a broad ``.*?`` pattern can consume across a
@@ -112,10 +130,7 @@ def _canonicalize_change_lists(content: str) -> str:
     ul_pattern = re.compile(r"<ul>(?:(?!<ul>|</ul>).)*</ul>", flags=re.S)
 
     def _normalize_ul(match: re.Match[str]) -> str:
-        # WIDOCO opens an item for a change of an OWL restriction and writes no
-        # text for it, so the next change starts with "<li><li>". Without this
-        # line such a list keeps the order of WIDOCO, which differs per run.
-        block = re.sub(r"<li>\s*(?=<li>(?:Added|Deleted):)", "", match.group(0))
+        block = match.group(0)
         items = re.findall(r"<li>.*?</li>", block, flags=re.S)
         if not items:
             return block
@@ -165,10 +180,46 @@ def _self_test_changelog_predicate_visibility() -> None:
 def _self_test_change_order() -> None:
     """The same changes in another order, one after an empty item, give the same list."""
     one, two = "<li>Added: a</li>", "<li>Added: b</li>"
-    first = _canonicalize_change_lists(f"<ul>\n<li>{one}\n{two}\n</ul>")
-    second = _canonicalize_change_lists(f"<ul>\n<li>{two}\n{one}\n</ul>")
+    first, second = (
+        _canonicalize_change_lists(_drop_empty_changes(CHANGE_SECTION.format(f"<ul>\n<li>{changes}\n</ul>")))
+        for changes in (f"{one}\n{two}", f"{two}\n{one}")
+    )
     if first != second or "<li><li>" in first:
         raise AssertionError("the order of WIDOCO's change items is not fixed")
+
+
+def _self_test_empty_changes() -> None:
+    """Empty items and lists go, and the entry, its other list and the rest of the page stay."""
+    entry, change = '<li><a href="#/Deme">Deme</a>\n', "<ul>\n<li>Added: a</li>\n</ul>\n"
+    empties = ("<ul>\n<li></ul>\n", "<ul>\n<li></li>\n</ul>\n", "<ul>\n<li><li></ul>\n", "<ul>\n</ul>\n")
+    for empty in empties:
+        for lists, kept in ((empty * 2, ""), (empty + change, change), (change + empty, change)):
+            # The part before the section must stay, because only the list of changes is known to have these.
+            page = empty + CHANGE_SECTION.format(f"<ul>{entry}{lists}</li>\n</ul>")
+            if _drop_empty_changes(page) != empty + CHANGE_SECTION.format(f"<ul>{entry}{kept}</li>\n</ul>"):
+                raise AssertionError(f"the list of changes keeps an empty item or loses text: {page!r}")
+
+
+def _link_terms_without_entry(content: str) -> str:
+    """Give a link to a term the IRI of that term when the page has no entry for it.
+
+    WIDOCO links each term in the list of changes to "#" and its IRI, also a term that it
+    describes nowhere on the page. A link that finds its entry stays as it is.
+    """
+    ids = set(re.findall(r'\bid="([^"]+)"', content))
+    return re.sub(
+        r'href="#(https?://[^"]+)"',
+        lambda link: link.group(0) if link.group(1) in ids else f'href="{link.group(1)}"',
+        content,
+    )
+
+
+def _self_test_terms_without_entry() -> None:
+    """A link to a term with no entry gets the IRI, and a link that works does not change."""
+    one, two = "https://example.org/One", "https://example.org/Two"
+    page = f'<div id="{one}"></div><a href="#{one}">{one}</a><a href="#toc">ToC</a>'
+    if _link_terms_without_entry(f'{page}<a href="#{two}">{two}</a>') != f'{page}<a href="{two}">{two}</a>':
+        raise AssertionError("a link to a term with no entry does not open, or a link that works changed")
 
 
 def _restore_smn_term_anchors(content: str) -> str:
@@ -273,7 +324,9 @@ def patch_html(path: Path) -> None:
     content = content.replace("Salmon Domain Ontology (modular build)", "Salmon Domain Ontology")
     content = content.replace("Ontology Specification Draft", "Ontology Specification")
     content = _normalize_schema_org_dates(content, modified)
+    content = _drop_empty_changes(content)
     content = _canonicalize_change_lists(content)
+    content = _link_terms_without_entry(content)
     content = _restore_smn_term_anchors(content)
     content = _inject_version_iri(content, version_iri)
     content = _name_creators(content, _load_author_names())
@@ -290,6 +343,8 @@ def patch_html(path: Path) -> None:
 def main() -> None:
     _self_test_changelog_predicate_visibility()
     _self_test_change_order()
+    _self_test_empty_changes()
+    _self_test_terms_without_entry()
     for rel in ["docs/index.html", "docs/index-en.html"]:
         path = ROOT / rel
         if path.exists():

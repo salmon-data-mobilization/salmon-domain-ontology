@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Verify the shared year, age, abundance, and example modeling contract.
 
-Before it reads the real files as they are, the check runs on wrong examples: an empty graph,
-an empty migration table, and copies of the real graph with one statement removed or added.
-There is one example for each place in check_contract() that can fail. When you add such a
-place, add its example. The check stops if it accepts one of them.
+A statement about a shared term must be in one of the five modules. The worked example cannot
+supply it, because no build publishes the example.
+
+Before it reads the real files as they are, the check runs on wrong examples: empty graphs, an
+empty migration table, and copies of the real graphs with one statement removed, moved to the
+example, or added. There is an example for each place in check_contract() that can fail, and for
+each of the two statements about the DataONE brood year. When you add such a place, add its
+example. The check stops if it accepts one of them.
 """
 
 from __future__ import annotations
@@ -59,18 +63,24 @@ def require_term_annotations(graph: Graph, term: URIRef, *, skos_term: bool) -> 
     )
 
 
-def wrong_examples(graph: Graph, migrations: dict) -> Iterator[tuple[str, Graph, dict]]:
-    """Yield (what is wrong, graph, migrations), one for each place in check_contract() that can fail."""
-    yield "an empty graph", Graph(), migrations
-    yield "an empty migration table", graph, {}
+def wrong_examples(
+    modules: Graph, example: Graph, migrations: dict
+) -> Iterator[tuple[str, Graph, Graph, dict]]:
+    """Yield (what is wrong, modules, example, migrations), so that each place in check_contract() must fail."""
+    yield "two empty graphs", Graph(), Graph(), migrations
+    yield "an empty migration table", modules, example, {}
     for removed in (
         (SMN.BroodYearBasis, RDFS.seeAlso, ODO.SALMON_00000520),
+        (ODO.SALMON_00000520, RDF.type, OWL.Class),
         (SMN.Abundance, RDFS.label, None),
         (SMN.Abundance, definition_property(skos_term=False), None),
     ):
-        wrong = Graph() + graph
-        wrong.remove(removed)
-        yield f"a graph without {' '.join(filter(None, removed))}", wrong, migrations
+        moved = Graph()
+        for triple in modules.triples(removed):
+            moved.add(triple)
+        text = " ".join(filter(None, removed))
+        yield f"modules without {text}", modules - moved, example, migrations
+        yield f"modules without {text}, which is in the example", modules - moved, example + moved, migrations
     for added in (
         (SMN.Abundance, SKOS.closeMatch, DWC.individualCount),
         (SMN.BroodYearBasis, RDF.type, OWL.Class),
@@ -79,11 +89,20 @@ def wrong_examples(graph: Graph, migrations: dict) -> Iterator[tuple[str, Graph,
         (EX.recruits2000_2004_age42, SOSA.usedProcedure, EX.scaleAgeDeterminationProcedure),
         (EX.ageDetermination2000_2004_age42, SOSA.observedProperty, EX.salmonAbundanceProperty),
     ):
-        yield f"a graph with {' '.join(added)}", (Graph() + graph).add(added), migrations
+        text = " ".join(added)
+        yield f"modules with {text}", modules + Graph().add(added), example, migrations
+        yield f"an example with {text}", modules, example + Graph().add(added), migrations
 
 
-def check_contract(graph: Graph, migrations: dict) -> None:
+def check_contract(modules: Graph, example: Graph, migrations: dict) -> None:
     """Raise an AssertionError at the first statement that breaks the contract."""
+    check_shared_terms(modules, modules + example)
+    check_example(modules + example)
+    check_migrations(migrations)
+
+
+def check_shared_terms(graph: Graph, everything: Graph) -> None:
+    """Look in the modules (graph) for what must be there, and in everything for what must not."""
     # Shared abundance is an atomic SOSA-aligned characteristic, not a compound
     # variable or a synonym for the unit COUNT.
     require(graph, (SMN.Abundance, RDF.type, OWL.Class), "smn:Abundance must be an OWL class")
@@ -114,7 +133,7 @@ def check_contract(graph: Graph, migrations: dict) -> None:
         SKOS.narrowMatch,
         SKOS.relatedMatch,
     ):
-        if (SMN.Abundance, mapping_predicate, DWC.individualCount) in graph:
+        if (SMN.Abundance, mapping_predicate, DWC.individualCount) in everything:
             raise AssertionError("smn:Abundance must not concept-map to the Darwin Core individualCount property")
 
     # Basis concepts, coordinate properties, and literal values deliberately use
@@ -138,7 +157,7 @@ def check_contract(graph: Graph, migrations: dict) -> None:
         require(graph, (basis, SKOS.inScheme, SMN.YearBasisScheme), f"{basis} is outside its scheme")
         require(graph, (basis, SKOS.broader, SMN.YearBasis), f"{basis} is not under smn:YearBasis")
         require_term_annotations(graph, basis, skos_term=True)
-        if (basis, RDF.type, OWL.Class) in graph:
+        if (basis, RDF.type, OWL.Class) in everything:
             raise AssertionError(f"{basis} must remain a SKOS concept rather than also becoming an OWL class")
         require(graph, (dimension, RDF.type, OWL.DatatypeProperty), f"{dimension} must be a datatype property")
         require(graph, (dimension, RDF.type, QB.DimensionProperty), f"{dimension} must be a Data Cube dimension")
@@ -194,10 +213,12 @@ def check_contract(graph: Graph, migrations: dict) -> None:
             (concept, SKOS.notation, Literal(age, datatype=XSD.integer)),
             f"{concept} must expose integer notation {age}",
         )
-        labels = [str(label).lower() for label in graph.objects(concept, SKOS.prefLabel)]
+        labels = [str(label).lower() for label in everything.objects(concept, SKOS.prefLabel)]
         if any("year class" in label for label in labels):
             raise AssertionError(f"{concept} uses the ambiguous cohort phrase 'year class'")
 
+
+def check_example(graph: Graph) -> None:
     # The worked example demonstrates mixed grain, explicit Gilbert-Rich
     # decomposition, and separate result-producing procedures for abundance
     # estimation and age determination.
@@ -279,6 +300,8 @@ def check_contract(graph: Graph, migrations: dict) -> None:
             "age result must expose the determined freshwater age",
         )
 
+
+def check_migrations(migrations: dict) -> None:
     for old, new in (
         (str(GCDFO.YearBasis), str(SMN.YearBasis)),
         (str(GCDFO.BroodYear), str(SMN.BroodYearBasis)),
@@ -296,7 +319,7 @@ def check_contract(graph: Graph, migrations: dict) -> None:
 
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
-    graph = Graph()
+    modules = Graph()
 
     for path in (
         root / "ontology/modules/02-observation-measurement.ttl",
@@ -304,28 +327,29 @@ def main() -> int:
         root / "ontology/modules/06-data-interoperability.ttl",
         root / "ontology/modules/07-controlled-vocabularies.ttl",
         root / "ontology/modules/alignment-main.ttl",
-        root / "ontology/examples/fraser-stock-recruit-year-age.ttl",
     ):
-        graph.parse(path, format="turtle")
+        modules.parse(path, format="turtle")
+    example = Graph().parse(root / "ontology/examples/fraser-stock-recruit-year-age.ttl", format="turtle")
 
     migration_path = root / "docs/migrations/gcdfo-to-salmon-year-age.csv"
     with migration_path.open(newline="", encoding="utf-8") as handle:
         migrations = {(row["old_iri"], row["new_iri"]): row for row in csv.DictReader(handle)}
 
     rejected = 0
-    for name, wrong_graph, wrong_migrations in wrong_examples(graph, migrations):
+    for name, *wrong in wrong_examples(modules, example, migrations):
         try:
-            check_contract(wrong_graph, wrong_migrations)
+            check_contract(*wrong)
         except AssertionError:
             rejected += 1
         else:
             raise SystemExit(f"The check accepts {name}, so it does not work.")
 
-    check_contract(graph, migrations)
+    check_contract(modules, example, migrations)
+    in_modules = sum(triple in modules for triple in REQUIRED)
     print(
-        f"Year/age/abundance semantic contract verified: {len(REQUIRED)} required statements found among the "
-        f"{len(graph)} statements in five modules and the example, {len(migrations)} migration rows read; "
-        f"{rejected} wrong examples rejected first."
+        f"Year/age/abundance semantic contract verified: {in_modules} required statements found among the "
+        f"{len(modules)} statements in five modules and {len(REQUIRED) - in_modules} among the {len(example)} in the "
+        f"example, {len(migrations)} migration rows read; {rejected} wrong examples rejected first."
     )
     return 0
 
