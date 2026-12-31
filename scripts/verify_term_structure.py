@@ -7,7 +7,7 @@ it was planted on 2026-12-24. The check fails on:
 1. a second definition of a term in the same language, for example one that a merge
    left behind. obo:IAO_0000115 (classes and properties) and skos:definition (concepts)
    count together, because a class that becomes a concept can keep its old definition.
-   A definition without a language tag counts in every language, and en-CA counts as en;
+   A definition without a language tag counts in every language, and en-CA and EN count as en;
 2. a second rdfs:domain or rdfs:range on a property. In OWL two ranges do not mean
    "one or the other". They mean that every value is both. To allow either, name one
    parent class or one owl:unionOf;
@@ -63,7 +63,7 @@ def second_definitions(graph: Graph) -> list[str]:
     problems = []
     for term in smn_subjects(graph, *DEFINITIONS):
         definitions = {value for predicate in DEFINITIONS for value in graph.objects(term, predicate)}
-        languages = Counter((getattr(value, "language", None) or "").split("-")[0] for value in definitions)
+        languages = Counter((getattr(value, "language", None) or "").lower().split("-")[0] for value in definitions)
         untagged = languages.pop("", 0)
         if untagged + max(languages.values(), default=0) > 1:
             texts = " | ".join(sorted(value.n3() for value in definitions))
@@ -127,12 +127,13 @@ smn:GoodValue a skos:Concept ; skos:inScheme smn:ListA ; skos:broader smn:GoodTo
 smn:GoodNoList a skos:Concept ; skos:broader smn:GoodTop .
 
 # Bad: two definitions in one language: in each definition property, one in each of them,
-# one without a language tag, and one with a regional tag.
+# one without a language tag, one with a regional tag, and one with a tag in capitals.
 smn:TwoMeanings a owl:Class ; obo:IAO_0000115 "A stock."@en , "A clear soup made from bones."@en .
 smn:TwoNotes a skos:Concept ; skos:definition "Natural."@en , "From a hatchery."@en .
 smn:OneInEach a skos:Concept ; skos:definition "Natural."@en ; obo:IAO_0000115 "From a hatchery."@en .
 smn:NoTag a owl:Class ; obo:IAO_0000115 "A stock."@en , "Un stock."@fr , "A clear soup made from bones." .
 smn:RegionalTag a owl:Class ; obo:IAO_0000115 "A stock."@en , "A clear soup made from bones."@en-CA .
+smn:CapitalTag a owl:Class ; obo:IAO_0000115 "A stock."@en , "A clear soup made from bones."@EN .
 # Bad: two ranges, and two domains.
 smn:twoRanges a owl:ObjectProperty ; rdfs:range smn:Good , smn:GoodParent .
 smn:twoDomains a owl:ObjectProperty ; rdfs:domain smn:Good , smn:GoodParent .
@@ -148,7 +149,7 @@ smn:Strayed a skos:Concept ; skos:inScheme smn:ListB ; skos:broader smn:GoodTop 
 FIXTURE_REPORTED = {
     f"smn:{name}"
     for name in (
-        "TwoMeanings TwoNotes OneInEach NoTag RegionalTag twoRanges twoDomains "
+        "TwoMeanings TwoNotes OneInEach NoTag RegionalTag CapitalTag twoRanges twoDomains "
         "LoopA LoopB SelfLoop loopC loopD OuterLoop Strayed"
     ).split()
 }

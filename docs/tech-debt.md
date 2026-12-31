@@ -27,6 +27,8 @@ This file tracks technical debt with rationale, impact, and remediation notes. K
 
 **Rationale**: This currently does not fail generation, but it degrades changelog readability and creates recurring false signals in CI logs.
 
+**Update 2026-12-30**: `scripts/postprocess_widoco_html.py` removes the empty items that these errors left on the page. The entry of such a term still does not say what changed, and the errors are still in the build log.
+
 **Impact**:
 - **Severity**: Low
 - **Affected Areas**: changelog artifact and release-note quality
