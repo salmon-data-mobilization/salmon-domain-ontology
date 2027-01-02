@@ -16,7 +16,7 @@ assignees: []
 
 ## Definition source (required)
 
-<!-- Citation, URL, standard, report, or glossary source -->
+<!-- The address (URL or DOI) of a standard, report or glossary that contains the meaning. A copy of the term in smn or gcdfo is not a source. If you wrote the definition yourself, say so and name the decision record that it comes from, for example docs/adr/0005. If there is no address and no decision record yet, say so: the term waits until it has one of them (CONVENTIONS.md section 10). -->
 
 ## Proposed term type (required)
 

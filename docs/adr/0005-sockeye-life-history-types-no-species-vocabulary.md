@@ -215,6 +215,8 @@ stops.
 
 <!-- commons-evidence E04 end -->
 
+> **Note, 2026-12-24, not part of the original text (ruled by Brett; it answers the hub question Q48).** A record names the species or family that was observed by linking to that record in an outside list, with `smn:observedTaxonSpecies` or `smn:observedTaxonFamily`. The terms of `smn` use WoRMS and the scientific name as text, as above. A data set may use any named list, such as WoRMS or NCBI Taxonomy. `smn` still mints no species entry. Records coded as steelhead refer to *Oncorhynchus mykiss*.
+
 The reasons the species *scheme* was withdrawn are unchanged and still hold,
 so they are kept rather than rewritten:
 
@@ -479,6 +481,8 @@ way `smn:broodYear` points at `smn:BroodYearBasis`. `rdfs:domain` is omitted on
 all four, for two reasons recorded in the module comments: for `smn:hasLifeHistory` and `smn:hasCycleLine`, the legitimate subjects have no common superclass in this build and an OWL 2 EL-safe union domain is not expressible (module 01, with a retirement condition);
 and for the two axis properties, a `skos:Concept` domain
 would be true of every concept in module 07 and so say nothing (module 02). Only the module-01 omission records a retirement condition.
+
+> **Note, 2026-12-24, not part of the original text.** Populations and the reporting or management strata now share the superclass `smn:Entity` (ruled by Brett). `smn:hasLifeHistory` and `smn:hasCycleLine` still omit `rdfs:domain`, because `smn:Entity` also admits one fish. Module 01 has the current reason.
 
 > **Split note.** The counts in this decision are the combined proposal's. With
 > ADR-0004's part beneath it, this part's tree holds ten of the thirteen

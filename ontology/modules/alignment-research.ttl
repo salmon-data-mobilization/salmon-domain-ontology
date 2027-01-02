@@ -55,28 +55,32 @@
 
 #################################################################
 # Stronger subclass candidates
+#
+# A weaker link that ends on a class is rdfs:seeAlso, as in alignment-main. It
+# was skos:closeMatch until 2026-12-25, but a SKOS mapping joins two concepts
+# (CONVENTIONS section 5).
 #################################################################
 
 smn:SurveyEvent rdfs:subClassOf prov:Activity ;
-  skos:closeMatch <http://www.w3.org/ns/sosa/Sampling> .
+  rdfs:seeAlso <http://www.w3.org/ns/sosa/Sampling> .
 
 # closeMatch dropped 2026-08-13 (F2): one strongest mapping per pair —
 # the Tier-1 subClassOf below already carries the claim.
 smn:EscapementSurveyEvent rdfs:subClassOf prov:Activity, <http://www.w3.org/ns/sosa/Sampling> .
 
 smn:EscapementEstimate rdfs:subClassOf <http://www.w3.org/ns/sosa/Result> ;
-  skos:closeMatch <http://www.w3.org/ns/sosa/Observation>, <https://w3id.org/iadopt/ont/Variable> .
+  rdfs:seeAlso <http://www.w3.org/ns/sosa/Observation>, <https://w3id.org/iadopt/ont/Variable> .
 
-smn:ReportingOrManagementStratum skos:closeMatch <http://www.w3.org/ns/sosa/FeatureOfInterest>, <https://w3id.org/iadopt/ont/Entity> .
-smn:Stock skos:closeMatch <http://www.w3.org/ns/sosa/FeatureOfInterest> .
-smn:IndicatorRiver skos:closeMatch <http://www.w3.org/ns/sosa/FeatureOfInterest> .
+smn:ReportingOrManagementStratum rdfs:seeAlso <http://www.w3.org/ns/sosa/FeatureOfInterest>, <https://w3id.org/iadopt/ont/Entity> .
+smn:Stock rdfs:seeAlso <http://www.w3.org/ns/sosa/FeatureOfInterest> .
+smn:IndicatorRiver rdfs:seeAlso <http://www.w3.org/ns/sosa/FeatureOfInterest> .
 
-smn:ReferencePoint skos:closeMatch <https://w3id.org/iadopt/ont/Constraint> .
+smn:ReferencePoint rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> .
 # Foreign-subject row (CONVENTIONS 5b rationale, stated here because this
 # module is reviewable independently of alignment-main): the term is
 # gcdfo-owned since its 2026-08-13 re-namespacing — it was minted as smn:
 # in the gcdfo file but never declared in smn, and it is DFO-policy-scoped.
-gcdfo:FisheriesReferencePointLower skos:closeMatch <https://w3id.org/iadopt/ont/Constraint> .
+gcdfo:FisheriesReferencePointLower rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> .
 
 #################################################################
 # Candidate bridge properties
@@ -134,5 +138,5 @@ smn:hasPopulation rdfs:subPropertyOf ro:0002351 .
 # already carries alignment-main's versions (rdfs:seeAlso cross-references
 # since B-147), and duplicating them here published a conflicting closeMatch
 # for the same pair (CONVENTIONS 5b rule 1).
-<http://www.w3.org/ns/sosa/FeatureOfInterest> skos:closeMatch <https://w3id.org/iadopt/ont/Entity> .
-<http://www.w3.org/ns/sosa/ObservableProperty> skos:closeMatch <https://w3id.org/iadopt/ont/Property> .
+<http://www.w3.org/ns/sosa/FeatureOfInterest> rdfs:seeAlso <https://w3id.org/iadopt/ont/Entity> .
+<http://www.w3.org/ns/sosa/ObservableProperty> rdfs:seeAlso <https://w3id.org/iadopt/ont/Property> .

@@ -4,34 +4,35 @@
 @prefix neville: <https://w3id.org/smn/profile/neville/> .
 @prefix rda: <https://w3id.org/smn/profile/rda-case-study/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix iadopt: <https://w3id.org/iadopt/ont/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 neville:StandardDeviationWeight_g a skos:Concept ;
   skos:prefLabel "Standard Deviation (g) [of weight]"@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:closeMatch iadopt:StatisticalModifier ;
-  skos:relatedMatch smn:FishWeight ;
+  rdfs:seeAlso iadopt:StatisticalModifier ;
+  rdfs:seeAlso smn:FishWeight ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
 neville:StandardDeviationLength_mm a skos:Concept ;
   skos:prefLabel "Standard Deviation (mm) [of length]"@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:closeMatch iadopt:StatisticalModifier ;
-  skos:relatedMatch smn:forkLength ;
+  rdfs:seeAlso iadopt:StatisticalModifier ;
+  rdfs:seeAlso smn:forkLength ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
 neville:SpatialAndTemporalExtent a skos:Concept ;
   skos:prefLabel "Spatial and Temporal Extent"@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:relatedMatch smn:GeographicFeature ;
-  skos:relatedMatch <http://www.w3.org/2006/time#Instant> ;
+  rdfs:seeAlso smn:GeographicFeature ;
+  rdfs:seeAlso <http://www.w3.org/2006/time#Instant> ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
 neville:NumberSampled a skos:Concept ;
   skos:prefLabel "Number Sampled"@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:relatedMatch smn:AggregatedMeasurement ;
+  rdfs:seeAlso smn:AggregatedMeasurement ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
 # --- Required annotation backfill (hand-authored 2026-05; markers kept for provenance) ---

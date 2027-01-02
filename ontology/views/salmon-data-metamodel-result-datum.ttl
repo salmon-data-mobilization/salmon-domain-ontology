@@ -12,9 +12,9 @@
   rdfs:comment "Simple result slice: what comes out of an observation or sampling act. The SOSA-to-PROV axioms formerly asserted here come, since 2026-08-13, from the imported W3C alignment (module alignment-upper; note sosa:Sample under prov:Entity is entailed there via sosa:FeatureOfInterest — the W3C file never states it directly, and neither does smn). The Sample-to-MaterialSample bridge lives in alignment-main."@en ;
   rdfs:seeAlso <https://w3id.org/smn/modules/alignment-upper> .
 
-smn:EscapementEstimate skos:closeMatch sosa:Result .
-smn:ObservedRateOrAbundance skos:closeMatch sosa:Result .
-smn:TargetOrLimitRateOrAbundance skos:closeMatch sosa:Result .
+smn:EscapementEstimate rdfs:seeAlso sosa:Result .
+smn:ObservedRateOrAbundance rdfs:seeAlso sosa:Result .
+smn:TargetOrLimitRateOrAbundance rdfs:seeAlso sosa:Result .
 
 smnv:observationGeneratedResult a owl:ObjectProperty ;
   rdfs:label "observation generated result"@en ;

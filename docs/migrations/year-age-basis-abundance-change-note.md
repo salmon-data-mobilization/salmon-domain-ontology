@@ -30,7 +30,7 @@ Use `docs/migrations/gcdfo-to-salmon-year-age.csv` for old-to-new IRIs. Importan
 | `gcdfo:CatchYear` SKOS concept | `smn:CatchYearBasis` SKOS concept | `smn:catchYear` with `xsd:gYear` |
 | `gcdfo:AgeNYearClass` | `smn:AgeClassValueN` | use with a separately declared age dimension, basis, and notation |
 
-The DFO type statements above reflect [`c7a54251`](https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/ontology/dfo-salmon.ttl) and release `0.0.8`. The `skos:closeMatch` links are advisory and must not drive automatic canonicalization without review. NCEAS/DataONE `SALMON_00000520` is also a conservative close match to `smn:BroodYearBasis`; it remains an OWL class in its source ontology.
+The DFO type statements above reflect [`c7a54251`](https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/ontology/dfo-salmon.ttl) and release `0.0.8`. The `skos:closeMatch` links are advisory and must not drive automatic canonicalization without review. NCEAS/DataONE `SALMON_00000520` (brood year) is an OWL class in its source ontology, so `smn:BroodYearBasis` points to it with `rdfs:seeAlso`. Before 2026-12-25 that link was `skos:closeMatch`.
 
 ## Modeling boundaries
 

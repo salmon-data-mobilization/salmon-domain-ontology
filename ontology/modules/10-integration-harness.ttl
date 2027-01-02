@@ -42,7 +42,7 @@ h:IntervalSurvivalProportion a skos:Concept ; skos:inScheme h:HarnessScheme ;
     skos:definition "Fraction of a defined group alive at the beginning of an interval that survives to its end, under a stated accounting method. A recruitment ratio with different numerator and denominator populations is not sufficient."@en ;
     dct:source <https://doi.org/10.1139/f95-129> ; dct:isReferencedBy cq:stage-survival.toml ;
     skos:editorialNote "May be proposed for the shared layer if a second independently governed profile needs the same meaning. The study compares salmon survival across life-stage intervals. OBI describes survival rate as measurement data; this profile needs an observed property and requires a matched group and a stated accounting method."@en ;
-    skos:closeMatch obo:OBI_0000789 ;
+    rdfs:seeAlso obo:OBI_0000789 ;
     skos:relatedMatch <https://w3id.org/smn/SurvivalOrMortalityContext>, <http://vocab.nerc.ac.uk/collection/P21/current/MS10380/> ; vs:term_status "testing" .
 
 h:BasinClimateIndexValue a skos:Concept ; skos:inScheme h:HarnessScheme ;

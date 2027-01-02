@@ -65,7 +65,8 @@ three object kinds are handled explicitly rather than by falling through a
   build — is strictly stronger and is a different question from B-143's.
 
 The fixture below runs first on every invocation and is fatal: it is what
-proves the gate works. The gate landed staged on 2026-09-15, with the IRIs that
+proves the gate works. It also runs the whole check on a small folder, and on an
+empty one, because a check that reads no module must fail. The gate landed staged on 2026-09-15, with the IRIs that
 already failed it on a recorded list; hub item B-158 resolved the last eight and
 removed the list on 2026-12-22.
 
@@ -80,14 +81,13 @@ the source.
 from __future__ import annotations
 
 import re
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 
 from rdflib import BNode, Graph, Literal, OWL, RDF, RDFS, URIRef
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULE_DIR = ROOT / "ontology" / "modules"
-IMPORT_DIR = ROOT / "ontology" / "imports"
 
 # The class-declaration axioms this check accepts. owl:Class is the OWL 2 form;
 # rdfs:Class is the RDFS form the vendored SOSA snapshot uses alongside it
@@ -131,16 +131,17 @@ def collect_declared(paths: list[Path]) -> set[URIRef]:
     return declared
 
 
-def _classify(graph: Graph, declared: set[URIRef]) -> tuple[dict, list, int]:
+def _classify(graph: Graph, declared: set[URIRef]) -> tuple[dict, list, int, int]:
     """Sort every asserted superclass in one graph into the three outcomes.
 
-    Returns (undeclared, malformed, anonymous_count), where `undeclared` maps an
-    IRI to the subjects asserting it. The module scan and the fixture both call
+    Returns (undeclared, malformed, anonymous_count, named_count), where `undeclared`
+    maps an IRI to the subjects asserting it. The module scan and the fixture both call
     this, so the fixture tests the code the gate runs and not a copy of it.
     """
     undeclared = defaultdict(set)
     malformed = []
     anonymous = 0
+    named = 0
     for subject, _, obj in graph.triples((None, RDFS.subClassOf, None)):
         if isinstance(obj, BNode):
             # Anonymous class expression: restriction, intersection/union, or
@@ -156,9 +157,11 @@ def _classify(graph: Graph, declared: set[URIRef]) -> tuple[dict, list, int]:
                 f"unhandled superclass node kind {type(obj).__name__} — "
                 f"{subject} rdfs:subClassOf {obj}"
             )
-        elif obj not in BUILTIN_CLASSES and obj not in declared:
-            undeclared[str(obj)].add(str(subject))
-    return undeclared, malformed, anonymous
+        else:
+            named += 1
+            if obj not in BUILTIN_CLASSES and obj not in declared:
+                undeclared[str(obj)].add(str(subject))
+    return undeclared, malformed, anonymous, named
 
 
 def _locate(path: Path, obj: URIRef) -> str:
@@ -188,32 +191,34 @@ def _locate(path: Path, obj: URIRef) -> str:
     return f":{','.join(hits)}" if hits else ""
 
 
-def scan(module_paths: list[Path], declared: set[URIRef]) -> tuple[dict, list, int]:
-    """Undeclared named superclasses, literal superclasses, and the bnode count.
+def scan(module_paths: list[Path], declared: set[URIRef], base: Path) -> tuple[dict, list, int, int]:
+    """Undeclared named superclasses, literal superclasses, and the bnode and IRI counts.
 
-    Returns (undeclared, malformed, anonymous_count) where `undeclared` maps an
+    Returns (undeclared, malformed, anonymous_count, named_count) where `undeclared` maps an
     IRI to the sorted list of rendered places asserting it, one per file.
     """
     by_iri = defaultdict(dict)
     malformed = []
     anonymous = 0
+    named = 0
     for path in module_paths:
         graph = Graph()
         graph.parse(path, format="turtle")
-        found, bad, skipped = _classify(graph, declared)
+        found, bad, skipped, links = _classify(graph, declared)
         for iri, subjects in found.items():
             by_iri[iri][path] = subjects
-        malformed += [f"{path.relative_to(ROOT).as_posix()}: {item}" for item in bad]
+        malformed += [f"{path.relative_to(base).as_posix()}: {item}" for item in bad]
         anonymous += skipped
+        named += links
 
     undeclared = {}
     for iri, by_path in by_iri.items():
         undeclared[iri] = [
-            f"{path.relative_to(ROOT).as_posix()}{_locate(path, URIRef(iri))}"
+            f"{path.relative_to(base).as_posix()}{_locate(path, URIRef(iri))}"
             f" — asserted on {', '.join(sorted(subjects))}"
             for path, subjects in sorted(by_path.items(), key=lambda kv: str(kv[0]))
         ]
-    return undeclared, malformed, anonymous
+    return undeclared, malformed, anonymous, named
 
 
 # --- Two-direction fixture ---------------------------------------------------
@@ -262,7 +267,7 @@ def _scan_fixture(turtle: str) -> tuple[set, list, int]:
     """Run the gate's own declaration and superclass logic over a fixture."""
     graph = Graph()
     graph.parse(data=turtle, format="turtle")
-    undeclared, malformed, anonymous = _classify(graph, _declared_in(graph))
+    undeclared, malformed, anonymous, _ = _classify(graph, _declared_in(graph))
     return set(undeclared), malformed, anonymous
 
 
@@ -321,18 +326,32 @@ def self_test() -> list[str]:
     return failures
 
 
-def main() -> None:
-    fixture_failures = self_test()
-    if fixture_failures:
-        print("The two-direction fixture failed. The gate is not working:")
-        for failure in fixture_failures:
-            print(f"  {failure}")
-        raise SystemExit(1)
+def self_test_folders() -> list[str]:
+    """The whole check on a folder with the red fixture, on one with the import missing, and on an empty one."""
+    failures = []
+    with tempfile.TemporaryDirectory() as directory:
+        base = Path(directory)
+        if not verify(base)[0]:
+            failures.append("folders: the check passed on a folder with no module")
+        for folder, turtle in (("modules", FIXTURE_RED), ("imports", "")):
+            (base / "ontology" / folder).mkdir(parents=True)
+            (base / "ontology" / folder / "fixture.ttl").write_text(turtle, encoding="utf-8")
+        reported = "\n".join(verify(base)[0])
+        for iri in (FIXTURE_FOREIGN_IRI, FIXTURE_OBJECT_ONLY_IRI):
+            if f"undeclared superclass IRI {iri}\n" not in reported:
+                failures.append(f"folders: {iri} in a module file was not reported")
+        (base / "ontology" / "imports" / "fixture.ttl").unlink()
+        if not any("0 vendored imports" in failure for failure in verify(base)[0]):
+            failures.append("folders: the check did not report that there is no vendored import")
+    return failures
 
-    module_paths = sorted(MODULE_DIR.glob("*.ttl"))
-    import_paths = sorted(IMPORT_DIR.glob("*.ttl"))
+
+def verify(base: Path) -> tuple[list[str], str]:
+    """Return the failures under base/ontology/, and a sentence that says what was read."""
+    module_paths = sorted((base / "ontology" / "modules").glob("*.ttl"))
+    import_paths = sorted((base / "ontology" / "imports").glob("*.ttl"))
     declared = collect_declared(module_paths + import_paths)
-    undeclared, failures, anonymous = scan(module_paths, declared)
+    undeclared, failures, anonymous, named = scan(module_paths, declared, base)
 
     for iri in sorted(undeclared):
         rendered = "\n".join(f"      {p}" for p in undeclared[iri])
@@ -342,18 +361,33 @@ def main() -> None:
             "it as a class; add a declaration stub or vendor its ontology "
             "(CONVENTIONS 5b rule 7)"
         )
-
-    if failures:
-        for failure in failures:
-            print(failure)
-        raise SystemExit(1)
-
-    print(
-        f"Superclass declarations verified over {len(module_paths)} modules "
+    if not module_paths or not import_paths or not named:
+        failures.append(
+            f"read {len(module_paths)} modules, {len(import_paths)} vendored imports and "
+            f"{named} superclass links; each must be more than zero"
+        )
+    return failures, (
+        f"Superclass declarations verified: {named} superclass links in {len(module_paths)} modules "
         f"against {len(declared)} declarations "
         f"({len(import_paths)} vendored imports; {anonymous} anonymous "
         "superclass expressions skipped by design)."
     )
+
+
+def main() -> None:
+    fixture_failures = self_test() + self_test_folders()
+    if fixture_failures:
+        print("The two-direction fixture failed. The gate is not working:")
+        for failure in fixture_failures:
+            print(f"  {failure}")
+        raise SystemExit(1)
+
+    failures, summary = verify(ROOT)
+    if failures:
+        for failure in failures:
+            print(failure)
+        raise SystemExit(1)
+    print(summary)
 
 
 if __name__ == "__main__":

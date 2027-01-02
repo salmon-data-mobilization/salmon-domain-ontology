@@ -17,7 +17,7 @@ These files are the shared Salmon-layer baseline by default:
 4. `04-management-governance.ttl` — conservative shared event taxonomy (policy schemes remain profile-scoped).
 5. `05-provenance-quality.ttl` — shared provenance/quality artifact classes (program confidence vocabularies profile-scoped).
 6. `06-data-interoperability.ttl` — I-ADOPT/SOSA/Darwin Core interoperability bridge axioms plus conservative Data Cube and OWL-Time year-coordinate bridges.
-7. `07-controlled-vocabularies.ttl` — curated shared SKOS schemes/concepts for year basis, salmon age, context, life phase, origin, methods, statistical modifiers, juvenile freshwater residence duration, juvenile rearing habitat, life-history type, and cycle line.
+7. `07-controlled-vocabularies.ttl` — curated shared SKOS schemes/concepts for year basis, salmon age, context, life phase, origin, methods, statistical modifiers, juvenile freshwater residence duration, juvenile rearing habitat, life-history type, and cycle line, plus one life-stage value and one fishing-type value that have no scheme yet.
 
 ## Profile/case-study modules (08, 09)
 
@@ -38,7 +38,7 @@ These are not part of the permanent shared baseline by default. They are the **R
     - `09-rda-neville-constraints.ttl` (constraints/statistical modifiers)
   - Built via `make compose-case-study-modules`.
 
-Importantly, both modules stay in profile-space and map to `smn:` with conservative SKOS predicates unless there is explicit promotion criteria.
+Importantly, both modules stay in profile-space unless there is explicit promotion criteria. They map to a shared concept with a conservative SKOS predicate, and they point to a shared class with `rdfs:seeAlso`, because a SKOS mapping joins two concepts (`../../CONVENTIONS.md` section 5).
 
 ## Integration harness project profile (10)
 
@@ -68,8 +68,8 @@ These do **not** live in `modules/` because they are not part of the normative s
 
 - If your goal is a simpler onboarding draft, keep the build surface to `smn`, `02`, `07` initially and layer in other shared modules by need.
 - If review pressure spikes, merge additional semantics from modules 08/09 into shared core only after cross-dataset reuse is demonstrated.
-- Prefer adding explicit term definitions (`iao:0000115` for OWL terms, `skos:definition` for SKOS terms) plus `rdfs:isDefinedBy`; attach provenance when authoritative wording exists. Use `rdfs:comment` only for editorial mapping rationale or scope notes, not as the primary definition field.
-- Track unresolved definition/provenance gaps in `../../docs/annotation-gap-ledger.md` rather than inventing new wording during migration cleanup.
+- Give each term a definition (`iao:0000115` for OWL terms, `skos:definition` for SKOS terms) and `rdfs:isDefinedBy`, and give a new term the source of its definition (`../../CONVENTIONS.md` section 10). A retired term keeps a sourced definition if it has one; if it has no recorded meaning, give it the notice only and do not write a definition (`../../CONVENTIONS.md` section 9). Use `rdfs:comment` only for editorial mapping rationale, scope notes or the notice of a retired OWL term, not as the primary definition field. The notice of a retired SKOS term is a `skos:note`.
+- Track unresolved definition/provenance gaps in `../../docs/annotation-gap-ledger.md` rather than inventing new wording during migration cleanup. That is only for terms that are already here. Do not add a new term before it has a definition and the source of it. This includes a term that moves here from another ontology.
 
 ## Guardrails
 
