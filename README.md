@@ -20,6 +20,10 @@ For practical exercises on describing salmon data, building local vocabularies a
 
 This repository is under active development as we build out the **Salmon Domain Ontology** as a reusable, cross-organization semantic layer for salmon data.
 
+## Which file to use
+
+A data package cites a release with its version, `https://w3id.org/smn/<version>`. The live file, `https://w3id.org/smn`, can change with each merge. `MANIFEST.sha256` in the release folder, `docs/releases/<version>/`, has the checksum of each data file (`smn.ttl`, `smn.owl` and `smn.jsonld`).
+
 ## Contributions welcome
 
 We welcome contributions from domain experts, data stewards, and ontology practitioners.
@@ -74,6 +78,7 @@ Core commands:
 - `make verify-flat-ttl`
 - `make verify-doc-term-anchors`
 - `make verify-doc-version-metadata`
+- `make verify-source-commits`
 - `make test`
 - `make ci`
 - `make verify-generated-artifacts`

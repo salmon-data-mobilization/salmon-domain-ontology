@@ -6,3 +6,5 @@ smn:FishLengthMeasurementMethod,class to concept,0.0.3,smn:FishLengthMeasurement
 smn:ForkLengthMeasurementFieldMethod,class to concept,0.0.3,smn:ForkLengthMeasurementFieldMethod
 smn:ForkLengthMeasurementLabMethod,class to concept,0.0.3,smn:ForkLengthMeasurementLabMethod
 smn:ForkLengthMeasurementMethod,class to concept,0.0.3,smn:ForkLengthMeasurementMethod
+smn:alevin,class to concept,0.0.6,smn:alevin
+smn:seiningEvent,class to concept,0.0.6,smn:seiningEvent

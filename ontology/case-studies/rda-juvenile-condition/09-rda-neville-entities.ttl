@@ -4,6 +4,7 @@
 @prefix neville: <https://w3id.org/smn/profile/neville/> .
 @prefix rda: <https://w3id.org/smn/profile/rda-case-study/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix obo: <http://purl.obolibrary.org/obo/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -20,7 +21,7 @@ neville:StandardSurvey a skos:Concept ;
   skos:prefLabel "Standard Survey"@en ;
   skos:definition "Categorical yes/no indicator for whether sampling was conducted on the annual standard survey trackline."@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:relatedMatch smn:SurveyEvent ;
+  rdfs:seeAlso smn:SurveyEvent ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> ;
   prov:wasDerivedFrom <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
@@ -28,7 +29,7 @@ neville:Area a skos:Concept ;
   skos:prefLabel "Area"@en ;
   skos:definition "General geographic area or stratum of sampling (for example, Strait of Georgia, Bute Inlet, Discovery Islands, Howe Sound)."@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:closeMatch smn:GeographicFeature ;
+  rdfs:seeAlso smn:GeographicFeature ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> ;
   prov:wasDerivedFrom <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
@@ -36,7 +37,7 @@ neville:Species a skos:Concept ;
   skos:prefLabel "Species"@en ;
   skos:definition "Common name and taxonomic assignment of sampled salmon."@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:closeMatch obo:NCBITaxon_8015 ;
+  rdfs:seeAlso obo:NCBITaxon_8015 ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> ;
   prov:wasDerivedFrom <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
@@ -44,7 +45,7 @@ neville:SampleType a skos:Concept ;
   skos:prefLabel "Sample Type"@en ;
   skos:definition "Subsampling strategy (for example Random, Select, Total)."@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:relatedMatch smn:SurveyEvent ;
+  rdfs:seeAlso smn:SurveyEvent ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> ;
   prov:wasDerivedFrom <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
@@ -52,7 +53,7 @@ neville:Age a skos:Concept ;
   skos:prefLabel "Age"@en ;
   skos:definition "Ocean age category (for example 0+ and 1+) used in the case-study decomposition."@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:relatedMatch smn:SalmonLifeStage ;
+  rdfs:seeAlso smn:SalmonLifeStage ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> ;
   prov:wasDerivedFrom <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
@@ -60,19 +61,19 @@ neville:NonStandardSurvey a skos:Concept ;
   skos:prefLabel "Non-standard Survey"@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
   skos:relatedMatch neville:StandardSurvey ;
-  skos:relatedMatch smn:SurveyEvent ;
+  rdfs:seeAlso smn:SurveyEvent ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
 neville:NonStandardSurveyArea a skos:Concept ;
   skos:prefLabel "Non-standard Survey Area"@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:closeMatch smn:GeographicFeature ;
+  rdfs:seeAlso smn:GeographicFeature ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
 neville:SurveyArea a skos:Concept ;
   skos:prefLabel "Survey Area"@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:closeMatch smn:GeographicFeature ;
+  rdfs:seeAlso smn:GeographicFeature ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
 # --- Required annotation backfill (hand-authored 2026-05; markers kept for provenance) ---

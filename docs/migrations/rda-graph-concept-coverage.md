@@ -24,6 +24,8 @@ Added to `ontology/modules/02-observation-measurement.ttl`:
 5. `smn:totalLength`
 6. Taxonomy bridge axiom: `obo:NCBITaxon_8018 rdfs:subClassOf obo:NCBITaxon_8015`
 
+Update, 2026-12-24: `smn:NCBITaxon_8018` and `smn:orbitalLength` are deprecated ([`smn-internal-renames.csv`](smn-internal-renames.csv) says what to use instead), and the bridge axiom is removed. A record names its species with `smn:observedTaxonSpecies` and the record in an outside list.
+
 ## Profile-bridge additions from graph and decomposition source terms
 
 Added modules:
@@ -38,6 +40,8 @@ Mapped Hakai source terms to shared `smn:` terms using conservative `skos:closeM
 3. `hakai:fork_length_measurement_lab_method` -> `smn:ForkLengthMeasurementLabMethod`
 4. `hakai:Fork_Length_Field_Measurement` -> `smn:ForkLengthMeasurement`
 5. `hakai:Fork_Length_Lab_Measurement` -> `smn:ForkLengthMeasurement`
+
+Update, 2026-12-25: links 4 and 5 end on a class, so they are now `rdfs:seeAlso`.
 
 Added Neville decomposition bridge concepts (19 unique term concepts) with conservative mappings to shared anchors, including:
 

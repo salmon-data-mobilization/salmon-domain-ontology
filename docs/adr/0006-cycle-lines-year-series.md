@@ -296,6 +296,8 @@ all four, for two reasons recorded in the module comments: for `smn:hasLifeHisto
 and for the two axis properties, a `skos:Concept` domain
 would be true of every concept in module 07 and so say nothing (module 02). Only the module-01 omission records a retirement condition.
 
+> **Note, 2026-12-24, not part of the original text.** Populations and the reporting or management strata now share the superclass `smn:Entity` (ruled by Brett). `smn:hasLifeHistory` and `smn:hasCycleLine` still omit `rdfs:domain`, because `smn:Entity` also admits one fish. Module 01 has the current reason.
+
 > **Split note.** The counts in this decision are the combined proposal's. This
 > part's share is three concepts in one scheme, and one object property, in
 > module 01.

@@ -4,18 +4,18 @@ This file tracks technical debt with rationale, impact, and remediation notes. K
 
 ## Active Technical Debt
 
-### 2026-12-22 — Four undeclared foreign class IRIs the superclass check does not see
+### 2026-12-22 — Two undeclared foreign class IRIs the superclass check does not see
 
-**Description**: `make verify-superclass-declarations` checks `rdfs:subClassOf` objects only, and it reads all modules together rather than one build at a time. Four IRIs get past it:
+**Description**: `make verify-superclass-declarations` checks `rdfs:subClassOf` objects only, and it reads all modules together rather than one build at a time. Four IRIs got past it, and two are left:
 
 | IRI | Where | Why the check misses it |
 |---|---|---|
-| `iadopt:Entity` | superclass of `smn:Entity`, module 01 | declared only in `alignment-research.ttl`, which the default build does not import |
-| `time:Instant` | restriction filler in `smn:SamplingEvent`, module 02 | not in superclass position |
 | `obo:IAO_0000104` | `rdfs:range` in `alignment-research.ttl` | not in superclass position |
 | `dwc:MaterialEntity` | `rdfs:domain` in `alignment-research.ttl` | not in superclass position |
 
-**Impact**: Low. A consumer resolving one of the four gets no declaration back.
+**Update 2026-12-25**: module 06 now declares the other two, `iadopt:Entity` and `time:Instant`. The two that are left are only in the research build. `skos:Concept`, the range of four `smn:` properties in every build, also has no declaration in `ontology/`. Nobody has decided if it needs one.
+
+**Impact**: Low. A consumer resolving one of the two gets no declaration back.
 
 **Remediation**: one declaration stub each, or a check per build and per position.
 
@@ -26,6 +26,8 @@ This file tracks technical debt with rationale, impact, and remediation notes. K
 **Description**: `docs-widoco` can emit `OntologyDifferencesRenderer` errors for several `SubClassOf` restrictions whose fillers are property restrictions rather than OWL classes in import chain assertions.
 
 **Rationale**: This currently does not fail generation, but it degrades changelog readability and creates recurring false signals in CI logs.
+
+**Update 2026-12-30**: `scripts/postprocess_widoco_html.py` removes the empty items that these errors left on the page. The entry of such a term still does not say what changed, and the errors are still in the build log.
 
 **Impact**:
 - **Severity**: Low

@@ -9,16 +9,16 @@
 
 <https://w3id.org/smn/views/salmon-data-metamodel/variable> a owl:Ontology ;
   rdfs:label "Salmon data metamodel view — variable slice"@en ;
-  rdfs:comment "Simple variable slice: the practical thing salmon teams often call a variable. Since 2026-08-13 every smnv decomposition property is declared rdfs:subPropertyOf its native I-ADOPT counterpart (F3), so data described with the plain-language properties stays visible to I-ADOPT-aware consumers; the former foreign-subject axioms on iadopt terms were removed (F1/F5), and the iadopt:Variable bridge to SOSA lives in alignment-main as closeMatch to sosa:ObservableProperty."@en .
+  rdfs:comment "Simple variable slice: the practical thing salmon teams often call a variable. Since 2026-08-13 every smnv decomposition property is declared rdfs:subPropertyOf its native I-ADOPT counterpart (F3), so data described with the plain-language properties stays visible to I-ADOPT-aware consumers; the former foreign-subject axioms on iadopt terms were removed (F1/F5), and the iadopt:Variable bridge to SOSA lives in alignment-main as rdfs:seeAlso to sosa:ObservableProperty."@en .
 
-smn:MeasurementContext skos:relatedMatch iadopt:Constraint .
-smn:CatchContext skos:relatedMatch iadopt:Constraint .
-smn:RunContext skos:relatedMatch iadopt:Constraint .
-smn:SpawnerStageContext skos:relatedMatch iadopt:Constraint .
-smn:SurvivalOrMortalityContext skos:relatedMatch iadopt:Constraint .
+smn:MeasurementContext rdfs:seeAlso iadopt:Constraint .
+smn:CatchContext rdfs:seeAlso iadopt:Constraint .
+smn:RunContext rdfs:seeAlso iadopt:Constraint .
+smn:SpawnerStageContext rdfs:seeAlso iadopt:Constraint .
+smn:SurvivalOrMortalityContext rdfs:seeAlso iadopt:Constraint .
 
-smn:MetricBenchmark skos:closeMatch iadopt:Constraint .
-smn:ReferencePoint skos:closeMatch iadopt:Constraint .
+smn:MetricBenchmark rdfs:seeAlso iadopt:Constraint .
+smn:ReferencePoint rdfs:seeAlso iadopt:Constraint .
 
 smnv:SalmonDataVariable a owl:Class ;
   rdfs:label "salmon data variable"@en ;

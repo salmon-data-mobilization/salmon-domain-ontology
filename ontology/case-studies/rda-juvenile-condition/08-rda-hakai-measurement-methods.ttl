@@ -4,6 +4,7 @@
 @prefix hakai: <https://w3id.org/smn/profile/hakai/> .
 @prefix rda: <https://w3id.org/smn/profile/rda-case-study/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
@@ -32,7 +33,7 @@ hakai:fork_length_measurement_lab_method a skos:Concept ;
 hakai:Fork_Length_Field_Measurement a skos:Concept ;
   skos:prefLabel "Fork Length Field Measurement"@en ;
   skos:inScheme rda:HakaiJSPMeasurementTermScheme ;
-  skos:closeMatch smn:ForkLengthMeasurement ;
+  rdfs:seeAlso smn:ForkLengthMeasurement ;
   skos:note "Graph label appears as hakai:Fork_Length_Field_Measurement in yEd export."@en ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> ;
   dcterms:source <https://drive.google.com/file/d/1-WPKX6XwDiyLGZGT-bcF36N4ankpNi1o/view> ;
@@ -41,7 +42,7 @@ hakai:Fork_Length_Field_Measurement a skos:Concept ;
 hakai:Fork_Length_Lab_Measurement a skos:Concept ;
   skos:prefLabel "Fork Length Lab Measurement"@en ;
   skos:inScheme rda:HakaiJSPMeasurementTermScheme ;
-  skos:closeMatch smn:ForkLengthMeasurement ;
+  rdfs:seeAlso smn:ForkLengthMeasurement ;
   skos:note "Graph label appears as hakai:Fork_Length_Lab_Measurement in yEd export."@en ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> ;
   dcterms:source <https://drive.google.com/file/d/1-WPKX6XwDiyLGZGT-bcF36N4ankpNi1o/view> ;

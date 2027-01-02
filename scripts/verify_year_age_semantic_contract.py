@@ -1,15 +1,26 @@
 #!/usr/bin/env python3
-"""Verify the shared year, age, abundance, and example modeling contract."""
+"""Verify the shared year, age, abundance, and example modeling contract.
+
+A statement about a shared term must be in one of the five modules. The worked example cannot
+supply it, because no build publishes the example.
+
+Before it reads the real files as they are, the check runs on wrong examples: empty graphs, an
+empty migration table, and copies of the real graphs with one statement removed, moved to the
+example, or added. There is an example for each place in check_contract() that can fail, and for
+each of the two statements about the DataONE brood year. When you add such a place, add its
+example. The check stops if it accepts one of them.
+"""
 
 from __future__ import annotations
 
 import csv
+from collections.abc import Iterator
 from pathlib import Path
 
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import OWL, RDF, RDFS, SKOS, XSD
 
-from verify_term_definitions import has_definition
+from verify_term_definitions import definition_property, has_definition
 
 
 SMN = Namespace("https://w3id.org/smn/")
@@ -23,8 +34,13 @@ DWC = Namespace("http://rs.tdwg.org/dwc/terms/")
 EX = Namespace("https://w3id.org/smn/example/fraser-stock-recruit#")
 
 
+# The statements that require() looked for, to print how many there are.
+REQUIRED: set[tuple] = set()
+
+
 def require(graph: Graph, triple: tuple, message: str) -> None:
     """Fail with a focused message when a required triple is absent."""
+    REQUIRED.add(triple)
     if triple not in graph:
         raise AssertionError(message)
 
@@ -47,27 +63,53 @@ def require_term_annotations(graph: Graph, term: URIRef, *, skos_term: bool) -> 
     )
 
 
-def main() -> int:
-    root = Path(__file__).resolve().parents[1]
-    graph = Graph()
-
-    for path in (
-        root / "ontology/modules/02-observation-measurement.ttl",
-        root / "ontology/modules/03-assessment-benchmarks.ttl",
-        root / "ontology/modules/06-data-interoperability.ttl",
-        root / "ontology/modules/07-controlled-vocabularies.ttl",
-        root / "ontology/modules/alignment-main.ttl",
-        root / "ontology/examples/fraser-stock-recruit-year-age.ttl",
+def wrong_examples(
+    modules: Graph, example: Graph, migrations: dict
+) -> Iterator[tuple[str, Graph, Graph, dict]]:
+    """Yield (what is wrong, modules, example, migrations), so that each place in check_contract() must fail."""
+    yield "two empty graphs", Graph(), Graph(), migrations
+    yield "an empty migration table", modules, example, {}
+    for removed in (
+        (SMN.BroodYearBasis, RDFS.seeAlso, ODO.SALMON_00000520),
+        (ODO.SALMON_00000520, RDF.type, OWL.Class),
+        (SMN.Abundance, RDFS.label, None),
+        (SMN.Abundance, definition_property(skos_term=False), None),
     ):
-        graph.parse(path, format="turtle")
+        moved = Graph()
+        for triple in modules.triples(removed):
+            moved.add(triple)
+        text = " ".join(filter(None, removed))
+        yield f"modules without {text}", modules - moved, example, migrations
+        yield f"modules without {text}, which is in the example", modules - moved, example + moved, migrations
+    for added in (
+        (SMN.Abundance, SKOS.closeMatch, DWC.individualCount),
+        (SMN.BroodYearBasis, RDF.type, OWL.Class),
+        (SMN.AgeClassValue4, SKOS.prefLabel, Literal("Age-4 year class", lang="en")),
+        (EX.spawnerEstimateDSD, QB.component, EX.spawnerReturnYearComponent),
+        (EX.recruits2000_2004_age42, SOSA.usedProcedure, EX.scaleAgeDeterminationProcedure),
+        (EX.ageDetermination2000_2004_age42, SOSA.observedProperty, EX.salmonAbundanceProperty),
+    ):
+        text = " ".join(added)
+        yield f"modules with {text}", modules + Graph().add(added), example, migrations
+        yield f"an example with {text}", modules, example + Graph().add(added), migrations
 
+
+def check_contract(modules: Graph, example: Graph, migrations: dict) -> None:
+    """Raise an AssertionError at the first statement that breaks the contract."""
+    check_shared_terms(modules, modules + example)
+    check_example(modules + example)
+    check_migrations(migrations)
+
+
+def check_shared_terms(graph: Graph, everything: Graph) -> None:
+    """Look in the modules (graph) for what must be there, and in everything for what must not."""
     # Shared abundance is an atomic SOSA-aligned characteristic, not a compound
     # variable or a synonym for the unit COUNT.
     require(graph, (SMN.Abundance, RDF.type, OWL.Class), "smn:Abundance must be an OWL class")
     require(
         graph,
-        (SMN.Abundance, RDFS.subClassOf, SMN.Characteristic),
-        "smn:Abundance must specialize smn:Characteristic",
+        (SMN.Abundance, RDFS.subClassOf, SOSA.ObservableProperty),
+        "smn:Abundance must specialize sosa:ObservableProperty",
     )
     require_term_annotations(graph, SMN.Abundance, skos_term=False)
     # QUDT Population and Count are quantity-kind resources, while Abundance
@@ -91,7 +133,7 @@ def main() -> int:
         SKOS.narrowMatch,
         SKOS.relatedMatch,
     ):
-        if (SMN.Abundance, mapping_predicate, DWC.individualCount) in graph:
+        if (SMN.Abundance, mapping_predicate, DWC.individualCount) in everything:
             raise AssertionError("smn:Abundance must not concept-map to the Darwin Core individualCount property")
 
     # Basis concepts, coordinate properties, and literal values deliberately use
@@ -115,7 +157,7 @@ def main() -> int:
         require(graph, (basis, SKOS.inScheme, SMN.YearBasisScheme), f"{basis} is outside its scheme")
         require(graph, (basis, SKOS.broader, SMN.YearBasis), f"{basis} is not under smn:YearBasis")
         require_term_annotations(graph, basis, skos_term=True)
-        if (basis, RDF.type, OWL.Class) in graph:
+        if (basis, RDF.type, OWL.Class) in everything:
             raise AssertionError(f"{basis} must remain a SKOS concept rather than also becoming an OWL class")
         require(graph, (dimension, RDF.type, OWL.DatatypeProperty), f"{dimension} must be a datatype property")
         require(graph, (dimension, RDF.type, QB.DimensionProperty), f"{dimension} must be a Data Cube dimension")
@@ -140,8 +182,13 @@ def main() -> int:
     )
     require(
         graph,
-        (SMN.BroodYearBasis, SKOS.closeMatch, ODO.SALMON_00000520),
-        "brood-year basis must map conservatively to NCEAS/DataONE SALMON",
+        (SMN.BroodYearBasis, RDFS.seeAlso, ODO.SALMON_00000520),
+        "brood-year basis must point to the NCEAS/DataONE brood year with rdfs:seeAlso, because that term is a class",
+    )
+    require(
+        graph,
+        (ODO.SALMON_00000520, RDF.type, OWL.Class),
+        "the NCEAS/DataONE brood year must stay declared as a class, so that verify_mapping_policy.py sees a SKOS link to it",
     )
 
     # The four independent age axes remain independent SKOS schemes.
@@ -166,10 +213,12 @@ def main() -> int:
             (concept, SKOS.notation, Literal(age, datatype=XSD.integer)),
             f"{concept} must expose integer notation {age}",
         )
-        labels = [str(label).lower() for label in graph.objects(concept, SKOS.prefLabel)]
+        labels = [str(label).lower() for label in everything.objects(concept, SKOS.prefLabel)]
         if any("year class" in label for label in labels):
             raise AssertionError(f"{concept} uses the ambiguous cohort phrase 'year class'")
 
+
+def check_example(graph: Graph) -> None:
     # The worked example demonstrates mixed grain, explicit Gilbert-Rich
     # decomposition, and separate result-producing procedures for abundance
     # estimation and age determination.
@@ -251,9 +300,8 @@ def main() -> int:
             "age result must expose the determined freshwater age",
         )
 
-    migration_path = root / "docs/migrations/gcdfo-to-salmon-year-age.csv"
-    with migration_path.open(newline="", encoding="utf-8") as handle:
-        migrations = {(row["old_iri"], row["new_iri"]): row for row in csv.DictReader(handle)}
+
+def check_migrations(migrations: dict) -> None:
     for old, new in (
         (str(GCDFO.YearBasis), str(SMN.YearBasis)),
         (str(GCDFO.BroodYear), str(SMN.BroodYearBasis)),
@@ -268,7 +316,41 @@ def main() -> int:
         if (old, new) not in migrations:
             raise AssertionError(f"migration map is missing {old} -> {new}")
 
-    print("Year/age/abundance semantic contract verified.")
+
+def main() -> int:
+    root = Path(__file__).resolve().parents[1]
+    modules = Graph()
+
+    for path in (
+        root / "ontology/modules/02-observation-measurement.ttl",
+        root / "ontology/modules/03-assessment-benchmarks.ttl",
+        root / "ontology/modules/06-data-interoperability.ttl",
+        root / "ontology/modules/07-controlled-vocabularies.ttl",
+        root / "ontology/modules/alignment-main.ttl",
+    ):
+        modules.parse(path, format="turtle")
+    example = Graph().parse(root / "ontology/examples/fraser-stock-recruit-year-age.ttl", format="turtle")
+
+    migration_path = root / "docs/migrations/gcdfo-to-salmon-year-age.csv"
+    with migration_path.open(newline="", encoding="utf-8") as handle:
+        migrations = {(row["old_iri"], row["new_iri"]): row for row in csv.DictReader(handle)}
+
+    rejected = 0
+    for name, *wrong in wrong_examples(modules, example, migrations):
+        try:
+            check_contract(*wrong)
+        except AssertionError:
+            rejected += 1
+        else:
+            raise SystemExit(f"The check accepts {name}, so it does not work.")
+
+    check_contract(modules, example, migrations)
+    in_modules = sum(triple in modules for triple in REQUIRED)
+    print(
+        f"Year/age/abundance semantic contract verified: {in_modules} required statements found among the "
+        f"{len(modules)} statements in five modules and {len(REQUIRED) - in_modules} among the {len(example)} in the "
+        f"example, {len(migrations)} migration rows read; {rejected} wrong examples rejected first."
+    )
     return 0
 
 

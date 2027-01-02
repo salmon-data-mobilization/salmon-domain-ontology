@@ -3,8 +3,10 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+# The description is the abstract of CITATION.cff. Change both together.
 <https://w3id.org/smn> a owl:Ontology ;
   dcterms:title "Salmon Domain Ontology"@en ;
+  dcterms:description "The Salmon Domain Ontology (prefix smn, https://w3id.org/smn) is a shared layer of salmon concepts for data integration across organizations. It combines an ontology, which describes concepts and their relationships, with controlled vocabularies, which give terms agreed definitions. Organizations and programs connect their own ontologies and vocabularies to this shared layer through reviewed mappings, and they keep the meanings and responsibilities that belong to them."@en ;
   dcterms:creator <https://orcid.org/0000-0001-9317-0364> ;
   dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
   rdfs:label "Salmon Domain Ontology (modular build)"@en ;

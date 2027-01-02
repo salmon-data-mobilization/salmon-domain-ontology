@@ -12,7 +12,7 @@ PROFILE_QUESTIONS ?= ../smn-data-graph/competency/questions
 
 .PHONY: verify-profile-rules test-profile-rules
 
-.PHONY: help install-robot install-widoco check-robot check-widoco compose-case-study-modules compose-flat-ttl docs-widoco-input verify-ontology-parse verify-year-age-semantic-contract verify-term-definitions verify-released-terms verify-value-list-shapes verify-flat-ttl verify-doc-term-anchors verify-doc-version-metadata verify-superclass-declarations test ci verify-generated-artifacts docs-widoco docs-serializations docs-postprocess docs-refresh snapshot-release release-snapshot release
+.PHONY: help install-robot install-widoco check-robot check-widoco compose-case-study-modules compose-flat-ttl docs-widoco-input verify-ontology-parse verify-year-age-semantic-contract verify-term-definitions verify-released-terms verify-value-list-shapes verify-flat-ttl verify-doc-term-anchors verify-doc-version-metadata verify-superclass-declarations verify-source-commits test ci verify-generated-artifacts docs-widoco docs-serializations docs-postprocess docs-refresh snapshot-release release-snapshot release
 
 help:
 	@echo "Salmon Domain Ontology build targets"
@@ -22,20 +22,23 @@ help:
 	@echo "  compose-flat-ttl  Build flattened read-only root TTL from source imports"
 	@echo "  docs-widoco-input Build the root-ontology-only input used by WIDOCO"
 	@echo "  verify-ontology-parse  Parse all ontology Turtle files with rdflib"
-	@echo "  verify-foreign-names  Fail on a SOSA, PROV-O or Darwin Core name that its owner does not publish"
+	@echo "  verify-foreign-names  Fail on an undeclared smn name, a SOSA, PROV-O, Darwin Core, I-ADOPT or gcdfo name that its owner does not publish, or a prefix with two addresses"
+	@echo "  verify-foreign-kinds  Fail on a SOSA, PROV-O, Darwin Core or I-ADOPT name that is used as another kind of term than its owner publishes, such as a class as a property, or a literal as the value of an object property"
 	@echo "  verify-profile-rules  Check harness modules (PROFILE_QUESTIONS: pinned graph question directory)"
 	@echo "  test-profile-rules  Exercise the profile verifier's invented fixtures"
 	@echo "  verify-year-age-semantic-contract  Verify year, age, abundance, and example semantics"
-	@echo "  verify-term-definitions  Fail on a local term with no definition and no exemption row"
+	@echo "  verify-term-definitions  Fail on a local term with no definition, unless it is retired with a notice or has an exemption row, and on a retired term that has no dcterms:isReplacedBy or rdfs:seeAlso, or has one that ends on a retired smn term, or a dcterms:isReplacedBy to an address that is no term"
 	@echo "  verify-released-terms  Fail on a released term that is gone or changed kind and has no recorded change"
 	@echo "  verify-release-checksums  Fail on a release folder whose MANIFEST.sha256 is missing or disagrees with its files"
+	@echo "  verify-mapping-policy  Fail on a misplaced or double mapping, a class or property that is also a SKOS concept, a SKOS link on a class, a label on an outside term, a second label on a term, a label that two shared smn terms have, or an import that the catalog finds in the wrong file"
 	@echo "  verify-value-list-shapes  Fail on a value from outside the concept scheme that its property names"
 	@echo "  verify-quantity-parents  Fail on a class that is defined as a quantity and sits under a process"
 	@echo "  verify-flat-ttl  Verify committed flat TTL is in sync with source"
 	@echo "  verify-term-structure  Fail on a second definition, domain or range, a loop, or a broader link into another scheme"
 	@echo "  verify-doc-term-anchors  Verify WIDOCO HTML exposes stable #/Term anchors and the unknown-term message"
-	@echo "  verify-doc-version-metadata  Verify the prior version, and that WIDOCO HTML exposes ontology version metadata"
+	@echo "  verify-doc-version-metadata  Verify the prior version and the version address, and that WIDOCO HTML exposes ontology version metadata"
 	@echo "  verify-superclass-declarations  Fail on an asserted superclass IRI that nothing declares"
+	@echo "  verify-source-commits  Fail on a source link that still has the all-zero placeholder commit"
 	@echo "  test            Run the fast validation bundle"
 	@echo "  ci              Run the full local CI bundle (docs refresh + validation)"
 	@echo "  verify-generated-artifacts  Rebuild publication artifacts and fail if git shows drift"
@@ -114,6 +117,12 @@ verify-foreign-names:
 
 test: verify-foreign-names
 
+.PHONY: verify-foreign-kinds
+verify-foreign-kinds:
+	@python3 scripts/verify_foreign_kinds.py
+
+test: verify-foreign-kinds
+
 verify-profile-rules:
 	@python3 -I scripts/verify_profile_rules.py --questions "$(PROFILE_QUESTIONS)"
 
@@ -189,6 +198,21 @@ verify-doc-version-metadata:
 verify-superclass-declarations:
 	@python3 scripts/verify_superclass_declarations.py
 
+# A dcterms:source link to a commons card names the commit it was read at. While
+# that card is unmerged, a branch may hold the all-zero commit in its place. The
+# link is dead until it is replaced, and w3id.org serves the modules from main, so
+# CI runs this check as its own step and both release targets need it. It is not in
+# `make test`, so the rest of a branch can be checked while it waits for a card.
+# grep exits 0 on a match, 1 on none and 2 on an error, and only 1 passes.
+verify-source-commits:
+	@hits=$$(grep -rnoE '0{40}[^>]*' ontology); \
+	case $$? in \
+	  0) echo "Source links with the all-zero placeholder commit:"; echo "$$hits"; \
+	     echo "Replace it with the commit that has the card, then run: make ci"; exit 1;; \
+	  1) echo "Source commits verified: no placeholder commit under ontology/.";; \
+	  *) echo "Could not search ontology/ for the placeholder commit."; exit 1;; \
+	esac
+
 test: verify-ontology-parse verify-case-study-modules verify-year-age-semantic-contract verify-term-definitions verify-released-terms verify-mapping-policy verify-method-shapes verify-value-list-shapes verify-superclass-declarations verify-flat-ttl verify-doc-term-anchors verify-doc-version-metadata
 	@echo "Validation bundle completed."
 
@@ -243,7 +267,7 @@ docs-postprocess:
 docs-refresh: compose-flat-ttl docs-widoco docs-serializations docs-postprocess
 	@echo "Docs refresh complete."
 
-snapshot-release:
+snapshot-release: verify-source-commits
 	@if [ -z "$(VERSION)" ]; then \
 		echo "VERSION is required (e.g., make snapshot-release VERSION=0.0.1)"; \
 		exit 1; \
@@ -291,7 +315,7 @@ snapshot-release:
 
 release-snapshot: docs-refresh snapshot-release
 
-release:
+release: verify-source-commits
 	@if [ -z "$(VERSION)" ]; then \
 		echo "VERSION is required (e.g., make release VERSION=0.0.1)"; \
 		exit 1; \

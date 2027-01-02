@@ -27,6 +27,7 @@
 @prefix neville: <https://w3id.org/smn/profile/neville/> .
 @prefix rda: <https://w3id.org/smn/profile/rda-case-study/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix obo: <http://purl.obolibrary.org/obo/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -43,7 +44,7 @@ neville:StandardSurvey a skos:Concept ;
   skos:prefLabel "Standard Survey"@en ;
   skos:definition "Categorical yes/no indicator for whether sampling was conducted on the annual standard survey trackline."@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:relatedMatch smn:SurveyEvent ;
+  rdfs:seeAlso smn:SurveyEvent ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> ;
   prov:wasDerivedFrom <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
@@ -51,7 +52,7 @@ neville:Area a skos:Concept ;
   skos:prefLabel "Area"@en ;
   skos:definition "General geographic area or stratum of sampling (for example, Strait of Georgia, Bute Inlet, Discovery Islands, Howe Sound)."@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:closeMatch smn:GeographicFeature ;
+  rdfs:seeAlso smn:GeographicFeature ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> ;
   prov:wasDerivedFrom <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
@@ -59,7 +60,7 @@ neville:Species a skos:Concept ;
   skos:prefLabel "Species"@en ;
   skos:definition "Common name and taxonomic assignment of sampled salmon."@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:closeMatch obo:NCBITaxon_8015 ;
+  rdfs:seeAlso obo:NCBITaxon_8015 ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> ;
   prov:wasDerivedFrom <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
@@ -67,7 +68,7 @@ neville:SampleType a skos:Concept ;
   skos:prefLabel "Sample Type"@en ;
   skos:definition "Subsampling strategy (for example Random, Select, Total)."@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:relatedMatch smn:SurveyEvent ;
+  rdfs:seeAlso smn:SurveyEvent ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> ;
   prov:wasDerivedFrom <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
@@ -75,7 +76,7 @@ neville:Age a skos:Concept ;
   skos:prefLabel "Age"@en ;
   skos:definition "Ocean age category (for example 0+ and 1+) used in the case-study decomposition."@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:relatedMatch smn:SalmonLifeStage ;
+  rdfs:seeAlso smn:SalmonLifeStage ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> ;
   prov:wasDerivedFrom <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
@@ -83,19 +84,19 @@ neville:NonStandardSurvey a skos:Concept ;
   skos:prefLabel "Non-standard Survey"@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
   skos:relatedMatch neville:StandardSurvey ;
-  skos:relatedMatch smn:SurveyEvent ;
+  rdfs:seeAlso smn:SurveyEvent ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
 neville:NonStandardSurveyArea a skos:Concept ;
   skos:prefLabel "Non-standard Survey Area"@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:closeMatch smn:GeographicFeature ;
+  rdfs:seeAlso smn:GeographicFeature ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
 neville:SurveyArea a skos:Concept ;
   skos:prefLabel "Survey Area"@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:closeMatch smn:GeographicFeature ;
+  rdfs:seeAlso smn:GeographicFeature ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
 # --- Required annotation backfill (hand-authored 2026-05; markers kept for provenance) ---
@@ -150,6 +151,7 @@ neville:SurveyArea a skos:Concept ;
 @prefix neville: <https://w3id.org/smn/profile/neville/> .
 @prefix rda: <https://w3id.org/smn/profile/rda-case-study/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
@@ -157,7 +159,7 @@ neville:Length_mm a skos:Concept ;
   skos:prefLabel "Length (mm)"@en ;
   skos:definition "Fork length measurement in millimetres."@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:closeMatch smn:forkLength ;
+  rdfs:seeAlso smn:forkLength ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> ;
   prov:wasDerivedFrom <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
@@ -165,7 +167,7 @@ neville:Weight_g a skos:Concept ;
   skos:prefLabel "Weight (g)"@en ;
   skos:definition "Body mass measurement in grams."@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:closeMatch smn:FishWeight ;
+  rdfs:seeAlso smn:FishWeight ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> ;
   prov:wasDerivedFrom <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
@@ -173,9 +175,9 @@ neville:AverageConditionFactor a skos:Concept ;
   skos:prefLabel "Average Condition Factor"@en ;
   skos:definition "Derived Fulton's K condition factor (K = 10^5 * W / L^3)."@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:relatedMatch smn:AggregatedMeasurement ;
-  skos:relatedMatch smn:FishWeight ;
-  skos:relatedMatch smn:forkLength ;
+  rdfs:seeAlso smn:AggregatedMeasurement ;
+  rdfs:seeAlso smn:FishWeight ;
+  rdfs:seeAlso smn:forkLength ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> ;
   prov:wasDerivedFrom <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
@@ -183,28 +185,28 @@ neville:ADCWT a skos:Concept ;
   skos:prefLabel "ADCWT"@en ;
   skos:definition "Coded-wire-tag related value in the Neville decomposition context."@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:relatedMatch smn:Observation ;
+  rdfs:seeAlso smn:Observation ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
 neville:WoundsParasitesOther a skos:Concept ;
   skos:prefLabel "Wounds, Parasites, Other"@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:relatedMatch smn:Observation ;
+  rdfs:seeAlso smn:Observation ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
 neville:AverageLength_mm a skos:Concept ;
   skos:prefLabel "Average Length (mm)"@en ;
   skos:definition "Average fork length for a juvenile salmon subset in a defined spatial-temporal extent."@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:closeMatch smn:AggregatedMeasurement ;
-  skos:relatedMatch smn:forkLength ;
+  rdfs:seeAlso smn:AggregatedMeasurement ;
+  rdfs:seeAlso smn:forkLength ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
 neville:AverageWeight_g a skos:Concept ;
   skos:prefLabel "Average Weight (g)"@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:closeMatch smn:AggregatedMeasurement ;
-  skos:relatedMatch smn:FishWeight ;
+  rdfs:seeAlso smn:AggregatedMeasurement ;
+  rdfs:seeAlso smn:FishWeight ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
 # --- Required annotation backfill (hand-authored 2026-05; markers kept for provenance) ---
@@ -250,34 +252,35 @@ neville:AverageWeight_g a skos:Concept ;
 @prefix neville: <https://w3id.org/smn/profile/neville/> .
 @prefix rda: <https://w3id.org/smn/profile/rda-case-study/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix iadopt: <https://w3id.org/iadopt/ont/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 neville:StandardDeviationWeight_g a skos:Concept ;
   skos:prefLabel "Standard Deviation (g) [of weight]"@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:closeMatch iadopt:StatisticalModifier ;
-  skos:relatedMatch smn:FishWeight ;
+  rdfs:seeAlso iadopt:StatisticalModifier ;
+  rdfs:seeAlso smn:FishWeight ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
 neville:StandardDeviationLength_mm a skos:Concept ;
   skos:prefLabel "Standard Deviation (mm) [of length]"@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:closeMatch iadopt:StatisticalModifier ;
-  skos:relatedMatch smn:forkLength ;
+  rdfs:seeAlso iadopt:StatisticalModifier ;
+  rdfs:seeAlso smn:forkLength ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
 neville:SpatialAndTemporalExtent a skos:Concept ;
   skos:prefLabel "Spatial and Temporal Extent"@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:relatedMatch smn:GeographicFeature ;
-  skos:relatedMatch <http://www.w3.org/2006/time#Instant> ;
+  rdfs:seeAlso smn:GeographicFeature ;
+  rdfs:seeAlso <http://www.w3.org/2006/time#Instant> ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
 neville:NumberSampled a skos:Concept ;
   skos:prefLabel "Number Sampled"@en ;
   skos:inScheme rda:NevilleDecompositionTermScheme ;
-  skos:relatedMatch smn:AggregatedMeasurement ;
+  rdfs:seeAlso smn:AggregatedMeasurement ;
   dcterms:source <https://docs.google.com/spreadsheets/d/10Bd7bhTJvOOr-V1wK6YyAj9A4PvxKKpumEvcyIobBlw/edit> .
 
 # --- Required annotation backfill (hand-authored 2026-05; markers kept for provenance) ---
